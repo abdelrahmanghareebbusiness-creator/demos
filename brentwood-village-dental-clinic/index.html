@@ -1,0 +1,1518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brentwood Village Dental Clinic | NW Calgary Family & Emergency Dentists</title>
+  <meta name="description" content="Compassionate, family-friendly dental care in NW Calgary. Open 7 days a week, evenings, direct billing, CDCP accepted. Multilingual care team speaking 9 languages.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #776E67;
+      --primary-dark: #584F49;
+      --accent: #9C8C79;
+      --accent-light: #ECE5DC;
+      --sand-bg: #F9F7F5;
+      --card-bg: #FFFFFF;
+      --text-main: #2C2825;
+      --text-muted: #6B6560;
+      --gold: #C5A059;
+      --border: rgba(119, 110, 103, 0.15);
+      --shadow: 0 16px 40px -10px rgba(88, 79, 73, 0.08);
+      --radius: 12px;
+      --transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--sand-bg);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .serif { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; line-height: 1.15; }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; height: auto; display: block; }
+
+    /* Top Alert Ribbon */
+    .ribbon {
+      background: var(--primary);
+      color: #FFF;
+      font-size: 0.825rem;
+      letter-spacing: 0.04em;
+      padding: 0.55rem 1rem;
+      text-align: center;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+    .ribbon-tag {
+      background: var(--accent);
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+      font-weight: 600;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+    }
+
+    /* Navigation */
+    .navbar {
+      position: sticky;
+      top: 0;
+      background: rgba(249, 247, 245, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      z-index: 1000;
+      padding: 1.1rem 2rem;
+    }
+    .nav-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      display: flex;
+      flex-direction: column;
+    }
+    .logo-main {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--primary-dark);
+    }
+    .logo-sub {
+      font-size: 0.65rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-top: -3px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-main);
+      transition: var(--transition);
+    }
+    .nav-links a:hover { color: var(--accent); }
+    .btn-nav {
+      background: var(--primary);
+      color: #FFF !important;
+      padding: 0.65rem 1.4rem;
+      border-radius: 50px;
+      font-weight: 600 !important;
+      box-shadow: 0 4px 14px rgba(119, 110, 103, 0.2);
+      transition: var(--transition);
+    }
+    .btn-nav:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+
+    /* Hero Section */
+    .hero {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 3.5rem 2rem 4rem;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 3.5rem;
+      align-items: center;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--accent-light);
+      color: var(--primary-dark);
+      padding: 0.35rem 0.9rem;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+    }
+    .hero h1 {
+      font-size: 3.5rem;
+      color: var(--primary-dark);
+      margin-bottom: 1.25rem;
+      line-height: 1.08;
+    }
+    .hero h1 span { color: var(--accent); font-style: italic; }
+    .hero-p {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+      max-width: 540px;
+    }
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      margin-bottom: 2.5rem;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #FFF;
+      padding: 0.9rem 2rem;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: var(--transition);
+      display: inline-block;
+      box-shadow: 0 6px 20px rgba(119, 110, 103, 0.25);
+    }
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+    .btn-outline {
+      border: 1.5px solid var(--primary);
+      color: var(--primary-dark);
+      padding: 0.85rem 1.8rem;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: var(--transition);
+    }
+    .btn-outline:hover {
+      background: var(--primary);
+      color: #FFF;
+    }
+    .hero-meta {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+    .meta-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .meta-star {
+      color: var(--gold);
+      font-size: 1.2rem;
+    }
+    .meta-text strong {
+      display: block;
+      font-size: 0.95rem;
+      color: var(--primary-dark);
+    }
+    .meta-text span {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* Hero Image Showcase */
+    .hero-gallery {
+      position: relative;
+    }
+    .hero-main-card {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 25px 50px -12px rgba(88, 79, 73, 0.18);
+      aspect-ratio: 4/4.5;
+      background: #E8E2DC;
+    }
+    .hero-main-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .hero-float-card {
+      position: absolute;
+      bottom: -20px;
+      left: -20px;
+      background: #FFF;
+      padding: 1.1rem 1.4rem;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      max-width: 260px;
+    }
+    .hero-float-card h4 {
+      font-size: 1.15rem;
+      color: var(--primary-dark);
+      margin-bottom: 0.2rem;
+    }
+    .hero-float-card p {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* Marquee Banner */
+    .marquee-container {
+      background: #FFF;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+      padding: 1rem 0;
+      white-space: nowrap;
+    }
+    .marquee-track {
+      display: inline-flex;
+      gap: 3rem;
+      animation: marquee 32s linear infinite;
+    }
+    .marquee-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--primary-dark);
+    }
+    .marquee-bullet { color: var(--accent); }
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Pain Point Solver Section */
+    .section {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 5rem 2rem;
+    }
+    .section-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 3.5rem;
+    }
+    .section-header .sub {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+    .section-header h2 {
+      font-size: 2.65rem;
+      color: var(--primary-dark);
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+    .feature-card {
+      background: #FFF;
+      padding: 2.25rem 1.85rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      transition: var(--transition);
+      position: relative;
+    }
+    .feature-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow);
+      border-color: var(--accent);
+    }
+    .feature-icon {
+      width: 50px;
+      height: 50px;
+      background: var(--accent-light);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      color: var(--primary-dark);
+      margin-bottom: 1.25rem;
+    }
+    .feature-card h3 {
+      font-size: 1.5rem;
+      color: var(--primary-dark);
+      margin-bottom: 0.75rem;
+    }
+    .feature-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+    .feature-tag {
+      margin-top: 1.25rem;
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--sand-bg);
+      padding: 0.25rem 0.65rem;
+      border-radius: 4px;
+    }
+
+    /* Interactive Before/After Visualizer */
+    .interactive-showcase {
+      background: #FFF;
+      border-radius: 20px;
+      padding: 3.5rem 2.5rem;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+      margin-top: 2rem;
+    }
+    .interactive-copy h2 {
+      font-size: 2.4rem;
+      color: var(--primary-dark);
+      margin-bottom: 1rem;
+    }
+    .interactive-copy p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+    }
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+    }
+    .pill {
+      padding: 0.4rem 0.9rem;
+      border-radius: 50px;
+      background: var(--sand-bg);
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+
+    .comparison-container {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4/3;
+      overflow: hidden;
+      border-radius: var(--radius);
+      user-select: none;
+    }
+    .comparison-img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .comparison-before {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 50%;
+      height: 100%;
+      overflow: hidden;
+      border-right: 2px solid #FFF;
+      box-shadow: 2px 0 10px rgba(0,0,0,0.3);
+      z-index: 2;
+    }
+    .comparison-before img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      max-width: none;
+      width: 100%;
+      object-fit: cover;
+    }
+    .comparison-slider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 40px;
+      height: 40px;
+      margin-left: -20px;
+      margin-top: auto;
+      margin-bottom: auto;
+      background: #FFF;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+      cursor: ew-resize;
+      z-index: 10;
+      font-size: 0.9rem;
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+    .comparison-label {
+      position: absolute;
+      bottom: 12px;
+      padding: 0.25rem 0.65rem;
+      border-radius: 4px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #FFF;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      z-index: 5;
+      backdrop-filter: blur(4px);
+    }
+    .label-before {
+      left: 12px;
+      background: rgba(0,0,0,0.6);
+    }
+    .label-after {
+      right: 12px;
+      background: rgba(119,110,103,0.85);
+    }
+
+    /* Live Appointment Widget */
+    .booking-wrapper {
+      background: linear-gradient(135deg, #FAF8F5 0%, #EFEBE5 100%);
+      border-radius: 20px;
+      padding: 3.5rem 2.5rem;
+      margin: 4rem auto;
+      border: 1px solid var(--border);
+    }
+    .booking-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3.5rem;
+    }
+    .booking-form {
+      background: #FFF;
+      padding: 2.25rem;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+    .form-label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.4rem;
+      color: var(--primary-dark);
+    }
+    .form-control {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border-radius: 8px;
+      border: 1px solid #D9D2CA;
+      background: #FAF8F5;
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+      transition: var(--transition);
+    }
+    .form-control:focus {
+      border-color: var(--primary);
+      background: #FFF;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .form-btn {
+      width: 100%;
+      background: var(--primary);
+      color: #FFF;
+      border: none;
+      padding: 0.95rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      margin-top: 0.5rem;
+    }
+    .form-btn:hover {
+      background: var(--primary-dark);
+    }
+    .form-footnote {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-align: center;
+      margin-top: 0.85rem;
+    }
+
+    /* Languages & Providers */
+    .languages-bar {
+      background: var(--primary-dark);
+      color: #FFF;
+      padding: 3rem 2rem;
+      border-radius: 16px;
+      text-align: center;
+      margin-top: 4rem;
+    }
+    .lang-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+    }
+    .lang-tag {
+      background: rgba(255, 255, 255, 0.12);
+      padding: 0.45rem 1.1rem;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      letter-spacing: 0.03em;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    /* Google Reviews Section */
+    .reviews-section {
+      padding: 4.5rem 0;
+      background: #FAF8F5;
+      border-top: 1px solid var(--border);
+    }
+    .reviews-badge-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+    .google-badge {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: #FFF;
+      padding: 0.6rem 1.4rem;
+      border-radius: 50px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+      border: 1px solid var(--border);
+    }
+    .stars {
+      color: var(--gold);
+      font-size: 1.1rem;
+      letter-spacing: 2px;
+    }
+    .reviews-cards {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.75rem;
+    }
+    .review-card {
+      background: #FFF;
+      padding: 1.85rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.03);
+    }
+    .review-author {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    .avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #FFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .author-name {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--primary-dark);
+    }
+    .author-date {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+    .review-text {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      font-style: italic;
+    }
+
+    /* Map & Location Section */
+    .location-section {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 4rem 2rem;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    .hours-card {
+      background: #FFF;
+      padding: 2.25rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.65rem 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 0.9rem;
+    }
+    .hours-row:last-child { border-bottom: none; }
+    .hours-day { font-weight: 600; color: var(--primary-dark); }
+    .hours-time { color: var(--text-muted); }
+    .badge-open {
+      display: inline-block;
+      background: #E8F5E9;
+      color: #2E7D32;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      margin-left: 0.5rem;
+    }
+    .map-frame-box {
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      height: 380px;
+      background: #ECE5DC;
+    }
+    .map-frame-box iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* Sticky Activation Bar */
+    .activation-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(44, 40, 37, 0.96);
+      backdrop-filter: blur(10px);
+      color: #FFF;
+      padding: 0.85rem 2rem;
+      z-index: 9999;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      box-shadow: 0 -8px 25px rgba(0,0,0,0.2);
+    }
+    .activation-info {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+    .activation-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+    .countdown-timer {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(255,255,255,0.1);
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      font-family: monospace;
+      font-size: 0.9rem;
+      color: #F8D59E;
+    }
+    .btn-pricing-modal {
+      background: var(--accent);
+      color: #FFF;
+      border: none;
+      padding: 0.65rem 1.4rem;
+      border-radius: 50px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .btn-pricing-modal:hover {
+      background: #B3A08B;
+      transform: scale(1.02);
+    }
+
+    /* 3-Tier Modal */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(6px);
+      z-index: 100000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+    .modal-overlay.active {
+      display: flex;
+    }
+    .modal-content {
+      background: #FFF;
+      border-radius: 20px;
+      max-width: 980px;
+      width: 100%;
+      padding: 2.75rem;
+      position: relative;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.35);
+    }
+    .modal-close {
+      position: absolute;
+      top: 1.25rem;
+      right: 1.5rem;
+      background: #EFEBE5;
+      border: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-header {
+      text-align: center;
+      margin-bottom: 2.25rem;
+    }
+    .modal-header h2 {
+      font-size: 2.4rem;
+      color: var(--primary-dark);
+    }
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .pricing-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.85rem 1.5rem;
+      background: var(--sand-bg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      transition: var(--transition);
+    }
+    .pricing-card.featured {
+      border: 2px solid var(--primary);
+      background: #FFF;
+      transform: translateY(-8px);
+      box-shadow: var(--shadow);
+    }
+    .badge-featured {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--primary);
+      color: #FFF;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.8rem;
+      border-radius: 50px;
+    }
+    .tier-name {
+      font-size: 1.25rem;
+      color: var(--primary-dark);
+      margin-bottom: 0.5rem;
+    }
+    .tier-price {
+      font-size: 2.25rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 1rem;
+    }
+    .tier-price span { font-size: 0.85rem; font-weight: 400; color: var(--text-muted); }
+    .tier-features {
+      list-style: none;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+    .tier-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+    .tier-features li::before {
+      content: "✓";
+      color: var(--primary);
+      font-weight: 700;
+    }
+    .tier-btn {
+      display: block;
+      text-align: center;
+      padding: 0.75rem;
+      background: var(--primary);
+      color: #FFF;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      transition: var(--transition);
+    }
+    .tier-btn:hover { background: var(--primary-dark); }
+
+    /* Footer */
+    footer {
+      background: #25221F;
+      color: #ECE5DC;
+      padding: 4rem 2rem 6.5rem;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .footer-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1.5fr;
+      gap: 3rem;
+    }
+    .footer-brand h3 {
+      font-size: 1.8rem;
+      color: #FFF;
+      margin-bottom: 0.8rem;
+    }
+    .footer-brand p {
+      font-size: 0.88rem;
+      color: #B3AAA2;
+      line-height: 1.6;
+      max-width: 320px;
+    }
+    .footer-col h4 {
+      font-size: 1.05rem;
+      color: #FFF;
+      margin-bottom: 1.25rem;
+      letter-spacing: 0.04em;
+    }
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      font-size: 0.88rem;
+    }
+    .footer-links a {
+      color: #B3AAA2;
+      transition: var(--transition);
+    }
+    .footer-links a:hover { color: #FFF; }
+    .social-links {
+      display: flex;
+      gap: 0.8rem;
+      margin-top: 1rem;
+    }
+    .social-btn {
+      background: rgba(255,255,255,0.08);
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      color: #ECE5DC;
+      border: 1px solid rgba(255,255,255,0.1);
+      transition: var(--transition);
+    }
+    .social-btn:hover {
+      background: var(--accent);
+      color: #FFF;
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .hero { grid-template-columns: 1fr; padding-top: 2rem; }
+      .hero h1 { font-size: 2.8rem; }
+      .hero-gallery { order: -1; }
+      .features-grid { grid-template-columns: 1fr; }
+      .interactive-showcase { grid-template-columns: 1fr; }
+      .booking-grid { grid-template-columns: 1fr; }
+      .reviews-cards { grid-template-columns: 1fr; }
+      .location-section { grid-template-columns: 1fr; }
+      .pricing-grid { grid-template-columns: 1fr; }
+      .footer-container { grid-template-columns: 1fr 1fr; }
+      .activation-bar { flex-direction: column; gap: 0.75rem; text-align: center; }
+    }
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+      .footer-container { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Notice Ribbon -->
+  <div class="ribbon">
+    <span class="ribbon-tag">Accepting CDCP & New Patients</span>
+    <span>Open 7 Days a Week + Evenings in NW Calgary | Direct Billing to All Major Insurance</span>
+    <a href="tel:4032105050" style="text-decoration: underline; font-weight: 600;">Call: (403) 210-5050</a>
+  </div>
+
+  <!-- Header Navigation -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="#" class="logo">
+        <span class="logo-main">Brentwood Village</span>
+        <span class="logo-sub">Dental Clinic • NW Calgary</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#cdcp">CDCP Benefits</a></li>
+        <li><a href="#languages">Languages (9)</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#contact">Hours & Location</a></li>
+        <li><a href="#contact" class="btn-nav">Book Visit</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="hero-badge">Serving NW Calgary Families for Over 25 Years</div>
+      <h1>Personalized, <span>gentle dentistry</span> designed around your family.</h1>
+      <p class="hero-p">
+        From pediatric visits and weekend emergency relief to restorative cosmetic treatments. We accept the Canadian Dental Care Plan (CDCP) and offer 100% direct insurance billing.
+      </p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">Schedule Online</a>
+        <a href="tel:4032105050" class="btn-outline">Urgent Emergency: (403) 210-5050</a>
+      </div>
+      <div class="hero-meta">
+        <div class="meta-item">
+          <span class="meta-star">★</span>
+          <div class="meta-text">
+            <strong>4.8 / 5.0 Rating</strong>
+            <span>Over 1,097 Verified Google Reviews</span>
+          </div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-text">
+            <strong>Open 7 Days / Late</strong>
+            <span>Evenings & Weekends by Appointment</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-gallery">
+      <div class="hero-main-card">
+        <img src="https://lh3.googleusercontent.com/grass-cs/AABkmLeCh13LftxupFQib8ohPxJUkjQcYo2lSQKYcPLBg0SJ275OZt1Kz0uxb49GJUjm1ulHmVhRSt8VHwBRmYQZx2qn9WFr-Jx2lJ7yro5layVaurUaQ3XnVRIj63ne5ErJWMvgpD5K" alt="Brentwood Village Dental Clinic Team" onerror="this.style.display='none'">
+      </div>
+      <div class="hero-float-card">
+        <h4>Dr. Steven Shamaoun & Team</h4>
+        <p>Predominantly female-led clinic recognized for exceptionally calm, patient care for children and anxious patients.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Marquee -->
+  <div class="marquee-container">
+    <div class="marquee-track">
+      <div class="marquee-item"><span class="marquee-bullet">✦</span> Direct Insurance Billing</div>
+      <div class="marquee-item"><span class="marquee-bullet">✦</span> Canadian Dental Care Plan (CDCP) Accepted</div>
+      <div class="marquee-item"><span class="marquee-bullet">✦</span> Multilingual Team: 9 Languages Spoken</div>
+      <div class="marquee-item"><span class="marquee-bullet">✦</span> Open Saturdays & Sundays</div>
+      <div class="marquee-item"><span class="marquee-bullet">✦</span> Free Parking at Brentwood Mall NW</div>
+      <div class="marquee-item"><span class="marquee-bullet">✦</span> Emergency Walk-Ins Prioritized</div>
+      <div class="marquee-item"><span class="marquee-bullet">✦</span> Direct Insurance Billing</div>
+      <div class="marquee-item"><span class="marquee-bullet">✦</span> Canadian Dental Care Plan (CDCP) Accepted</div>
+      <div class="marquee-item"><span class="marquee-bullet">✦</span> Multilingual Team: 9 Languages Spoken</div>
+      <div class="marquee-item"><span class="marquee-bullet">✦</span> Open Saturdays & Sundays</div>
+    </div>
+  </div>
+
+  <!-- Solving Operational Pain Points -->
+  <section class="section" id="services">
+    <div class="section-header">
+      <span class="sub">Care Without The Headaches</span>
+      <h2>Why NW Calgary Families Rely On Brentwood Village</h2>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-card" id="cdcp">
+        <div class="feature-icon">💳</div>
+        <h3>CDCP & Direct Billing</h3>
+        <p>No unexpected out-of-pocket delays. We automatically coordinate with Canadian Dental Care Plan (CDCP) and all major Canadian private providers so you focus on care, not paperwork.</p>
+        <span class="feature-tag">Zero Upfront Friction</span>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🧸</div>
+        <h3>Child & Anxious Patient Focus</h3>
+        <p>Our warm, calm approach turns dental visits into positive memories. Parents praise Dr. Shamaoun and our gentle hygienists for turning stressful pediatric appointments into easy, tear-free routines.</p>
+        <span class="feature-tag">Pediatric Comfort</span>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">⏰</div>
+        <h3>Open 7 Days & Evenings</h3>
+        <p>Work until 5? Kids in extracurricular activities? We provide late weekday hours plus Saturday and Sunday bookings so you never have to miss work or school for preventive care.</p>
+        <span class="feature-tag">Weekend Availability</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Before/After Smile Slider -->
+  <section class="section">
+    <div class="interactive-showcase">
+      <div class="interactive-copy">
+        <span class="sub" style="font-size:0.8rem; letter-spacing:0.2em; color:var(--accent); text-transform:uppercase; font-weight:700;">Transformative Results</span>
+        <h2>Interactive Smile Restoration Preview</h2>
+        <p>Whether you require composite bonding, professional whitening, or restorative porcelain implants, explore the immediate clarity and natural aesthetics crafted by our dentists.</p>
+        <div class="pill-group">
+          <span class="pill">Cosmetic Bonding</span>
+          <span class="pill">Enamel Whitening</span>
+          <span class="pill">Crowns & Implants</span>
+          <span class="pill">Gentle Hygiene Clean</span>
+        </div>
+        <a href="#contact" class="btn-primary" style="font-size:0.85rem;">Discuss Your Treatment Goals</a>
+      </div>
+
+      <div>
+        <div class="comparison-container" id="beforeAfterContainer">
+          <img src="https://brentwoodvillagedental.com/wp-content/uploads/2026/10/Brentwood-services-image-hires-bubbles-scaled.png" class="comparison-img" alt="After Smile Care" onerror="this.src='https://lh3.googleusercontent.com/grass-cs/AABkmLeCh13LftxupFQib8ohPxJUkjQcYo2lSQKYcPLBg0SJ275OZt1Kz0uxb49GJUjm1ulHmVhRSt8VHwBRmYQZx2qn9WFr-Jx2lJ7yro5layVaurUaQ3XnVRIj63ne5ErJWMvgpD5K'">
+          <div class="comparison-before" id="beforeClip">
+            <img src="https://brentwoodvillagedental.com/wp-content/uploads/2026/03/Dentists-Banner-Image.png" alt="Before Dental Care" onerror="this.src='https://lh3.googleusercontent.com/grass-cs/AABkmLeCh13LftxupFQib8ohPxJUkjQcYo2lSQKYcPLBg0SJ275OZt1Kz0uxb49GJUjm1ulHmVhRSt8VHwBRmYQZx2qn9WFr-Jx2lJ7yro5layVaurUaQ3XnVRIj63ne5ErJWMvgpD5K'">
+          </div>
+          <div class="comparison-slider" id="sliderHandle">⇄</div>
+          <span class="comparison-label label-before">Initial Stage</span>
+          <span class="comparison-label label-after">Treated & Polished</span>
+        </div>
+        <p style="font-size:0.75rem; color:var(--text-muted); text-align:center; margin-top:0.75rem;">Drag handle left/right to view before and after results</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Multilingual Section -->
+  <section class="section" style="padding-top: 0;" id="languages">
+    <div class="languages-bar">
+      <h3 style="font-size: 2.2rem; margin-bottom: 0.5rem;">Calgary's Multilingual Dental Home</h3>
+      <p style="color: #D6CEC5; font-size: 0.95rem; max-width: 650px; margin: 0 auto;">
+        Communication matters when making decisions about your health. Our compassionate team provides full consultations in 9 languages:
+      </p>
+      <div class="lang-list">
+        <span class="lang-tag">Filipino (Tagalog)</span>
+        <span class="lang-tag">Hindi</span>
+        <span class="lang-tag">Spanish</span>
+        <span class="lang-tag">French</span>
+        <span class="lang-tag">Korean</span>
+        <span class="lang-tag">Farsi</span>
+        <span class="lang-tag">Arabic</span>
+        <span class="lang-tag">Cantonese</span>
+        <span class="lang-tag">Mandarin</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Patient Reviews -->
+  <section class="reviews-section" id="reviews">
+    <div class="section-header" style="margin-bottom: 1.5rem;">
+      <span class="sub">Patient Voices</span>
+      <h2>Trusted by 1,000+ Calgary Families</h2>
+    </div>
+
+    <div class="reviews-badge-container">
+      <div class="google-badge">
+        <span style="font-weight:700; color:var(--primary-dark);">Google Rating</span>
+        <span class="stars">★★★★★</span>
+        <strong style="color:var(--primary);">4.8</strong>
+        <span style="color:var(--text-muted); font-size:0.8rem;">(1,097 reviews)</span>
+      </div>
+    </div>
+
+    <div class="reviews-cards">
+      <div class="review-card">
+        <div class="review-author">
+          <div class="avatar">SP</div>
+          <div>
+            <div class="author-name">Sarah P.</div>
+            <div class="author-date">Local Guide • NW Calgary</div>
+          </div>
+        </div>
+        <div class="stars" style="font-size: 0.85rem; margin-bottom: 0.75rem;">★★★★★</div>
+        <p class="review-text">
+          "Our visit to the dentist, Dr. Steven Shamaoun for my kids was exceptional. The staff was incredibly patient and friendly, making the entire experience enjoyable for my little ones. Finding weekend dental appointments in Brentwood has been a lifesaver."
+        </p>
+      </div>
+
+      <div class="review-card">
+        <div class="review-author">
+          <div class="avatar">MR</div>
+          <div>
+            <div class="author-name">Michael R.</div>
+            <div class="author-date">Patient since 2021</div>
+          </div>
+        </div>
+        <div class="stars" style="font-size: 0.85rem; margin-bottom: 0.75rem;">★★★★★</div>
+        <p class="review-text">
+          "They handle direct billing with my insurance plan effortlessly. The front reception team explained every item beforehand so there were no surprises. Quick check-in, ample parking, and gentle hygienists!"
+        </p>
+      </div>
+
+      <div class="review-card">
+        <div class="review-author">
+          <div class="avatar">AK</div>
+          <div>
+            <div class="author-name">Amira K.</div>
+            <div class="author-date">Brentwood Village Patient</div>
+          </div>
+        </div>
+        <div class="stars" style="font-size: 0.85rem; margin-bottom: 0.75rem;">★★★★★</div>
+        <p class="review-text">
+          "Having a team that speaks Arabic and Tagalog right here in NW Calgary made explaining symptoms so comfortable for my parents. Compassionate, professional, and genuinely caring dental care."
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Booking & Triage Section -->
+  <section class="section" id="contact">
+    <div class="booking-wrapper">
+      <div class="booking-grid">
+        <div>
+          <span class="sub" style="font-size:0.8rem; letter-spacing:0.2em; color:var(--accent); text-transform:uppercase; font-weight:700;">Instant Appointment Request</span>
+          <h2 style="font-size:2.5rem; color:var(--primary-dark); margin:0.5rem 0 1rem;">Skip The Hold Music. Secure Your Slot.</h2>
+          <p style="color:var(--text-muted); font-size:0.95rem; margin-bottom:1.5rem;">
+            Submit your preferred time and treatment needs. Our clinic coordinator reviews insurance eligibility and confirms your appointment via SMS or direct phone call.
+          </p>
+          <div style="background:#FFF; padding:1.25rem; border-radius:var(--radius); border:1px solid var(--border);">
+            <p style="font-size:0.85rem; color:var(--primary-dark); font-weight:600; margin-bottom:0.25rem;">⚡ Dental Emergency Walk-Ins Welcome</p>
+            <p style="font-size:0.8rem; color:var(--text-muted);">Severe toothache or chipped tooth? Call reception directly at <strong>(403) 210-5050</strong> for same-day relief.</p>
+          </div>
+        </div>
+
+        <div class="booking-form">
+          <form id="appointmentForm" onsubmit="handleBooking(event)">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Your Full Name</label>
+                <input type="text" class="form-control" placeholder="e.g. Eleanor Vance" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Phone Number</label>
+                <input type="tel" class="form-control" placeholder="(403) 000-0000" required>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Preferred Day</label>
+                <select class="form-control" required>
+                  <option value="">Select Day</option>
+                  <option value="weekday-morning">Weekday Morning (10am-1pm)</option>
+                  <option value="weekday-afternoon">Weekday Afternoon (1pm-6pm)</option>
+                  <option value="saturday">Saturday Slot</option>
+                  <option value="sunday">Sunday Slot</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Reason for Visit</label>
+                <select class="form-control" required>
+                  <option value="checkup">Routine Cleaning & Exam</option>
+                  <option value="cdcp">CDCP Dental Care Plan</option>
+                  <option value="kids">Pediatric / Child Dental</option>
+                  <option value="emergency">Emergency / Pain Relief</option>
+                  <option value="cosmetic">Cosmetic Bonding / Whitening</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Preferred Language (Optional)</label>
+              <input type="text" class="form-control" placeholder="English, Tagalog, Hindi, Spanish, Arabic, Cantonese...">
+            </div>
+
+            <button type="submit" class="form-btn" id="submitBtn">Request Booking Confirmation</button>
+            <p class="form-footnote">🔒 Your private medical information is kept strictly confidential under Alberta PIPEDA regulations.</p>
+          </form>
+          <div id="bookingSuccess" style="display:none; text-align:center; padding:1.5rem; background:#E8F5E9; border-radius:8px; margin-top:1rem; color:#2E7D32; font-weight:600;">
+            ✓ Request received! Joanna or reception will call you within 2 business hours to finalize your appointment.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Location & Embedded Google Map -->
+  <section class="location-section">
+    <div class="hours-card">
+      <span class="sub" style="font-size:0.8rem; letter-spacing:0.2em; color:var(--accent); text-transform:uppercase; font-weight:700;">Convenient NW Location</span>
+      <h3 style="font-size: 2rem; color: var(--primary-dark); margin: 0.5rem 0 1rem;">Visit Brentwood Village Dental</h3>
+      <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.5rem;">
+        Located on the 3rd floor of Brentwood Village Shopping Centre with free, hassle-free parking and direct access from Crowchild Trail NW.
+      </p>
+
+      <div class="hours-row">
+        <span class="hours-day">Monday – Friday <span class="badge-open">Open Late</span></span>
+        <span class="hours-time">10:00 AM – 6:00 PM</span>
+      </div>
+      <div class="hours-row">
+        <span class="hours-day">Saturday</span>
+        <span class="hours-time">By Appointment</span>
+      </div>
+      <div class="hours-row">
+        <span class="hours-day">Sunday</span>
+        <span class="hours-time">By Appointment</span>
+      </div>
+      <div class="hours-row">
+        <span class="hours-day">Address</span>
+        <span class="hours-time">3630 Brentwood Rd NW #323, Calgary</span>
+      </div>
+
+      <div style="margin-top: 1.5rem; display: flex; gap: 1rem;">
+        <a href="https://www.google.com/maps/search/?api=1&query=Brentwood+Village+Dental+Clinic+3630+Brentwood+Rd+NW+%23323%2C+Calgary%2C+AB+T2L+1J4%2C+Canada" target="_blank" rel="noopener" class="btn-primary" style="padding: 0.65rem 1.25rem; font-size: 0.85rem;">Get Directions ↗</a>
+        <a href="tel:4032105050" class="btn-outline" style="padding: 0.65rem 1.25rem; font-size: 0.85rem;">Call Reception</a>
+      </div>
+    </div>
+
+    <div class="map-frame-box">
+      <iframe 
+        src="https://maps.google.com/maps?q=Brentwood+Village+Dental+Clinic+3630+Brentwood+Rd+NW+%23323%2C+Calgary%2C+AB+T2L+1J4%2C+Canada&t=&z=15&ie=UTF8&iwloc=&output=embed"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-brand">
+        <h3>Brentwood Village Dental</h3>
+        <p>Comprehensive family, pediatric, and emergency dentistry serving NW Calgary, University District, Charleswood, and surrounding Alberta communities.</p>
+        <div class="social-links">
+          <a href="https://www.facebook.com/BrentwoodVillageDentalClinic/" target="_blank" rel="noopener" class="social-btn">Facebook</a>
+          <a href="https://www.instagram.com/brentwooddentist/" target="_blank" rel="noopener" class="social-btn">Instagram</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Patient Care</h4>
+        <ul class="footer-links">
+          <li><a href="#services">CDCP Coverage</a></li>
+          <li><a href="#services">Direct Insurance</a></li>
+          <li><a href="#services">Pediatric Care</a></li>
+          <li><a href="#services">Emergency Dentist</a></li>
+          <li><a href="#services">Teeth Whitening</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Clinic Info</h4>
+        <ul class="footer-links">
+          <li><a href="#languages">9 Languages</a></li>
+          <li><a href="#contact">Office Hours</a></li>
+          <li><a href="#contact">Free Parking</a></li>
+          <li><a href="#reviews">Patient Reviews</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Direct Contact</h4>
+        <p style="font-size: 0.85rem; color: #B3AAA2; margin-bottom: 0.5rem;"><strong>Email:</strong> joanna@brentwoodvillagedental.com</p>
+        <p style="font-size: 0.85rem; color: #B3AAA2; margin-bottom: 0.5rem;"><strong>Phone:</strong> (403) 210-5050</p>
+        <p style="font-size: 0.85rem; color: #B3AAA2;"><strong>Location:</strong> #323 - 3630 Brentwood Rd NW, Calgary, AB T2L 1J4</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Sticky Activation Bar (Client Upgrade Offer) -->
+  <div class="activation-bar">
+    <div class="activation-info">
+      <span class="activation-title">🚀 Live Prototype Built for Brentwood Village Dental Clinic</span>
+      <div class="countdown-timer">
+        <span>Expires in:</span>
+        <strong id="countdownClock">06d : 23h : 59m : 50s</strong>
+      </div>
+    </div>
+    <button class="btn-pricing-modal" onclick="openModal()">Claim & Activate Website</button>
+  </div>
+
+  <!-- 3-Tier Upgrade Modal -->
+  <div class="modal-overlay" id="pricingModal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal()">&times;</button>
+      <div class="modal-header">
+        <span style="font-size:0.75rem; text-transform:uppercase; letter-spacing:0.18em; color:var(--accent); font-weight:700;">Studio Commercial Deployment</span>
+        <h2>Deploy Your Custom Dental Web Platform</h2>
+        <p style="color:var(--text-muted); font-size:0.9rem; max-width:600px; margin:0.5rem auto 0;">Fix broken GBP links, capture after-hours patients, and streamline appointment routing directly into your clinic calendar.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <!-- Tier 1 -->
+        <div class="pricing-card">
+          <div>
+            <h3 class="tier-name">Essential Fix & Launch</h3>
+            <div class="tier-price">$450 <span>/ one-time</span></div>
+            <ul class="tier-features">
+              <li>Complete bug-free website hosted on ultra-fast Canadian CDN</li>
+              <li>Fix Google Business Profile link issue immediately</li>
+              <li>Mobile & desktop high-resolution design</li>
+              <li>CDCP & insurance breakdown badges</li>
+              <li>Standard web inquiry email relay</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/+201022670393?text=Hello%20GHAREEB,%20I%20want%20to%20activate%20Tier%201%20($450)%20for%20Brentwood%20Village%20Dental%20Clinic" target="_blank" class="tier-btn">Select Tier 1</a>
+        </div>
+
+        <!-- Tier 2 (Featured) -->
+        <div class="pricing-card featured">
+          <span class="badge-featured">Most Popular for Dental</span>
+          <div>
+            <h3 class="tier-name">Growth & Review Booster</h3>
+            <div class="tier-price">$750 <span>/ one-time</span></div>
+            <ul class="tier-features">
+              <li>Everything in Essential Launch</li>
+              <li>Google Maps Rank Optimization & citation sync</li>
+              <li>Interactive Before/After treatment visualizer</li>
+              <li>Custom NFC & QR Review Counter Cards for reception desk</li>
+              <li>Direct 1-click patient triage booking form</li>
+              <li>Priority 48-hour turn-key setup</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/+201022670393?text=Hello%20GHAREEB,%20I%20want%20to%20activate%20Tier%202%20($750)%20for%20Brentwood%20Village%20Dental%20Clinic" target="_blank" class="tier-btn">Select Tier 2 (Recommended)</a>
+        </div>
+
+        <!-- Tier 3 -->
+        <div class="pricing-card">
+          <div>
+            <h3 class="tier-name">VIP Automation Suite</h3>
+            <div class="tier-price">$1,150 <span>/ one-time</span></div>
+            <ul class="tier-features">
+              <li>Everything in Growth & Review Booster</li>
+              <li>Automated Real-Time Google Sheets intake syncing</li>
+              <li>SMS & Email notification dispatcher to front desk</li>
+              <li>Multilingual automated routing for 9 languages</li>
+              <li>Quarterly GBP health audits & review generation maintenance</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/+201022670393?text=Hello%20GHAREEB,%20I%20want%20to%20activate%20Tier%203%20($1150)%20for%20Brentwood%20Village%20Dental%20Clinic" target="_blank" class="tier-btn">Select Tier 3 VIP</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Script for Interactive Elements -->
+  <script>
+    // Before & After Interactive Slider
+    const container = document.getElementById('beforeAfterContainer');
+    const clip = document.getElementById('beforeClip');
+    const handle = document.getElementById('sliderHandle');
+    let isDragging = false;
+
+    function updateSlider(x) {
+      const rect = container.getBoundingClientRect();
+      let position = ((x - rect.left) / rect.width) * 100;
+      if (position < 0) position = 0;
+      if (position > 100) position = 100;
+      clip.style.width = position + '%';
+      handle.style.left = position + '%';
+    }
+
+    container.addEventListener('mousedown', () => isDragging = true);
+    window.addEventListener('mouseup', () => isDragging = false);
+    window.addEventListener('mousemove', (e) => {
+      if (!isDragging) return;
+      updateSlider(e.clientX);
+    });
+
+    container.addEventListener('touchstart', () => isDragging = true);
+    window.addEventListener('touchend', () => isDragging = false);
+    window.addEventListener('touchmove', (e) => {
+      if (!isDragging) return;
+      updateSlider(e.touches[0].clientX);
+    });
+
+    // 7-Day Countdown Timer
+    const countdownKey = 'brentwood_demo_countdown_end';
+    let endTime = localStorage.getItem(countdownKey);
+    if (!endTime) {
+      endTime = new Date().getTime() + (7 * 24 * 60 * 60 * 1000);
+      localStorage.setItem(countdownKey, endTime);
+    }
+
+    function updateClock() {
+      const now = new Date().getTime();
+      const diff = Math.max(0, endTime - now);
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+      const clockEl = document.getElementById('countdownClock');
+      if (clockEl) {
+        clockEl.innerText = `${String(days).padStart(2,'0')}d : ${String(hours).padStart(2,'0')}h : ${String(minutes).padStart(2,'0')}m : ${String(seconds).padStart(2,'0')}s`;
+      }
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    // Pricing Modal Toggle
+    function openModal() {
+      document.getElementById('pricingModal').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal() {
+      document.getElementById('pricingModal').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+    document.getElementById('pricingModal').addEventListener('click', function(e) {
+      if (e.target === this) closeModal();
+    });
+
+    // Form Booking Handler
+    function handleBooking(e) {
+      e.preventDefault();
+      const btn = document.getElementById('submitBtn');
+      btn.innerText = 'Transmitting Request...';
+      btn.disabled = true;
+      setTimeout(() => {
+        document.getElementById('appointmentForm').style.display = 'none';
+        document.getElementById('bookingSuccess').style.display = 'block';
+      }, 800);
+    }
+  </script>
+</body>
+</html>
