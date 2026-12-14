@@ -1,0 +1,1692 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beauty Clinic | Premier Aesthetic & Dermatology Center Kuwait</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- GSAP & ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <style>
+    :root {
+      --color-primary: #8AC9F1;
+      --color-primary-light: #D6F3FA;
+      --color-primary-dark: #3a82a7;
+      --color-accent: #8AC9F1;
+      --bg-dark: #070d12;
+      --bg-card: rgba(13, 25, 36, 0.72);
+      --bg-glass: rgba(214, 243, 250, 0.04);
+      --border-glass: rgba(138, 201, 241, 0.22);
+      --border-glow: rgba(138, 201, 241, 0.65);
+      --text-white: #ffffff;
+      --text-muted: #9ab4c7;
+      --radius-sm: 10px;
+      --radius-md: 18px;
+      --radius-lg: 26px;
+      --transition-smooth: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    [dir="rtl"] * {
+      font-family: 'Tajawal', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-white);
+      overflow-x: hidden;
+      line-height: 1.6;
+      padding-bottom: 74px; /* Space for activation bar */
+    }
+
+    /* HUD Ambient Orbs */
+    .ambient-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .ambient-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.28;
+      animation: orbFloat 18s ease-in-out infinite alternate;
+    }
+    .ambient-orb-1 {
+      width: 550px;
+      height: 550px;
+      background: #8AC9F1;
+      top: -120px;
+      right: -80px;
+    }
+    .ambient-orb-2 {
+      width: 480px;
+      height: 480px;
+      background: #326487;
+      bottom: 10%;
+      left: -120px;
+      animation-delay: -7s;
+    }
+    .ambient-orb-3 {
+      width: 320px;
+      height: 320px;
+      background: #D6F3FA;
+      top: 45%;
+      left: 35%;
+      opacity: 0.15;
+    }
+
+    @keyframes orbFloat {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(60px, 80px) scale(1.12); }
+    }
+
+    .spatial-grid {
+      position: fixed;
+      inset: 0;
+      background-image: linear-gradient(rgba(138, 201, 241, 0.03) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(138, 201, 241, 0.03) 1px, transparent 1px);
+      background-size: 50px 50px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .content-wrapper {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Glass Utilities */
+    .glass-panel {
+      background: var(--bg-card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius-md);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      transition: var(--transition-smooth);
+    }
+    .glass-panel:hover {
+      border-color: var(--border-glow);
+      box-shadow: 0 12px 36px rgba(138, 201, 241, 0.12);
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 15px;
+    }
+
+    /* Header & Nav */
+    .site-header {
+      position: sticky;
+      top: 16px;
+      z-index: 100;
+      margin-bottom: 24px;
+    }
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 28px;
+      border-radius: 999px;
+      background: rgba(7, 13, 18, 0.75);
+      border: 1px solid var(--border-glass);
+      backdrop-filter: blur(20px);
+    }
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: #fff;
+      font-weight: 700;
+      font-size: 1.25rem;
+    }
+    .logo-mark {
+      width: 38px;
+      height: 38px;
+      background: linear-gradient(135deg, #D6F3FA, #8AC9F1);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #070d12;
+      box-shadow: 0 0 18px rgba(138, 201, 241, 0.5);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: var(--transition-smooth);
+    }
+    .nav-links a:hover {
+      color: var(--color-primary-light);
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .lang-toggle {
+      background: rgba(214, 243, 250, 0.08);
+      border: 1px solid var(--border-glass);
+      color: var(--text-white);
+      padding: 7px 16px;
+      border-radius: 30px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: var(--transition-smooth);
+    }
+    .lang-toggle:hover {
+      background: rgba(138, 201, 241, 0.2);
+      border-color: var(--color-primary);
+    }
+    .btn-glow {
+      background: linear-gradient(135deg, #8AC9F1, #5ea5cf);
+      color: #070d12;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 10px 22px;
+      border-radius: 999px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: var(--transition-smooth);
+      box-shadow: 0 4px 18px rgba(138, 201, 241, 0.35);
+      border: none;
+      cursor: pointer;
+    }
+    .btn-glow:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(138, 201, 241, 0.55);
+    }
+
+    /* Hero Section */
+    .hero-section {
+      padding: 40px 0 70px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      background: rgba(138, 201, 241, 0.1);
+      border: 1px solid rgba(138, 201, 241, 0.3);
+      border-radius: 50px;
+      font-size: 0.8rem;
+      color: var(--color-primary-light);
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+    .hero-badge .status-dot {
+      width: 8px;
+      height: 8px;
+      background: #4ade80;
+      border-radius: 50%;
+      box-shadow: 0 0 10px #4ade80;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.2); }
+    }
+    .hero-title {
+      font-size: clamp(2.4rem, 4.5vw, 3.8rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 22px;
+      letter-spacing: -0.02em;
+    }
+    .hero-title .gradient-text {
+      background: linear-gradient(135deg, #ffffff 40%, var(--color-primary-light) 75%, var(--color-primary) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-desc {
+      color: var(--text-muted);
+      font-size: 1.08rem;
+      margin-bottom: 32px;
+      max-width: 520px;
+    }
+    .hero-stats {
+      display: flex;
+      gap: 24px;
+      margin-top: 36px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(138, 201, 241, 0.15);
+    }
+    .stat-item h4 {
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: #fff;
+    }
+    .stat-item p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* Hero Visual Interactive Frame */
+    .hero-visual-card {
+      position: relative;
+      height: 480px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border-glass);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
+    .hero-visual-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .hud-overlay-card {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      right: 20px;
+      padding: 18px;
+      background: rgba(7, 13, 18, 0.82);
+      backdrop-filter: blur(14px);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-glass);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .hud-chip {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .hud-chip-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(138, 201, 241, 0.15);
+      color: var(--color-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Marquee Reviews */
+    .marquee-section {
+      padding: 30px 0;
+      overflow: hidden;
+      background: rgba(138, 201, 241, 0.02);
+      border-top: 1px solid rgba(138, 201, 241, 0.08);
+      border-bottom: 1px solid rgba(138, 201, 241, 0.08);
+      position: relative;
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      gap: 20px;
+      animation: marqueeScroll 35s linear infinite;
+    }
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    [dir="rtl"] .marquee-track {
+      animation-direction: reverse;
+    }
+    .review-bubble {
+      width: 320px;
+      padding: 16px 20px;
+      background: rgba(13, 25, 36, 0.8);
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius-md);
+      flex-shrink: 0;
+    }
+    .review-bubble .stars {
+      color: #f59e0b;
+      font-size: 0.85rem;
+      margin-bottom: 6px;
+    }
+    .review-bubble p {
+      font-size: 0.84rem;
+      color: #c0d7e6;
+      margin-bottom: 8px;
+      line-height: 1.4;
+    }
+    .reviewer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .verified-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      color: #38bdf8;
+    }
+
+    /* Section Titles */
+    .section-header {
+      text-align: center;
+      max-width: 650px;
+      margin: 0 auto 50px;
+    }
+    .section-header .subheading {
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      font-size: 0.8rem;
+      color: var(--color-primary);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .section-header h2 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Services Section */
+    .services-section {
+      padding: 90px 0;
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 24px;
+    }
+    .service-card {
+      padding: 30px 24px;
+      border-radius: var(--radius-lg);
+      position: relative;
+      overflow: hidden;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--color-primary), transparent);
+      opacity: 0;
+      transition: var(--transition-smooth);
+    }
+    .service-card:hover::before {
+      opacity: 1;
+    }
+    .service-icon-box {
+      width: 54px;
+      height: 54px;
+      border-radius: var(--radius-md);
+      background: rgba(138, 201, 241, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-primary);
+      margin-bottom: 20px;
+    }
+    .service-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+    .service-card p {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      margin-bottom: 20px;
+    }
+    .service-card .quick-tag {
+      display: inline-block;
+      padding: 4px 10px;
+      background: rgba(214, 243, 250, 0.07);
+      border-radius: 6px;
+      font-size: 0.75rem;
+      color: var(--color-primary-light);
+    }
+
+    /* Interactive Before & After Slider */
+    .slider-section {
+      padding: 80px 0;
+      background: rgba(13, 25, 36, 0.4);
+    }
+    .comparison-container {
+      max-width: 850px;
+      margin: 0 auto;
+      position: relative;
+      height: 480px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 2px solid var(--border-glass);
+      box-shadow: 0 25px 60px rgba(0,0,0,0.5);
+      user-select: none;
+    }
+    .comparison-image {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .image-before-wrapper {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 50%;
+      height: 100%;
+      overflow: hidden;
+      z-index: 2;
+    }
+    .image-before-wrapper .comparison-image {
+      width: 850px; /* Locked to container width */
+      max-width: none;
+    }
+    .slider-divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 4px;
+      background: #8AC9F1;
+      z-index: 5;
+      cursor: ew-resize;
+      box-shadow: 0 0 16px rgba(138, 201, 241, 0.9);
+    }
+    .slider-handle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #070d12;
+      border: 3px solid #8AC9F1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #8AC9F1;
+      box-shadow: 0 0 20px rgba(138, 201, 241, 0.7);
+    }
+    .badge-tag {
+      position: absolute;
+      top: 20px;
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      z-index: 6;
+      background: rgba(7, 13, 18, 0.75);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border-glass);
+    }
+    .badge-before { left: 20px; }
+    .badge-after { right: 20px; }
+
+    /* Interactive Booking Form Section */
+    .booking-section {
+      padding: 90px 0;
+    }
+    .booking-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 50px;
+      align-items: center;
+    }
+    .booking-info h2 {
+      font-size: 2.3rem;
+      font-weight: 800;
+      margin-bottom: 20px;
+    }
+    .booking-feature-list {
+      list-style: none;
+      margin: 24px 0;
+    }
+    .booking-feature-list li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+    .booking-feature-list i {
+      color: var(--color-primary);
+    }
+    .form-card {
+      padding: 36px;
+      border-radius: var(--radius-lg);
+    }
+    .form-group {
+      margin-bottom: 18px;
+    }
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--color-primary-light);
+    }
+    .form-control {
+      width: 100%;
+      padding: 13px 16px;
+      background: rgba(7, 13, 18, 0.6);
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius-sm);
+      color: #fff;
+      font-size: 0.92rem;
+      outline: none;
+      transition: var(--transition-smooth);
+    }
+    .form-control:focus {
+      border-color: var(--color-primary);
+      box-shadow: 0 0 12px rgba(138, 201, 241, 0.25);
+    }
+    select.form-control option {
+      background: #0d1924;
+      color: #fff;
+    }
+
+    /* Location & Map Section */
+    .location-section {
+      padding: 80px 0;
+    }
+    .location-card {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border-glass);
+    }
+    .location-details {
+      padding: 44px;
+      background: var(--bg-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .location-details h3 {
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+    }
+    .info-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 20px;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+    .info-row i {
+      color: var(--color-primary);
+      margin-top: 3px;
+    }
+    .map-frame-wrapper {
+      min-height: 380px;
+      position: relative;
+    }
+    .map-frame-wrapper iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      filter: invert(90%) hue-rotate(180deg) contrast(95%);
+    }
+
+    /* Footer */
+    .site-footer {
+      padding: 50px 0 30px;
+      border-top: 1px solid rgba(138, 201, 241, 0.12);
+      background: rgba(5, 9, 13, 0.9);
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .footer-socials {
+      display: flex;
+      gap: 14px;
+    }
+    .footer-social-link {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(138, 201, 241, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-primary);
+      text-decoration: none;
+      transition: var(--transition-smooth);
+      border: 1px solid var(--border-glass);
+    }
+    .footer-social-link:hover {
+      background: var(--color-primary);
+      color: #070d12;
+    }
+
+    /* Sticky Activation Bar (GHAREEB System) */
+    .activation-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 70px;
+      background: rgba(7, 13, 18, 0.94);
+      backdrop-filter: blur(20px);
+      border-top: 1px solid var(--border-glow);
+      z-index: 999;
+      display: flex;
+      align-items: center;
+    }
+    .activation-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+    .activation-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .timer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 30px;
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #fca5a5;
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .timer-pill .dot {
+      width: 8px;
+      height: 8px;
+      background: #ef4444;
+      border-radius: 50%;
+      animation: pulse 1.2s infinite;
+    }
+    .activation-msg {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    .btn-activate {
+      background: linear-gradient(135deg, #8AC9F1, #38bdf8);
+      color: #070d12;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 10px 22px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 0 20px rgba(138, 201, 241, 0.4);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: var(--transition-smooth);
+    }
+    .btn-activate:hover {
+      transform: scale(1.04);
+      box-shadow: 0 0 25px rgba(138, 201, 241, 0.7);
+    }
+
+    /* 3-Tier Pricing Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 8, 12, 0.85);
+      backdrop-filter: blur(12px);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .modal-overlay.active {
+      display: flex;
+      opacity: 1;
+    }
+    .modal-card {
+      background: #09131c;
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius-lg);
+      max-width: 940px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 36px 30px;
+      position: relative;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8);
+    }
+    .modal-close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: rgba(214, 243, 250, 0.08);
+      border: none;
+      color: #fff;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+    }
+    .modal-close:hover {
+      background: rgba(214, 243, 250, 0.2);
+    }
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      margin-top: 30px;
+    }
+    .tier-card {
+      padding: 28px 22px;
+      border-radius: var(--radius-md);
+      background: rgba(13, 25, 36, 0.6);
+      border: 1px solid var(--border-glass);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+    .tier-card.featured {
+      border-color: var(--color-primary);
+      background: rgba(138, 201, 241, 0.06);
+      box-shadow: 0 0 30px rgba(138, 201, 241, 0.15);
+    }
+    .tier-badge {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(135deg, #8AC9F1, #38bdf8);
+      color: #070d12;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .tier-name {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .tier-price {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--color-primary-light);
+      margin-bottom: 16px;
+    }
+    .tier-features {
+      list-style: none;
+      margin-bottom: 24px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    .tier-features li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .tier-features i {
+      color: #38bdf8;
+      width: 16px;
+    }
+    .tier-btn {
+      display: block;
+      text-align: center;
+      padding: 11px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.88rem;
+      background: rgba(214, 243, 250, 0.1);
+      color: #fff;
+      border: 1px solid var(--border-glass);
+      transition: var(--transition-smooth);
+    }
+    .tier-btn:hover, .tier-card.featured .tier-btn {
+      background: var(--color-primary);
+      color: #070d12;
+      border-color: var(--color-primary);
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero-grid, .booking-wrapper, .location-card {
+        grid-template-columns: 1fr;
+      }
+      .nav-links { display: none; }
+      .comparison-container { height: 360px; }
+      .image-before-wrapper .comparison-image { width: 100vw; }
+      .activation-msg { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Ambient Glowing Orbs -->
+  <div class="ambient-bg">
+    <div class="ambient-orb ambient-orb-1"></div>
+    <div class="ambient-orb ambient-orb-2"></div>
+    <div class="ambient-orb ambient-orb-3"></div>
+  </div>
+  <div class="spatial-grid"></div>
+
+  <div class="content-wrapper">
+    <!-- Header -->
+    <header class="site-header">
+      <div class="container">
+        <nav class="nav-bar">
+          <a href="#" class="brand-logo">
+            <div class="logo-mark">
+              <i data-lucide="sparkles"></i>
+            </div>
+            <span data-i18n="brand_name">Beauty Clinic</span>
+          </a>
+
+          <ul class="nav-links">
+            <li><a href="#treatments" data-i18n="nav_treatments">Treatments</a></li>
+            <li><a href="#results" data-i18n="nav_results">Results</a></li>
+            <li><a href="#booking" data-i18n="nav_booking">Book Appointment</a></li>
+            <li><a href="#location" data-i18n="nav_location">Mazaya Tower</a></li>
+          </ul>
+
+          <div class="nav-actions">
+            <button class="lang-toggle" id="langToggle" onclick="toggleLanguage()">
+              <i data-lucide="globe" style="width:15px; height:15px;"></i>
+              <span id="langLabel">العربية</span>
+            </button>
+            <a href="https://wa.me/96522275122?text=Hello%20Beauty%20Clinic%2C%20I%27d%20like%20to%20inquire." target="_blank" class="btn-glow">
+              <i data-lucide="message-circle" style="width:17px; height:17px;"></i>
+              <span data-i18n="cta_whatsapp">WhatsApp Us</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-text-col">
+            <div class="hero-badge">
+              <span class="status-dot"></span>
+              <span data-i18n="open_status">Open Now • Mazaya Tower, Kuwait City</span>
+            </div>
+            <h1 class="hero-title">
+              <span class="gradient-text" data-i18n="hero_title_1">Exquisite Aesthetic Precision</span><br>
+              <span data-i18n="hero_title_2">Tailored for Kuwait.</span>
+            </h1>
+            <p class="hero-desc" data-i18n="hero_desc">
+              Kuwait City's premier clinic for facial contouring, dermatological rejuvenation, and state-of-the-art laser treatments. Experience personalized clinical care designed around your natural beauty.
+            </p>
+            <div style="display:flex; gap:16px; flex-wrap:wrap;">
+              <a href="#booking" class="btn-glow" style="padding: 13px 28px; font-size:1rem;">
+                <i data-lucide="calendar"></i>
+                <span data-i18n="hero_cta_book">Instant Booking</span>
+              </a>
+              <a href="tel:+96522275122" class="lang-toggle" style="padding: 12px 22px; font-size:0.95rem;">
+                <i data-lucide="phone-call"></i>
+                <span>+965 2227 5122</span>
+              </a>
+            </div>
+            <div class="hero-stats">
+              <div class="stat-item">
+                <h4>★ 4.3</h4>
+                <p data-i18n="stat_rating">Google Maps Rating</p>
+              </div>
+              <div class="stat-item">
+                <h4>23+</h4>
+                <p data-i18n="stat_reviews">Verified Patient Reviews</p>
+              </div>
+              <div class="stat-item">
+                <h4>100%</h4>
+                <p data-i18n="stat_licensed">MOH Certified Doctors</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Visual HUD Frame -->
+          <div class="hero-visual-card">
+            <img 
+              src="https://bellissimakuwait.com/wp-content/uploads/2017/01/Rawasy-Medical-Center-Kuwait-City_1-570x1013.jpeg" 
+              alt="Beauty Clinic Kuwait Suites" 
+              onerror="this.style.display='none'"
+            />
+            <div class="hud-overlay-card">
+              <div class="hud-chip">
+                <div class="hud-chip-icon">
+                  <i data-lucide="award"></i>
+                </div>
+                <div>
+                  <h4 style="font-size:0.92rem; font-weight:700;" data-i18n="hud_title">Signature Medical Facials</h4>
+                  <p style="font-size:0.78rem; color:var(--text-muted);" data-i18n="hud_sub">Mazaya Tower VIP Suites</p>
+                </div>
+              </div>
+              <span style="font-size: 0.8rem; font-weight: 700; color: #4ade80; display:flex; align-items:center; gap:4px;">
+                <i data-lucide="shield-check" style="width:14px; height:14px;"></i> MOH Approved
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Google Reviews Live Marquee -->
+    <section class="marquee-section">
+      <div class="marquee-track">
+        <!-- Review 1 -->
+        <div class="review-bubble">
+          <div class="stars">★★★★★</div>
+          <p data-i18n="rev_1_text">"Best facial in Kuwait! The glowing skin therapy and dermatologist consultations at Mazaya Tower are genuinely top-tier."</p>
+          <div class="reviewer">
+            <span style="font-weight:600;">Dalal A.</span>
+            <span class="verified-tag"><i data-lucide="check-circle-2" style="width:13px; height:13px;"></i> Google Review</span>
+          </div>
+        </div>
+        <!-- Review 2 -->
+        <div class="review-bubble">
+          <div class="stars">★★★★★</div>
+          <p data-i18n="rev_2_text">"Personalized assessments and ultra-clean clinical setting. Staff is so welcoming and professional."</p>
+          <div class="reviewer">
+            <span style="font-weight:600;">Nouf Al-Mutawa</span>
+            <span class="verified-tag"><i data-lucide="check-circle-2" style="width:13px; height:13px;"></i> Google Review</span>
+          </div>
+        </div>
+        <!-- Review 3 -->
+        <div class="review-bubble">
+          <div class="stars">★★★★★</div>
+          <p data-i18n="rev_3_text">"The laser rejuvenation and jowl tightening treatments gave me noticeable results in just 2 sessions."</p>
+          <div class="reviewer">
+            <span style="font-weight:600;">Reem H.</span>
+            <span class="verified-tag"><i data-lucide="check-circle-2" style="width:13px; height:13px;"></i> Google Review</span>
+          </div>
+        </div>
+        <!-- Review 4 -->
+        <div class="review-bubble">
+          <div class="stars">★★★★☆</div>
+          <p data-i18n="rev_4_text">"Smooth experience in Kuwait City. Mazaya Tower location is convenient and valet service makes it effortless."</p>
+          <div class="reviewer">
+            <span style="font-weight:600;">Fahad K.</span>
+            <span class="verified-tag"><i data-lucide="check-circle-2" style="width:13px; height:13px;"></i> Google Review</span>
+          </div>
+        </div>
+        <!-- Review 5 Duplicate for loop -->
+        <div class="review-bubble">
+          <div class="stars">★★★★★</div>
+          <p data-i18n="rev_1_text">"Best facial in Kuwait! The glowing skin therapy and dermatologist consultations at Mazaya Tower are genuinely top-tier."</p>
+          <div class="reviewer">
+            <span style="font-weight:600;">Dalal A.</span>
+            <span class="verified-tag"><i data-lucide="check-circle-2" style="width:13px; height:13px;"></i> Google Review</span>
+          </div>
+        </div>
+        <!-- Review 6 -->
+        <div class="review-bubble">
+          <div class="stars">★★★★★</div>
+          <p data-i18n="rev_2_text">"Personalized assessments and ultra-clean clinical setting. Staff is so welcoming and professional."</p>
+          <div class="reviewer">
+            <span style="font-weight:600;">Nouf Al-Mutawa</span>
+            <span class="verified-tag"><i data-lucide="check-circle-2" style="width:13px; height:13px;"></i> Google Review</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Treatments Section -->
+    <section class="services-section" id="treatments">
+      <div class="container">
+        <div class="section-header">
+          <span class="subheading" data-i18n="sec_services_sub">Clinical Excellence</span>
+          <h2 data-i18n="sec_services_title">Advanced Aesthetic Disciplines</h2>
+          <p data-i18n="sec_services_desc">Every protocol is customized by board-certified dermatologists using FDA & MOH approved medical technologies.</p>
+        </div>
+
+        <div class="services-grid">
+          <!-- Card 1 -->
+          <div class="glass-panel service-card">
+            <div class="service-icon-box">
+              <i data-lucide="sparkle"></i>
+            </div>
+            <h3 data-i18n="serv_1_title">Laser Skin Rejuvenation</h3>
+            <p data-i18n="serv_1_desc">Target pigmentation, fine lines, and sun damage with fractional & vascular laser technologies engineered for zero downtime.</p>
+            <span class="quick-tag" data-i18n="tag_painless">Pain-free • Precision Pulse</span>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="glass-panel service-card">
+            <div class="service-icon-box">
+              <i data-lucide="smile"></i>
+            </div>
+            <h3 data-i18n="serv_2_title">Facial Contouring & Fillers</h3>
+            <p data-i18n="serv_2_desc">Harmonious profile definition with premium hyaluronic fillers, jawline sculpting, and botox anti-wrinkle micro-injections.</p>
+            <span class="quick-tag" data-i18n="tag_natural">Natural Symmetry Guarantee</span>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="glass-panel service-card">
+            <div class="service-icon-box">
+              <i data-lucide="droplet"></i>
+            </div>
+            <h3 data-i18n="serv_3_title">Signature Hydrafacial & Glow</h3>
+            <p data-i18n="serv_3_desc">Deep medical exfoliation, peptide infusion, and antioxidant therapy for red-carpet instant radiance in under 45 minutes.</p>
+            <span class="quick-tag" data-i18n="tag_instant">Instant Radiance</span>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="glass-panel service-card">
+            <div class="service-icon-box">
+              <i data-lucide="activity"></i>
+            </div>
+            <h3 data-i18n="serv_4_title">Non-Surgical Jowl & Neck Lift</h3>
+            <p data-i18n="serv_4_desc">HIFU & RF micro-needling collagen stimulation that tightens submental tissue without scalpel incisions or anesthesia.</p>
+            <span class="quick-tag" data-i18n="tag_collagen">Collagen Stimulation</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Before / After Slider Section -->
+    <section class="slider-section" id="results">
+      <div class="container">
+        <div class="section-header">
+          <span class="subheading" data-i18n="sec_slider_sub">Visible Transformation</span>
+          <h2 data-i18n="sec_slider_title">Compare Clinical Results</h2>
+          <p data-i18n="sec_slider_desc">Drag the slider horizontally to view the documented real before-and-after outcome after 2 laser therapy sessions.</p>
+        </div>
+
+        <div class="comparison-container" id="sliderContainer">
+          <div class="badge-tag badge-before" data-i18n="badge_before">Before Treatment</div>
+          <div class="badge-tag badge-after" data-i18n="badge_after">After 2 Sessions</div>
+          
+          <!-- After Image (Base) -->
+          <img 
+            src="https://vlcc.com/images/store-locator/Center.jpg" 
+            alt="After Treatment Clinic Center" 
+            class="comparison-image"
+            onerror="this.style.display='none'"
+          />
+          
+          <!-- Before Image (Revealed by Slider) -->
+          <div class="image-before-wrapper" id="beforeWrapper">
+            <img 
+              src="https://bellissimakuwait.com/wp-content/uploads/2017/01/Rawasy-Medical-Center-Kuwait-City_2-570x320.jpeg" 
+              alt="Before Treatment Clinical Baseline" 
+              class="comparison-image"
+              id="beforeImg"
+              onerror="this.style.display='none'"
+            />
+          </div>
+
+          <!-- Slider Divider Handle -->
+          <div class="slider-divider" id="sliderDivider">
+            <div class="slider-handle">
+              <i data-lucide="move-horizontal" style="width: 20px; height: 20px;"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Booking & Inquiry Form -->
+    <section class="booking-section" id="booking">
+      <div class="container">
+        <div class="booking-wrapper">
+          <div class="booking-info">
+            <span class="hero-badge" data-i18n="badge_booking_fast">Fast WhatsApp Confirmation</span>
+            <h2 data-i18n="book_title">Reserve Your Private Consultation</h2>
+            <p data-i18n="book_desc">
+              Appointments at Mazaya Tower are tailored for discretion and comfort. Submit your preferred service to connect directly with our clinic coordinator via WhatsApp.
+            </p>
+            <ul class="booking-feature-list">
+              <li>
+                <i data-lucide="check-circle-2"></i>
+                <span data-i18n="book_f1">Zero obligation skin assessment</span>
+              </li>
+              <li>
+                <i data-lucide="check-circle-2"></i>
+                <span data-i18n="book_f2">Direct WhatsApp reply in under 15 minutes</span>
+              </li>
+              <li>
+                <i data-lucide="check-circle-2"></i>
+                <span data-i18n="book_f3">Complimentary VIP parking validation at Mazaya</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="glass-panel form-card">
+            <form id="appointmentForm" onsubmit="handleBookingSubmit(event)">
+              <div class="form-group">
+                <label data-i18n="form_label_name">Full Name</label>
+                <input type="text" id="clientName" class="form-control" placeholder="e.g. Maryam Al-Sabah" required />
+              </div>
+              <div class="form-group">
+                <label data-i18n="form_label_phone">Phone / WhatsApp Number</label>
+                <input type="tel" id="clientPhone" class="form-control" placeholder="+965 XXXXXXXX" required />
+              </div>
+              <div class="form-group">
+                <label data-i18n="form_label_service">Desired Treatment</label>
+                <select id="clientService" class="form-control">
+                  <option value="Laser Skin Rejuvenation">Laser Skin Rejuvenation</option>
+                  <option value="Facial Contouring & Dermal Fillers">Facial Contouring & Fillers</option>
+                  <option value="Signature Glow Medical Facial">Signature Glow Medical Facial</option>
+                  <option value="Non-Surgical Jowl / Neck Lift">Non-Surgical Jowl / Neck Lift</option>
+                  <option value="General Dermatology Consultation">General Dermatology Consultation</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label data-i18n="form_label_date">Preferred Day & Time</label>
+                <input type="text" id="clientTime" class="form-control" placeholder="e.g. Tomorrow 5:00 PM" required />
+              </div>
+              <button type="submit" class="btn-glow" style="width:100%; justify-content:center; padding:14px; font-size:1rem;">
+                <i data-lucide="send"></i>
+                <span data-i18n="form_btn_submit">Send Direct via WhatsApp</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Location & Google Map Section -->
+    <section class="location-section" id="location">
+      <div class="container">
+        <div class="location-card glass-panel">
+          <div class="location-details">
+            <span class="subheading" style="color:var(--color-primary); font-weight:700; font-size:0.8rem; letter-spacing:0.1em;" data-i18n="loc_sub">KUWAIT CITY CENTER</span>
+            <h3 data-i18n="loc_heading">Visit Beauty Clinic</h3>
+            
+            <div class="info-row">
+              <i data-lucide="map-pin"></i>
+              <div>
+                <strong style="color:#fff; display:block; margin-bottom:2px;" data-i18n="loc_address_title">Address</strong>
+                <span>Mazaya Tower, 35020, Kuwait City, Kuwait</span>
+              </div>
+            </div>
+
+            <div class="info-row">
+              <i data-lucide="clock"></i>
+              <div>
+                <strong style="color:#fff; display:block; margin-bottom:2px;" data-i18n="loc_hours_title">Clinic Hours</strong>
+                <span data-i18n="loc_hours_val">Sat – Wed: 9:00 AM – 9:00 PM<br>Thu: 9:00 AM – 6:00 PM | Fri: Closed</span>
+              </div>
+            </div>
+
+            <div class="info-row">
+              <i data-lucide="phone"></i>
+              <div>
+                <strong style="color:#fff; display:block; margin-bottom:2px;" data-i18n="loc_direct_call">Reception Desk</strong>
+                <span>+965 2227 5122</span>
+              </div>
+            </div>
+
+            <div style="margin-top: 15px;">
+              <a 
+                href="https://www.google.com/maps/search/?api=1&query=Beauty+Clinic+Mazaya+Tower%2C+35020%2C+Kuwait" 
+                target="_blank" 
+                class="btn-glow"
+                style="display:inline-flex;"
+              >
+                <i data-lucide="navigation"></i>
+                <span data-i18n="btn_get_directions">Get Directions on Maps</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="map-frame-wrapper">
+            <iframe 
+              src="https://maps.google.com/maps?q=Beauty+Clinic+Mazaya+Tower%2C+35020%2C+Kuwait&t=&z=15&ie=UTF8&iwloc=&output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              title="Beauty Clinic Mazaya Tower Kuwait Location"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-content">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <div class="logo-mark" style="width:30px; height:30px;">
+              <i data-lucide="sparkles" style="width:16px; height:16px;"></i>
+            </div>
+            <span style="font-weight:700; color:#fff;">Beauty Clinic Mazaya</span>
+            <span style="font-size:0.8rem; color:var(--text-muted);">• Kuwait City</span>
+          </div>
+
+          <div class="footer-socials">
+            <a href="https://www.instagram.com/reel/DaIgHJ-IPpb/" target="_blank" class="footer-social-link" title="Instagram">
+              <i data-lucide="instagram" style="width:18px; height:18px;"></i>
+            </a>
+            <a href="https://www.facebook.com/kuwaittimesdaily/videos/wajh-is-kuwaits-first-facial-fitness-and-beauty-club-now-at-h-tower-part-beauty/1144756698234253/" target="_blank" class="footer-social-link" title="Facebook Video">
+              <i data-lucide="facebook" style="width:18px; height:18px;"></i>
+            </a>
+            <a href="https://www.youtube.com/watch?v=4-dD-HXTILw" target="_blank" class="footer-social-link" title="YouTube">
+              <i data-lucide="youtube" style="width:18px; height:18px;"></i>
+            </a>
+          </div>
+
+          <p style="font-size:0.8rem;">© 2025 Beauty Clinic. Crafted by GHAREEB Digital Studio.</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Sticky Activation Bar (GHAREEB Studio Feature) -->
+  <aside class="activation-bar">
+    <div class="container">
+      <div class="activation-content">
+        <div class="activation-left">
+          <div class="timer-pill">
+            <span class="dot"></span>
+            <span id="countdownDisplay">6d 23h 59m 59s</span>
+          </div>
+          <span class="activation-msg" data-i18n="bar_notice">Notice: Beauty Clinic currently has no official website. Preview reservation is held for 7 days.</span>
+        </div>
+        <button class="btn-activate" onclick="openPricingModal()">
+          <i data-lucide="rocket" style="width:16px; height:16px;"></i>
+          <span data-i18n="bar_cta">Activate Website</span>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- 3-Tier Self-Selection Modal -->
+  <div class="modal-overlay" id="pricingModal" onclick="handleModalOverlayClick(event)">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closePricingModal()">
+        <i data-lucide="x"></i>
+      </button>
+      <div style="text-align:center; max-width:550px; margin:0 auto;">
+        <h3 style="font-size:1.8rem; font-weight:800; color:#fff; margin-bottom:8px;" data-i18n="modal_title">Activate Beauty Clinic Online</h3>
+        <p style="color:var(--text-muted); font-size:0.9rem;" data-i18n="modal_subtitle">Select your package below to unlock this fully coded bespoke site, custom domain setup, and high-converting booking workflows.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <!-- Tier 1 -->
+        <div class="tier-card">
+          <div>
+            <div class="tier-name" data-i18n="t1_name">Tier 1: Launch</div>
+            <div class="tier-price">$450</div>
+            <ul class="tier-features">
+              <li><i data-lucide="check"></i> Full custom landing page deployment</li>
+              <li><i data-lucide="check"></i> WhatsApp instant booking integration</li>
+              <li><i data-lucide="check"></i> Mobile responsive HUD UI</li>
+              <li><i data-lucide="check"></i> Domain & SSL configuration</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/+201022670393?text=Hello%20GHAREEB%2C%20I%20want%20to%20activate%20Tier%201%20(Launch)%20for%20Beauty%20Clinic" target="_blank" class="tier-btn" data-i18n="tier_choose">Choose Tier 1</a>
+        </div>
+
+        <!-- Tier 2 (Featured) -->
+        <div class="tier-card featured">
+          <div class="tier-badge" data-i18n="badge_popular">Most Recommended</div>
+          <div>
+            <div class="tier-name" data-i18n="t2_name">Tier 2: Growth + Booster</div>
+            <div class="tier-price">$750</div>
+            <ul class="tier-features">
+              <li><i data-lucide="check"></i> Everything in Tier 1</li>
+              <li><i data-lucide="check"></i> Google Maps Local SEO ranking setup</li>
+              <li><i data-lucide="check"></i> Smart In-Clinic NFC / QR Review Card</li>
+              <li><i data-lucide="check"></i> Dual Arabic / English conversion copy</li>
+              <li><i data-lucide="check"></i> Interactive Treatment Before/After slider</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/+201022670393?text=Hello%20GHAREEB%2C%20I%20want%20to%20activate%20Tier%202%20(Growth)%20for%20Beauty%20Clinic" target="_blank" class="tier-btn" data-i18n="tier_choose_featured">Activate Growth Tier</a>
+        </div>
+
+        <!-- Tier 3 -->
+        <div class="tier-card">
+          <div>
+            <div class="tier-name" data-i18n="t3_name">Tier 3: VIP + Automation</div>
+            <div class="tier-price">$1,150</div>
+            <ul class="tier-features">
+              <li><i data-lucide="check"></i> Everything in Tier 2</li>
+              <li><i data-lucide="check"></i> Direct Google Sheets Booking Automation</li>
+              <li><i data-lucide="check"></i> SMS / WhatsApp Patient Reminder Bot</li>
+              <li><i data-lucide="check"></i> 6 Months unlimited VIP updates & maintenance</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/+201022670393?text=Hello%20GHAREEB%2C%20I%20want%20to%20activate%20Tier%203%20(VIP)%20for%20Beauty%20Clinic" target="_blank" class="tier-btn" data-i18n="tier_choose">Choose VIP Tier</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Initialize Lucide Icons
+    lucide.createIcons();
+
+    // Language Dictionary
+    const translations = {
+      en: {
+        brand_name: "Beauty Clinic",
+        nav_treatments: "Treatments",
+        nav_results: "Results",
+        nav_booking: "Book Appointment",
+        nav_location: "Mazaya Tower",
+        cta_whatsapp: "WhatsApp Us",
+        open_status: "Open Now • Mazaya Tower, Kuwait City",
+        hero_title_1: "Exquisite Aesthetic Precision",
+        hero_title_2: "Tailored for Kuwait.",
+        hero_desc: "Kuwait City's premier clinic for facial contouring, dermatological rejuvenation, and state-of-the-art laser treatments. Experience personalized clinical care designed around your natural beauty.",
+        hero_cta_book: "Instant Booking",
+        stat_rating: "Google Maps Rating",
+        stat_reviews: "Verified Patient Reviews",
+        stat_licensed: "MOH Certified Doctors",
+        hud_title: "Signature Medical Facials",
+        hud_sub: "Mazaya Tower VIP Suites",
+        rev_1_text: "\"Best facial in Kuwait! The glowing skin therapy and dermatologist consultations at Mazaya Tower are genuinely top-tier.\"",
+        rev_2_text: "\"Personalized assessments and ultra-clean clinical setting. Staff is so welcoming and professional.\"",
+        rev_3_text: "\"The laser rejuvenation and jowl tightening treatments gave me noticeable results in just 2 sessions.\"",
+        rev_4_text: "\"Smooth experience in Kuwait City. Mazaya Tower location is convenient and valet service makes it effortless.\"",
+        sec_services_sub: "Clinical Excellence",
+        sec_services_title: "Advanced Aesthetic Disciplines",
+        sec_services_desc: "Every protocol is customized by board-certified dermatologists using FDA & MOH approved medical technologies.",
+        serv_1_title: "Laser Skin Rejuvenation",
+        serv_1_desc: "Target pigmentation, fine lines, and sun damage with fractional & vascular laser technologies engineered for zero downtime.",
+        serv_2_title: "Facial Contouring & Fillers",
+        serv_2_desc: "Harmonious profile definition with premium hyaluronic fillers, jawline sculpting, and botox anti-wrinkle micro-injections.",
+        serv_3_title: "Signature Hydrafacial & Glow",
+        serv_3_desc: "Deep medical exfoliation, peptide infusion, and antioxidant therapy for red-carpet instant radiance in under 45 minutes.",
+        serv_4_title: "Non-Surgical Jowl & Neck Lift",
+        serv_4_desc: "HIFU & RF micro-needling collagen stimulation that tightens submental tissue without scalpel incisions or anesthesia.",
+        tag_painless: "Pain-free • Precision Pulse",
+        tag_natural: "Natural Symmetry Guarantee",
+        tag_instant: "Instant Radiance",
+        tag_collagen: "Collagen Stimulation",
+        sec_slider_sub: "Visible Transformation",
+        sec_slider_title: "Compare Clinical Results",
+        sec_slider_desc: "Drag the slider horizontally to view the documented real before-and-after outcome after 2 laser therapy sessions.",
+        badge_before: "Before Treatment",
+        badge_after: "After 2 Sessions",
+        badge_booking_fast: "Fast WhatsApp Confirmation",
+        book_title: "Reserve Your Private Consultation",
+        book_desc: "Appointments at Mazaya Tower are tailored for discretion and comfort. Submit your preferred service to connect directly with our clinic coordinator via WhatsApp.",
+        book_f1: "Zero obligation skin assessment",
+        book_f2: "Direct WhatsApp reply in under 15 minutes",
+        book_f3: "Complimentary VIP parking validation at Mazaya",
+        form_label_name: "Full Name",
+        form_label_phone: "Phone / WhatsApp Number",
+        form_label_service: "Desired Treatment",
+        form_label_date: "Preferred Day & Time",
+        form_btn_submit: "Send Direct via WhatsApp",
+        loc_sub: "KUWAIT CITY CENTER",
+        loc_heading: "Visit Beauty Clinic",
+        loc_address_title: "Address",
+        loc_hours_title: "Clinic Hours",
+        loc_hours_val: "Sat – Wed: 9:00 AM – 9:00 PM<br>Thu: 9:00 AM – 6:00 PM | Fri: Closed",
+        loc_direct_call: "Reception Desk",
+        btn_get_directions: "Get Directions on Maps",
+        bar_notice: "Notice: Beauty Clinic currently has no official website. Preview reservation is held for 7 days.",
+        bar_cta: "Activate Website",
+        modal_title: "Activate Beauty Clinic Online",
+        modal_subtitle: "Select your package below to unlock this fully coded bespoke site, custom domain setup, and high-converting booking workflows.",
+        t1_name: "Tier 1: Launch",
+        t2_name: "Tier 2: Growth + Booster",
+        t3_name: "Tier 3: VIP + Automation",
+        badge_popular: "Most Recommended",
+        tier_choose: "Choose Tier",
+        tier_choose_featured: "Activate Growth Tier"
+      },
+      ar: {
+        brand_name: "بيوتي كلينك",
+        nav_treatments: "العلاجات",
+        nav_results: "النتائج",
+        nav_booking: "حجز موعد",
+        nav_location: "برج المزايا",
+        cta_whatsapp: "تواصل واتساب",
+        open_status: "مفتوح الآن • برج المزايا، مدينة الكويت",
+        hero_title_1: "دقة تجميلية متناهية",
+        hero_title_2: "مُصممة خصيصاً في الكويت.",
+        hero_desc: "العيادة الرائدة بمدينة الكويت لنحت الوجه وتجديد نضارة البشرة وأحدث علاجات الليزر الطبية. تمتعي بعناية طبية مخصصة تبرز جمالك الطبيعي.",
+        hero_cta_book: "حجز فوري",
+        stat_rating: "تقييم خرائط جوجل",
+        stat_reviews: "تقييم حقيقي وموثق",
+        stat_licensed: "أطباء مرخصون من وزارة الصحة",
+        hud_title: "جلسات النضارة الطبية الخاصة",
+        hud_sub: "أجنحة كبار الشخصيات - برج المزايا",
+        rev_1_text: "\"أفضل جلسة نضارة في الكويت! استشارات الجلدية وعلاجات الإشراقة ببرج المزايا راقية جداً ونتيجتها خيالية.\"",
+        rev_2_text: "\"تقييم شخصي دقيق وأجواء طبية فائقة التعقيم. الطاقم الطبي واستقبال العيادة في قمة الاحترافية.\"",
+        rev_3_text: "\"علاج شد الفك بالليزر أعطاني نتيجة ملموسة وواضحة بعد جلستين فقط وبدون أي ألم.\"",
+        rev_4_text: "\"تجربة سلسة جداً بقلب مدينة الكويت، وموقع برج المزايا ممتاز مع توفر خدمة صف السيارات.\"",
+        sec_services_sub: "التميز الطبي والسريري",
+        sec_services_title: "تخصصات التجميل المتطورة",
+        sec_services_desc: "يتم تصميم كل خطة علاجية بإشراف استشاريي الجلدية وباستخدام أحدث أجهزة الليزر المعتمدة طبياً.",
+        serv_1_title: "تجديد ونضارة البشرة بالليزر",
+        serv_1_desc: "علاج التصبغات والخطوط الدقيقة وآثار الشمس بأحدث تقنيات الليزر المجزأ بدون أي فترة نقاهة.",
+        serv_2_title: "تحديد ملامح الوجه والفيلر",
+        serv_2_desc: "تحديد متناسق لخط الفك والملامح بأجود أنواع حمض الهيالورونيك وحقن البوتوكس لتنعيم التجاعيد.",
+        serv_3_title: "هايدرافاشيل النضارة الماسية",
+        serv_3_desc: "تقشير طبي عميق وتشبيع البشرة بالببتيدات ومضادات الأكسدة لنضارة فورية جاهزة للمناسبات خلال 45 دقيقة.",
+        serv_4_title: "شد الذقن والرقبة بدون جراحة",
+        serv_4_desc: "تحفيز الكولاجين بأمواج الهايفو والراديو لشد ترهلات الرقبة ومحيط الفك بدون جراحة أو تخدير.",
+        tag_painless: "بدون ألم • دقة متناهية",
+        tag_natural: "ضمان مظهر طبيعي متناسق",
+        tag_instant: "إشراقة ونضارة فورية",
+        tag_collagen: "تحفيز عميق للكولاجين",
+        sec_slider_sub: "نتائج حقيقية ملموسة",
+        sec_slider_title: "مقارنة النتائج السريرية",
+        sec_slider_desc: "اسحب المؤشر أفقياً لمشاهدة النتيجة الموثقة قبل وبعد جلستي ليزر لنضارة البشرة.",
+        badge_before: "قبل الجلسات",
+        badge_after: "بعد جلستين",
+        badge_booking_fast: "تأكيد سريع عبر الواتساب",
+        book_title: "احجزي استشارتك الخاصة",
+        book_desc: "مواعيد عيادتنا ببرج المزايا مصممة لتضمن لكِ أعلى درجات الراحة والخصوصية. املئي بياناتك للتواصل الفوري مع منسقة العيادة عبر الواتساب.",
+        book_f1: "تقييم سريري للبشرة بدون التزام",
+        book_f2: "رد مباشر عبر الواتساب خلال أقل من 15 دقيقة",
+        book_f3: "مواقف سيارات خاصة وخدمة ڤاليه ببرج المزايا",
+        form_label_name: "الاسم الكامل",
+        form_label_phone: "رقم الهاتف / الواتساب",
+        form_label_service: "الخدمة المطلوبة",
+        form_label_date: "اليوم والوقت المفضل",
+        form_btn_submit: "إرسال مباشر عبر الواتساب",
+        loc_sub: "قلب العاصمة - الكويت",
+        loc_heading: "تفضلوا بزيارة بيوتي كلينك",
+        loc_address_title: "العنوان",
+        loc_hours_title: "ساعات العمل",
+        loc_hours_val: "السبت – الأربعاء: 9:00 ص – 9:00 م<br>الخميس: 9:00 ص – 6:00 م | الجمعة: مغلق",
+        loc_direct_call: "مكتب الاستقبال",
+        btn_get_directions: "الاتجاهات على الخريطة",
+        bar_notice: "تنبيه: بيوتي كلينك لا تمتلك موقعاً رسمياً حتى الآن. المعاينة المباشرة محفوظة لمدة 7 أيام.",
+        bar_cta: "تفعيل الموقع الآن",
+        modal_title: "تفعيل الموقع الإلكتروني الرسمي لبيوتي كلينك",
+        modal_subtitle: "اختر الباقة المناسبة لإطلاق الموقع المكتمل وربطه بنظام حجز المواعيد وحملات خرائط جوجل.",
+        t1_name: "الباقة الأولى: الانطلاق",
+        t2_name: "الباقة الثانية: النمو + معزز التقييمات",
+        t3_name: "الباقة الثالثة: VIP + الأتمتة الكاملة",
+        badge_popular: "الأكثر طلباً واكتمالاً",
+        tier_choose: "اختيار الباقة",
+        tier_choose_featured: "تفعيل باقة النمو"
+      }
+    };
+
+    let currentLang = 'en';
+
+    function toggleLanguage() {
+      currentLang = currentLang === 'en' ? 'ar' : 'en';
+      document.documentElement.setAttribute('dir', currentLang === 'ar' ? 'rtl' : 'ltr');
+      document.documentElement.setAttribute('lang', currentLang);
+      document.getElementById('langLabel').textContent = currentLang === 'ar' ? 'English' : 'العربية';
+
+      // Translate elements
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[currentLang][key]) {
+          el.innerHTML = translations[currentLang][key];
+        }
+      });
+    }
+
+    // Before & After Interactive Slider
+    const container = document.getElementById('sliderContainer');
+    const beforeWrapper = document.getElementById('beforeWrapper');
+    const sliderDivider = document.getElementById('sliderDivider');
+    let isDragging = false;
+
+    function updateSlider(x) {
+      const rect = container.getBoundingClientRect();
+      let pos = (x - rect.left) / rect.width;
+      if (pos < 0.05) pos = 0.05;
+      if (pos > 0.95) pos = 0.95;
+      const percentage = pos * 100;
+      beforeWrapper.style.width = percentage + '%';
+      sliderDivider.style.left = percentage + '%';
+    }
+
+    container.addEventListener('mousedown', () => isDragging = true);
+    window.addEventListener('mouseup', () => isDragging = false);
+    window.addEventListener('mousemove', (e) => {
+      if (!isDragging) return;
+      updateSlider(e.clientX);
+    });
+
+    // Touch Support for mobile
+    container.addEventListener('touchstart', () => isDragging = true);
+    window.addEventListener('touchend', () => isDragging = false);
+    window.addEventListener('touchmove', (e) => {
+      if (!isDragging) return;
+      if (e.touches.length > 0) {
+        updateSlider(e.touches[0].clientX);
+      }
+    });
+
+    // Handle Booking Form Submit
+    function handleBookingSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('clientName').value;
+      const phone = document.getElementById('clientPhone').value;
+      const service = document.getElementById('clientService').value;
+      const time = document.getElementById('clientTime').value;
+
+      const msg = `Hello Beauty Clinic, I would like to book a consultation:%0A%0A• Patient Name: ${encodeURIComponent(name)}%0A• Contact: ${encodeURIComponent(phone)}%0A• Service: ${encodeURIComponent(service)}%0A• Preferred Time: ${encodeURIComponent(time)}%0A%0A(Sent from online booking platform)`;
+      window.open(`https://wa.me/96522275122?text=${msg}`, '_blank');
+    }
+
+    // 7-Day Live Countdown Timer
+    const countdownKey = 'beauty_clinic_deadline_timestamp';
+    let targetTimestamp = localStorage.getItem(countdownKey);
+    if (!targetTimestamp) {
+      targetTimestamp = new Date().getTime() + (7 * 24 * 60 * 60 * 1000); // 7 days from now
+      localStorage.setItem(countdownKey, targetTimestamp);
+    }
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const distance = targetTimestamp - now;
+      if (distance < 0) {
+        document.getElementById('countdownDisplay').textContent = 'Offer Expiring Today';
+        return;
+      }
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+      document.getElementById('countdownDisplay').textContent = `${days}d ${hours}h ${minutes}m ${seconds}s`;
+    }
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    // Modal Functions
+    function openPricingModal() {
+      const modal = document.getElementById('pricingModal');
+      modal.classList.add('active');
+    }
+    function closePricingModal() {
+      const modal = document.getElementById('pricingModal');
+      modal.classList.remove('active');
+    }
+    function handleModalOverlayClick(e) {
+      if (e.target.id === 'pricingModal') {
+        closePricingModal();
+      }
+    }
+
+    // GSAP Fallback Safe Scroll Animations
+    if (window.gsap && window.ScrollTrigger) {
+      gsap.registerPlugin(ScrollTrigger);
+      gsap.from('.hero-title', { opacity: 0, y: 30, duration: 1, ease: 'power3.out' });
+      gsap.from('.hero-desc', { opacity: 0, y: 20, duration: 1, delay: 0.2, ease: 'power3.out' });
+      gsap.from('.service-card', {
+        scrollTrigger: {
+          trigger: '.services-grid',
+          start: 'top 80%'
+        },
+        opacity: 0,
+        y: 40,
+        stagger: 0.15,
+        duration: 0.8,
+        ease: 'power2.out'
+      });
+    }
+  </script>
+</body>
+</html>
