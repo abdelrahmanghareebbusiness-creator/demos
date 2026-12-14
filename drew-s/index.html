@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Drew’s Lawn & Landscape | Nashville’s Premier Architectural Landscaping</title>
+  <meta name="description" content="Nashville's leader in luxury landscape design, custom hardscapes, outdoor lighting, and precision turf management. Crisp edges. Fresh mulch. Bright landscape." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: '#0B1713',
+            pine: '#152A23',
+            moss: '#244237',
+            limestone: '#F8F6F0',
+            parchment: '#EFECE4',
+            champagne: '#C6A778',
+            sand: '#9E8D77'
+          },
+          fontFamily: {
+            serif: ['Cinzel', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .glass-panel {
+      background: rgba(21, 42, 35, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(198, 167, 120, 0.22);
+    }
+    .glass-panel-light {
+      background: rgba(248, 246, 240, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(198, 167, 120, 0.3);
+    }
+    .text-balance { text-wrap: balance; }
+    .editorial-border {
+      border: 1px solid rgba(198, 167, 120, 0.3);
+    }
+    .editorial-border-b {
+      border-bottom: 1px solid rgba(198, 167, 120, 0.2);
+    }
+    .gold-gradient {
+      background: linear-gradient(135deg, #DFCA9B 0%, #C6A778 50%, #A48148 100%);
+    }
+    .gold-text {
+      background: linear-gradient(135deg, #F3E5C8 0%, #C6A778 70%, #A48148 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+  </style>
+</head>
+<body class="bg-forest text-limestone font-sans antialiased selection:bg-champagne selection:text-forest overflow-x-hidden">
+
+  <!-- Top Banner: Security & Direct Dispatch -->
+  <header class="w-full bg-forest editorial-border-b py-2.5 px-4 text-xs font-medium tracking-wider uppercase">
+    <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-3 text-limestone/80">
+      <div class="flex items-center gap-2">
+        <span class="relative flex h-2 w-2">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+        </span>
+        <span id="live-status" class="font-medium tracking-wider text-emerald-400">Checking hours...</span>
+        <span class="text-limestone/30">|</span>
+        <span class="hidden sm:inline">10 Culvert St, Nashville, TN</span>
+      </div>
+      <div class="flex items-center gap-6">
+        <a href="tel:+16158914181" class="hover:text-champagne transition-colors flex items-center gap-1.5">
+          <i data-lucide="phone-call" class="w-3.5 h-3.5 text-champagne"></i>
+          <span>615-891-4181</span>
+        </a>
+        <a href="mailto:bids@drewslawn.com" class="hidden md:flex hover:text-champagne transition-colors items-center gap-1.5">
+          <i data-lucide="mail" class="w-3.5 h-3.5 text-champagne"></i>
+          <span>bids@drewslawn.com</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Navigation -->
+  <nav class="sticky top-0 z-40 glass-panel border-x-0 border-t-0">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="#" class="flex flex-col group">
+        <span class="font-serif text-2xl md:text-3xl tracking-widest uppercase text-limestone font-bold group-hover:text-champagne transition-colors">
+          DREW’S
+        </span>
+        <span class="text-[9px] tracking-[0.3em] uppercase text-champagne font-semibold -mt-1">
+          Lawn & Landscape • Nashville
+        </span>
+      </a>
+
+      <div class="hidden lg:flex items-center space-x-8 text-xs font-medium tracking-widest uppercase text-limestone/80">
+        <a href="#services" class="hover:text-champagne transition-colors">Master Disciplines</a>
+        <a href="#calculator" class="hover:text-champagne transition-colors text-champagne">Instant Estimator</a>
+        <a href="#portfolio" class="hover:text-champagne transition-colors">Curated Grounds</a>
+        <a href="#reviews" class="hover:text-champagne transition-colors">Client Trust</a>
+        <a href="#location" class="hover:text-champagne transition-colors">Location</a>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <a href="#calculator"
+           class="hidden sm:inline-flex items-center gap-2 gold-gradient text-forest text-xs font-bold tracking-widest uppercase px-5 py-2.5 rounded-none hover:brightness-110 transition-all shadow-md">
+          <span>Calculate Quote</span>
+          <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+        </a>
+        <a href="https://wa.me/16158914181?text=Hello%20Drew%E2%80%99s%2C%20I%27d%20like%20to%20inquire."
+           target="_blank"
+           class="editorial-border px-3.5 py-2 hover:bg-champagne/10 transition-colors text-xs font-semibold uppercase tracking-wider text-limestone flex items-center gap-2">
+          <i data-lucide="message-circle" class="w-4 h-4 text-champagne"></i>
+          <span class="hidden xs:inline">Direct Line</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section: Editorial Magazine Layout -->
+  <section class="relative min-h-[90vh] flex items-center py-20 px-6 overflow-hidden">
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-moss/40 via-forest to-forest -z-10"></div>
+    
+    <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <!-- Left Content Column -->
+      <div class="lg:col-span-7 space-y-8 z-10">
+        <!-- Trust Badge -->
+        <div class="inline-flex items-center gap-3 py-1.5 px-3.5 bg-pine/60 editorial-border rounded-full backdrop-blur-md">
+          <div class="flex text-amber-400 text-xs">
+            <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+            <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+            <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+            <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+            <i data-lucide="star-half" class="w-3.5 h-3.5 fill-current"></i>
+          </div>
+          <span class="text-xs tracking-wider uppercase text-limestone font-medium">
+            <strong class="text-champagne">4.7 Rating</strong> (37+ Verified Nashville Reviews)
+          </span>
+        </div>
+
+        <div class="space-y-4">
+          <p class="text-xs font-bold tracking-[0.35em] text-champagne uppercase">
+            Architectural Landscape & Grounds Mastery
+          </p>
+          <h1 class="font-serif text-4xl sm:text-6xl xl:text-7xl font-bold leading-[1.08] tracking-tight text-limestone text-balance">
+            Every angle of your home, <span class="gold-text italic font-normal">brought to life.</span>
+          </h1>
+        </div>
+
+        <p class="text-base sm:text-lg text-limestone/75 max-w-xl font-light leading-relaxed">
+          Crisp architectural edges. Fresh seasonal mulch. Sculptural landscape lighting and resilient hardscapes. Crafted with relentless detail for Nashville’s most distinguished residences.
+        </p>
+
+        <!-- CTA Action Cluster -->
+        <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+          <a href="#calculator" class="gold-gradient text-forest text-center font-bold text-sm tracking-widest uppercase px-8 py-4 hover:shadow-lg hover:shadow-champagne/20 transition-all">
+            Instant Project Estimate
+          </a>
+          <a href="https://www.google.com/maps/search/?api=1&query=Drew%E2%80%99s+10+Culvert+St%2C+Nashville%2C+TN+37210" target="_blank" class="editorial-border text-center text-limestone text-sm font-semibold tracking-wider uppercase px-6 py-4 hover:bg-champagne/10 transition-colors flex items-center justify-center gap-2">
+            <i data-lucide="map-pin" class="w-4 h-4 text-champagne"></i>
+            <span>Get Directions</span>
+          </a>
+        </div>
+
+        <!-- Editorial Stat Strip -->
+        <div class="grid grid-cols-3 gap-6 pt-6 editorial-border-b pb-6 text-left">
+          <div>
+            <div class="font-serif text-2xl sm:text-3xl font-bold text-champagne">5+ Yrs</div>
+            <div class="text-[11px] uppercase tracking-wider text-limestone/60 mt-1">Client Retention</div>
+          </div>
+          <div>
+            <div class="font-serif text-2xl sm:text-3xl font-bold text-champagne">100%</div>
+            <div class="text-[11px] uppercase tracking-wider text-limestone/60 mt-1">Licensed & Insured</div>
+          </div>
+          <div>
+            <div class="font-serif text-2xl sm:text-3xl font-bold text-champagne">Culvert St</div>
+            <div class="text-[11px] uppercase tracking-wider text-limestone/60 mt-1">Nashville Native</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Visual Column (Editorial Frame) -->
+      <div class="lg:col-span-5 relative">
+        <div class="relative mx-auto max-w-md lg:max-w-none">
+          <!-- Accent frame offset -->
+          <div class="absolute -inset-3 editorial-border opacity-50 translate-x-3 translate-y-3 pointer-events-none"></div>
+          
+          <!-- Main photo box -->
+          <div class="relative overflow-hidden bg-pine aspect-[4/5] shadow-2xl group">
+            <img
+              src="https://lh3.googleusercontent.com/grass-cs/AABkmLdtOJaK8OAknBfT6NkJYK-6299dThYe_q-Fzpuo_-xQKnVeHJbqgfQCNBCmEOoQrLYJjyTQf8VXhoBBXtG63HTBULb6YTVZPLje5M2HuO0vMLDtt2HLx3m1Az-M7cvUguLtcKwwcA"
+              alt="Drew's Lawn and Landscape Nashville Craftsmanship"
+              onerror="this.style.display='none'"
+              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-forest via-forest/20 to-transparent"></div>
+            
+            <div class="absolute bottom-6 left-6 right-6 p-4 glass-panel">
+              <p class="text-xs uppercase tracking-widest text-champagne font-bold">Featured Discipline</p>
+              <h3 class="font-serif text-lg text-limestone font-medium">Precision Lawn Architecture & Mulching</h3>
+              <p class="text-xs text-limestone/70 mt-1">Nashville, TN • Active Maintenance Crew</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Discipline / Offerings Strip -->
+  <section id="services" class="py-24 px-6 bg-pine/40 border-y border-champagne/20 relative">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+        <div>
+          <span class="text-xs uppercase tracking-[0.3em] text-champagne font-bold block mb-2">Comprehensive Services</span>
+          <h2 class="font-serif text-3xl sm:text-5xl font-bold tracking-tight text-limestone">
+            Mastery in Every Season
+          </h2>
+        </div>
+        <p class="text-sm text-limestone/70 max-w-md font-light">
+          From custom outdoor lighting that elevates night architectural contours to complete yard treatments, Drew's operates with exacting standards.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Service 1 -->
+        <div class="glass-panel p-8 group hover:border-champagne transition-all duration-300 flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-none bg-champagne/10 flex items-center justify-center mb-6 text-champagne group-hover:bg-champagne group-hover:text-forest transition-colors">
+              <i data-lucide="scissors" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-serif text-xl font-semibold text-limestone mb-3">Lawn Care & Crisp Edging</h3>
+            <p class="text-xs text-limestone/70 leading-relaxed">
+              Signature razor-sharp turf edging, deliberate seasonal aeration, and precision mowing tailored to Tennessee climate demands.
+            </p>
+          </div>
+          <div class="mt-8 pt-4 border-t border-champagne/10 flex items-center justify-between text-xs tracking-wider uppercase text-champagne">
+            <span>Weekly / Bi-Weekly</span>
+            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+          </div>
+        </div>
+
+        <!-- Service 2 -->
+        <div class="glass-panel p-8 group hover:border-champagne transition-all duration-300 flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-none bg-champagne/10 flex items-center justify-center mb-6 text-champagne group-hover:bg-champagne group-hover:text-forest transition-colors">
+              <i data-lucide="layers" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-serif text-xl font-semibold text-limestone mb-3">Custom Hardscapes</h3>
+            <p class="text-xs text-limestone/70 leading-relaxed">
+              Paver patios, structural retaining walls, bespoke walkways, and stone entertaining spaces engineered to endure.
+            </p>
+          </div>
+          <div class="mt-8 pt-4 border-t border-champagne/10 flex items-center justify-between text-xs tracking-wider uppercase text-champagne">
+            <span>Custom Masonry</span>
+            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+          </div>
+        </div>
+
+        <!-- Service 3 -->
+        <div class="glass-panel p-8 group hover:border-champagne transition-all duration-300 flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-none bg-champagne/10 flex items-center justify-center mb-6 text-champagne group-hover:bg-champagne group-hover:text-forest transition-colors">
+              <i data-lucide="sun" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-serif text-xl font-semibold text-limestone mb-3">Landscape Lighting</h3>
+            <p class="text-xs text-limestone/70 leading-relaxed">
+              Low-voltage architectural illumination dramatically highlighting mature oaks, stone elevations, and night walkways.
+            </p>
+          </div>
+          <div class="mt-8 pt-4 border-t border-champagne/10 flex items-center justify-between text-xs tracking-wider uppercase text-champagne">
+            <span>Low-Voltage LEDs</span>
+            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+          </div>
+        </div>
+
+        <!-- Service 4 -->
+        <div class="glass-panel p-8 group hover:border-champagne transition-all duration-300 flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-none bg-champagne/10 flex items-center justify-center mb-6 text-champagne group-hover:bg-champagne group-hover:text-forest transition-colors">
+              <i data-lucide="sprout" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-serif text-xl font-semibold text-limestone mb-3">Yard Treatments & Mulch</h3>
+            <p class="text-xs text-limestone/70 leading-relaxed">
+              Nutrient turf balancing, weed eradication, and rich, deep shredded hardwood mulch applications for pristine root protection.
+            </p>
+          </div>
+          <div class="mt-8 pt-4 border-t border-champagne/10 flex items-center justify-between text-xs tracking-wider uppercase text-champagne">
+            <span>Soil Health</span>
+            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE INSTANT QUOTE CALCULATOR (Required Interactive Feature) -->
+  <section id="calculator" class="py-24 px-6 relative bg-forest">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-12 space-y-3">
+        <span class="text-xs uppercase tracking-[0.3em] text-champagne font-bold">
+          Transparent Nashville Estimator
+        </span>
+        <h2 class="font-serif text-3xl sm:text-5xl font-bold tracking-tight text-limestone">
+          Interactive Project Calculator
+        </h2>
+        <p class="text-sm text-limestone/70 max-w-lg mx-auto font-light">
+          Select your service parameters below to generate an immediate estimated scope, then lock your official inspection.
+        </p>
+      </div>
+
+      <div class="glass-panel p-8 sm:p-12 editorial-border relative">
+        <!-- Step 1: Service Type -->
+        <div class="mb-8">
+          <label class="block text-xs uppercase tracking-widest text-champagne font-semibold mb-3">
+            1. Select Primary Service Focus
+          </label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="service-options">
+            <button type="button" data-value="lawn-maintenance" data-base="120" class="calc-opt active text-left p-4 editorial-border bg-champagne/15 text-limestone text-xs font-semibold tracking-wider transition-all flex items-center justify-between">
+              <span>Precision Lawn Care & Edging</span>
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-champagne"></i>
+            </button>
+            <button type="button" data-value="landscape-mulch" data-base="450" class="calc-opt text-left p-4 editorial-border bg-pine/30 text-limestone/80 text-xs font-semibold tracking-wider transition-all flex items-center justify-between">
+              <span>Mulch Bed Refresh & Trimming</span>
+              <i data-lucide="circle" class="w-4 h-4 text-limestone/30"></i>
+            </button>
+            <button type="button" data-value="lighting-installation" data-base="1800" class="calc-opt text-left p-4 editorial-border bg-pine/30 text-limestone/80 text-xs font-semibold tracking-wider transition-all flex items-center justify-between">
+              <span>Architectural Outdoor Lighting</span>
+              <i data-lucide="circle" class="w-4 h-4 text-limestone/30"></i>
+            </button>
+            <button type="button" data-value="hardscape-patio" data-base="3500" class="calc-opt text-left p-4 editorial-border bg-pine/30 text-limestone/80 text-xs font-semibold tracking-wider transition-all flex items-center justify-between">
+              <span>Custom Paver Patio / Hardscape</span>
+              <i data-lucide="circle" class="w-4 h-4 text-limestone/30"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 2: Property Scale -->
+        <div class="mb-8">
+          <label class="block text-xs uppercase tracking-widest text-champagne font-semibold mb-3">
+            2. Approximate Property Size
+          </label>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="size-options">
+            <button type="button" data-multiplier="1.0" class="size-opt active p-3 text-center editorial-border bg-champagne/15 text-xs text-limestone font-medium transition-all">
+              &lt; 0.25 Acre
+            </button>
+            <button type="button" data-multiplier="1.45" class="size-opt p-3 text-center editorial-border bg-pine/30 text-xs text-limestone/80 font-medium transition-all">
+              0.25 - 0.5 Acre
+            </button>
+            <button type="button" data-multiplier="2.1" class="size-opt p-3 text-center editorial-border bg-pine/30 text-xs text-limestone/80 font-medium transition-all">
+              0.5 - 1.0 Acre
+            </button>
+            <button type="button" data-multiplier="3.2" class="size-opt p-3 text-center editorial-border bg-pine/30 text-xs text-limestone/80 font-medium transition-all">
+              1.0+ Acre / Estate
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 3: Priority -->
+        <div class="mb-10">
+          <label class="block text-xs uppercase tracking-widest text-champagne font-semibold mb-3">
+            3. Preferred Timeline
+          </label>
+          <div class="grid grid-cols-3 gap-3" id="urgency-options">
+            <button type="button" data-urgency="immediate" data-premium="1.15" class="urgency-opt active p-3 text-center editorial-border bg-champagne/15 text-xs text-limestone font-medium transition-all">
+              Within 7 Days
+            </button>
+            <button type="button" data-urgency="season" data-premium="1.0" class="urgency-opt p-3 text-center editorial-border bg-pine/30 text-xs text-limestone/80 font-medium transition-all">
+              This Month
+            </button>
+            <button type="button" data-urgency="flexible" data-premium="0.95" class="urgency-opt p-3 text-center editorial-border bg-pine/30 text-xs text-limestone/80 font-medium transition-all">
+              Flexible / Planning
+            </button>
+          </div>
+        </div>
+
+        <!-- Output Result Display -->
+        <div class="border-t border-champagne/20 pt-8 flex flex-col sm:flex-row items-center justify-between gap-6 bg-forest/50 p-6">
+          <div>
+            <span class="text-[11px] uppercase tracking-widest text-limestone/60 block">Calculated Estimate Range</span>
+            <div class="font-serif text-3xl sm:text-4xl font-bold text-champagne" id="quote-range">
+              $120 – $180
+            </div>
+            <span class="text-[11px] text-limestone/50 mt-1 block">*Final quotation verified upon on-site survey at 10 Culvert St hub.</span>
+          </div>
+
+          <a id="lock-quote-btn"
+             href="https://wa.me/16158914181?text=Hello%20Drew%E2%80%99s%2C%20I%20used%20your%20instant%20calculator%20for%20Lawn%20Care%20%28est%20%24120-%24180%29.%20Let%27s%20confirm%20an%20on-site%20visit."
+             target="_blank"
+             class="w-full sm:w-auto gold-gradient text-forest font-bold text-xs uppercase tracking-widest px-8 py-4 text-center hover:brightness-110 transition-all flex items-center justify-center gap-2">
+            <span>Lock Free Quote</span>
+            <i data-lucide="send" class="w-4 h-4"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Portfolio Showcase (Real Photos from Dossier) -->
+  <section id="portfolio" class="py-24 px-6 bg-pine/20 editorial-border-b">
+    <div class="max-w-7xl mx-auto space-y-12">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs uppercase tracking-[0.3em] text-champagne font-bold block mb-2">Execution Gallery</span>
+          <h2 class="font-serif text-3xl sm:text-5xl font-bold tracking-tight text-limestone">
+            Nashville Grounds Transformed
+          </h2>
+        </div>
+        <p class="text-xs uppercase tracking-widest text-limestone/60">
+          Archived Project Photography
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Card 1 -->
+        <div class="group relative overflow-hidden bg-pine aspect-square editorial-border">
+          <img
+            src="https://lh3.googleusercontent.com/grass-cs/AABkmLdtOJaK8OAknBfT6NkJYK-6299dThYe_q-Fzpuo_-xQKnVeHJbqgfQCNBCmEOoQrLYJjyTQf8VXhoBBXtG63HTBULb6YTVZPLje5M2HuO0vMLDtt2HLx3m1Az-M7cvUguLtcKwwcA"
+            alt="Turf and landscape maintenance"
+            onerror="this.style.display='none'"
+            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-forest via-forest/20 to-transparent opacity-90"></div>
+          <div class="absolute bottom-6 left-6 right-6">
+            <p class="text-[10px] uppercase tracking-widest text-champagne font-bold">Turf Architecture</p>
+            <h4 class="font-serif text-lg font-medium text-limestone">Crisp Boundary Sculpting</h4>
+            <p class="text-xs text-limestone/70 mt-1">Belle Meade, Nashville</p>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="group relative overflow-hidden bg-pine aspect-square editorial-border">
+          <img
+            src="https://static.wixstatic.com/media/4da095_c1ec495bb9ed47769c723437c4895992~mv2.jpg/v1/fit/w_2500,h_1330,al_c/4da095_c1ec495bb9ed47769c723437c4895992~mv2.jpg"
+            alt="Landscape lighting and estate stonework"
+            onerror="this.style.display='none'"
+            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-forest via-forest/20 to-transparent opacity-90"></div>
+          <div class="absolute bottom-6 left-6 right-6">
+            <p class="text-[10px] uppercase tracking-widest text-champagne font-bold">Hardscape Design</p>
+            <h4 class="font-serif text-lg font-medium text-limestone">Custom Living Terraces</h4>
+            <p class="text-xs text-limestone/70 mt-1">Green Hills, Nashville</p>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="group relative overflow-hidden bg-pine aspect-square editorial-border">
+          <img
+            src="https://lookaside.fbsbx.com/lookaside/crawler/media/?media_id=653013166838289"
+            alt="Mulching and garden bed maintenance"
+            onerror="this.style.display='none'"
+            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-forest via-forest/20 to-transparent opacity-90"></div>
+          <div class="absolute bottom-6 left-6 right-6">
+            <p class="text-[10px] uppercase tracking-widest text-champagne font-bold">Landscape Renovation</p>
+            <h4 class="font-serif text-lg font-medium text-limestone">Deep Hardwood Mulch Finish</h4>
+            <p class="text-xs text-limestone/70 mt-1">East Nashville</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Verified Client Endorsement (Review Snippet) -->
+  <section id="reviews" class="py-24 px-6 bg-forest relative overflow-hidden">
+    <div class="max-w-4xl mx-auto text-center space-y-8">
+      <div class="inline-flex items-center gap-2 text-champagne">
+        <i data-lucide="quote" class="w-8 h-8"></i>
+      </div>
+      
+      <blockquote class="font-serif text-2xl sm:text-4xl text-limestone font-normal italic leading-relaxed text-balance">
+        “We've been using Drew's landscaping for the past 5 years and would recommend him to anyone. He and his team's attention to detail have been unlike any other company in Nashville.”
+      </blockquote>
+
+      <div class="space-y-1">
+        <div class="text-sm font-semibold tracking-widest uppercase text-champagne">Verified Long-Term Client</div>
+        <div class="text-xs text-limestone/60 uppercase tracking-widest">Nashville, TN • 5-Year Continuous Contract</div>
+      </div>
+
+      <div class="pt-4 flex justify-center items-center gap-2 text-amber-400">
+        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+        <span class="text-xs font-semibold text-limestone/80 ml-2 tracking-wider">4.7 of 5.0 Star Standard</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact & Operational Hub (Nashville) -->
+  <section id="location" class="py-24 px-6 bg-pine/30 editorial-border-b">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12">
+      <div class="lg:col-span-5 space-y-6">
+        <span class="text-xs uppercase tracking-[0.3em] text-champagne font-bold block">Operations Headquarters</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-limestone">
+          Rooted in Nashville, Tennessee.
+        </h2>
+        <p class="text-sm text-limestone/75 font-light leading-relaxed">
+          Centrally dispatched from Culvert Street, servicing Davidson and Williamson county properties with dedicated commercial-grade equipment and vetted local crew leads.
+        </p>
+
+        <div class="space-y-4 pt-2">
+          <div class="flex items-start gap-4">
+            <i data-lucide="map-pin" class="w-5 h-5 text-champagne shrink-0 mt-0.5"></i>
+            <div class="text-xs">
+              <div class="font-semibold text-limestone uppercase tracking-wider">Base Address</div>
+              <div class="text-limestone/70 mt-0.5">10 Culvert St, Nashville, TN 37210</div>
+            </div>
+          </div>
+          <div class="flex items-start gap-4">
+            <i data-lucide="phone" class="w-5 h-5 text-champagne shrink-0 mt-0.5"></i>
+            <div class="text-xs">
+              <div class="font-semibold text-limestone uppercase tracking-wider">Direct Phone</div>
+              <a href="tel:+16158914181" class="text-champagne hover:underline mt-0.5 block">+1 (615) 891-4181</a>
+            </div>
+          </div>
+          <div class="flex items-start gap-4">
+            <i data-lucide="mail" class="w-5 h-5 text-champagne shrink-0 mt-0.5"></i>
+            <div class="text-xs">
+              <div class="font-semibold text-limestone uppercase tracking-wider">Bid Proposals</div>
+              <a href="mailto:bids@drewslawn.com" class="text-champagne hover:underline mt-0.5 block">bids@drewslawn.com</a>
+            </div>
+          </div>
+          <div class="flex items-start gap-4">
+            <i data-lucide="clock" class="w-5 h-5 text-champagne shrink-0 mt-0.5"></i>
+            <div class="text-xs">
+              <div class="font-semibold text-limestone uppercase tracking-wider">Hours of Operation</div>
+              <div class="text-limestone/70 mt-0.5">Mon – Fri: 7:00 AM – 3:30 PM | Sat &amp; Sun: Closed</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-4">
+          <a href="https://www.google.com/maps/search/?api=1&query=Drew%E2%80%99s+10+Culvert+St%2C+Nashville%2C+TN+37210"
+             target="_blank"
+             class="gold-gradient text-forest inline-flex items-center gap-2 font-bold text-xs uppercase tracking-widest px-6 py-3.5 hover:brightness-110 transition-all">
+            <i data-lucide="navigation" class="w-4 h-4"></i>
+            <span>Get Directions via Google Maps</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Interactive Direct Inquiry Card -->
+      <div class="lg:col-span-7 glass-panel p-8 sm:p-10 editorial-border">
+        <h3 class="font-serif text-2xl font-bold text-limestone mb-2">Request On-Site Landscape Consultation</h3>
+        <p class="text-xs text-limestone/70 mb-6">Our estimators walk your perimeter to deliver precise, transparent proposals.</p>
+        
+        <form onsubmit="event.preventDefault(); window.open('https://wa.me/16158914181?text=Hello%20Drew%27s%2C%20I%20would%20like%20to%20schedule%20a%20property%20consultation%20in%20Nashville.', '_blank');" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-[11px] uppercase tracking-wider text-limestone/60 mb-1">Full Name</label>
+              <input type="text" required placeholder="e.g. William Vance" class="w-full bg-forest editorial-border px-4 py-3 text-xs text-limestone focus:border-champagne outline-none transition-colors" />
+            </div>
+            <div>
+              <label class="block text-[11px] uppercase tracking-wider text-limestone/60 mb-1">Phone Number</label>
+              <input type="tel" required placeholder="(615) 000-0000" class="w-full bg-forest editorial-border px-4 py-3 text-xs text-limestone focus:border-champagne outline-none transition-colors" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-[11px] uppercase tracking-wider text-limestone/60 mb-1">Nashville Neighborhood</label>
+              <input type="text" placeholder="e.g. Belle Meade / Franklin" class="w-full bg-forest editorial-border px-4 py-3 text-xs text-limestone focus:border-champagne outline-none transition-colors" />
+            </div>
+            <div>
+              <label class="block text-[11px] uppercase tracking-wider text-limestone/60 mb-1">Service Needed</label>
+              <select class="w-full bg-forest editorial-border px-4 py-3 text-xs text-limestone focus:border-champagne outline-none transition-colors">
+                <option>Custom Hardscaping & Stonework</option>
+                <option>Complete Lawn & Turf Maintenance</option>
+                <option>Architectural Landscape Lighting</option>
+                <option>Seasonal Bedding & Fresh Hardwood Mulch</option>
+                <option>Estate Perimeter Drainage / Yard Treatments</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[11px] uppercase tracking-wider text-limestone/60 mb-1">Scope Details</label>
+            <textarea rows="3" placeholder="Describe square footage, special tree work, or current yard condition..." class="w-full bg-forest editorial-border px-4 py-3 text-xs text-limestone focus:border-champagne outline-none transition-colors"></textarea>
+          </div>
+
+          <button type="submit" class="w-full gold-gradient text-forest font-bold text-xs uppercase tracking-widest py-4 hover:brightness-110 transition-all flex items-center justify-center gap-2">
+            <span>Transmit Inquiry to Drew’s</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-12 px-6 bg-forest text-xs text-limestone/60 editorial-border-b pb-28">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+      <div>
+        <p class="font-serif text-lg uppercase tracking-wider text-limestone font-bold">Drew’s Lawn &amp; Landscape</p>
+        <p class="text-[11px] mt-1 text-limestone/50">10 Culvert St, Nashville, TN 37210 • Nashville’s premier landscape design & turf services.</p>
+      </div>
+
+      <div class="flex items-center gap-6">
+        <a href="https://www.facebook.com/DrewsLawnandLandscape/" target="_blank" class="hover:text-champagne transition-colors flex items-center gap-1.5">
+          <i data-lucide="facebook" class="w-4 h-4"></i>
+          <span>Facebook</span>
+        </a>
+        <a href="https://www.instagram.com/drewslawnandlandscape/" target="_blank" class="hover:text-champagne transition-colors flex items-center gap-1.5">
+          <i data-lucide="instagram" class="w-4 h-4"></i>
+          <span>Instagram</span>
+        </a>
+        <a href="mailto:bids@drewslawn.com" class="hover:text-champagne transition-colors">
+          bids@drewslawn.com
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- STICKY OWNER ACTIVATION BAR (Required GHAREEB Bar) -->
+  <aside class="fixed bottom-0 inset-x-0 z-50 bg-pine/95 backdrop-blur-md border-t border-champagne/40 py-3 px-4 shadow-2xl">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <span class="flex h-2.5 w-2.5 rounded-full bg-champagne animate-pulse"></span>
+        <span class="text-xs text-limestone font-medium">
+          Custom bespoke preview designed for <strong class="text-champagne font-bold">Drew’s</strong> (Nashville, TN)
+        </span>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="https://wa.me/201022670393?text=Hello%20GHAREEB%2C%20I%20want%20to%20activate%20the%20website%20for%20Drew%E2%80%99s."
+           target="_blank"
+           class="gold-gradient text-forest font-bold text-xs uppercase tracking-widest px-4 py-2 hover:brightness-110 transition-all flex items-center gap-1.5 shadow-sm">
+          <span>Activate with GHAREEB</span>
+          <i data-lucide="zap" class="w-3.5 h-3.5"></i>
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Interactive Script -->
+  <script>
+    lucide.createIcons();
+
+    // Live Opening Hours check for Nashville (Central Time Zone)
+    function updateHoursStatus() {
+      const statusEl = document.getElementById('live-status');
+      if (!statusEl) return;
+      
+      try {
+        // Nashville is America/Chicago
+        const now = new Date();
+        const options = { timeZone: 'America/Chicago', hour12: false, weekday: 'short', hour: 'numeric', minute: 'numeric' };
+        const formatter = new Intl.DateTimeFormat([], options);
+        const parts = formatter.formatToParts(now);
+        
+        let weekday = '';
+        let hour = 0;
+        let minute = 0;
+        
+        for (const p of parts) {
+          if (p.type === 'weekday') weekday = p.value;
+          if (p.type === 'hour') hour = parseInt(p.value, 10);
+          if (p.type === 'minute') minute = parseInt(p.value, 10);
+        }
+
+        const isWeekend = (weekday === 'Sat' || weekday === 'Sun');
+        const timeDecimal = hour + (minute / 60);
+        
+        // Schedule: Mon - Fri: 7:00 AM – 3:30 PM (7.0 to 15.5)
+        if (!isWeekend && timeDecimal >= 7.0 && timeDecimal < 15.5) {
+          statusEl.textContent = 'Crews On-Site Now • Open 7AM–3:30PM';
+          statusEl.className = 'font-medium tracking-wider text-emerald-400';
+        } else {
+          statusEl.textContent = 'Office Dispatched Mon-Fri 7AM–3:30PM (Central)';
+          statusEl.className = 'font-medium tracking-wider text-champagne';
+        }
+      } catch (e) {
+        statusEl.textContent = 'Nashville HQ: Mon-Fri 7AM–3:30PM';
+      }
+    }
+    updateHoursStatus();
+
+    // Interactive Quote Calculator Logic
+    let selectedBase = 120;
+    let selectedServiceName = 'Precision Lawn Care & Edging';
+    let selectedMultiplier = 1.0;
+    let selectedSizeName = '< 0.25 Acre';
+    let selectedPremium = 1.15;
+    let selectedUrgencyName = 'Within 7 Days';
+
+    function recalculateQuote() {
+      const raw = selectedBase * selectedMultiplier * selectedPremium;
+      const low = Math.round(raw * 0.85);
+      const high = Math.round(raw * 1.15);
+
+      const rangeStr = '$' + low.toLocaleString() + ' – $' + high.toLocaleString();
+      document.getElementById('quote-range').textContent = rangeStr;
+
+      // Update WhatsApp link with dynamic details
+      const waMessage = `Hello Drew's, I used your instant estimator on the site for ${selectedServiceName} on a property sized ${selectedSizeName} (Timeline: ${selectedUrgencyName}). The estimated range was ${rangeStr}. I would like to schedule an official on-site walkthrough.`;
+      const lockBtn = document.getElementById('lock-quote-btn');
+      lockBtn.href = `https://wa.me/16158914181?text=${encodeURIComponent(waMessage)}`;
+    }
+
+    // Event handlers for Service Buttons
+    document.querySelectorAll('#service-options .calc-opt').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#service-options .calc-opt').forEach(b => {
+          b.classList.remove('active', 'bg-champagne/15');
+          b.classList.add('bg-pine/30');
+          const icon = b.querySelector('i');
+          if (icon) {
+            icon.setAttribute('data-lucide', 'circle');
+            icon.className = 'w-4 h-4 text-limestone/30';
+          }
+        });
+
+        btn.classList.add('active', 'bg-champagne/15');
+        btn.classList.remove('bg-pine/30');
+        const activeIcon = btn.querySelector('i');
+        if (activeIcon) {
+          activeIcon.setAttribute('data-lucide', 'check-circle-2');
+          activeIcon.className = 'w-4 h-4 text-champagne';
+        }
+
+        selectedBase = parseFloat(btn.dataset.base);
+        selectedServiceName = btn.querySelector('span').innerText;
+        lucide.createIcons();
+        recalculateQuote();
+      });
+    });
+
+    // Event handlers for Size Buttons
+    document.querySelectorAll('#size-options .size-opt').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#size-options .size-opt').forEach(b => {
+          b.classList.remove('active', 'bg-champagne/15');
+          b.classList.add('bg-pine/30');
+        });
+        btn.classList.add('active', 'bg-champagne/15');
+        btn.classList.remove('bg-pine/30');
+
+        selectedMultiplier = parseFloat(btn.dataset.multiplier);
+        selectedSizeName = btn.innerText.trim();
+        recalculateQuote();
+      });
+    });
+
+    // Event handlers for Urgency Buttons
+    document.querySelectorAll('#urgency-options .urgency-opt').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#urgency-options .urgency-opt').forEach(b => {
+          b.classList.remove('active', 'bg-champagne/15');
+          b.classList.add('bg-pine/30');
+        });
+        btn.classList.add('active', 'bg-champagne/15');
+        btn.classList.remove('bg-pine/30');
+
+        selectedPremium = parseFloat(btn.dataset.premium);
+        selectedUrgencyName = btn.innerText.trim();
+        recalculateQuote();
+      });
+    });
+
+    recalculateQuote();
+  </script>
+</body>
+</html>
