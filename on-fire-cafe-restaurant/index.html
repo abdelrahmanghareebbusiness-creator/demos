@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>On Fire Cafe & Restaurant | ستانلي - الإسكندرية</title>
+  <meta name="description" content="أقوى المأكولات والمشروبات، أجواء مميزة وإطلالة لا تُنسى في قلب ستانلي الإسكندرية. اطلب مباشرة عبر واتساب." />
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Outfit:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- GSAP & ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+  <style>
+    :root {
+      --bg-dark: #0a0b0e;
+      --card-bg: rgba(22, 24, 30, 0.72);
+      --card-border: rgba(255, 107, 0, 0.16);
+      --accent-fire: #ff4500;
+      --accent-ember: #ff7700;
+      --accent-glow: rgba(255, 69, 0, 0.35);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --surface-glass: rgba(255, 255, 255, 0.04);
+      --font-ar: 'Cairo', sans-serif;
+      --font-en: 'Outfit', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: var(--font-ar);
+      overflow-x: hidden;
+      line-height: 1.6;
+      padding-bottom: 70px; /* Space for Activation Bar */
+    }
+
+    /* Scroll Progress Bar */
+    #progress-ribbon {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-fire), #ffaa00);
+      z-index: 9999;
+      box-shadow: 0 0 10px var(--accent-fire);
+    }
+
+    /* Noise & Ambient Glow */
+    .ambient-radial {
+      position: fixed;
+      top: -20%;
+      right: -10%;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 69, 0, 0.15), transparent 70%);
+      filter: blur(90px);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .ambient-radial-2 {
+      position: fixed;
+      bottom: 10%;
+      left: -10%;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 140, 0, 0.1), transparent 70%);
+      filter: blur(100px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Header / Nav */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+      background: rgba(10, 11, 14, 0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      transition: all 0.3s ease;
+    }
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: var(--font-en);
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: #fff;
+      text-decoration: none;
+      letter-spacing: -0.5px;
+    }
+    .brand-logo span {
+      background: linear-gradient(135deg, #ff4500, #ffb300);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(34, 197, 94, 0.15);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      color: #4ade80;
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 8px #22c55e;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+    .nav-link {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: color 0.2s ease;
+    }
+    .nav-link:hover {
+      color: #fff;
+    }
+    .btn-nav-order {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: linear-gradient(135deg, var(--accent-fire), var(--accent-ember));
+      color: #fff;
+      padding: 0.55rem 1.25rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 4px 15px var(--accent-glow);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-nav-order:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(255, 69, 0, 0.5);
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      padding: 8.5rem 1.5rem 4rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      z-index: 1;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+    .hero-content {
+      text-align: right;
+    }
+    .hero-badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.4rem 0.9rem;
+      background: rgba(255, 69, 0, 0.12);
+      border: 1px solid rgba(255, 69, 0, 0.3);
+      border-radius: 999px;
+      color: #ff9f43;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 1.25rem;
+    }
+    .hero-title {
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      font-weight: 900;
+      line-height: 1.2;
+      margin-bottom: 1.25rem;
+      letter-spacing: -1px;
+    }
+    .hero-title span {
+      background: linear-gradient(135deg, #ff5e00, #ffb703);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-description {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+      max-width: 540px;
+    }
+
+    /* Rating pill */
+    .rating-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 0.5rem 1rem;
+      border-radius: 12px;
+      margin-bottom: 2rem;
+    }
+    .stars {
+      color: #facc15;
+      display: flex;
+      gap: 2px;
+    }
+    .rating-text {
+      font-size: 0.9rem;
+      color: #e2e8f0;
+      font-weight: 600;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: linear-gradient(135deg, var(--accent-fire), var(--accent-ember));
+      color: #fff;
+      padding: 0.9rem 2rem;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      text-decoration: none;
+      box-shadow: 0 10px 25px rgba(255, 69, 0, 0.35);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(255, 69, 0, 0.45);
+    }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #fff;
+      padding: 0.9rem 1.8rem;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      text-decoration: none;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    /* Hero Visual / Bento Spotlight */
+    .hero-visual-card {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      background: linear-gradient(145deg, #181920, #0d0e12);
+      border: 1px solid rgba(255, 107, 0, 0.25);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+      aspect-ratio: 4/3.5;
+    }
+    .hero-visual-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .hero-visual-card:hover img {
+      transform: scale(1.05);
+    }
+    .hero-card-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(10,11,14,0.92) 0%, rgba(10,11,14,0.2) 60%, transparent 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1.5rem;
+    }
+    .visual-tag {
+      align-self: flex-start;
+      background: rgba(255, 69, 0, 0.85);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      padding: 0.3rem 0.8rem;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+    }
+    .visual-desc {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    /* Bento Gallery Section */
+    .section {
+      padding: 5rem 1.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+    .section-header {
+      text-align: center;
+      max-width: 650px;
+      margin: 0 auto 3.5rem;
+    }
+    .section-tag {
+      display: inline-block;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      letter-spacing: 1.5px;
+      color: #ff7700;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+    }
+    .section-title {
+      font-size: 2.2rem;
+      font-weight: 900;
+      line-height: 1.3;
+      margin-bottom: 0.8rem;
+    }
+    .section-sub {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 1.5rem;
+    }
+    .bento-card {
+      position: relative;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 2rem;
+      overflow: hidden;
+      backdrop-filter: blur(20px);
+      transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), border-color 0.3s ease, box-shadow 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .bento-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(255, 107, 0, 0.45);
+      box-shadow: 0 15px 35px rgba(255, 69, 0, 0.15);
+    }
+
+    /* Asymmetric Spans */
+    .card-col-7 { grid-column: span 7; min-height: 380px; }
+    .card-col-5 { grid-column: span 5; min-height: 380px; }
+    .card-col-4 { grid-column: span 4; min-height: 320px; }
+    .card-col-8 { grid-column: span 8; min-height: 320px; }
+
+    .bento-img-container {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background: linear-gradient(135deg, #1b1c23, #111218);
+    }
+    .bento-img-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.45;
+      transition: opacity 0.4s, transform 0.6s ease;
+    }
+    .bento-card:hover .bento-img-container img {
+      opacity: 0.65;
+      transform: scale(1.06);
+    }
+    .bento-content {
+      position: relative;
+      z-index: 1;
+    }
+    .bento-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: rgba(255, 69, 0, 0.15);
+      border: 1px solid rgba(255, 69, 0, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ff6b00;
+      margin-bottom: 1.2rem;
+    }
+    .bento-card h3 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+      color: #fff;
+    }
+    .bento-card p {
+      font-size: 0.95rem;
+      color: #cbd5e1;
+      line-height: 1.5;
+    }
+
+    /* Menu & Direct WhatsApp Cart */
+    .menu-cart-layout {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+    .menu-categories {
+      display: flex;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+      overflow-x: auto;
+      padding-bottom: 0.5rem;
+    }
+    .category-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text-muted);
+      padding: 0.5rem 1.2rem;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+    .category-btn.active, .category-btn:hover {
+      background: var(--accent-fire);
+      color: #fff;
+      border-color: var(--accent-fire);
+      box-shadow: 0 4px 15px var(--accent-glow);
+    }
+
+    .menu-items-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.2rem;
+    }
+    .dish-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 18px;
+      padding: 1.2rem;
+      transition: border-color 0.2s, background 0.2s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .dish-card:hover {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 107, 0, 0.3);
+    }
+    .dish-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 0.4rem;
+    }
+    .dish-name {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #fff;
+    }
+    .dish-price {
+      font-family: var(--font-en);
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #ff9f43;
+    }
+    .dish-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+      min-height: 40px;
+    }
+    .btn-add-item {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background: rgba(255, 69, 0, 0.12);
+      border: 1px solid rgba(255, 69, 0, 0.35);
+      color: #ff7700;
+      padding: 0.5rem 1rem;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      width: 100%;
+      transition: all 0.2s;
+    }
+    .btn-add-item:hover {
+      background: var(--accent-fire);
+      color: #fff;
+    }
+
+    /* Cart Sidebar */
+    .order-cart-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 1.8rem;
+      position: sticky;
+      top: 90px;
+      backdrop-filter: blur(20px);
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+    }
+    .cart-title {
+      font-size: 1.3rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 1.2rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding-bottom: 0.8rem;
+    }
+    .cart-items {
+      max-height: 280px;
+      overflow-y: auto;
+      margin-bottom: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+    .cart-empty-state {
+      color: var(--text-muted);
+      text-align: center;
+      padding: 2rem 0;
+      font-size: 0.95rem;
+    }
+    .cart-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.03);
+      padding: 0.6rem 0.8rem;
+      border-radius: 12px;
+      font-size: 0.9rem;
+    }
+    .cart-row-info {
+      display: flex;
+      flex-direction: column;
+    }
+    .cart-row-title {
+      font-weight: 700;
+      color: #fff;
+    }
+    .cart-row-calc {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-family: var(--font-en);
+    }
+    .cart-qty-ctrl {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.05);
+      color: #fff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      transition: background 0.2s;
+    }
+    .qty-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+    .cart-summary {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 1rem;
+      margin-bottom: 1.2rem;
+    }
+    .cart-total-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+    .cart-total-amount {
+      color: #ff9f43;
+      font-family: var(--font-en);
+      font-size: 1.3rem;
+    }
+    .btn-submit-order {
+      width: 100%;
+      padding: 0.9rem;
+      background: #25d366;
+      color: #0b2212;
+      border: none;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+      text-decoration: none;
+    }
+    .btn-submit-order:hover {
+      background: #20bd5a;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(37, 211, 102, 0.35);
+    }
+    .btn-submit-order:disabled {
+      background: #334155;
+      color: #64748b;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+    .cart-note {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 0.75rem;
+    }
+
+    /* Location & Hours Card */
+    .info-bento-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 2.5rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+    .info-item {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+    .info-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(255, 69, 0, 0.15);
+      border: 1px solid rgba(255, 69, 0, 0.3);
+      color: #ff7700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .info-detail h4 {
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin-bottom: 0.3rem;
+    }
+    .info-detail p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 3rem 1.5rem 5rem;
+      background: #07080a;
+      text-align: center;
+    }
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+    }
+    .social-row {
+      display: flex;
+      gap: 1rem;
+    }
+    .social-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .social-btn:hover {
+      background: var(--accent-fire);
+      border-color: var(--accent-fire);
+      transform: translateY(-3px);
+    }
+    .copyright {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    /* Sticky Activation Bar (GHAREEB) */
+    .activation-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: linear-gradient(90deg, #13141a, #1f1412, #13141a);
+      border-top: 1px solid rgba(255, 69, 0, 0.35);
+      padding: 0.75rem 1.25rem;
+      z-index: 999;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 -5px 25px rgba(0, 0, 0, 0.6);
+    }
+    .bar-text {
+      font-size: 0.9rem;
+      color: #f1f5f9;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .bar-pill {
+      background: #ff4500;
+      color: #fff;
+      font-size: 0.75rem;
+      padding: 0.15rem 0.6rem;
+      border-radius: 999px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+    .bar-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: #fff;
+      color: #0b0c10;
+      padding: 0.45rem 1.1rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 4px 15px rgba(255, 255, 255, 0.2);
+      transition: transform 0.2s, background 0.2s;
+    }
+    .bar-btn:hover {
+      transform: scale(1.03);
+      background: #f1f5f9;
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .hero-content {
+        text-align: center;
+      }
+      .hero-description {
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .hero-actions {
+        justify-content: center;
+      }
+      .card-col-7, .card-col-5, .card-col-4, .card-col-8 {
+        grid-column: span 12;
+      }
+      .menu-cart-layout {
+        grid-template-columns: 1fr;
+      }
+      .info-bento-card {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .nav-links .nav-link {
+        display: none;
+      }
+      .activation-bar {
+        flex-direction: column;
+        gap: 0.6rem;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Scroll Ribbon -->
+  <div id="progress-ribbon"></div>
+
+  <!-- Radial Glows -->
+  <div class="ambient-radial"></div>
+  <div class="ambient-radial-2"></div>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand-logo">
+        <i data-lucide="flame" style="color: #ff4500;"></i>
+        <span>ON FIRE</span>
+      </a>
+
+      <div class="status-badge">
+        <span class="status-dot"></span>
+        <span>مفتوح الآن حتى 2 صباحاً</span>
+      </div>
+
+      <div class="nav-links">
+        <a href="#menu" class="nav-link">المنيو والطلبات</a>
+        <a href="#bento" class="nav-link">عن الكافيه</a>
+        <a href="#location" class="nav-link">الموقع والمواعيد</a>
+        <a href="https://wa.me/2035838234?text=Hello%20On%20fire%20Cafe%20%26%20restaurant%2C%20I%27d%20like%20to%20book/order." class="btn-nav-order">
+          <i data-lucide="message-circle" style="width: 16px; height: 16px;"></i>
+          <span>حجز أو استفسار</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <main>
+    <section class="hero">
+      <div class="hero-grid">
+        <div class="hero-content">
+          <div class="hero-badge-pill">
+            <i data-lucide="sparkles" style="width: 14px; height: 14px;"></i>
+            <span>أقوى تجربة كافيه ومطعم في ستانلي</span>
+          </div>
+
+          <h1 class="hero-title">
+            كل يوم جديد، طعم <span>على نار</span> وأجواء لا تُقارن 🔥
+          </h1>
+
+          <p class="hero-description">
+            أصناف جديدة ومختلفة مستنياكم في On Fire مع أقوى عروض يومية في قلب ستانلي. قهوة مختصة، وجبات شهية، ومشروبات باردة منعشة.
+          </p>
+
+          <div class="rating-pill">
+            <div class="stars">
+              <i data-lucide="star" style="width: 16px; height: 16px; fill: #facc15;"></i>
+              <i data-lucide="star" style="width: 16px; height: 16px; fill: #facc15;"></i>
+              <i data-lucide="star" style="width: 16px; height: 16px; fill: #facc15;"></i>
+              <i data-lucide="star" style="width: 16px; height: 16px; fill: #facc15;"></i>
+              <i data-lucide="star" style="width: 16px; height: 16px; opacity: 0.3;"></i>
+            </div>
+            <span class="rating-text">تقييم 4.0 عبر خرائط جوجل (5 تقييمات موثقة)</span>
+          </div>
+
+          <div class="hero-actions">
+            <a href="#menu" class="btn-primary">
+              <i data-lucide="utensils" style="width: 18px; height: 18px;"></i>
+              <span>تصفح المنيو واطلب الآن</span>
+            </a>
+            <a href="https://wa.me/2035838234?text=Hello%20On%20fire%20Cafe%20%26%20restaurant%2C%20I%27d%20like%20to%20book/order." class="btn-secondary">
+              <i data-lucide="phone" style="width: 18px; height: 18px;"></i>
+              <span>تواصل واتساب مباشر</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Hero Real Photo Card -->
+        <div class="hero-visual-card">
+          <img 
+            src="https://lh3.googleusercontent.com/grass-cs/AABkmLcYdqbUcr0eqGNLdrjMJMOsXajP1qXUySO0bWEn1TNhRNXwx_JEYtpNoFpC6FWU0DU3xYvmLraZhEp8H8ZML13IAwKR2wrxt71yZbgDNIxRWxrgU7CRmu_Zw3k-imVg280TE80hEA"
+            alt="On Fire Cafe Stanley Alexandria"
+            onerror="this.style.display='none'"
+          />
+          <div class="hero-card-overlay">
+            <span class="visual-tag">ستانلي - الإسكندرية</span>
+            <div class="visual-desc">أجواء راقية بإطلالة ساحرة بجوار مسجد الهداية</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kinetic Bento Gallery -->
+    <section class="section" id="bento">
+      <div class="section-header">
+        <span class="section-tag">المساحة والتجربة</span>
+        <h2 class="section-title">أجواء تشعل حواسك في كل زيارة</h2>
+        <p class="section-sub">صُمم On Fire ليكون وجهتك المفضلة لجلسات الأصدقاء، اجتماعات العمل السريعة، وأحلى سهرات الإسكندرية.</p>
+      </div>
+
+      <div class="bento-grid">
+        <!-- Card 1 (Span 7) with Real Photo -->
+        <div class="bento-card card-col-7">
+          <div class="bento-img-container">
+            <img 
+              src="https://lh3.googleusercontent.com/gps-cs-s/AHRPTWklAoThyLtckEztx9YZPci5Ku9FcSFCOCdvWVO7LPAMUBvIaZC7gXrUwOJEDWfkdVFSLl7iYk101EJ02XTOCwylKiMBaDC3NILkxu_5d7RTaD8AdWyVDNZ8wzGX6kiRNpMS6LbI=s367-w367-h248-n-k-no"
+              alt="On Fire Restaurant Hospitality"
+              onerror="this.style.display='none'"
+            />
+          </div>
+          <div class="bento-content">
+            <div class="bento-icon"><i data-lucide="coffee"></i></div>
+            <h3>مشروبات ساخنة وقهوة استثنائية</h3>
+            <p>بداية يومك تبدأ من فنجان قهوة مضبوط بجودة عالية، أو مشروبات شتوية مبتكرة تُدفئ أوقاتك.</p>
+          </div>
+          <div style="position: relative; z-index: 1;">
+            <span style="font-size: 0.85rem; color: #ff9f43; font-weight: 700;">خدمة متواصلة من 8 صباحاً حتى 2 بعد منتصف الليل</span>
+          </div>
+        </div>
+
+        <!-- Card 2 (Span 5) -->
+        <div class="bento-card card-col-5">
+          <div class="bento-content">
+            <div class="bento-icon"><i data-lucide="flame"></i></div>
+            <h3>أطباق ومأكولات طازجة على النار</h3>
+            <p>ساندوتشات جريل، برجر جوسي، ووجبات سريعة ومميزة تُحضر بأعلى معايير الطهي السكندري الأصيل.</p>
+          </div>
+          <div style="background: rgba(255, 69, 0, 0.1); border: 1px dashed rgba(255, 69, 0, 0.3); padding: 1rem; border-radius: 14px;">
+            <p style="font-size: 0.85rem; color: #f8fafc;">⚡ خصم مباشر 15% على جميع طلبات الاستلام الذاتي والمباشر</p>
+          </div>
+        </div>
+
+        <!-- Card 3 (Span 4) -->
+        <div class="bento-card card-col-4">
+          <div class="bento-content">
+            <div class="bento-icon"><i data-lucide="wifi"></i></div>
+            <h3>إنترنت سريع ومساحة مريحة</h3>
+            <p>مقابس شحن ومقاعد مريحة للعمل والدراسة مع ألذ سناك وعصائر فريش طازجة.</p>
+          </div>
+        </div>
+
+        <!-- Card 4 (Span 8) with Real Photo BG -->
+        <div class="bento-card card-col-8">
+          <div class="bento-img-container">
+            <img 
+              src="https://lh3.googleusercontent.com/grass-cs/AABkmLcYdqbUcr0eqGNLdrjMJMOsXajP1qXUySO0bWEn1TNhRNXwx_JEYtpNoFpC6FWU0DU3xYvmLraZhEp8H8ZML13IAwKR2wrxt71yZbgDNIxRWxrgU7CRmu_Zw3k-imVg280TE80hEA"
+              alt="On Fire Terrace"
+              onerror="this.style.display='none'"
+            />
+          </div>
+          <div class="bento-content">
+            <div class="bento-icon"><i data-lucide="users"></i></div>
+            <h3>مكان مثالي للماتشات ولمة الصحاب</h3>
+            <p>شاشات عرض عملاقة لمتابعة أهم المباريات والبطولات الرياضية في قلب سيدي جابر وستانلي مع أفضل أجواء تشجيعية حماسية.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Menu + WhatsApp Order Cart -->
+    <section class="section" id="menu">
+      <div class="section-header">
+        <span class="section-tag">الطلب السريع</span>
+        <h2 class="section-title">قائمة الطعام والطلبات المباشرة</h2>
+        <p class="section-sub">اختر طلباتك بسهولة، راجع الفاتورة، وأرسلها مباشرة لمطبخنا عبر واتساب بضغطة زر واحدة بدون عمولات تطبيقات التوصيل.</p>
+      </div>
+
+      <div class="menu-cart-layout">
+        <!-- Left: Menu Items -->
+        <div>
+          <div class="menu-categories">
+            <button class="category-btn active" onclick="filterCategory('all', this)">الكل</button>
+            <button class="category-btn" onclick="filterCategory('burgers', this)">البرجر والوجبات</button>
+            <button class="category-btn" onclick="filterCategory('drinks', this)">المشروبات والقهوة</button>
+            <button class="category-btn" onclick="filterCategory('dessert', this)">الحلويات والوافل</button>
+          </div>
+
+          <div class="menu-items-grid" id="menu-grid">
+            <!-- Rendered via JS -->
+          </div>
+        </div>
+
+        <!-- Right: Sticky Cart -->
+        <div class="order-cart-card">
+          <div class="cart-title">
+            <i data-lucide="shopping-bag" style="color: #ff4500;"></i>
+            <span>سلة الطلب السريع</span>
+          </div>
+
+          <div class="cart-items" id="cart-items-container">
+            <div class="cart-empty-state">
+              <i data-lucide="soup" style="width: 32px; height: 32px; opacity: 0.3; margin: 0 auto 0.5rem; display: block;"></i>
+              لم تقم بإضافة أي صنف بعد. تصفح المنيو واضغط على إضافة.
+            </div>
+          </div>
+
+          <div class="cart-summary">
+            <div class="cart-total-line">
+              <span>المجموع الكلي:</span>
+              <span class="cart-total-amount" id="cart-total-display">0 EGP</span>
+            </div>
+          </div>
+
+          <button id="btn-order-wa" class="btn-submit-order" onclick="sendWhatsAppOrder()" disabled>
+            <i data-lucide="message-circle" style="width: 20px; height: 20px;"></i>
+            <span>إرسال الطلب عبر واتساب</span>
+          </button>
+          <p class="cart-note">يتم فتح محادثة رسمية مع مطعم On Fire لتأكيد العنوان والتوصيل فوراً.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Location & Opening Hours Bento -->
+    <section class="section" id="location">
+      <div class="info-bento-card">
+        <div class="info-item">
+          <div class="info-icon"><i data-lucide="map-pin"></i></div>
+          <div class="info-detail">
+            <h4>عنوان الكافيه والمطعم</h4>
+            <p>مسجد الهداية، ستانلي، سيدي جابر، محافظة الإسكندرية (El-Hedaya Mosque, Stanley, Sidi Gaber).</p>
+            <a href="https://maps.google.com/?q=El-Hedaya+Mosque+Stanley+Alexandria+On+fire" target="_blank" style="color: #ff7700; font-size: 0.85rem; font-weight: 700; text-decoration: underline; display: inline-block; margin-top: 0.4rem;">فتح على خرائط Google</a>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <div class="info-icon"><i data-lucide="clock"></i></div>
+          <div class="info-detail">
+            <h4>ساعات العمل اليومية</h4>
+            <p>السبت إلى الخميس: 8:00 صباحاً – 2:00 صباحاً<br>الجمعة: 12:00 ظهراً – 2:00 صباحاً</p>
+            <p style="color: #4ade80; font-size: 0.85rem; font-weight: 700; margin-top: 0.3rem;">خدمة التوصيل وتناول الطعام متاحة طوال ساعات العمل.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="brand-logo">
+        <i data-lucide="flame" style="color: #ff4500;"></i>
+        <span>ON FIRE CAFE & RESTAURANT</span>
+      </div>
+      <p style="color: var(--text-muted); max-width: 500px; font-size: 0.95rem;">
+        وجهتك اليومية لأشهى النكهات وأمتع الجلسات في ستانلي بالإسكندرية.
+      </p>
+
+      <div class="social-row">
+        <a href="https://www.facebook.com/p/On-Fire-Cafe-restaurant-100095215298993/" target="_blank" class="social-btn" aria-label="Facebook">
+          <i data-lucide="facebook"></i>
+        </a>
+        <a href="https://www.instagram.com/reel/DggQ9bYJmqC/" target="_blank" class="social-btn" aria-label="Instagram">
+          <i data-lucide="instagram"></i>
+        </a>
+        <a href="https://www.youtube.com/" target="_blank" class="social-btn" aria-label="YouTube">
+          <i data-lucide="youtube"></i>
+        </a>
+        <a href="https://wa.me/2035838234" target="_blank" class="social-btn" aria-label="WhatsApp">
+          <i data-lucide="phone-call"></i>
+        </a>
+      </div>
+
+      <div class="copyright">
+        © 2025 On Fire Cafe & Restaurant Stanley. جميع الحقوق محفوظة.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Sticky Activation Bar (GHAREEB) -->
+  <div class="activation-bar">
+    <div class="bar-text">
+      <span class="bar-pill">PREVIEW</span>
+      <span>معاينة حصرية خاصة بـ On Fire Cafe & restaurant — صُممت بواسطة استوديو GHAREEB</span>
+    </div>
+    <a href="https://wa.me/201022670393?text=Hello%20GHAREEB%2C%20I%20want%20to%20activate%20the%20website%20for%20On%20fire%20Cafe%20%26%20restaurant." class="bar-btn">
+      <i data-lucide="zap" style="width: 16px; height: 16px; color: #ff4500;"></i>
+      <span>تفعيل الموقع للنطاق الرسمي</span>
+    </a>
+  </div>
+
+  <!-- Application Scripts -->
+  <script>
+    // Initialize Lucide Icons
+    lucide.createIcons();
+
+    // Scroll Progress Ribbon
+    window.addEventListener('scroll', () => {
+      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      document.getElementById('progress-ribbon').style.width = scrolled + '%';
+    });
+
+    // Menu Data
+    const menuItems = [
+      { id: 1, category: 'burgers', name: 'فاير بيج برجر تشيز', price: 135, desc: 'قطعة لحم بلدي مشوية على اللهب مع صوص الجبن المدخن وخضروات طازجة' },
+      { id: 2, category: 'burgers', name: 'كرانشي تشيكن فليم', price: 120, desc: 'صدر دجاج مقرمش متبل بخلطة فاير الخاصة مع صوص المايو الحار' },
+      { id: 3, category: 'burgers', name: 'ساندوتش كفتة جريل سبيشال', price: 110, desc: 'كفتة مشوية على الفحم داخل خبز طازج مع طحينة وطماطم متبلة' },
+      { id: 4, category: 'drinks', name: 'إسببريسو دوبل فاير', price: 50, desc: 'حبوب بن بريميوم محضرة بأعلى جودة لتركيز ونكهة غنية' },
+      { id: 5, category: 'drinks', name: 'سبانش لاتيه بارد', price: 75, desc: 'مزيج الحليب المكثف مع الإسبريسو الطازج والثلج المنعش' },
+      { id: 6, category: 'drinks', name: 'موهيتو ليمون ونعناع فريش', price: 65, desc: 'انتعاش الصيف الإسكندراني بالنعناع البلدي والليمون والصودا' },
+      { id: 7, category: 'dessert', name: 'وافل أون فاير شوكولاتة ولتس', price: 95, desc: 'وافل ذهبي مقرمش مع طبقات صوص النوتيلا وزبدة اللوتس والمكسرات' },
+      { id: 8, category: 'dessert', name: 'مولتن كيك لافا بركانية', price: 90, desc: 'كيك الشوكولاتة الفاخرة المحشوة بصوص الشوكولاتة الذائب مع بولة آيس كريم' }
+    ];
+
+    let cart = [];
+
+    // Render Menu Cards
+    function renderMenu(items) {
+      const container = document.getElementById('menu-grid');
+      container.innerHTML = '';
+      items.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'dish-card';
+        card.innerHTML = `
+          <div>
+            <div class="dish-header">
+              <div class="dish-name">${item.name}</div>
+              <div class="dish-price">${item.price} EGP</div>
+            </div>
+            <p class="dish-desc">${item.desc}</p>
+          </div>
+          <button class="btn-add-item" onclick="addToCart(${item.id})">
+            <i data-lucide="plus" style="width: 16px; height: 16px;"></i>
+            <span>إضافة إلى الطلب</span>
+          </button>
+        `;
+        container.appendChild(card);
+      });
+      lucide.createIcons();
+    }
+
+    function filterCategory(cat, btn) {
+      document.querySelectorAll('.category-btn').forEach(b => b.classList.remove('active'));
+      if(btn) btn.classList.add('active');
+      
+      if (cat === 'all') {
+        renderMenu(menuItems);
+      } else {
+        const filtered = menuItems.filter(i => i.category === cat);
+        renderMenu(filtered);
+      }
+    }
+
+    // Cart Logic
+    function addToCart(id) {
+      const existing = cart.find(i => i.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        const found = menuItems.find(i => i.id === id);
+        cart.push({ ...found, qty: 1 });
+      }
+      updateCartUI();
+    }
+
+    function changeQty(id, delta) {
+      const item = cart.find(i => i.id === id);
+      if (item) {
+        item.qty += delta;
+        if (item.qty <= 0) {
+          cart = cart.filter(i => i.id !== id);
+        }
+      }
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const container = document.getElementById('cart-items-container');
+      const totalDisplay = document.getElementById('cart-total-display');
+      const orderBtn = document.getElementById('btn-order-wa');
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="cart-empty-state">
+            <i data-lucide="soup" style="width: 32px; height: 32px; opacity: 0.3; margin: 0 auto 0.5rem; display: block;"></i>
+            لم تقم بإضافة أي صنف بعد. تصفح المنيو واضغط على إضافة.
+          </div>
+        `;
+        totalDisplay.innerText = '0 EGP';
+        orderBtn.disabled = true;
+        lucide.createIcons();
+        return;
+      }
+
+      container.innerHTML = '';
+      let total = 0;
+
+      cart.forEach(item => {
+        total += item.price * item.qty;
+        const row = document.createElement('div');
+        row.className = 'cart-row';
+        row.innerHTML = `
+          <div class="cart-row-info">
+            <span class="cart-row-title">${item.name}</span>
+            <span class="cart-row-calc">${item.qty} × ${item.price} EGP = ${item.qty * item.price} EGP</span>
+          </div>
+          <div class="cart-qty-ctrl">
+            <button class="qty-btn" onclick="changeQty(${item.id}, -1)">-</button>
+            <span style="font-weight: 700; font-size: 0.9rem;">${item.qty}</span>
+            <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+          </div>
+        `;
+        container.appendChild(row);
+      });
+
+      totalDisplay.innerText = total + ' EGP';
+      orderBtn.disabled = false;
+    }
+
+    function sendWhatsAppOrder() {
+      if (cart.length === 0) return;
+      let total = 0;
+      let text = "مرحباً On Fire Cafe & Restaurant 🔥\nأود عمل طلب جديد عبر الموقع:\n\n";
+      cart.forEach((i, idx) => {
+        const sub = i.price * i.qty;
+        total += sub;
+        text += `${idx + 1}. ${i.name} × ${i.qty} = ${sub} EGP\n`;
+      });
+      text += `\nالمجموع الإجمالي: ${total} EGP\nبرجاء التأكيد وتحديد وقت التوصيل أو الاستلام. شكراً لكم!`;
+
+      const encoded = encodeURIComponent(text);
+      const waUrl = `https://wa.me/2035838234?text=${encoded}`;
+      window.open(waUrl, '_blank');
+    }
+
+    // Initial Render
+    renderMenu(menuItems);
+
+    // GSAP Reveals (Graceful)
+    if (window.gsap) {
+      gsap.registerPlugin(ScrollTrigger);
+      gsap.from('.hero-content > *', {
+        y: 30,
+        opacity: 0,
+        duration: 0.8,
+        stagger: 0.15,
+        ease: 'power3.out'
+      });
+      gsap.from('.hero-visual-card', {
+        x: 40,
+        opacity: 0,
+        duration: 1,
+        delay: 0.2,
+        ease: 'power3.out'
+      });
+      gsap.from('.bento-card', {
+        scrollTrigger: {
+          trigger: '#bento',
+          start: 'top 80%'
+        },
+        y: 40,
+        opacity: 0,
+        duration: 0.7,
+        stagger: 0.15,
+        ease: 'back.out(1.2)'
+      });
+    }
+  </script>
+</body>
+</html>
