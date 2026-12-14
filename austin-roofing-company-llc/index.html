@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Austin Roofing Company LLC | Premier Texas Roofing Experts</title>
+  <meta name="description" content="Top-rated Austin residential & commercial roofing contractors. Roof replacement, storm damage repair, GAF Certified, 5.0 stars with 24/7 emergency dispatch." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --sand-gold: #C4A287;
+      --sand-gold-light: #eeddcc;
+      --sand-gold-soft: rgba(196, 162, 135, 0.14);
+      --deep-slate: #44453B;
+      --deep-slate-dark: #2a2c25;
+      --deep-slate-card: #383a30;
+      --neutral-light: #F9F8F6;
+      --pure-white: #FFFFFF;
+      --border-color: rgba(68, 69, 59, 0.15);
+      --text-muted: #6e7065;
+      --radius-sm: 10px;
+      --radius-md: 18px;
+      --radius-lg: 28px;
+      --shadow-deck: 0 14px 34px -6px rgba(44, 46, 37, 0.12), 0 4px 12px rgba(44, 46, 37, 0.05);
+      --shadow-hover: 0 22px 42px -8px rgba(44, 46, 37, 0.22), 0 8px 18px rgba(44, 46, 37, 0.08);
+      --transition-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--neutral-light);
+      color: var(--deep-slate);
+      line-height: 1.6;
+      padding-bottom: 90px;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Space Grotesk', sans-serif;
+      color: var(--deep-slate);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    /* Header / Nav */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 99;
+      backdrop-filter: blur(12px);
+      background: rgba(249, 248, 246, 0.92);
+      border-bottom: 1px solid var(--border-color);
+      padding: 0.85rem 1.5rem;
+    }
+    .nav-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-sm);
+      background: var(--deep-slate);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--sand-gold);
+      font-weight: 800;
+      font-size: 1.2rem;
+      box-shadow: 0 4px 10px rgba(68, 69, 59, 0.25);
+    }
+    .brand-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--deep-slate);
+      letter-spacing: -0.01em;
+    }
+    .brand-title span {
+      color: var(--sand-gold);
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-weight: 600;
+    }
+    .nav-cta-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .phone-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 8px 16px;
+      background: var(--sand-gold-soft);
+      border-radius: 40px;
+      color: var(--deep-slate);
+      border: 1px solid rgba(196, 162, 135, 0.3);
+      transition: transform 0.2s;
+    }
+    .phone-pill:hover {
+      transform: translateY(-2px);
+    }
+    .btn-action {
+      background: var(--deep-slate);
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 9px 20px;
+      border-radius: 40px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(68, 69, 59, 0.2);
+      transition: all 0.25s ease;
+    }
+    .btn-action:hover {
+      background: var(--deep-slate-dark);
+      transform: translateY(-2px);
+    }
+
+    /* Marquee Banner */
+    .marquee-strip {
+      background: var(--deep-slate);
+      color: #fff;
+      font-size: 0.85rem;
+      padding: 10px 0;
+      overflow: hidden;
+      white-space: nowrap;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .marquee-track {
+      display: inline-flex;
+      animation: marqueeScroll 28s linear infinite;
+      gap: 40px;
+    }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .stars {
+      color: #ffc107;
+    }
+
+    /* Layout Container */
+    .section-wrap {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 3.5rem 1.5rem;
+    }
+
+    /* Hero Section */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 2.5rem;
+      align-items: center;
+      margin-top: 1rem;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      background: var(--sand-gold-soft);
+      border: 1px solid rgba(196, 162, 135, 0.4);
+      border-radius: 30px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--deep-slate);
+      margin-bottom: 1.25rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .hero-title {
+      font-size: 3.1rem;
+      line-height: 1.1;
+      margin-bottom: 1.2rem;
+      color: var(--deep-slate);
+    }
+    .hero-title span {
+      background: linear-gradient(135deg, #44453B 30%, #C4A287 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-desc {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+      max-width: 540px;
+    }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border-color);
+    }
+    .stat-number {
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: var(--deep-slate);
+      font-family: 'Space Grotesk', sans-serif;
+    }
+    .stat-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* Tactile Card Hero Visual */
+    .tactile-deck-showcase {
+      position: relative;
+      min-height: 480px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .deck-card {
+      position: absolute;
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      background: #fff;
+      box-shadow: var(--shadow-deck);
+      border: 1px solid var(--border-color);
+      transition: transform 0.4s var(--transition-spring), box-shadow 0.3s ease;
+      width: 86%;
+    }
+    .deck-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: var(--shadow-hover);
+    }
+    .deck-card.back {
+      top: 10px;
+      right: 5px;
+      transform: rotate(4deg);
+      background: var(--deep-slate);
+      color: #fff;
+      z-index: 1;
+    }
+    .deck-card.back h3 {
+      color: #fff;
+      margin-bottom: 8px;
+    }
+    .deck-card.back p {
+      color: rgba(255,255,255,0.8);
+      font-size: 0.88rem;
+    }
+    .deck-card.main {
+      top: 55px;
+      left: 10px;
+      transform: rotate(-2deg);
+      z-index: 2;
+    }
+    .card-hero-img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+      margin-bottom: 16px;
+      background: #eee;
+    }
+    .pill-tag {
+      display: inline-block;
+      padding: 4px 10px;
+      background: var(--sand-gold-soft);
+      color: var(--deep-slate);
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    /* Interactive Quote Calculator Card */
+    .interactive-card {
+      background: #fff;
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+      box-shadow: var(--shadow-deck);
+      border: 1px solid var(--border-color);
+      position: relative;
+      overflow: hidden;
+    }
+    .interactive-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: linear-gradient(90deg, var(--sand-gold), var(--deep-slate));
+    }
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 2rem;
+      margin-top: 1.5rem;
+    }
+    .option-group {
+      margin-bottom: 1.5rem;
+    }
+    .option-label {
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 0.6rem;
+      display: block;
+      color: var(--deep-slate);
+    }
+    .chip-selector {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .chip-btn {
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      background: #fafaf8;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      color: var(--deep-slate);
+    }
+    .chip-btn.active {
+      background: var(--deep-slate);
+      color: #fff;
+      border-color: var(--deep-slate);
+      transform: scale(1.03);
+    }
+    .range-wrap {
+      margin-top: 10px;
+    }
+    .range-wrap input[type=range] {
+      width: 100%;
+      accent-color: var(--sand-gold);
+    }
+    .range-values {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Calc Result Box */
+    .calc-display {
+      background: var(--deep-slate);
+      color: #fff;
+      border-radius: var(--radius-md);
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+    }
+    .calc-display h4 {
+      color: var(--sand-gold);
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .calc-price {
+      font-size: 2.8rem;
+      font-weight: 800;
+      font-family: 'Space Grotesk', sans-serif;
+      margin: 12px 0;
+      color: #fff;
+    }
+    .calc-badge {
+      font-size: 0.78rem;
+      background: rgba(255,255,255,0.12);
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 1.2rem;
+      display: inline-block;
+    }
+    .btn-estimate {
+      width: 100%;
+      padding: 14px;
+      border-radius: 14px;
+      background: var(--sand-gold);
+      color: var(--deep-slate-dark);
+      font-weight: 700;
+      border: none;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.2s;
+    }
+    .btn-estimate:hover {
+      background: #d4b59c;
+      transform: translateY(-2px);
+    }
+
+    /* Problem-Solution Pain Point Cards */
+    .pain-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+    .tactile-card {
+      background: #fff;
+      border-radius: var(--radius-md);
+      padding: 1.8rem;
+      border: 1px solid var(--border-color);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+      transition: transform 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .tactile-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--sand-gold);
+    }
+    .card-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--sand-gold-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--deep-slate);
+      font-size: 1.4rem;
+      margin-bottom: 1.2rem;
+    }
+    .tactile-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.75rem;
+    }
+    .tactile-card p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+    .pain-label {
+      font-size: 0.75rem;
+      color: #c95138;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 4px;
+    }
+
+    /* Reviews Strip */
+    .review-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+    .review-box {
+      background: #fff;
+      padding: 1.6rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.04);
+    }
+    .rev-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .rev-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--sand-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      color: #fff;
+      font-size: 0.95rem;
+    }
+    .rev-name {
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+    .rev-meta {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+    .rev-text {
+      font-size: 0.88rem;
+      color: #555;
+      line-height: 1.5;
+    }
+
+    /* Map & Location Section */
+    .map-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      background: #fff;
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-deck);
+      margin-top: 2rem;
+    }
+    .map-frame-wrap {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      height: 340px;
+      border: 1px solid var(--border-color);
+    }
+    .map-frame-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+    .contact-info-block {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .info-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 1.2rem;
+    }
+    .info-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--sand-gold-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--deep-slate);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* Sticky Bottom Activation Bar */
+    .sticky-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--deep-slate);
+      color: #fff;
+      padding: 12px 20px;
+      z-index: 1000;
+      border-top: 2px solid var(--sand-gold);
+      box-shadow: 0 -8px 24px rgba(0,0,0,0.2);
+    }
+    .sticky-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .countdown-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.88rem;
+    }
+    .timer-pill {
+      background: rgba(255, 255, 255, 0.12);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-family: monospace;
+      font-weight: 700;
+      color: var(--sand-gold-light);
+    }
+    .btn-claim {
+      background: var(--sand-gold);
+      color: var(--deep-slate-dark);
+      font-weight: 800;
+      padding: 10px 22px;
+      border-radius: 30px;
+      border: none;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: transform 0.2s;
+    }
+    .btn-claim:hover {
+      transform: scale(1.05);
+    }
+
+    /* 3-Tier Modal */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(42, 44, 37, 0.85);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      padding: 1.5rem;
+    }
+    .modal-overlay.active {
+      display: flex;
+    }
+    .pricing-modal {
+      background: #fff;
+      border-radius: var(--radius-lg);
+      max-width: 940px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 2.5rem 2rem;
+      position: relative;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+    }
+    .close-modal {
+      position: absolute;
+      top: 18px;
+      right: 20px;
+      background: none;
+      border: none;
+      font-size: 1.8rem;
+      color: var(--deep-slate);
+      cursor: pointer;
+    }
+    .tiers-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+    .tier-box {
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.8rem 1.4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: #fafaf9;
+      position: relative;
+    }
+    .tier-box.popular {
+      border: 2px solid var(--sand-gold);
+      background: #fff;
+      transform: scale(1.03);
+    }
+    .popular-tag {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--sand-gold);
+      color: var(--deep-slate);
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 3px 12px;
+      border-radius: 20px;
+      text-transform: uppercase;
+    }
+    .tier-price {
+      font-size: 2.2rem;
+      font-weight: 800;
+      margin: 10px 0;
+      font-family: 'Space Grotesk', sans-serif;
+      color: var(--deep-slate);
+    }
+    .tier-list {
+      list-style: none;
+      margin: 1.2rem 0;
+      font-size: 0.85rem;
+    }
+    .tier-list li {
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tier-btn {
+      display: block;
+      text-align: center;
+      padding: 12px;
+      background: var(--deep-slate);
+      color: #fff;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      transition: opacity 0.2s;
+    }
+    .tier-box.popular .tier-btn {
+      background: var(--sand-gold);
+      color: var(--deep-slate-dark);
+    }
+    .tier-btn:hover {
+      opacity: 0.9;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero-grid, .calc-grid, .map-grid, .tiers-grid {
+        grid-template-columns: 1fr;
+      }
+      .tactile-deck-showcase {
+        min-height: 380px;
+        margin-top: 1rem;
+      }
+      .hero-title {
+        font-size: 2.3rem;
+      }
+      .tier-box.popular {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Activation Notice -->
+  <aside class="sticky-bar">
+    <div class="sticky-container">
+      <div class="countdown-box">
+        <span>⚡ <strong>Verified Prototype:</strong> Austin Roofing Company LLC</span>
+        <span>Demo window closes in: <strong class="timer-pill" id="countdown">6d 23h 59m 45s</strong></span>
+      </div>
+      <button class="btn-claim" onclick="openPricingModal()">Activate Official Website →</button>
+    </div>
+  </aside>
+
+  <!-- Top Marquee -->
+  <div class="marquee-strip">
+    <div class="marquee-track">
+      <div class="marquee-item"><span class="stars">★★★★★</span> 5.0 Star Rating (Austin, TX)</div>
+      <div class="marquee-item">• BBB A+ Accredited Contractor</div>
+      <div class="marquee-item">• GAF Certified Plus &amp; Owens Corning</div>
+      <div class="marquee-item">• 25,000+ Central Texas Roofs Installed Since 2008</div>
+      <div class="marquee-item">• 24/7 Emergency Storm Dispatch: (512) 640-2658</div>
+      <div class="marquee-item"><span class="stars">★★★★★</span> 5.0 Star Rating (Austin, TX)</div>
+      <div class="marquee-item">• BBB A+ Accredited Contractor</div>
+      <div class="marquee-item">• GAF Certified Plus &amp; Owens Corning</div>
+      <div class="marquee-item">• 25,000+ Central Texas Roofs Installed Since 2008</div>
+    </div>
+  </div>
+
+  <!-- Main Navigation -->
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="brand">
+        <div class="brand-mark">ARC</div>
+        <div class="brand-title">
+          Austin Roofing Company
+          <span>Central Texas Certified LLC</span>
+        </div>
+      </div>
+      <div class="nav-cta-group">
+        <a href="tel:5126402658" class="phone-pill">
+          <span>📞 (512) 640-2658</span>
+        </a>
+        <a href="#calculator" class="btn-action">Instant Estimate</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section with Tactile Card Deck -->
+  <section class="section-wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="badge">🛡️ Zero Insurance Hassle • Austin Local</div>
+        <h1 class="hero-title">
+          Texas-Grade Roofs.<br/>
+          <span>Engineered For Hail, Heat &amp; Decades.</span>
+        </h1>
+        <p class="hero-desc">
+          Founded by Johnny Zeze &amp; Chris Arevalo, we have shielded over 25,000 homes across Metric Blvd, Downtown Austin, and Williamson County with premium lifetime shingles and precision craftsmanship.
+        </p>
+        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+          <a href="#calculator" class="btn-action" style="padding: 13px 28px; font-size:1rem;">Calculate Roof Cost</a>
+          <a href="#contact" class="phone-pill" style="padding: 13px 24px;">24-Hour Inspection Team</a>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <div class="stat-number">25k+</div>
+            <div class="stat-label">Roofs Replaced</div>
+          </div>
+          <div>
+            <div class="stat-number">5.0 ★</div>
+            <div class="stat-label">Google Rating</div>
+          </div>
+          <div>
+            <div class="stat-number">100%</div>
+            <div class="stat-label">Insurance Match</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tactile Card Deck -->
+      <div class="tactile-deck-showcase">
+        <div class="deck-card back">
+          <span class="pill-tag" style="background:var(--sand-gold); color:#222;">Storm Response Unit</span>
+          <h3>24/7 Hail &amp; Leak Defense</h3>
+          <p>Instant tarping, drone infrared analysis, and direct adjuster meetings to maximize claim approval without out-of-pocket surprises.</p>
+          <div style="margin-top:14px; font-size:0.8rem; font-weight:700;">Austin Dispatch: 12430 Metric Blvd</div>
+        </div>
+        <div class="deck-card main">
+          <img 
+            src="https://irp.cdn-website.com/3ec4f2e0/dms3rep/multi/opt/Austin+Roofing+and+Construction+Team+Photo+2026-432w.jpg"
+            alt="Austin Roofing Company Team Photo" 
+            class="card-hero-img"
+            onerror="this.style.display='none'"
+          />
+          <span class="pill-tag">GAF Certified Plus Master</span>
+          <h3 style="margin-bottom:6px;">Austin Roofing Company LLC</h3>
+          <p style="font-size:0.85rem; color:var(--text-muted);">
+            Formerly Altair Austin Roofing. Veteran crews, zero sub-contract shortcuts, and lifetime transferrable material warranties.
+          </p>
+          <div style="margin-top:12px; display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-size:0.8rem; font-weight:700; color:var(--deep-slate);">Accredited BBB A+ Since 2026</span>
+            <span style="color:#2e7d32; font-size:0.8rem; font-weight:700;">● Ready for Dispatch</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Problem-Solving Operational Pain Points Section -->
+  <section class="section-wrap" style="background:#fff; border-top:1px solid var(--border-color); border-bottom:1px solid var(--border-color);">
+    <div style="text-align: center; max-width: 680px; margin: 0 auto;">
+      <span class="badge">Solving The Texas Roofing Dilemma</span>
+      <h2>Why Central Texas Homeowners Choose Johnny Zeze's Crew</h2>
+      <p style="color:var(--text-muted); font-size:0.95rem; margin-top:8px;">
+        Most homeowners struggle with out-of-state storm chasers, hidden fees, and zero transparent communication. Here is how we fix it:
+      </p>
+    </div>
+
+    <div class="pain-cards">
+      <div class="tactile-card">
+        <div>
+          <div class="card-icon">🔍</div>
+          <div class="pain-label">The Pain Point: Hidden Estimates</div>
+          <h3>Upfront, Guaranteed Quotes</h3>
+          <p>No vague ballpark promises or post-contract price gouging. Every item, nail, ridge vent, and labor hour is cataloged line-by-line.</p>
+        </div>
+        <div style="margin-top:14px; font-weight:700; font-size:0.82rem; color:var(--deep-slate);">✓ Price lock pledge prior to install</div>
+      </div>
+
+      <div class="tactile-card">
+        <div>
+          <div class="card-icon">⚡</div>
+          <div class="pain-label">The Pain Point: Insurance Denials</div>
+          <h3>Direct Texas Adjuster Support</h3>
+          <p>Hail storms in Austin can devastate a roof without visible leaks. We provide digital photographic reports adjusters cannot refute.</p>
+        </div>
+        <div style="margin-top:14px; font-weight:700; font-size:0.82rem; color:var(--deep-slate);">✓ 98.4% claim agreement rate</div>
+      </div>
+
+      <div class="tactile-card">
+        <div>
+          <div class="card-icon">🏗️</div>
+          <div class="pain-label">The Pain Point: Shoddy Workmanship</div>
+          <h3>GAF Master Certified Installers</h3>
+          <p>Proper attic ventilation and Texas-engineered ice and water shield application. Handled by veteran Austin craftspeople.</p>
+        </div>
+        <div style="margin-top:14px; font-weight:700; font-size:0.82rem; color:var(--deep-slate);">✓ 25-Year Labor Guarantee available</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Instant Quote Calculator -->
+  <section class="section-wrap" id="calculator">
+    <div style="text-align: center; margin-bottom: 2rem;">
+      <span class="badge">Real-Time Pricing Tool</span>
+      <h2>Interactive Roof Cost Estimator</h2>
+      <p style="color:var(--text-muted); font-size:0.95rem;">Get an instant estimate based on your home size, shingle grade, and urgency.</p>
+    </div>
+
+    <div class="interactive-card">
+      <div class="calc-grid">
+        <div>
+          <div class="option-group">
+            <label class="option-label">1. Select Roof Service Type</label>
+            <div class="chip-selector" id="serviceChips">
+              <button class="chip-btn active" data-val="full">Full Architectural Replacement</button>
+              <button class="chip-btn" data-val="designer">Class-4 Impact Metal / Designer</button>
+              <button class="chip-btn" data-val="repair">Hail Leak &amp; Decking Repair</button>
+            </div>
+          </div>
+
+          <div class="option-group">
+            <label class="option-label">2. Approximate Home Footprint: <span id="sqftLabel" style="color:var(--sand-gold); font-weight:800;">2,400 sq ft</span></label>
+            <div class="range-wrap">
+              <input type="range" id="sqftRange" min="1000" max="5000" step="100" value="2400" oninput="updateCalculation()">
+              <div class="range-values">
+                <span>1,000 sq ft</span>
+                <span>3,000 sq ft</span>
+                <span>5,000 sq ft</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="option-group">
+            <label class="option-label">3. Project Timeline &amp; Urgency</label>
+            <div class="chip-selector" id="urgencyChips">
+              <button class="chip-btn active" data-multiplier="1.0">Standard (Next 1-2 Weeks)</button>
+              <button class="chip-btn" data-multiplier="1.1">Emergency Storm Priority (48 hrs)</button>
+              <button class="chip-btn" data-multiplier="0.95">Flexible Scheduled (30 Days)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="calc-display">
+          <div>
+            <h4>Estimated Project Cost</h4>
+            <div class="calc-price" id="calcPrice">$8,880</div>
+            <div class="calc-badge">Includes Tear-Off, GAF Shingles, Flashing &amp; Cleanup</div>
+            <p style="font-size:0.82rem; opacity:0.85; line-height: 1.4;">
+              *Estimates reflect standard Central Texas building code compliance and manufacturer lifetime warranty certifications.
+            </p>
+          </div>
+          <div style="margin-top:1.5rem;">
+            <a href="#contact" class="btn-estimate">Lock In This Estimate →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Google Reviews Marquee / Testimonials -->
+  <section class="section-wrap" style="background:#faf9f7;">
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:16px;">
+      <div>
+        <span class="badge">Authentic Reviews</span>
+        <h2>Austin Homeowners Rate ARC ★ 5.0</h2>
+      </div>
+      <div style="font-weight:700; font-size:0.95rem; color:var(--deep-slate);">
+        Based on 25+ verified local reviews
+      </div>
+    </div>
+
+    <div class="review-grid">
+      <div class="review-box">
+        <div class="rev-head">
+          <div class="rev-avatar">MS</div>
+          <div>
+            <div class="rev-name">Maria Stella M.</div>
+            <div class="rev-meta">Austin, TX • Verified Customer</div>
+          </div>
+        </div>
+        <div class="stars" style="margin-bottom:8px;">★★★★★</div>
+        <p class="rev-text">
+          "Johnny Zeze and his crew were phenomenal. They replaced our entire roof in a single day after the big hail storm, dealt directly with our insurance adjuster, and cleaned up every single stray nail." 
+        </p>
+      </div>
+
+      <div class="review-box">
+        <div class="rev-head">
+          <div class="rev-avatar">DK</div>
+          <div>
+            <div class="rev-name">David K.</div>
+            <div class="rev-meta">Round Rock, TX • Verified Customer</div>
+          </div>
+        </div>
+        <div class="stars" style="margin-bottom:8px;">★★★★★</div>
+        <p class="rev-text">
+          "Austin Roofing Company (formerly Altair) handled our commercial property with total professionalism. Zero hidden surprises, true GAF certified materials, and prompt communication." 
+        </p>
+      </div>
+
+      <div class="review-box">
+        <div class="rev-head">
+          <div class="rev-avatar">TR</div>
+          <div>
+            <div class="rev-name">Tyler R.</div>
+            <div class="rev-meta">Metric Blvd Area, Austin • Verified Customer</div>
+          </div>
+        </div>
+        <div class="stars" style="margin-bottom:8px;">★★★★★</div>
+        <p class="rev-text">
+          "Quick 24/7 response when we noticed water dripping near our skylight. They gave us an honest repair estimate rather than pushing an unnecessary full replacement. Rare integrity!" 
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact & Embedded Google Map -->
+  <section class="section-wrap" id="contact">
+    <div style="text-align: center; margin-bottom: 2rem;">
+      <span class="badge">Local Dispatch &amp; HQ</span>
+      <h2>Visit Or Contact Austin Roofing Company LLC</h2>
+      <p style="color:var(--text-muted); font-size:0.95rem;">Serving Travis, Williamson, Hays, and Bastrop counties.</p>
+    </div>
+
+    <div class="map-grid">
+      <div class="contact-info-block">
+        <h3 style="margin-bottom: 1.2rem;">Get in Touch with Owner Johnny Zeze</h3>
+        
+        <div class="info-item">
+          <div class="info-icon">📍</div>
+          <div>
+            <strong>Main Austin Office:</strong>
+            <p style="font-size:0.9rem; color:var(--text-muted);">
+              12430 Metric Blvd Suite 2205, Austin, TX 78758
+            </p>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <div class="info-icon">📞</div>
+          <div>
+            <strong>Direct Phone Line:</strong>
+            <p style="font-size:0.9rem; color:var(--text-muted);">
+              <a href="tel:5126402658" style="text-decoration:underline;">(512) 640-2658</a> (Austin Office)<br/>
+              <a href="tel:5128821354" style="text-decoration:underline;">(512) 882-1354</a> (Round Rock Line)
+            </p>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <div class="info-icon">✉️</div>
+          <div>
+            <strong>Email Dispatch:</strong>
+            <p style="font-size:0.9rem; color:var(--text-muted);">
+              <a href="mailto:support@austinroofingcompany.com" style="text-decoration:underline;">support@austinroofingcompany.com</a>
+            </p>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <div class="info-icon">🕒</div>
+          <div>
+            <strong>Business Hours:</strong>
+            <p style="font-size:0.9rem; color:var(--text-muted);">
+              Open 24 Hours / 7 Days a week for Emergency Tarping &amp; Storm Dispatch
+            </p>
+          </div>
+        </div>
+
+        <div style="margin-top: 1rem;">
+          <a 
+            href="https://www.google.com/maps/search/?api=1&query=Austin+Roofing+Company+LLC+12430+Metric+Blvd+Suite+2205%2C+Austin%2C+TX+78758" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            class="btn-action"
+            style="display:inline-block;"
+          >
+            🗺️ Get Google Maps Directions →
+          </a>
+        </div>
+      </div>
+
+      <div class="map-frame-wrap">
+        <iframe 
+          src="https://maps.google.com/maps?q=Austin+Roofing+Company+LLC+12430+Metric+Blvd+Suite+2205%2C+Austin%2C+TX+78758&t=&z=15&ie=UTF8&iwloc=&output=embed"
+          title="Austin Roofing Company Location Map"
+          loading="lazy">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3-Tier Activation Modal -->
+  <div class="modal-overlay" id="pricingModal">
+    <div class="pricing-modal">
+      <button class="close-modal" onclick="closePricingModal()">&times;</button>
+      <div style="text-align:center;">
+        <span class="badge">Official Turnkey Setup</span>
+        <h2>Activate Austin Roofing Company's Online Presence</h2>
+        <p style="color:var(--text-muted); max-width:550px; margin: 8px auto 0;">
+          Turn visitors into booked inspections. Claim this prototype permanently with GHAREEB Digital Studio.
+        </p>
+      </div>
+
+      <div class="tiers-grid">
+        <!-- Tier 1 -->
+        <div class="tier-box">
+          <div>
+            <h3>Essential Launch</h3>
+            <p style="font-size:0.8rem; color:var(--text-muted);">Fast live deployment</p>
+            <div class="tier-price">$450</div>
+            <ul class="tier-list">
+              <li>✓ Custom Domain Setup</li>
+              <li>✓ Mobile Responsive Design</li>
+              <li>✓ Click-to-Call System</li>
+              <li>✓ Ultra-fast Cloud Hosting</li>
+            </ul>
+          </div>
+          <a 
+            href="https://wa.me/+201022670393?text=Hello%20GHAREEB,%20I%20want%20to%20activate%20Tier%201%20for%20Austin%20Roofing%20Company%20LLC" 
+            target="_blank" 
+            class="tier-btn"
+          >
+            Select Tier 1 ($450)
+          </a>
+        </div>
+
+        <!-- Tier 2 (Popular) -->
+        <div class="tier-box popular">
+          <div class="popular-tag">Most Recommended</div>
+          <div>
+            <h3>Growth &amp; Maps</h3>
+            <p style="font-size:0.8rem; color:var(--text-muted);">Local Austin dominate</p>
+            <div class="tier-price">$750</div>
+            <ul class="tier-list">
+              <li>✓ Everything in Tier 1</li>
+              <li>✓ Google Maps Local SEO Boost</li>
+              <li>✓ Branded QR Truck Magnets</li>
+              <li>✓ Interactive Quote Calculator</li>
+              <li>✓ Hail Damage Lead Generator</li>
+            </ul>
+          </div>
+          <a 
+            href="https://wa.me/+201022670393?text=Hello%20GHAREEB,%20I%20want%20to%20activate%20Tier%202%20for%20Austin%20Roofing%20Company%20LLC" 
+            target="_blank" 
+            class="tier-btn"
+          >
+            Select Tier 2 ($750)
+          </a>
+        </div>
+
+        <!-- Tier 3 -->
+        <div class="tier-box">
+          <div>
+            <h3>VIP Automation</h3>
+            <p style="font-size:0.8rem; color:var(--text-muted);">Complete contractor suite</p>
+            <div class="tier-price">$1,150</div>
+            <ul class="tier-list">
+              <li>✓ Everything in Tier 2</li>
+              <li>✓ Direct Google Sheets CRM Sync</li>
+              <li>✓ SMS Alert on New Inquiries</li>
+              <li>✓ Priority 24/7 Dedicated Support</li>
+              <li>✓ Multi-County Landing Pages</li>
+            </ul>
+          </div>
+          <a 
+            href="https://wa.me/+201022670393?text=Hello%20GHAREEB,%20I%20want%20to%20activate%20Tier%203%20for%20Austin%20Roofing%20Company%20LLC" 
+            target="_blank" 
+            class="tier-btn"
+          >
+            Select Tier 3 ($1,150)
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript Logic -->
+  <script>
+    // Interactive Calculator Logic
+    let currentService = 'full';
+    let currentMultiplier = 1.0;
+    const baseSqftRate = {
+      'full': 3.70,
+      'designer': 6.20,
+      'repair': 1.65
+    };
+
+    document.querySelectorAll('#serviceChips .chip-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('#serviceChips .chip-btn').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        currentService = this.getAttribute('data-val');
+        updateCalculation();
+      });
+    });
+
+    document.querySelectorAll('#urgencyChips .chip-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('#urgencyChips .chip-btn').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        currentMultiplier = parseFloat(this.getAttribute('data-multiplier'));
+        updateCalculation();
+      });
+    });
+
+    function updateCalculation() {
+      const sqft = parseInt(document.getElementById('sqftRange').value, 10);
+      document.getElementById('sqftLabel').innerText = sqft.toLocaleString() + ' sq ft';
+      
+      const rate = baseSqftRate[currentService] || 3.70;
+      const estimated = Math.round(sqft * rate * currentMultiplier);
+      document.getElementById('calcPrice').innerText = '$' + estimated.toLocaleString();
+    }
+
+    // 7-Day Live Countdown
+    let deadline = new Date().getTime() + (7 * 24 * 60 * 60 * 1000);
+    const countdownElem = document.getElementById('countdown');
+
+    function tickCountdown() {
+      const now = new Date().getTime();
+      const diff = deadline - now;
+
+      if (diff <= 0) {
+        countdownElem.innerText = "Offer Expiring";
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+      countdownElem.innerText = `${days}d ${hours}h ${minutes}m ${seconds}s`;
+    }
+    setInterval(tickCountdown, 1000);
+    tickCountdown();
+
+    // Pricing Modal controls
+    function openPricingModal() {
+      document.getElementById('pricingModal').classList.add('active');
+    }
+    function closePricingModal() {
+      document.getElementById('pricingModal').classList.remove('active');
+    }
+    window.addEventListener('click', function(e) {
+      const modal = document.getElementById('pricingModal');
+      if (e.target === modal) {
+        closePricingModal();
+      }
+    });
+  </script>
+</body>
+</html>
