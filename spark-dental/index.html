@@ -1,0 +1,1580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spark Dental | Modern Family Dental Clinic Calgary SE</title>
+  <meta name="description" content="Modern, comfortable, and judgement-free family dental care in Mahogany Village & Alpine Park, Calgary. Direct billing, Alberta Dental Fee Guide, emergency care." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --brand-primary: #A18871;
+      --brand-secondary: #C1A793;
+      --brand-glow: rgba(193, 167, 147, 0.35);
+      --brand-dark: #0d0e12;
+      --brand-surface: #13151b;
+      --brand-card: rgba(23, 26, 34, 0.72);
+      --border-glass: rgba(193, 167, 147, 0.22);
+      --text-main: #f4f4f6;
+      --text-muted: #9ea3b0;
+      --text-dim: #6c7280;
+      --font-heading: 'Space Grotesk', sans-serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 22px;
+      --radius-xl: 32px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--brand-dark);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Ambient Neon HUD Orbs */
+    .spatial-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.28;
+      will-change: transform;
+      animation: orbFloat 18s ease-in-out infinite alternate;
+    }
+    .orb-1 {
+      width: 520px;
+      height: 520px;
+      background: var(--brand-secondary);
+      top: -120px;
+      left: -100px;
+    }
+    .orb-2 {
+      width: 600px;
+      height: 600px;
+      background: var(--brand-primary);
+      bottom: 10%;
+      right: -150px;
+      animation-delay: -7s;
+    }
+    .orb-3 {
+      width: 380px;
+      height: 380px;
+      background: #735c49;
+      top: 45%;
+      left: 30%;
+      animation-delay: -12s;
+      opacity: 0.16;
+    }
+    @keyframes orbFloat {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(60px, 40px) scale(1.08); }
+      100% { transform: translate(-40px, 80px) scale(0.94); }
+    }
+
+    .grid-lines {
+      position: fixed;
+      inset: 0;
+      background-image: linear-gradient(to right, rgba(193, 167, 147, 0.03) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(193, 167, 147, 0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Typography & Utilities */
+    h1, h2, h3, h4 {
+      font-family: var(--font-heading);
+      letter-spacing: -0.02em;
+      font-weight: 700;
+      color: #fff;
+    }
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 2;
+    }
+    .glass-panel {
+      background: var(--brand-card);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+      position: relative;
+      overflow: hidden;
+    }
+    .glass-panel::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--brand-secondary), transparent);
+      opacity: 0.6;
+    }
+    .badge-hud {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(193, 167, 147, 0.12);
+      border: 1px solid rgba(193, 167, 147, 0.35);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--brand-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .badge-hud .ping {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 10px #10b981;
+    }
+
+    /* Buttons */
+    .btn-hud {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: linear-gradient(135deg, var(--brand-secondary), var(--brand-primary));
+      color: #0b0c10;
+      font-weight: 700;
+      font-family: var(--font-heading);
+      font-size: 15px;
+      padding: 14px 28px;
+      border-radius: var(--radius-md);
+      text-decoration: none;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(161, 136, 113, 0.35);
+    }
+    .btn-hud:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 34px rgba(193, 167, 147, 0.55);
+      color: #000;
+    }
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-glass);
+      color: #fff;
+      font-weight: 600;
+      font-family: var(--font-heading);
+      font-size: 15px;
+      padding: 14px 26px;
+      border-radius: var(--radius-md);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.25s ease;
+    }
+    .btn-outline:hover {
+      background: rgba(193, 167, 147, 0.15);
+      border-color: var(--brand-secondary);
+      color: #fff;
+    }
+
+    /* Header Nav */
+    nav.hud-nav {
+      position: sticky;
+      top: 16px;
+      z-index: 100;
+      margin: 0 auto;
+      max-width: 1200px;
+      padding: 12px 24px;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      background: rgba(13, 14, 18, 0.82);
+      border: 1px solid var(--border-glass);
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 12px;
+    }
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+    .logo-img {
+      height: 38px;
+      width: auto;
+      object-fit: contain;
+    }
+    .logo-text {
+      font-family: var(--font-heading);
+      font-size: 20px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: -0.03em;
+    }
+    .logo-text span {
+      color: var(--brand-secondary);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover {
+      color: #fff;
+    }
+    .nav-cta-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .nav-phone {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--brand-secondary);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Hero Section */
+    .hero-section {
+      padding: 70px 0 60px;
+      position: relative;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .hero-title {
+      font-size: clamp(38px, 4.6vw, 58px);
+      line-height: 1.1;
+      margin: 18px 0 20px;
+    }
+    .hero-title .gradient-text {
+      background: linear-gradient(135deg, #fff 30%, var(--brand-secondary) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-sub {
+      font-size: 18px;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+      max-width: 540px;
+      font-weight: 400;
+    }
+    .hero-action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+      margin-bottom: 34px;
+    }
+    .trust-pill-hud {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 10px 18px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius-md);
+    }
+    .stars-cluster {
+      color: #fbbf24;
+      letter-spacing: 2px;
+      font-size: 16px;
+    }
+    .trust-text {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .trust-text strong {
+      color: #fff;
+    }
+
+    /* Hero Visual Card */
+    .hero-visual {
+      position: relative;
+    }
+    .visual-card {
+      position: relative;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      border: 1px solid var(--border-glass);
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+    }
+    .visual-card img {
+      width: 100%;
+      height: 480px;
+      object-fit: cover;
+      display: block;
+      filter: brightness(0.92);
+    }
+    .hero-floating-hud {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      right: 20px;
+      padding: 18px 22px;
+      border-radius: var(--radius-md);
+      background: rgba(13, 14, 18, 0.85);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border-glass);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .hud-meta-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--brand-secondary);
+      letter-spacing: 0.08em;
+    }
+    .hud-meta-val {
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    /* Marquee Banner */
+    .marquee-strip {
+      background: rgba(193, 167, 147, 0.06);
+      border-top: 1px solid rgba(193, 167, 147, 0.15);
+      border-bottom: 1px solid rgba(193, 167, 147, 0.15);
+      padding: 14px 0;
+      overflow: hidden;
+      white-space: nowrap;
+      position: relative;
+      margin: 40px 0 70px;
+    }
+    .marquee-track {
+      display: inline-flex;
+      gap: 40px;
+      animation: marqueeScroll 28s linear infinite;
+    }
+    .marquee-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+    .marquee-item span.star-glow {
+      color: #fbbf24;
+    }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Pain Points Solved Matrix */
+    .section-title-wrap {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 50px;
+    }
+    .section-subtitle {
+      color: var(--brand-secondary);
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .section-heading {
+      font-size: clamp(30px, 3.2vw, 42px);
+      line-height: 1.2;
+      margin-bottom: 14px;
+    }
+    .section-desc {
+      color: var(--text-muted);
+      font-size: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .hud-card {
+      padding: 32px 28px;
+      border-radius: var(--radius-lg);
+      background: var(--brand-card);
+      border: 1px solid var(--border-glass);
+      transition: transform 0.3s ease, border-color 0.3s ease;
+      position: relative;
+    }
+    .hud-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--brand-secondary);
+    }
+    .hud-icon-box {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: rgba(193, 167, 147, 0.14);
+      border: 1px solid var(--border-glass);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 22px;
+      color: var(--brand-secondary);
+      font-size: 22px;
+    }
+    .hud-card h3 {
+      font-size: 20px;
+      margin-bottom: 12px;
+    }
+    .hud-card p {
+      font-size: 14.5px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* Interactive Before & After Smile Slider */
+    .interactive-section {
+      padding: 80px 0;
+    }
+    .slider-box-container {
+      max-width: 900px;
+      margin: 0 auto;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      border: 1px solid var(--border-glass);
+      background: #08090d;
+      position: relative;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.7);
+    }
+    .slider-wrapper {
+      position: relative;
+      width: 100%;
+      height: 460px;
+      user-select: none;
+      overflow: hidden;
+    }
+    .slider-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .slider-img-after-wrap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 50%;
+      height: 100%;
+      overflow: hidden;
+      border-right: 2px solid #fff;
+      box-shadow: 4px 0 20px rgba(0,0,0,0.4);
+    }
+    .slider-img-after-wrap img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 900px;
+      height: 460px;
+      object-fit: cover;
+      max-width: none;
+    }
+    .slider-handle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #fff;
+      color: #0d0e12;
+      border: 3px solid var(--brand-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      cursor: ew-resize;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.8);
+      z-index: 10;
+      pointer-events: none;
+    }
+    .slider-badge-l, .slider-badge-r {
+      position: absolute;
+      top: 20px;
+      padding: 6px 14px;
+      border-radius: 8px;
+      background: rgba(0,0,0,0.7);
+      backdrop-filter: blur(8px);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      z-index: 5;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+    .slider-badge-l { left: 20px; color: var(--brand-secondary); }
+    .slider-badge-r { right: 20px; color: #fff; }
+    .slider-range-input {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: ew-resize;
+      z-index: 20;
+    }
+
+    /* Interactive Instant Booking HUD Widget */
+    .booking-section {
+      padding: 80px 0;
+    }
+    .booking-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+    }
+    .booking-form-box {
+      padding: 38px;
+    }
+    .form-group-hud {
+      margin-bottom: 20px;
+    }
+    .form-group-hud label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+    .input-hud {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius-sm);
+      padding: 13px 16px;
+      color: #fff;
+      font-family: var(--font-body);
+      font-size: 14.5px;
+      transition: border-color 0.2s;
+    }
+    .input-hud:focus {
+      outline: none;
+      border-color: var(--brand-secondary);
+      box-shadow: 0 0 14px var(--brand-glow);
+    }
+    .service-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .service-tag-radio {
+      display: none;
+    }
+    .service-tag-label {
+      padding: 8px 14px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-glass);
+      font-size: 13px;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .service-tag-radio:checked + .service-tag-label {
+      background: rgba(193, 167, 147, 0.2);
+      border-color: var(--brand-secondary);
+      color: #fff;
+      font-weight: 600;
+    }
+    .booking-confirmation-popup {
+      display: none;
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: var(--radius-sm);
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid #10b981;
+      color: #e5e7eb;
+      font-size: 14px;
+    }
+
+    /* Clinic Perks HUD */
+    .clinic-stats-panel {
+      padding: 38px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .stats-list {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+    .stat-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    .stat-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--brand-secondary);
+      margin-top: 7px;
+      box-shadow: 0 0 10px var(--brand-secondary);
+      flex-shrink: 0;
+    }
+    .stat-info h4 {
+      font-size: 17px;
+      margin-bottom: 4px;
+    }
+    .stat-info p {
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    /* Map & Location Section */
+    .map-section {
+      padding: 70px 0;
+    }
+    .map-wrapper {
+      overflow: hidden;
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--border-glass);
+      position: relative;
+    }
+    .map-frame {
+      width: 100%;
+      height: 420px;
+      border: 0;
+      filter: invert(90%) hue-rotate(180deg) contrast(1.1);
+      display: block;
+    }
+    .map-details-card {
+      position: absolute;
+      bottom: 24px;
+      left: 24px;
+      max-width: 380px;
+      padding: 24px;
+      background: rgba(13, 14, 18, 0.92);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius-md);
+    }
+
+    /* Social Badges */
+    .social-links-bar {
+      display: flex;
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .social-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 13px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-glass);
+      transition: color 0.2s;
+    }
+    .social-pill:hover {
+      color: #fff;
+      border-color: var(--brand-secondary);
+    }
+
+    /* FAQ Section */
+    .faq-section {
+      padding: 70px 0;
+    }
+    .faq-accordion {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .faq-item {
+      background: var(--brand-card);
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+    .faq-item:hover {
+      border-color: rgba(193, 167, 147, 0.4);
+    }
+    .faq-question {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 20px 24px;
+      text-align: left;
+      font-family: var(--font-heading);
+      font-size: 17px;
+      font-weight: 600;
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+    .faq-question span.toggle-icon {
+      font-size: 20px;
+      color: var(--brand-secondary);
+      transition: transform 0.3s ease;
+    }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, padding 0.35s ease;
+      padding: 0 24px;
+      color: var(--text-muted);
+      font-size: 14.5px;
+      line-height: 1.6;
+    }
+    .faq-item.active .faq-answer {
+      max-height: 180px;
+      padding-bottom: 20px;
+    }
+    .faq-item.active .faq-question span.toggle-icon {
+      transform: rotate(45deg);
+    }
+
+    /* Sticky Bottom Activation Bar */
+    .activation-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 999;
+      background: rgba(13, 14, 18, 0.95);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-top: 1px solid var(--brand-secondary);
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.6);
+      padding: 14px 20px;
+    }
+    .activation-content {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .activation-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .pulse-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 12px #10b981;
+      animation: pulse 1.8s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+    }
+    .activation-text {
+      font-size: 13.5px;
+      color: #fff;
+    }
+    .activation-text strong {
+      color: var(--brand-secondary);
+    }
+    .countdown-timer {
+      font-family: var(--font-heading);
+      font-size: 14px;
+      font-weight: 700;
+      color: #fbbf24;
+      background: rgba(251, 191, 36, 0.12);
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid rgba(251, 191, 36, 0.3);
+      letter-spacing: 0.05em;
+    }
+    .activation-btn {
+      background: linear-gradient(135deg, var(--brand-secondary), var(--brand-primary));
+      color: #0d0e12;
+      font-weight: 700;
+      font-family: var(--font-heading);
+      font-size: 14px;
+      padding: 10px 22px;
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 4px 14px rgba(161, 136, 113, 0.4);
+    }
+    .activation-btn:hover {
+      filter: brightness(1.1);
+      transform: translateY(-1px);
+    }
+
+    /* 3-Tier Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .modal-overlay.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+    .modal-hud-window {
+      background: #111319;
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius-xl);
+      max-width: 980px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 38px;
+      position: relative;
+      box-shadow: 0 40px 80px rgba(0, 0, 0, 0.9);
+    }
+    .modal-close-btn {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: rgba(255, 255, 255, 0.08);
+      border: none;
+      color: #fff;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+    .modal-header h2 {
+      font-size: 32px;
+      margin-bottom: 8px;
+    }
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .pricing-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius-lg);
+      padding: 26px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+    .pricing-card.featured {
+      background: rgba(193, 167, 147, 0.08);
+      border-color: var(--brand-secondary);
+      box-shadow: 0 0 30px rgba(193, 167, 147, 0.25);
+    }
+    .pricing-tag-pill {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--brand-secondary);
+      color: #0b0c10;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .pricing-tier-name {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .pricing-tier-price {
+      font-size: 36px;
+      font-weight: 800;
+      color: #fff;
+      font-family: var(--font-heading);
+      margin-bottom: 16px;
+    }
+    .pricing-features {
+      list-style: none;
+      margin-bottom: 24px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .pricing-features li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .pricing-features li span.check {
+      color: #10b981;
+      font-weight: 800;
+    }
+
+    /* Footer */
+    footer {
+      padding: 70px 0 110px;
+      border-top: 1px solid var(--border-glass);
+      color: var(--text-dim);
+      font-size: 13.5px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+    .footer-col h5 {
+      color: #fff;
+      font-size: 15px;
+      margin-bottom: 14px;
+    }
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .footer-col a {
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-col a:hover {
+      color: #fff;
+    }
+    .footer-btm {
+      padding-top: 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+      .hero-grid, .booking-grid {
+        grid-template-columns: 1fr;
+      }
+      .grid-3, .pricing-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-visual {
+        order: -1;
+      }
+      .nav-links {
+        display: none;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .activation-content {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+      }
+      .activation-left {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Ambient Neon HUD Canvas -->
+  <div class="spatial-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <div class="grid-lines"></div>
+
+  <!-- Top HUD Floating Navigation -->
+  <div class="container">
+    <nav class="hud-nav">
+      <a href="#" class="logo-wrap">
+        <img src="https://sparkdental.ca/wp-content/uploads/2021/05/Logo-Rectangle-1-Colour.png" alt="Spark Dental Calgary" class="logo-img" onerror="this.style.display='none'">
+        <div class="logo-text">SPARK<span>DENTAL</span></div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#experience">Judgement-Free Care</a></li>
+        <li><a href="#transformation">Before & After</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#contact">Mahogany Clinic</a></li>
+      </ul>
+      <div class="nav-cta-group">
+        <a href="tel:403-300-2200" class="nav-phone">📞 403-300-2200</a>
+        <a href="#book" class="btn-hud" style="padding: 8px 18px; font-size: 13.5px;">Book Online</a>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <div class="badge-hud">
+            <div class="ping"></div>
+            ACCEPTING NEW PATIENTS • MAHOGANY & ALPINE PARK
+          </div>
+          <h1 class="hero-title">
+            Changing the <br>
+            <span class="gradient-text">Dental Experience</span> in Calgary.
+          </h1>
+          <p class="hero-sub">
+            Modern, compassionate family dentistry operated by the Wiedemann brothers. Completely judgement-free, transparent with the Alberta Dental Fee Guide, and tailored to make you feel right at home.
+          </p>
+          <div class="hero-action-row">
+            <a href="#book" class="btn-hud">Book Appointment Online →</a>
+            <a href="tel:403-300-2200" class="btn-outline">Call (403) 300-2200</a>
+          </div>
+          <div class="trust-pill-hud">
+            <div class="stars-cluster">★★★★★</div>
+            <div class="trust-text">
+              <strong>4.9 / 5.0 Rating</strong> across 1,098+ verified Calgary patient reviews
+            </div>
+          </div>
+        </div>
+
+        <!-- Visual HUD Card -->
+        <div class="hero-visual">
+          <div class="visual-card">
+            <img src="https://dentist-content.s3.ca-central-1.amazonaws.com/public/clinicDocument/1782128174279_8bbzyr.jpg" alt="Spark Dental Clinic Mahogany Calgary" onerror="this.src='https://lookaside.instagram.com/seo/google_widget/crawler/?media_id=3875271952755677009'; this.onerror=function(){this.style.display='none';}">
+            <div class="hero-floating-hud">
+              <div>
+                <div class="hud-meta-label">Direct Insurance Billing</div>
+                <div class="hud-meta-val">AB Dental Fee Guide</div>
+              </div>
+              <div>
+                <div class="hud-meta-label">Atmosphere</div>
+                <div class="hud-meta-val">100% Judgement-Free</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Reviews Infinite Marquee -->
+  <div class="marquee-strip" id="reviews">
+    <div class="marquee-track">
+      <div class="marquee-item"><span class="star-glow">★★★★★</span> "Great job of cleaning and fixing problems. Dr. leveled everything and polished—completely natural comfort!" — Verified Patient</div>
+      <div class="marquee-item"><span class="star-glow">★★★★★</span> "Warmest office in Mahogany. The team never makes you feel guilty. Pure gentle care." — Calgary Mom</div>
+      <div class="marquee-item"><span class="star-glow">★★★★★</span> "Direct insurance billing, no surprise fees, and state-of-the-art tech. Best dentist in Calgary SE." — Google Review</div>
+      <div class="marquee-item"><span class="star-glow">★★★★★</span> "Attentive to every single detail. Painless freezing and so approachable!" — Hui J.</div>
+      <div class="marquee-item"><span class="star-glow">★★★★★</span> "Great job of cleaning and fixing problems. Dr. leveled everything and polished—completely natural comfort!" — Verified Patient</div>
+      <div class="marquee-item"><span class="star-glow">★★★★★</span> "Warmest office in Mahogany. The team never makes you feel guilty. Pure gentle care." — Calgary Mom</div>
+    </div>
+  </div>
+
+  <!-- Operational Pain Points Solved Matrix -->
+  <section class="interactive-section" id="services">
+    <div class="container">
+      <div class="section-title-wrap">
+        <div class="section-subtitle">The Spark Dental Standard</div>
+        <h2 class="section-heading">Designed to Eliminate Every Dental Frustration</h2>
+        <p class="section-desc">No lectures, no hidden invoices, and zero anxiety. We built our Mahogany clinic around clarity and comfort.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="hud-card">
+          <div class="hud-icon-box">🛡️</div>
+          <h3>Alberta Fee Guide Compliant</h3>
+          <p>We believe quality dental care should be predictable. We follow the current Alberta Dental Fee Guide and direct bill your insurance so out-of-pocket costs remain minimal.</p>
+        </div>
+
+        <div class="hud-card">
+          <div class="hud-icon-box">🌿</div>
+          <h3>Judgement-Free Comfort</h3>
+          <p>Haven't visited a dentist in 5 years? No problem. You will never receive a lecture at Spark Dental. Our custom-built lounge feels like home with warm neck wraps and calming monitors.</p>
+        </div>
+
+        <div class="hud-card">
+          <div class="hud-icon-box">⚡</div>
+          <h3>Same-Day Urgent Care</h3>
+          <p>Broken tooth or throbbing pain? We prioritize emergency walk-ins and prompt Mahogany Village appointments so your family gets out of discomfort fast.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Before/After Smile Slider -->
+  <section class="interactive-section" id="transformation">
+    <div class="container">
+      <div class="section-title-wrap">
+        <div class="section-subtitle">Interactive Smile Visualizer</div>
+        <h2 class="section-heading">Precision Esthetics & Restorations</h2>
+        <p class="section-desc">Slide horizontally to inspect seamless composite alignment, leveling, and natural polish crafted at Spark Dental.</p>
+      </div>
+
+      <div class="slider-box-container">
+        <div class="slider-wrapper" id="smileSlider">
+          <span class="slider-badge-l">BEFORE RESTORATION</span>
+          <span class="slider-badge-r">SPARK RESULT</span>
+          <img class="slider-img" src="https://lh3.googleusercontent.com/grass-cs/AL4_8WgK-3_PKf2YP9rfVYfZAzyds97VCQkeLWQQWVJ6hRRrn2UZUYsJKzPbbl9NOoaRkVv7XBqd7JmN5d44WV2XygZidmLkn_mYAc9opJlhG-ihscMKYvXwMfhapJHJDJDHRQouiiAzTQ" alt="After dental restoration" onerror="this.src='https://lookaside.instagram.com/seo/google_widget/crawler/?media_id=3862226863611872586'; this.onerror=function(){this.style.display='none';}">
+          <div class="slider-img-after-wrap" id="sliderReveal">
+            <img src="https://dentist-content.s3.ca-central-1.amazonaws.com/public/clinicDocument/1782128174279_8bbzyr.jpg" alt="Before dental restoration">
+          </div>
+          <div class="slider-handle" id="sliderHandle">⇄</div>
+          <input type="range" min="0" max="100" value="50" class="slider-range-input" id="sliderControl" aria-label="Before and after smile comparison slider">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Instant Appointment Booking HUD Widget -->
+  <section class="booking-section" id="book">
+    <div class="container">
+      <div class="booking-grid">
+        <!-- Interactive Form -->
+        <div class="glass-panel booking-form-box">
+          <div class="badge-hud" style="margin-bottom: 14px;">FAST-TRACK CHECK-IN</div>
+          <h3 style="font-size: 26px; margin-bottom: 8px;">Request Your Appointment</h3>
+          <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 24px;">Pick your preferred clinic location, time, and service. Direct confirmation within hours.</p>
+          
+          <form id="appointmentForm" onsubmit="handleBookingSubmit(event)">
+            <div class="form-group-hud">
+              <label>Location</label>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                <label style="display: flex; align-items: center; gap: 8px; font-size: 13.5px; color: #fff; cursor: pointer;">
+                  <input type="radio" name="clinic_loc" value="Mahogany Village" checked> Mahogany Village
+                </label>
+                <label style="display: flex; align-items: center; gap: 8px; font-size: 13.5px; color: #fff; cursor: pointer;">
+                  <input type="radio" name="clinic_loc" value="Alpine Park"> Alpine Park
+                </label>
+              </div>
+            </div>
+
+            <div class="form-group-hud">
+              <label>Service Needed</label>
+              <div class="service-tags">
+                <input type="radio" name="service_type" id="srv1" class="service-tag-radio" value="Checkup & Hygiene" checked>
+                <label for="srv1" class="service-tag-label">Checkup & Hygiene</label>
+                
+                <input type="radio" name="service_type" id="srv2" class="service-tag-radio" value="Emergency / Pain relief">
+                <label for="srv2" class="service-tag-label">Emergency Care</label>
+                
+                <input type="radio" name="service_type" id="srv3" class="service-tag-radio" value="Kids / Family Dentistry">
+                <label for="srv3" class="service-tag-label">Kids & Family</label>
+                
+                <input type="radio" name="service_type" id="srv4" class="service-tag-radio" value="Cosmetic / Whitening">
+                <label for="srv4" class="service-tag-label">Cosmetic & Veneers</label>
+              </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+              <div class="form-group-hud">
+                <label>Full Name</label>
+                <input type="text" class="input-hud" placeholder="e.g. Sarah Jenkins" required id="patientName">
+              </div>
+              <div class="form-group-hud">
+                <label>Phone Number</label>
+                <input type="tel" class="input-hud" placeholder="(403) 000-0000" required id="patientPhone">
+              </div>
+            </div>
+
+            <div class="form-group-hud">
+              <label>Preferred Day & Note</label>
+              <input type="text" class="input-hud" placeholder="e.g. Monday afternoons, direct insurance billing" id="patientNotes">
+            </div>
+
+            <button type="submit" class="btn-hud" style="width: 100%; margin-top: 8px;">Confirm Reservation Request</button>
+          </form>
+
+          <div id="bookingSuccess" class="booking-confirmation-popup">
+            ✓ <strong>Request Logged:</strong> We've received your request! A Spark Dental coordinator from Mahogany Village will call or SMS you shortly to confirm your exact chair time.
+          </div>
+        </div>
+
+        <!-- Clinic Highlights HUD -->
+        <div class="glass-panel clinic-stats-panel" id="experience">
+          <div>
+            <div class="badge-hud" style="margin-bottom: 14px;">FAMILY-FIRST AMENITIES</div>
+            <h3 style="font-size: 26px; margin-bottom: 12px;">Why Families Choose Us in Mahogany</h3>
+            <p style="font-size: 14.5px; color: var(--text-muted); margin-bottom: 24px;">Family is at the heart of everything we do. From toddlers to grandparents, we take time to explain each step.</p>
+            
+            <div class="stats-list">
+              <div class="stat-row">
+                <div class="stat-dot"></div>
+                <div class="stat-info">
+                  <h4>Attentive Natural Bite Balancing</h4>
+                  <p>Our dentists ensure your bite, tongue position, and chewing comfort feel 100% natural after fillings and cleanings.</p>
+                </div>
+              </div>
+              <div class="stat-row">
+                <div class="stat-dot"></div>
+                <div class="stat-info">
+                  <h4>Year-End Benefit Maximization</h4>
+                  <p>Dental insurance plans often reset on December 31. We help you sequence checkups and treatments so no benefits go to waste.</p>
+                </div>
+              </div>
+              <div class="stat-row">
+                <div class="stat-dot"></div>
+                <div class="stat-info">
+                  <h4>Zero-Stigma Atmosphere</h4>
+                  <p>Guilt-free consultations designed specifically for nervous patients, sensory-friendly children, and busy parents.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div style="padding-top: 24px; border-top: 1px solid var(--border-glass);">
+            <div style="font-size: 13px; color: var(--text-muted);">Questions for our reception?</div>
+            <div style="font-size: 18px; font-weight: 700; color: #fff;">Email: mahogany@sparkdental.ca</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Map & Clinic Location Section -->
+  <section class="map-section" id="contact">
+    <div class="container">
+      <div class="section-title-wrap">
+        <div class="section-subtitle">Convenient Calgary SE Location</div>
+        <h2 class="section-heading">Visit Spark Dental in Mahogany Village</h2>
+        <p class="section-desc">Free retail parking available right in front of the clinic. Wheelchair accessible.</p>
+      </div>
+
+      <div class="map-wrapper">
+        <iframe 
+          class="map-frame"
+          src="https://maps.google.com/maps?q=Spark+Dental+80+Mahogany+Rd+SE+1300+SE%2C+Calgary%2C+AB+T3M+3K9%2C+Canada&t=&z=15&ie=UTF8&iwloc=&output=embed"
+          title="Spark Dental Mahogany Location"
+          loading="lazy">
+        </iframe>
+        
+        <div class="map-details-card">
+          <h4 style="font-size: 18px; margin-bottom: 6px;">Spark Dental Mahogany</h4>
+          <p style="font-size: 13.5px; color: var(--text-muted); margin-bottom: 12px;">
+            #1300, 80 Mahogany Road SE<br>
+            Calgary, AB T3M 3K9, Canada
+          </p>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <a href="https://www.google.com/maps/search/?api=1&query=Spark+Dental+80+Mahogany+Rd+SE+1300+SE%2C+Calgary%2C+AB+T3M+3K9%2C+Canada" target="_blank" rel="noopener" class="btn-hud" style="padding: 8px 16px; font-size: 12.5px;">Get Directions ↗</a>
+            <a href="tel:403-300-2200" class="btn-outline" style="padding: 8px 14px; font-size: 12.5px;">Call 403-300-2200</a>
+          </div>
+          <div class="social-links-bar">
+            <a href="https://www.instagram.com/sparkdentalmahogany/" target="_blank" rel="noopener" class="social-pill">📸 Instagram</a>
+            <a href="https://www.facebook.com/SparkDentalMahogany/posts/were-so-grateful-for-every-person-who-trusts-us-with-their-smile-from-your-first/1078170814710466/" target="_blank" rel="noopener" class="social-pill">👍 Facebook</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Accordion -->
+  <section class="faq-section">
+    <div class="container">
+      <div class="section-title-wrap">
+        <div class="section-subtitle">Clear Answers</div>
+        <h2 class="section-heading">Frequently Asked Questions</h2>
+      </div>
+
+      <div class="faq-accordion">
+        <div class="faq-item active">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            Do you follow the Alberta Dental Fee Guide?
+            <span class="toggle-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            Yes! Spark Dental strictly adheres to the current Alberta Dental Association Fee Guide to guarantee honest, uniform, and predictable dental pricing across all basic and major services.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            Can you direct bill to my insurance provider?
+            <span class="toggle-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            Yes, we provide direct electronic billing for the majority of Canadian insurance providers (Sun Life, Canada Life, Manulife, Blue Cross, etc.), minimizing your out-of-pocket expenses at checkout.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            What if I am nervous or embarrassed about my teeth?
+            <span class="toggle-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            We take extreme pride in our judgement-free philosophy. Our team never lectures or shames patients. We meet you exactly where you are today with gentle pacing and supportive comfort options.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            Do you accept emergency walk-in patients?
+            <span class="toggle-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            Yes. If you are in acute pain, have chipped a front tooth, or suspect an infection, call 403-300-2200 right away and our doctors will carve out emergency treatment time for you.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="logo-text" style="margin-bottom: 12px;">SPARK<span>DENTAL</span></div>
+          <p style="max-width: 380px; margin-bottom: 18px;">Family-owned & operated general dentistry clinic in Mahogany Village & Alpine Park, Calgary AB. Delivering exceptional patient care with transparency and compassion.</p>
+          <div class="trust-pill-hud" style="background: transparent; padding: 0; border: none;">
+            <span style="color:#fbbf24;">★★★★★</span> <span style="color: #fff;">4.9 Star Rating</span> (1,098+ Reviews)
+          </div>
+        </div>
+        <div class="footer-col">
+          <h5>Locations</h5>
+          <ul>
+            <li><strong>Mahogany Village:</strong> #1300, 80 Mahogany Rd SE (403-300-2200)</li>
+            <li><strong>Alpine Park:</strong> (587) 331-9177</li>
+            <li>Email: mahogany@sparkdental.ca</li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Quick Links</h5>
+          <ul>
+            <li><a href="#book">Book Online</a></li>
+            <li><a href="#services">Alberta Fee Guide</a></li>
+            <li><a href="#transformation">Before & After</a></li>
+            <li><a href="#contact">Get Directions</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-btm">
+        <div>© 2025 Spark Dental. All rights reserved. Professional Dental Clinic in Calgary, AB.</div>
+        <div>Concept & Performance Architecture: GHAREEB Digital Studio</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Sticky Bottom Activation Bar (7-Day Countdown) -->
+  <div class="activation-bar">
+    <div class="activation-content">
+      <div class="activation-left">
+        <div class="pulse-dot"></div>
+        <div class="activation-text">
+          Spark Dental Prototype Preview: <strong>Special Deployment Offer Active</strong>
+        </div>
+        <div class="countdown-timer" id="demoTimer">06d 23h 59m 50s</div>
+      </div>
+      <div>
+        <button class="activation-btn" onclick="openPricingModal()">View Activation Tiers →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3-Tier Pricing Modal -->
+  <div class="modal-overlay" id="pricingModal">
+    <div class="modal-hud-window">
+      <button class="modal-close-btn" onclick="closePricingModal()">&times;</button>
+      <div class="modal-header">
+        <div class="badge-hud" style="margin-bottom: 10px;">PRODUCTION DEPLOYMENT PACKAGES</div>
+        <h2>Activate Spark Dental System</h2>
+        <p style="color: var(--text-muted); max-width: 550px; margin: 0 auto;">Choose your turnkey deployment tier to upgrade from the outdated HTTP website into this lightning-fast spatial booking engine.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <!-- Tier 1 -->
+        <div class="pricing-card">
+          <div>
+            <div class="pricing-tier-name">Essential Web</div>
+            <div class="pricing-tier-price">$450</div>
+            <ul class="pricing-features">
+              <li><span class="check">✓</span> SSL Certified & Secure HTTPS</li>
+              <li><span class="check">✓</span> Full Responsive Spatial HUD Design</li>
+              <li><span class="check">✓</span> Direct Online Booking Form</li>
+              <li><span class="check">✓</span> Interactive Smile Transformation Slider</li>
+              <li><span class="check">✓</span> Mobile Optimized Speed (98+ Score)</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/+201022670393?text=Hello%20GHAREEB%2C%20I%20want%20to%20activate%20Tier%201%20(%24450)%20for%20Spark%20Dental" target="_blank" class="btn-outline" style="width: 100%; justify-content: center;">Activate Tier 1</a>
+        </div>
+
+        <!-- Tier 2 (Featured) -->
+        <div class="pricing-card featured">
+          <div class="pricing-tag-pill">Most Popular</div>
+          <div>
+            <div class="pricing-tier-name">Growth & Maps Sync</div>
+            <div class="pricing-tier-price">$750</div>
+            <ul class="pricing-features">
+              <li><span class="check">✓</span> Everything in Tier 1</li>
+              <li><span class="check">✓</span> Google Maps Optimization & Schema</li>
+              <li><span class="check">✓</span> NFC / QR Reception Review Booster Kit</li>
+              <li><span class="check">✓</span> Live 4.9★ Google Reviews Dynamic Feed</li>
+              <li><span class="check">✓</span> Emergency Priority Contact Banner</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/+201022670393?text=Hello%20GHAREEB%2C%20I%20want%20to%20activate%20Tier%202%20(%24750)%20for%20Spark%20Dental" target="_blank" class="btn-hud" style="width: 100%; justify-content: center;">Activate Tier 2</a>
+        </div>
+
+        <!-- Tier 3 -->
+        <div class="pricing-card">
+          <div>
+            <div class="pricing-tier-name">VIP Practice Suite</div>
+            <div class="pricing-tier-price">$1,150</div>
+            <ul class="pricing-features">
+              <li><span class="check">✓</span> Everything in Tier 2</li>
+              <li><span class="check">✓</span> Real-Time Automated Google Sheets Sync</li>
+              <li><span class="check">✓</span> Instant SMS/Email Reception Notifications</li>
+              <li><span class="check">✓</span> Multi-Location HUD (Mahogany + Alpine Park)</li>
+              <li><span class="check">✓</span> 1-Year VIP Technical Management & Backups</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/+201022670393?text=Hello%20GHAREEB%2C%20I%20want%20to%20activate%20Tier%203%20(%241%2C150)%20for%20Spark%20Dental" target="_blank" class="btn-outline" style="width: 100%; justify-content: center;">Activate VIP Suite</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Javascript Logic -->
+  <script>
+    // Interactive Smile Slider Controller
+    const sliderControl = document.getElementById('sliderControl');
+    const sliderReveal = document.getElementById('sliderReveal');
+    const sliderHandle = document.getElementById('sliderHandle');
+
+    if (sliderControl) {
+      sliderControl.addEventListener('input', (e) => {
+        const val = e.target.value;
+        sliderReveal.style.width = val + '%';
+        sliderHandle.style.left = val + '%';
+      });
+    }
+
+    // FAQ Accordion Toggle
+    function toggleFaq(btn) {
+      const item = btn.parentElement;
+      const isActive = item.classList.contains('active');
+      document.querySelectorAll('.faq-item').forEach(el => el.classList.remove('active'));
+      if (!isActive) {
+        item.classList.add('active');
+      }
+    }
+
+    // Booking Form Submission Handler
+    function handleBookingSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('patientName').value;
+      const phone = document.getElementById('patientPhone').value;
+      const btn = e.target.querySelector('button[type="submit"]');
+      
+      btn.innerHTML = 'Sending Request...';
+      btn.style.opacity = '0.7';
+      btn.disabled = true;
+
+      setTimeout(() => {
+        btn.innerHTML = 'Request Submitted!';
+        btn.style.opacity = '1';
+        document.getElementById('bookingSuccess').style.display = 'block';
+        e.target.reset();
+      }, 800);
+    }
+
+    // 7-Day Live Countdown Timer
+    const countdownEl = document.getElementById('demoTimer');
+    let duration = (6 * 24 * 3600) + (23 * 3600) + (59 * 60) + 52;
+
+    function updateTimer() {
+      if (duration <= 0) return;
+      duration--;
+      const days = Math.floor(duration / 86400);
+      const hours = Math.floor((duration % 86400) / 3600);
+      const mins = Math.floor((duration % 3600) / 60);
+      const secs = duration % 60;
+
+      const pad = (n) => String(n).padStart(2, '0');
+      countdownEl.textContent = `${pad(days)}d ${pad(hours)}h ${pad(mins)}m ${pad(secs)}s`;
+    }
+    setInterval(updateTimer, 1000);
+
+    // Modal Management
+    function openPricingModal() {
+      document.getElementById('pricingModal').classList.add('active');
+    }
+    function closePricingModal() {
+      document.getElementById('pricingModal').classList.remove('active');
+    }
+    // Close on overlay click
+    document.getElementById('pricingModal').addEventListener('click', (e) => {
+      if (e.target.id === 'pricingModal') closePricingModal();
+    });
+  </script>
+</body>
+</html>
