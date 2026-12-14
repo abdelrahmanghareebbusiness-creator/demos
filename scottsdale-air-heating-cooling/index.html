@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scottsdale Air Heating & Cooling | Premier Arizona HVAC Specialists</title>
+  <meta name="description" content="Scottsdale Air Heating & Cooling provides elite AC repair, heat pump installations, furnace split systems, and 24/7 cooling dispatch across Scottsdale, Tempe, and Phoenix, AZ." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --color-slate: #7B7465;
+      --color-ice: #C5D2E7;
+      --color-accent: #38bdf8;
+      --color-glow: rgba(197, 210, 231, 0.35);
+      --bg-dark: #07090e;
+      --bg-surface: rgba(18, 22, 33, 0.72);
+      --border-hud: rgba(197, 210, 231, 0.16);
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-display: 'Space Grotesk', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: #f1f5f9;
+      font-family: var(--font-body);
+      line-height: 1.6;
+      overflow-x: hidden;
+      position: relative;
+      min-height: 100vh;
+    }
+
+    /* Ambient spatial background lights */
+    .ambient-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(120px);
+      z-index: 0;
+      pointer-events: none;
+      animation: orbFloat 18s ease-in-out infinite alternate;
+    }
+    .orb-1 {
+      width: 480px;
+      height: 480px;
+      background: radial-gradient(circle, rgba(123, 116, 101, 0.32), transparent 70%);
+      top: -120px;
+      left: -100px;
+    }
+    .orb-2 {
+      width: 520px;
+      height: 520px;
+      background: radial-gradient(circle, rgba(197, 210, 231, 0.22), transparent 70%);
+      bottom: 10%;
+      right: -120px;
+      animation-delay: -7s;
+    }
+
+    @keyframes orbFloat {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(40px, 60px) scale(1.12); }
+      100% { transform: translate(-30px, 30px) scale(0.95); }
+    }
+
+    /* HUD Navigation */
+    nav {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 92%;
+      max-width: 1240px;
+      background: rgba(11, 15, 23, 0.75);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-hud);
+      border-radius: 20px;
+      padding: 14px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 100;
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.6);
+    }
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: #fff;
+    }
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--color-slate), var(--color-ice));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 19px;
+      color: #07090e;
+      box-shadow: 0 0 20px var(--color-glow);
+    }
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: 1.12rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--color-ice);
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 26px;
+      list-style: none;
+    }
+    .nav-links a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover {
+      color: var(--color-ice);
+    }
+
+    .nav-cta {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    .hud-pill {
+      padding: 9px 20px;
+      border-radius: 100px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .hud-pill-primary {
+      background: linear-gradient(135deg, #C5D2E7, #8596b5);
+      color: #0b0f19;
+      box-shadow: 0 4px 18px rgba(197, 210, 231, 0.35);
+    }
+    .hud-pill-primary:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 6px 24px rgba(197, 210, 231, 0.5);
+    }
+    .hud-pill-outline {
+      border: 1px solid var(--border-hud);
+      color: #e2e8f0;
+      background: rgba(255, 255, 255, 0.03);
+    }
+    .hud-pill-outline:hover {
+      background: rgba(197, 210, 231, 0.1);
+      border-color: var(--color-ice);
+    }
+
+    /* Layout Wrappers */
+    .section-wrap {
+      position: relative;
+      z-index: 10;
+      width: 92%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 100px 0;
+    }
+
+    /* Hero Section */
+    .hero-section {
+      padding-top: 170px;
+      padding-bottom: 80px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 14px;
+      border-radius: 100px;
+      background: rgba(123, 116, 101, 0.25);
+      border: 1px solid rgba(197, 210, 231, 0.25);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--color-ice);
+      margin-bottom: 22px;
+    }
+    .hero-badge .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 10px #22c55e;
+    }
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: 3.5rem;
+      line-height: 1.08;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: 20px;
+    }
+    .hero-title .glow-text {
+      color: var(--color-ice);
+      text-shadow: 0 0 30px rgba(197, 210, 231, 0.45);
+    }
+    .hero-desc {
+      font-size: 1.12rem;
+      color: #94a3b8;
+      line-height: 1.7;
+      margin-bottom: 34px;
+      max-width: 580px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 40px;
+    }
+
+    /* Glass HUD Cards */
+    .hud-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hud);
+      border-radius: 24px;
+      padding: 32px;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      position: relative;
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7);
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+    .hud-card:hover {
+      border-color: rgba(197, 210, 231, 0.4);
+    }
+
+    /* Hero Visual Card */
+    .hero-telemetry {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .hud-stat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .stat-tile {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(197, 210, 231, 0.12);
+      border-radius: 16px;
+      padding: 18px;
+    }
+    .stat-tile .num {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--color-ice);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .stat-tile .lbl {
+      font-size: 0.8rem;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .tech-photo-frame {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      height: 240px;
+      border: 1px solid var(--border-hud);
+    }
+    .tech-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .tech-badge-overlay {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      right: 12px;
+      padding: 10px 14px;
+      background: rgba(7, 9, 14, 0.85);
+      backdrop-filter: blur(10px);
+      border-radius: 12px;
+      border: 1px solid var(--border-hud);
+      font-size: 0.82rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Marquee Banner */
+    .marquee-container {
+      width: 100%;
+      overflow: hidden;
+      background: rgba(123, 116, 101, 0.12);
+      border-top: 1px solid var(--border-hud);
+      border-bottom: 1px solid var(--border-hud);
+      padding: 18px 0;
+      position: relative;
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      gap: 32px;
+      animation: marqueeScroll 36s linear infinite;
+    }
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+    .marquee-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(197, 210, 231, 0.12);
+      border-radius: 100px;
+      padding: 8px 20px;
+      white-space: nowrap;
+      font-size: 0.9rem;
+      color: #e2e8f0;
+    }
+    .marquee-item .stars {
+      color: #f59e0b;
+    }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Section Headers */
+    .section-head {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 50px;
+    }
+    .section-tag {
+      font-family: var(--font-display);
+      color: var(--color-ice);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      margin-bottom: 12px;
+      display: inline-block;
+    }
+    .section-head h2 {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+    .section-head p {
+      color: #94a3b8;
+      font-size: 1.05rem;
+    }
+
+    /* Services Grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+    }
+    .service-card {
+      padding: 30px;
+      border-radius: 20px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hud);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .service-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--color-ice);
+    }
+    .service-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: rgba(197, 210, 231, 0.12);
+      border: 1px solid var(--border-hud);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 20px;
+      color: var(--color-ice);
+    }
+    .service-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      margin-bottom: 12px;
+    }
+    .service-card p {
+      font-size: 0.94rem;
+      color: #94a3b8;
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+    .service-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+    }
+    .service-pills li {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(197, 210, 231, 0.1);
+      padding: 5px 12px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      color: #cbd5e1;
+    }
+
+    /* Calculator Tool */
+    .calc-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hud);
+      border-radius: 28px;
+      padding: 44px;
+      backdrop-filter: blur(20px);
+    }
+    .calc-form-group {
+      margin-bottom: 22px;
+    }
+    .calc-label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #e2e8f0;
+      margin-bottom: 10px;
+    }
+    .calc-select, .calc-range {
+      width: 100%;
+      padding: 14px 18px;
+      background: rgba(7, 9, 14, 0.75);
+      border: 1px solid var(--border-hud);
+      border-radius: 12px;
+      color: #f1f5f9;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .calc-select:focus {
+      border-color: var(--color-ice);
+    }
+    .calc-display {
+      background: rgba(7, 9, 14, 0.85);
+      border: 1px solid var(--border-hud);
+      border-radius: 22px;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .calc-display::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, var(--color-slate), var(--color-ice));
+    }
+    .calc-val {
+      font-family: var(--font-display);
+      font-size: 3.2rem;
+      font-weight: 700;
+      color: var(--color-ice);
+      margin: 16px 0 6px;
+      line-height: 1;
+    }
+    .calc-sub {
+      font-size: 0.88rem;
+      color: #94a3b8;
+      max-width: 320px;
+      margin-bottom: 26px;
+    }
+
+    /* Problem Solved Panel */
+    .painpoint-card {
+      background: linear-gradient(135deg, rgba(123, 116, 101, 0.15), rgba(197, 210, 231, 0.08));
+      border: 1px solid var(--border-hud);
+      border-radius: 24px;
+      padding: 36px;
+      margin-top: 40px;
+    }
+    .painpoint-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 24px;
+    }
+    .pain-item {
+      background: rgba(7, 9, 14, 0.5);
+      padding: 20px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+    .pain-item h4 {
+      color: var(--color-ice);
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .pain-item p {
+      font-size: 0.88rem;
+      color: #94a3b8;
+    }
+
+    /* Location Map & Contact */
+    .map-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+    .map-frame-wrapper {
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid var(--border-hud);
+      height: 420px;
+      position: relative;
+    }
+    .map-frame-wrapper iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .contact-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hud);
+      border-radius: 24px;
+      padding: 36px;
+    }
+    .contact-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      margin-bottom: 24px;
+    }
+    .contact-item .ci-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(197, 210, 231, 0.1);
+      border: 1px solid var(--border-hud);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-ice);
+      flex-shrink: 0;
+    }
+    .contact-item .ci-text strong {
+      display: block;
+      color: #fff;
+      font-size: 0.95rem;
+      margin-bottom: 3px;
+    }
+    .contact-item .ci-text span, .contact-item .ci-text a {
+      color: #94a3b8;
+      font-size: 0.92rem;
+      text-decoration: none;
+    }
+    .contact-item .ci-text a:hover {
+      color: var(--color-ice);
+    }
+
+    /* Sticky Bottom Activation Bar */
+    .sticky-bar {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 92%;
+      max-width: 1100px;
+      background: rgba(11, 15, 23, 0.88);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(197, 210, 231, 0.35);
+      border-radius: 20px;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 99;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.8);
+    }
+    .sticky-info {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .timer-tag {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      color: #f1f5f9;
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      padding: 6px 14px;
+      border-radius: 100px;
+    }
+    .timer-box {
+      color: #fca5a5;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+
+    /* Modal Overlay */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 5, 8, 0.85);
+      backdrop-filter: blur(14px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 20px;
+    }
+    .modal-overlay.active {
+      display: flex;
+    }
+    .pricing-modal {
+      background: #0d121c;
+      border: 1px solid var(--border-hud);
+      border-radius: 28px;
+      width: 100%;
+      max-width: 980px;
+      padding: 40px;
+      position: relative;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.9);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .close-modal {
+      position: absolute;
+      top: 24px;
+      right: 24px;
+      background: transparent;
+      border: none;
+      color: #94a3b8;
+      font-size: 1.5rem;
+      cursor: pointer;
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      transition: color 0.2s;
+    }
+    .close-modal:hover {
+      color: #fff;
+      background: rgba(255,255,255,0.06);
+    }
+    .modal-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 30px;
+    }
+    .price-card {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border-hud);
+      border-radius: 20px;
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+    .price-card.featured {
+      border-color: var(--color-ice);
+      background: linear-gradient(180deg, rgba(197, 210, 231, 0.08), rgba(11, 15, 23, 0.8));
+      transform: scale(1.03);
+    }
+    .featured-pill {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--color-ice);
+      color: #0b0f19;
+      padding: 3px 14px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      border-radius: 100px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .price-amount {
+      font-family: var(--font-display);
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #fff;
+      margin: 12px 0 20px;
+    }
+    .price-features {
+      list-style: none;
+      margin-bottom: 24px;
+    }
+    .price-features li {
+      font-size: 0.85rem;
+      color: #94a3b8;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .price-features li::before {
+      content: "✓";
+      color: var(--color-ice);
+      font-weight: bold;
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 960px) {
+      .hero-section {
+        grid-template-columns: 1fr;
+        padding-top: 130px;
+      }
+      .calc-container, .map-grid, .modal-grid, .painpoint-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+      .price-card.featured {
+        transform: none;
+      }
+      .sticky-bar {
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+      }
+      .sticky-info {
+        flex-direction: column;
+        gap: 6px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Ambient spatial lights -->
+  <div class="ambient-orb orb-1"></div>
+  <div class="ambient-orb orb-2"></div>
+
+  <!-- Navigation -->
+  <nav>
+    <a href="#" class="nav-brand">
+      <div class="brand-mark">SA</div>
+      <div class="brand-title">
+        <span>Scottsdale Air</span>
+        <span class="brand-sub">Heating & Cooling • Tempe</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#calculator">Pricing Tool</a></li>
+      <li><a href="#reviews">Verified Proof</a></li>
+      <li><a href="#location">Service Area</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="#calculator" class="hud-pill hud-pill-outline">Instant Quote</a>
+      <a href="#contact" class="hud-pill hud-pill-primary">Book Dispatch</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="section-wrap hero-section">
+    <div>
+      <div class="hero-badge">
+        <span class="pulse-dot"></span>
+        <span>Scottsdale & Tempe On-Call Dispatch Active</span>
+      </div>
+      <h1 class="hero-title">
+        Desert Heatwaves Demanded A Better Standard. <span class="glow-text">We Engineered It.</span>
+      </h1>
+      <p class="hero-desc">
+        From high-efficiency heat pump replacements to AC & furnace split systems, Scottsdale Air keeps Valley homes dialed in at peak climate performance with zero diagnostic guesswork.
+      </p>
+      <div class="hero-actions">
+        <a href="#calculator" class="hud-pill hud-pill-primary" style="padding: 14px 28px; font-size: 1rem;">Calculate System Estimate</a>
+        <a href="#contact" class="hud-pill hud-pill-outline" style="padding: 14px 26px; font-size: 1rem;">Emergency Service</a>
+      </div>
+      <div style="display: flex; align-items: center; gap: 14px; font-size: 0.9rem; color: #94a3b8;">
+        <div style="color: #f59e0b; font-size: 1.1rem;">★★★★★</div>
+        <div><strong>4.9 / 5.0 Star Rated</strong> on Google (1,492+ Real Reviews)</div>
+      </div>
+    </div>
+
+    <div class="hero-telemetry hud-card">
+      <div class="hud-stat-grid">
+        <div class="stat-tile">
+          <div class="num">1,492</div>
+          <div class="lbl">Verified Reviews</div>
+        </div>
+        <div class="stat-tile">
+          <div class="num">4.9 ★</div>
+          <div class="lbl">Satisfaction Score</div>
+        </div>
+      </div>
+      <div class="tech-photo-frame">
+        <img src="https://scottsdaleair.com/wp-content/uploads/2026/03/Tech-Arrival-6-768x683.jpg" alt="Scottsdale Air Certified Technician Arrival" onerror="this.src='https://championsgroupholdings.com/wp-content/uploads/2023/04/s1.jpg'" />
+        <div class="tech-badge-overlay">
+          <span>Licensed EPA & NATE Certified Crew</span>
+          <span style="color: #22c55e; font-weight:600;">● Tempe Dispatch HQ</span>
+        </div>
+      </div>
+      <p style="font-size: 0.85rem; color: #94a3b8; margin: 0;">
+        Specialists in AC split units, mini splits, heat pumps, air ducts & commercial chillers across Maricopa County.
+      </p>
+    </div>
+  </header>
+
+  <!-- Live Marquee -->
+  <div class="marquee-container" id="reviews">
+    <div class="marquee-track">
+      <div class="marquee-item"><span class="stars">★★★★★</span> "Dan and team replaced our split AC in 108° heat. Life savers!" — Rebecca G.</div>
+      <div class="marquee-item"><span class="stars">★★★★★</span> "Flawless heat pump & air handler setup in Scottsdale." — Marcus V.</div>
+      <div class="marquee-item"><span class="stars">★★★★★</span> "Transparent pricing with zero hidden surcharges." — David S.</div>
+      <div class="marquee-item"><span class="stars">★★★★★</span> "1,492 verified reviews don't lie. Incredible Tempe technicians." — Emily R.</div>
+      <div class="marquee-item"><span class="stars">★★★★★</span> "Ductless mini split runs whisper quiet in our master suite." — Brian K.</div>
+      <!-- Duplicate for seamless looping -->
+      <div class="marquee-item"><span class="stars">★★★★★</span> "Dan and team replaced our split AC in 108° heat. Life savers!" — Rebecca G.</div>
+      <div class="marquee-item"><span class="stars">★★★★★</span> "Flawless heat pump & air handler setup in Scottsdale." — Marcus V.</div>
+      <div class="marquee-item"><span class="stars">★★★★★</span> "Transparent pricing with zero hidden surcharges." — David S.</div>
+      <div class="marquee-item"><span class="stars">★★★★★</span> "1,492 verified reviews don't lie. Incredible Tempe technicians." — Emily R.</div>
+      <div class="marquee-item"><span class="stars">★★★★★</span> "Ductless mini split runs whisper quiet in our master suite." — Brian K.</div>
+    </div>
+  </div>
+
+  <!-- Services Section -->
+  <section class="section-wrap" id="services">
+    <div class="section-head">
+      <span class="section-tag">Verified Service Capabilities</span>
+      <h2>Engineered For Extreme Desert Climate Demands</h2>
+      <p>Precision installations and diagnostics designed to prevent emergency summer outages and lower your monthly SRP/APS power bills.</p>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card">
+        <div>
+          <div class="service-icon">❄️</div>
+          <h3>AC & Furnace Split Systems</h3>
+          <p>Complete split system swaps engineered with ultra-high SEER ratings to slash cooling costs during grueling triple-digit heatwaves.</p>
+        </div>
+        <ul class="service-pills">
+          <li>Same-Day Crane Drop</li>
+          <li>10-Yr Parts Warranty</li>
+          <li>Smart Thermostat Sync</li>
+        </ul>
+      </div>
+
+      <div class="service-card">
+        <div>
+          <div class="service-icon">⚡</div>
+          <h3>Heat Pump & Air Handler Splits</h3>
+          <p>Clean all-electric heating and cooling. Dual-fuel and variable-capacity invertors ideal for Scottsdale and Tempe residential architectures.</p>
+        </div>
+        <ul class="service-pills">
+          <li>Quiet Variable Speeds</li>
+          <li>Zero Gas Risk</li>
+          <li>APS Rebate Qualified</li>
+        </ul>
+      </div>
+
+      <div class="service-card">
+        <div>
+          <div class="service-icon">🌬️</div>
+          <h3>Ductless Mini Split Systems</h3>
+          <p>Zone-controlled cooling for casitas, garage workshops, home offices, and additions without requiring extensive ductwork retrofits.</p>
+        </div>
+        <ul class="service-pills">
+          <li>Multi-Zone Control</li>
+          <li>Independent Thermostats</li>
+          <li>Ultra Compact</li>
+        </ul>
+      </div>
+
+      <div class="service-card">
+        <div>
+          <div class="service-icon">🛠️</div>
+          <h3>Rapid Diagnostics & Emergency Repairs</h3>
+          <p>Burnt capacitors, fried contactors, blown fan motors, and freon leaks diagnosed with calibrated electronic telemetry.</p>
+        </div>
+        <ul class="service-pills">
+          <li>Fully-Stocked Trucks</li>
+          <li>Emergency Dispatch</li>
+          <li>Upfront Written Quote</li>
+        </ul>
+      </div>
+
+      <div class="service-card">
+        <div>
+          <div class="service-icon">🌀</div>
+          <h3>Air Ducts & Airflow Balancing</h3>
+          <p>Sealing leaky ducts, balancing hot-room pressure drops, and upgrading return air filtration for clean, allergen-free indoor air.</p>
+        </div>
+        <ul class="service-pills">
+          <li>Aero-Seal Verified</li>
+          <li>Static Pressure Checks</li>
+          <li>Dust Elimination</li>
+        </ul>
+      </div>
+
+      <div class="service-card">
+        <div>
+          <div class="service-icon">🛡️</div>
+          <h3>HVAC Maintenance Agreements</h3>
+          <p>Biannual comprehensive checkups to maintain factory warranty status and ensure your coils are pristine before May arrives.</p>
+        </div>
+        <ul class="service-pills">
+          <li>Priority Queue</li>
+          <li>15% Repair Discounts</li>
+          <li>Zero Weekend Fees</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Solving Customer Pain Points -->
+    <div class="painpoint-card">
+      <span class="section-tag">Why Valley Homeowners Rely On Us</span>
+      <h3 style="font-size: 1.8rem; margin: 8px 0 16px;">Direct Answers. No Sales Games.</h3>
+      <div class="painpoint-grid">
+        <div class="pain-item">
+          <h4>⏱️ Rapid On-Time Arrival</h4>
+          <p>Real-time SMS dispatch alerts with your certified technician's name and direct tracker so you're never waiting in a hot house.</p>
+        </div>
+        <div class="pain-item">
+          <h4>📋 Transparent Upfront Flat Rates</h4>
+          <p>We quote exact repair costs before any wrench touches your unit. No sneaky hourly surprises or upsell pressure.</p>
+        </div>
+        <div class="pain-item">
+          <h4>🏆 Certified Valley HVAC Veterans</h4>
+          <p>EPA-certified and trained specifically for extreme desert duty cycles where rooftop heat tops 140°F.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Estimate Calculator -->
+  <section class="section-wrap" id="calculator" style="padding-top: 20px;">
+    <div class="section-head">
+      <span class="section-tag">Instant Cost Estimator</span>
+      <h2>Calculate Your HVAC Investment</h2>
+      <p>Configure home square footage and system preferences for an instant realistic budget baseline.</p>
+    </div>
+
+    <div class="calc-container">
+      <div>
+        <div class="calc-form-group">
+          <label class="calc-label" for="sys-type">System Configuration</label>
+          <select id="sys-type" class="calc-select" onchange="calculateEstimate()">
+            <option value="ac-furnace">AC & Furnace Split System (Standard)</option>
+            <option value="heat-pump" selected>Heat Pump & Air Handler (High Efficiency)</option>
+            <option value="mini-split">Ductless Mini Split System (Zone Specific)</option>
+            <option value="tuneup">Comprehensive System Tune-up & Inspection</option>
+          </select>
+        </div>
+
+        <div class="calc-form-group">
+          <label class="calc-label" for="home-size">Home Square Footage (<span id="sqft-val">2,200</span> sq. ft.)</label>
+          <input type="range" id="home-size" class="calc-range" min="800" max="4500" step="100" value="2200" oninput="calculateEstimate()" />
+        </div>
+
+        <div class="calc-form-group">
+          <label class="calc-label" for="urgency-level">Service Timeline</label>
+          <select id="urgency-level" class="calc-select" onchange="calculateEstimate()">
+            <option value="standard">Standard Schedule (Within 2-3 business days)</option>
+            <option value="priority">Priority Emergency Dispatch (Same Day / 24hr)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="calc-display">
+        <span style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-ice);">Estimated Project Range</span>
+        <div class="calc-val" id="estimate-val">$6,800 - $8,900</div>
+        <p class="calc-sub" id="estimate-desc">Includes professional NATE installation, EPA refrigerant calibration, smart digital thermostat, and full permit processing.</p>
+        <a href="#contact" class="hud-pill hud-pill-primary">Lock In This Estimate</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact & Service Area -->
+  <section class="section-wrap" id="location">
+    <div class="section-head">
+      <span class="section-tag">Dispatch & Service Territory</span>
+      <h2>Scottsdale, Tempe & Greater Phoenix</h2>
+      <p>Centrally positioned at our Tempe headquarters for ultra-fast response to Scottsdale, Mesa, Paradise Valley, and Phoenix.</p>
+    </div>
+
+    <div class="map-grid">
+      <div class="contact-card hud-card" id="contact">
+        <h3 style="font-size: 1.6rem; margin-bottom: 24px;">Contact Headquarters</h3>
+        
+        <div class="contact-item">
+          <div class="ci-icon">📍</div>
+          <div class="ci-text">
+            <strong>Physical Dispatch Center</strong>
+            <span>722 S Perry Ln, Tempe, AZ 85288</span>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="ci-icon">✉️</div>
+          <div class="ci-text">
+            <strong>Direct Operations Email</strong>
+            <a href="mailto:williamcaldwell@scottsdaleair.com">williamcaldwell@scottsdaleair.com</a>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="ci-icon">🌐</div>
+          <div class="ci-text">
+            <strong>Verified Social Portals</strong>
+            <div style="display: flex; gap: 14px; margin-top: 6px;">
+              <a href="https://www.facebook.com/scottsdaleair/" target="_blank" rel="noopener" style="color: var(--color-ice); font-weight:600;">Facebook Profile</a>
+              <span style="color:#555;">•</span>
+              <a href="https://www.instagram.com/scottsdale.air/" target="_blank" rel="noopener" style="color: var(--color-ice); font-weight:600;">Instagram Portal</a>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top: 30px; display: flex; gap: 12px; flex-wrap: wrap;">
+          <a href="https://www.google.com/maps/search/?api=1&query=Scottsdale+Air+Heating+%26+Cooling+722+S+Perry+Ln%2C+Tempe%2C+AZ+85288" target="_blank" rel="noopener" class="hud-pill hud-pill-primary">Get Google Maps Directions</a>
+          <a href="mailto:williamcaldwell@scottsdaleair.com?subject=HVAC%20Inquiry%20from%20Scottsdale%20Air%20Web" class="hud-pill hud-pill-outline">Email Direct</a>
+        </div>
+      </div>
+
+      <div class="map-frame-wrapper">
+        <iframe 
+          src="https://maps.google.com/maps?q=Scottsdale+Air+Heating+%26+Cooling+722+S+Perry+Ln%2C+Tempe%2C+AZ+85288&t=&z=15&ie=UTF8&iwloc=&output=embed"
+          title="Scottsdale Air Heating & Cooling Map Location"
+          loading="lazy">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sticky Activation Bar (Client Upgrade) -->
+  <div class="sticky-bar">
+    <div class="sticky-info">
+      <div class="timer-tag">
+        <span>⚡ Limited Client Preview:</span>
+        <span class="timer-box" id="live-timer">06d : 23h : 59m : 50s</span>
+      </div>
+      <div style="font-size: 0.88rem; color: #cbd5e1;">
+        Replace the outdated HTTP tracker site with this secure high-conversion portal.
+      </div>
+    </div>
+    <button onclick="togglePricingModal(true)" class="hud-pill hud-pill-primary" style="border: none; cursor: pointer;">
+      Activate Live Site
+    </button>
+  </div>
+
+  <!-- 3-Tier Pricing Modal -->
+  <div class="modal-overlay" id="pricingModal" onclick="handleOverlayClick(event)">
+    <div class="pricing-modal">
+      <button class="close-modal" onclick="togglePricingModal(false)">✕</button>
+      <div style="text-align: center; max-width: 580px; margin: 0 auto;">
+        <span class="section-tag">Permanent Site Transfer</span>
+        <h2 style="font-family: var(--font-display); font-size: 2rem; margin: 8px 0 10px;">Activate Scottsdale Air's New Digital Engine</h2>
+        <p style="color: #94a3b8; font-size: 0.95rem;">Choose the activation package that suits your company's scale. Full code transfer, SSL certificate integration, and domain setup included.</p>
+      </div>
+
+      <div class="modal-grid">
+        <!-- Tier 1 -->
+        <div class="price-card">
+          <div>
+            <h3 style="font-size: 1.25rem;">Tier 1: Essential Launch</h3>
+            <p style="color: #94a3b8; font-size: 0.82rem; margin-top: 4px;">Complete single-page HUD site + SSL migration</p>
+            <div class="price-amount">$450</div>
+            <ul class="price-features">
+              <li>Full source code & static deployment</li>
+              <li>Fixes HTTP to HTTPS security flag</li>
+              <li>Integrated Instant Cost Calculator</li>
+              <li>Mobile & desktop fluid layout</li>
+              <li>Direct email lead delivery</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/+201022670393?text=Hello%20GHAREEB%2C%20I%20want%20to%20activate%20Tier%201%20for%20Scottsdale%20Air%20Heating%20%26%20Cooling" target="_blank" class="hud-pill hud-pill-outline" style="width: 100%; justify-content: center;">Activate Tier 1</a>
+        </div>
+
+        <!-- Tier 2 -->
+        <div class="price-card featured">
+          <div class="featured-pill">Most Popular</div>
+          <div>
+            <h3 style="font-size: 1.25rem;">Tier 2: Maps & QR Engine</h3>
+            <p style="color: #94a3b8; font-size: 0.82rem; margin-top: 4px;">Optimized for Google Maps traffic & local field techs</p>
+            <div class="price-amount">$750</div>
+            <ul class="price-features">
+              <li>Everything in Tier 1</li>
+              <li>Local SEO Schema for Tempe / Scottsdale</li>
+              <li>Field Tech QR Code for instant truck reviews</li>
+              <li>Custom Google Business Map integration</li>
+              <li>High-resolution asset optimization</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/+201022670393?text=Hello%20GHAREEB%2C%20I%20want%20to%20activate%20Tier%202%20for%20Scottsdale%20Air%20Heating%20%26%20Cooling" target="_blank" class="hud-pill hud-pill-primary" style="width: 100%; justify-content: center;">Activate Tier 2</a>
+        </div>
+
+        <!-- Tier 3 -->
+        <div class="price-card">
+          <div>
+            <h3 style="font-size: 1.25rem;">Tier 3: VIP Automation</h3>
+            <p style="color: #94a3b8; font-size: 0.82rem; margin-top: 4px;">Automated dispatch leads into Google Sheets</p>
+            <div class="price-amount">$1,150</div>
+            <ul class="price-features">
+              <li>Everything in Tier 2</li>
+              <li>Live Google Sheets Lead Sync Pipeline</li>
+              <li>Automated Instant SMS/Email Dispatch Alerts</li>
+              <li>Dedicated CDN hosting configuration</li>
+              <li>Lifetime priority technical support</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/+201022670393?text=Hello%20GHAREEB%2C%20I%20want%20to%20activate%20Tier%203%20for%20Scottsdale%20Air%20Heating%20%26%20Cooling" target="_blank" class="hud-pill hud-pill-outline" style="width: 100%; justify-content: center;">Activate Tier 3 (VIP)</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Logic & Scripts -->
+  <script>
+    // Interactive Quote Calculator
+    function calculateEstimate() {
+      const system = document.getElementById('sys-type').value;
+      const sqft = parseInt(document.getElementById('home-size').value, 10);
+      const urgency = document.getElementById('urgency-level').value;
+      document.getElementById('sqft-val').innerText = sqft.toLocaleString();
+
+      let baseMin = 5000;
+      let baseMax = 7200;
+      let description = "";
+
+      if (system === 'ac-furnace') {
+        baseMin = Math.round((sqft * 2.8) + 1200);
+        baseMax = Math.round(baseMin * 1.35);
+        description = "Includes high-SEER split condenser, matched 80%+ furnace, digital thermostat, and full duct pressure testing.";
+      } else if (system === 'heat-pump') {
+        baseMin = Math.round((sqft * 3.1) + 1500);
+        baseMax = Math.round(baseMin * 1.38);
+        description = "Includes variable-speed inverter heat pump, matched air handler, auxiliary heat strip, and SRP/APS rebate paperwork.";
+      } else if (system === 'mini-split') {
+        baseMin = Math.round((sqft * 2.2) + 900);
+        baseMax = Math.round(baseMin * 1.3);
+        description = "Includes multi-zone wall cassettes, outdoor inverter condenser, architectural line hide, and independent remote controls.";
+      } else if (system === 'tuneup') {
+        baseMin = 149;
+        baseMax = 229;
+        description = "Includes 26-point electrical telemetry inspection, coil cleaning chemical wash, capacitor load testing, and refrigerant check.";
+      }
+
+      if (urgency === 'priority' && system !== 'tuneup') {
+        baseMin += 450;
+        baseMax += 450;
+        description += " (Includes expedited priority technician dispatch schedule).";
+      }
+
+      document.getElementById('estimate-val').innerText = `$${baseMin.toLocaleString()} - $${baseMax.toLocaleString()}`;
+      document.getElementById('estimate-desc').innerText = description;
+    }
+
+    // 7-Day Countdown Timer
+    const storageKey = 'scottsdale_air_demo_expiry';
+    let expiryTime = localStorage.getItem(storageKey);
+    if (!expiryTime) {
+      expiryTime = Date.now() + (7 * 24 * 60 * 60 * 1000);
+      localStorage.setItem(storageKey, expiryTime);
+    } else {
+      expiryTime = parseInt(expiryTime, 10);
+    }
+
+    function updateTimer() {
+      const now = Date.now();
+      const diff = expiryTime - now;
+      if (diff <= 0) {
+        document.getElementById('live-timer').innerText = '00d : 00h : 00m : 00s';
+        return;
+      }
+
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+
+      const pad = (n) => String(n).padStart(2, '0');
+      document.getElementById('live-timer').innerText = `${pad(d)}d : ${pad(h)}h : ${pad(m)}m : ${pad(s)}s`;
+    }
+    setInterval(updateTimer, 1000);
+    updateTimer();
+
+    // Modal Functions
+    function togglePricingModal(show) {
+      const modal = document.getElementById('pricingModal');
+      if (show) {
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      } else {
+        modal.classList.remove('active');
+        document.body.style.overflow = 'auto';
+      }
+    }
+
+    function handleOverlayClick(e) {
+      if (e.target.id === 'pricingModal') {
+        togglePricingModal(false);
+      }
+    }
+  </script>
+</body>
+</html>
