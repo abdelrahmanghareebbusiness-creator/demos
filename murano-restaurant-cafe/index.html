@@ -1,0 +1,1563 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport=" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Murano Restaurant & Cafe | مطعم وكافيه مورانو ستانلي الإسكندرية</title>
+  <meta name="description=" content="مورانو ستانلي - الإسكندرية. المزج الساحر بين المطبخ الإيطالي الأصيل والأطباق المصرية الشهية على كورنيش الإسكندرية، مفتوح 24 ساعة." />
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Plus+Jakarta+Sans:wght@500;700&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- GSAP for tactile spring animations -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+  <style>
+    :root {
+      --terracotta: #D95338;
+      --terracotta-dark: #B93C24;
+      --clay-warm: #F4EBE1;
+      --cream-bg: #FAF6F0;
+      --card-bg: #FFFFFF;
+      --espresso: #251B17;
+      --espresso-soft: #4F433E;
+      --sage: #4E735F;
+      --sage-light: #EBF2ED;
+      --gold: #DCA134;
+      --gold-soft: #FFF7EB;
+      --shadow-tactile: 0 12px 0 #E3D7C9, 0 18px 25px rgba(37, 27, 23, 0.08);
+      --shadow-hover: 0 6px 0 #E3D7C9, 0 8px 15px rgba(37, 27, 23, 0.12);
+      --shadow-pressed: 0 2px 0 #E3D7C9, 0 4px 8px rgba(37, 27, 23, 0.12);
+      --radius-tactile: 24px;
+      --border-tactile: 2px solid #EFE4D6;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--cream-bg);
+      color: var(--espresso);
+      overflow-x: hidden;
+      line-height: 1.6;
+      background-image: 
+        radial-gradient(#E8DCCD 1px, transparent 1px),
+        radial-gradient(#E8DCCD 1px, var(--cream-bg) 1px);
+      background-size: 40px 40px;
+      background-position: 0 0, 20px 20px;
+    }
+
+    .latin-font {
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* Tactile Smooth Header */
+    .navbar {
+      position: sticky;
+      top: 15px;
+      z-index: 100;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .nav-container {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-radius: 999px;
+      border: 2px solid #EAE0D2;
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 10px 25px rgba(43, 30, 26, 0.06);
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .brand-logo .logo-icon {
+      width: 44px;
+      height: 44px;
+      background: var(--terracotta);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      box-shadow: 0 4px 10px rgba(217, 83, 56, 0.35);
+    }
+
+    .brand-logo h1 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--espresso);
+      line-height: 1.1;
+    }
+
+    .brand-logo span {
+      font-size: 0.72rem;
+      color: var(--terracotta);
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--sage-light);
+      color: var(--sage);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      border: 1px solid rgba(78, 115, 95, 0.25);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #27AE60;
+      box-shadow: 0 0 0 3px rgba(39, 174, 96, 0.25);
+      animation: pulse-dot 2s infinite;
+    }
+
+    @keyframes pulse-dot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.3); opacity: 0.7; }
+    }
+
+    .btn-tactile {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--terracotta);
+      color: white;
+      border: none;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 12px 22px;
+      border-radius: 16px;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 6px 0 var(--terracotta-dark), 0 8px 16px rgba(185, 60, 36, 0.25);
+      transform: translateY(-2px);
+      transition: all 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .btn-tactile:hover {
+      transform: translateY(0);
+      box-shadow: 0 4px 0 var(--terracotta-dark), 0 6px 12px rgba(185, 60, 36, 0.2);
+    }
+
+    .btn-tactile:active {
+      transform: translateY(4px);
+      box-shadow: 0 0 0 var(--terracotta-dark), 0 2px 4px rgba(185, 60, 36, 0.2);
+    }
+
+    .btn-secondary-tactile {
+      background: #FFFFFF;
+      color: var(--espresso);
+      border: 2px solid #EFE4D6;
+      box-shadow: 0 5px 0 #E3D7C9;
+    }
+    .btn-secondary-tactile:hover {
+      background: #FAF6F0;
+      box-shadow: 0 3px 0 #E3D7C9;
+      transform: translateY(0);
+    }
+
+    /* Hero Section */
+    .hero-section {
+      max-width: 1180px;
+      margin: 40px auto 60px;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .hero-content {
+      position: relative;
+    }
+
+    .rating-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #FFFFFF;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1.5px solid #EFE4D6;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .stars {
+      color: #F59E0B;
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .hero-title {
+      font-size: clamp(2.4rem, 4.5vw, 3.6rem);
+      font-weight: 900;
+      color: var(--espresso);
+      line-height: 1.15;
+      margin-bottom: 18px;
+    }
+
+    .hero-title .highlight {
+      color: var(--terracotta);
+      position: relative;
+      display: inline-block;
+    }
+
+    .hero-title .highlight::after {
+      content: '';
+      position: absolute;
+      bottom: 6px;
+      right: 0;
+      width: 100%;
+      height: 12px;
+      background: rgba(220, 161, 52, 0.25);
+      border-radius: 6px;
+      z-index: -1;
+    }
+
+    .hero-subtitle {
+      font-size: 1.12rem;
+      color: var(--espresso-soft);
+      margin-bottom: 30px;
+      max-width: 530px;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+
+    .quick-meta {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      border-top: 2px dashed #EADECE;
+      padding-top: 22px;
+    }
+
+    .meta-box {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .meta-box span:first-child {
+      font-size: 0.75rem;
+      color: #8C7B73;
+      font-weight: 600;
+    }
+    .meta-box span:last-child {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--espresso);
+    }
+
+    /* Tactile Playful Card Deck in Hero */
+    .card-deck-showcase {
+      position: relative;
+      height: 480px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tactile-deck {
+      position: relative;
+      width: 320px;
+      height: 440px;
+    }
+
+    .deck-card {
+      position: absolute;
+      inset: 0;
+      border-radius: var(--radius-tactile);
+      background: var(--card-bg);
+      border: 3px solid #F1E5D8;
+      padding: 18px;
+      box-shadow: var(--shadow-tactile);
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .deck-card:nth-child(1) {
+      transform: rotate(-6deg) translateY(12px) translateX(-15px);
+      z-index: 1;
+    }
+    .deck-card:nth-child(2) {
+      transform: rotate(4deg) translateY(4px) translateX(12px);
+      z-index: 2;
+    }
+    .deck-card:nth-child(3) {
+      transform: rotate(-1deg) translateY(-8px);
+      z-index: 3;
+    }
+
+    .tactile-deck:hover .deck-card:nth-child(1) {
+      transform: rotate(-12deg) translateY(20px) translateX(-35px);
+    }
+    .tactile-deck:hover .deck-card:nth-child(2) {
+      transform: rotate(8deg) translateY(10px) translateX(30px);
+    }
+    .tactile-deck:hover .deck-card:nth-child(3) {
+      transform: rotate(0deg) translateY(-18px) scale(1.02);
+    }
+
+    .deck-img-wrap {
+      width: 100%;
+      height: 230px;
+      border-radius: 18px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #FFEDD5, #FED7AA);
+      position: relative;
+    }
+
+    .deck-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .deck-tag {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(37, 27, 23, 0.85);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 20px;
+      backdrop-filter: blur(4px);
+    }
+
+    .deck-body h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin: 10px 0 4px;
+      color: var(--espresso);
+    }
+
+    .deck-body p {
+      font-size: 0.82rem;
+      color: #796A62;
+      line-height: 1.4;
+    }
+
+    .deck-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1.5px dashed #EFE4D6;
+    }
+
+    .deck-price {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--terracotta);
+    }
+
+    .floating-stamp {
+      position: absolute;
+      bottom: -15px;
+      left: -20px;
+      background: #251B17;
+      color: #FFF;
+      padding: 12px 18px;
+      border-radius: 20px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      transform: rotate(-10deg);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.18);
+      border: 3px solid #FFF;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Section Titles */
+    .section-head {
+      text-align: center;
+      max-width: 620px;
+      margin: 70px auto 40px;
+      padding: 0 20px;
+    }
+    .section-pill {
+      display: inline-block;
+      background: var(--gold-soft);
+      color: #925D08;
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 5px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(220, 161, 52, 0.35);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+      font-weight: 900;
+      color: var(--espresso);
+      line-height: 1.25;
+    }
+
+    /* Interactive Menu Quest & WhatsApp Cart */
+    .menu-section {
+      max-width: 1180px;
+      margin: 0 auto 90px;
+      padding: 0 20px;
+    }
+
+    .category-picker {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 35px;
+    }
+
+    .cat-btn {
+      background: #FFFFFF;
+      border: 2px solid #EADECE;
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--espresso-soft);
+      cursor: pointer;
+      box-shadow: 0 4px 0 #E3D7C9;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.15s ease;
+    }
+
+    .cat-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 0 #E3D7C9;
+    }
+
+    .cat-btn.active {
+      background: var(--espresso);
+      color: #FFF;
+      border-color: var(--espresso);
+      box-shadow: 0 4px 0 #000;
+      transform: translateY(0);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 26px;
+    }
+
+    .menu-card {
+      background: #FFFFFF;
+      border-radius: 22px;
+      border: 2px solid #EFE4D6;
+      box-shadow: var(--shadow-tactile);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 0 #E3D7C9, 0 22px 28px rgba(37, 27, 23, 0.09);
+    }
+
+    .menu-thumb {
+      width: 100%;
+      height: 180px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #F9E7D8, #FED7AA);
+      position: relative;
+    }
+
+    .menu-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .origin-badge {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background: rgba(255, 255, 255, 0.95);
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+
+    .menu-details {
+      padding: 12px 4px 0;
+    }
+
+    .menu-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--espresso);
+      margin-bottom: 4px;
+    }
+
+    .menu-desc {
+      font-size: 0.8rem;
+      color: #796A62;
+      line-height: 1.45;
+      height: 38px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .menu-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 10px;
+      border-top: 1.5px dashed #EFE4D6;
+    }
+
+    .price-tag {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--terracotta);
+    }
+    .price-tag small {
+      font-size: 0.75rem;
+      color: #8C7B73;
+    }
+
+    .add-btn {
+      background: var(--clay-warm);
+      border: 2px solid #DECFC0;
+      color: var(--espresso);
+      font-family: inherit;
+      font-weight: 800;
+      padding: 8px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #D0BFA9;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      transition: all 0.15s ease;
+    }
+
+    .add-btn:hover {
+      background: var(--terracotta);
+      border-color: var(--terracotta-dark);
+      color: #FFF;
+      box-shadow: 0 3px 0 var(--terracotta-dark);
+      transform: translateY(-1px);
+    }
+
+    .add-btn:active {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+
+    /* Story & Experience Section (Why Murano) */
+    .experience-section {
+      max-width: 1180px;
+      margin: 0 auto 90px;
+      padding: 0 20px;
+    }
+
+    .experience-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .exp-card {
+      background: #FFFFFF;
+      border-radius: var(--radius-tactile);
+      border: 2px solid #EFE4D6;
+      padding: 28px 22px;
+      box-shadow: var(--shadow-tactile);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .exp-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFF;
+      font-size: 1.5rem;
+    }
+
+    .exp-icon.bg-1 { background: var(--terracotta); box-shadow: 0 8px 16px rgba(217, 83, 56, 0.25); }
+    .exp-icon.bg-2 { background: var(--sage); box-shadow: 0 8px 16px rgba(78, 115, 95, 0.25); }
+    .exp-icon.bg-3 { background: var(--gold); box-shadow: 0 8px 16px rgba(220, 161, 52, 0.25); }
+
+    .exp-card h3 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--espresso);
+    }
+
+    .exp-card p {
+      font-size: 0.9rem;
+      color: #6C5E57;
+      line-height: 1.6;
+    }
+
+    /* Real Photo Gallery Strip */
+    .gallery-section {
+      max-width: 1180px;
+      margin: 0 auto 90px;
+      padding: 0 20px;
+    }
+
+    .gallery-deck {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .gallery-item {
+      height: 220px;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 3px solid #FFF;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+      background: linear-gradient(135deg, #F0E6D8, #DFC6B0);
+      position: relative;
+      transition: transform 0.3s ease;
+    }
+    .gallery-item:hover {
+      transform: translateY(-4px) scale(1.02);
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Quick Interactive Table Booking Form */
+    .booking-card {
+      max-width: 1180px;
+      margin: 0 auto 90px;
+      background: #FFFFFF;
+      border-radius: 28px;
+      border: 3px solid #EFE4D6;
+      box-shadow: var(--shadow-tactile);
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .booking-info h3 {
+      font-size: 1.85rem;
+      font-weight: 900;
+      color: var(--espresso);
+      margin-bottom: 12px;
+    }
+    .booking-info p {
+      color: #6C5E57;
+      font-size: 0.98rem;
+      margin-bottom: 24px;
+    }
+
+    .booking-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .booking-features li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--espresso-soft);
+    }
+    .booking-features li i {
+      color: var(--sage);
+    }
+
+    .booking-form {
+      background: var(--cream-bg);
+      padding: 24px;
+      border-radius: 20px;
+      border: 2px solid #EADECE;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .form-group label {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--espresso-soft);
+    }
+    .form-input {
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 2px solid #E3D6C5;
+      font-family: inherit;
+      font-size: 0.9rem;
+      background: #FFFFFF;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+    .form-input:focus {
+      border-color: var(--terracotta);
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    /* Floating Cart Indicator Bar */
+    .cart-drawer {
+      position: fixed;
+      bottom: 65px;
+      left: 50%;
+      transform: translateX(-50%) translateY(120px);
+      width: calc(100% - 40px);
+      max-width: 600px;
+      background: var(--espresso);
+      color: #FFF;
+      border-radius: 999px;
+      padding: 10px 14px 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 16px 30px rgba(0,0,0,0.3), 0 0 0 2px rgba(255,255,255,0.15);
+      z-index: 999;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .cart-drawer.active {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .cart-summary {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .cart-counter {
+      background: var(--terracotta);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 0.9rem;
+    }
+
+    .cart-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+    .cart-text span:first-child {
+      font-size: 0.8rem;
+      color: #C0B4AC;
+    }
+    .cart-text span:last-child {
+      font-weight: 900;
+      font-size: 1.15rem;
+      color: #FFF;
+    }
+
+    /* Footer */
+    .footer {
+      background: #FFFFFF;
+      border-top: 2px solid #EFE4D6;
+      padding: 50px 20px 100px;
+      margin-top: 50px;
+    }
+
+    .footer-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 40px;
+    }
+
+    .footer-brand h4 {
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: var(--espresso);
+      margin-bottom: 8px;
+    }
+    .footer-brand p {
+      font-size: 0.88rem;
+      color: #796A62;
+      max-width: 340px;
+      margin-bottom: 16px;
+    }
+
+    .social-pills {
+      display: flex;
+      gap: 10px;
+    }
+    .social-pill {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--clay-warm);
+      border: 1.5px solid #DECFC0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--espresso);
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+    .social-pill:hover {
+      background: var(--terracotta);
+      color: #FFF;
+      transform: translateY(-2px);
+    }
+
+    .footer-col h5 {
+      font-size: 1rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+      color: var(--espresso);
+    }
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .footer-links li a {
+      text-decoration: none;
+      color: #6C5E57;
+      font-size: 0.88rem;
+      transition: color 0.2s;
+    }
+    .footer-links li a:hover {
+      color: var(--terracotta);
+    }
+
+    /* Sticky GHAREEB Activation Bar */
+    .activation-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #181210;
+      color: #FFF;
+      padding: 10px 16px;
+      z-index: 1000;
+      border-top: 1px solid rgba(255,255,255,0.12);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.82rem;
+    }
+    .activation-text {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .activation-tag {
+      background: var(--terracotta);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+    .activation-btn {
+      background: #27AE60;
+      color: #FFF;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 0.8rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: opacity 0.2s;
+    }
+    .activation-btn:hover {
+      opacity: 0.9;
+    }
+
+    /* Responsiveness */
+    @media (max-width: 992px) {
+      .hero-section {
+        grid-template-columns: 1fr;
+        text-align: center;
+        margin-top: 20px;
+      }
+      .hero-subtitle {
+        margin: 0 auto 30px;
+      }
+      .hero-cta-group {
+        justify-content: center;
+      }
+      .rating-pill {
+        margin: 0 auto 20px;
+      }
+      .card-deck-showcase {
+        height: 380px;
+      }
+      .tactile-deck {
+        width: 290px;
+        height: 380px;
+      }
+      .experience-grid {
+        grid-template-columns: 1fr;
+      }
+      .gallery-deck {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .booking-card {
+        grid-template-columns: 1fr;
+      }
+      .footer-container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 580px) {
+      .quick-meta {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+      .cart-drawer {
+        width: calc(100% - 24px);
+      }
+      .activation-bar {
+        flex-direction: column;
+        gap: 6px;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Tactile Top Navigation -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="#" class="brand-logo">
+        <div class="logo-icon">
+          <i data-lucide="utensils" style="width: 22px; height: 22px;"></i>
+        </div>
+        <div>
+          <h1>MURANO</h1>
+          <span>مطعم وكافيه مورانو • ستانلي</span>
+        </div>
+      </a>
+
+      <div class="nav-actions">
+        <div class="status-badge">
+          <span class="status-dot"></span>
+          <span>مفتوح 24 ساعة</span>
+        </div>
+        <a href="https://wa.me/201274444528?text=Hello%20Murano%20Restaurant%20%26%20Cafe%2C%20I%27d%20like%20to%20book/order." class="btn-tactile" target="_blank">
+          <i data-lucide="message-circle" style="width: 18px;"></i>
+          <span>اطلب واتساب</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-content">
+      <!-- Google Rating Badge -->
+      <div class="rating-pill">
+        <div class="stars">
+          <i data-lucide="star" style="width: 16px; fill: #F59E0B;"></i>
+          <span>3.9</span>
+        </div>
+        <span style="color: #DECFC0;">|</span>
+        <span>أكثر من 528 تقييم على Google Maps</span>
+      </div>
+
+      <h1 class="hero-title">
+        سحر جزيرة <span class="highlight">مورانو</span> الإيطالية في قلب بحر الإسكندرية
+      </h1>
+
+      <p class="hero-subtitle">
+        مزيج استثنائي يجمع بين الفخامة الإيطالية الأصيلة ودفء الأكلات الشرقية المصرية، بإطلالة ساحرة على كورنيش ستانلي مفتوح على مدار 24 ساعة.
+      </p>
+
+      <div class="hero-cta-group">
+        <a href="#menu" class="btn-tactile" style="font-size: 1.05rem; padding: 14px 28px;">
+          <i data-lucide="book-open" style="width: 20px;"></i>
+          <span>استكشف المنيو واطلب الآن</span>
+        </a>
+        <a href="#reserve" class="btn-tactile btn-secondary-tactile">
+          <i data-lucide="calendar" style="width: 18px;"></i>
+          <span>حجز طاولة مطلّة</span>
+        </a>
+      </div>
+
+      <div class="quick-meta">
+        <div class="meta-box">
+          <span>الموقع</span>
+          <span>259 طريق الجيش، فلمنج / ستانلي</span>
+        </div>
+        <div class="meta-box">
+          <span>ساعات العمل</span>
+          <span>مفتوح 24/7 طوال الأسبوع</span>
+        </div>
+        <div class="meta-box">
+          <span>الخدمة</span>
+          <span>عائلات • أفراد • شاطئ</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tactile Card Deck Showcase -->
+    <div class="card-deck-showcase">
+      <div class="tactile-deck">
+        <!-- Card 1 -->
+        <div class="deck-card">
+          <div class="deck-img-wrap">
+            <img src="https://img.restaurantguru.com/w550/h367/r275-Murano-Restaurant-and-Cafe-picture-2021-08-19678.jpg" alt="Murano Sea Pasta" onerror="this.style.display='none'">
+            <span class="deck-tag">إيطالي أصيل</span>
+          </div>
+          <div class="deck-body">
+            <h3>باستا سي فود مورانو</h3>
+            <p>جمبري طازج وكلماري مع صوص الكريمة الإيطالية وأعشاب البحر الأبيض المتوسط.</p>
+          </div>
+          <div class="deck-footer">
+            <span class="deck-price">220 <small>ج.م</small></span>
+            <span style="font-size: 0.8rem; font-weight: 700; color: var(--sage);">★ الأكثر طلباً</span>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="deck-card">
+          <div class="deck-img-wrap">
+            <img src="https://lookaside.fbsbx.com/lookaside/crawler/media/?media_id=3279592752069604" alt="Murano Oriental Grill" onerror="this.style.display='none'">
+            <span class="deck-tag">أصالة مصرية</span>
+          </div>
+          <div class="deck-body">
+            <h3>مشويات مشكل على الفحم</h3>
+            <p>كباب، كفتة، وريش متبلة بخلطة مورانو الخاصة مع الأرز البسمتي والمخللات الشرقية.</p>
+          </div>
+          <div class="deck-footer">
+            <span class="deck-price">310 <small>ج.م</small></span>
+            <span style="font-size: 0.8rem; font-weight: 700; color: var(--sage);">★ اختيار الشيف</span>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="deck-card">
+          <div class="deck-img-wrap">
+            <img src="https://lh3.googleusercontent.com/grass-cs/AL4_8WiVDRaTfNysxAkvSlAgO6RZRCxSjsPrU-AIQ4BViabRyQmWUTpCQkKVaEpqf_jIxl30swqJ0TXFjRrjXfRXkfNjM9PYCSQYly04a0Igkr7NuOlPCuK4GJlde85lm3A0L-RjFmPu" alt="Murano Stanley Sea View" onerror="this.style.display='none'">
+            <span class="deck-tag">أجواء الكورنيش</span>
+          </div>
+          <div class="deck-body">
+            <h3>جلسة بحر ستانلي + قهوة</h3>
+            <p>قهوة إيطالية إسبريسو أو تركي مع وافل النوتيلا وإطلالة ساحرة بلا انقطاع.</p>
+          </div>
+          <div class="deck-footer">
+            <span class="deck-price">110 <small>ج.م</small></span>
+            <span style="font-size: 0.8rem; font-weight: 700; color: var(--sage);">★ 24 ساعة</span>
+          </div>
+        </div>
+
+        <!-- Tactile Floating Stamp -->
+        <div class="floating-stamp">
+          <i data-lucide="sparkles" style="width: 18px; color: var(--gold);"></i>
+          <span>لمسة إيطالية بروح إسكندرانية</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Menu & WhatsApp Cart Quest -->
+  <section class="menu-section" id="menu">
+    <div class="section-head">
+      <span class="section-pill">قائمة الأطباق والمشروبات</span>
+      <h2 class="section-title">اكتشف منيو مورانو واطلب بضغطة زر مباشرة على واتساب</h2>
+      <p style="color: #796A62; margin-top: 8px; font-size: 0.95rem;">
+        بدون وسيط ولا عمولات تطبيقات التوصيل، اختر أطباقك المفضلّة وسنرسل طلبك مجهزاً للواتساب فوراً.
+      </p>
+    </div>
+
+    <!-- Category Filter Tabs -->
+    <div class="category-picker">
+      <button class="cat-btn active" onclick="filterCategory('all', this)">
+        <i data-lucide="grid" style="width: 18px;"></i> الكل
+      </button>
+      <button class="cat-btn" onclick="filterCategory('italian', this)">
+        <i data-lucide="pizza" style="width: 18px;"></i> إيطالي وباستا
+      </button>
+      <button class="cat-btn" onclick="filterCategory('oriental', this)">
+        <i data-lucide="flame" style="width: 18px;"></i> مشويات وطواجن مصرية
+      </button>
+      <button class="cat-btn" onclick="filterCategory('cafe', this)">
+        <i data-lucide="coffee" style="width: 18px;"></i> كافيه وحلويات
+      </button>
+    </div>
+
+    <!-- Menu Cards Grid -->
+    <div class="menu-grid" id="menuContainer">
+      <!-- Item 1 -->
+      <div class="menu-card" data-category="italian">
+        <div class="menu-thumb">
+          <img src="https://img.restaurantguru.com/w550/h367/r275-Murano-Restaurant-and-Cafe-picture-2021-08-19678.jpg" alt="بيتزا مورانو الخاصة" onerror="this.style.display='none'">
+          <span class="origin-badge">🇮🇹 إيطالي</span>
+        </div>
+        <div class="menu-details">
+          <h4 class="menu-title">بيتزا مورانو الخاصة (Sea Feast)</h4>
+          <p class="menu-desc">عجينة إيطالية مخمرة 48 ساعة، ميكس سي فود، جبنة موتزاريلا إيطالية وصوص ريحان.</p>
+        </div>
+        <div class="menu-bottom">
+          <div class="price-tag">195 <small>ج.م</small></div>
+          <button class="add-btn" onclick="addToCart('بيتزا مورانو الخاصة', 195)">
+            <i data-lucide="plus" style="width: 16px;"></i> أضف للطلب
+          </button>
+        </div>
+      </div>
+
+      <!-- Item 2 -->
+      <div class="menu-card" data-category="italian">
+        <div class="menu-thumb">
+          <img src="https://lookaside.fbsbx.com/lookaside/crawler/media/?media_id=1114879132421967" alt="فيتوتشيني ألفريدو دجاج" onerror="this.style.display='none'">
+          <span class="origin-badge">🇮🇹 باستا</span>
+        </div>
+        <div class="menu-details">
+          <h4 class="menu-title">فيتوتشيني ألفريدو تشيكن</h4>
+          <p class="menu-desc">مكرونة فيتوتشيني مع صوص الألفريدو الغني، قطع دجاج مشوية، ومشروم فريش بجبن بارميزان.</p>
+        </div>
+        <div class="menu-bottom">
+          <div class="price-tag">165 <small>ج.م</small></div>
+          <button class="add-btn" onclick="addToCart('فيتوتشيني ألفريدو تشيكن', 165)">
+            <i data-lucide="plus" style="width: 16px;"></i> أضف للطلب
+          </button>
+        </div>
+      </div>
+
+      <!-- Item 3 -->
+      <div class="menu-card" data-category="oriental">
+        <div class="menu-thumb">
+          <img src="https://lookaside.fbsbx.com/lookaside/crawler/media/?media_id=3279592752069604" alt="طاجن موزة بالموزة والبطاطس" onerror="this.style.display='none'">
+          <span class="origin-badge">🇪🇬 مصري</span>
+        </div>
+        <div class="menu-details">
+          <h4 class="menu-title">طاجن لحمة بلدي بالبصل والأرز</h4>
+          <p class="menu-desc">طاجن فخار مصري تقليدي بلحم بلدي ناعم وبصل مكرمل يُقدّم ساخناً مع أرز معمر أو شعرية.</p>
+        </div>
+        <div class="menu-bottom">
+          <div class="price-tag">240 <small>ج.م</small></div>
+          <button class="add-btn" onclick="addToCart('طاجن لحمة بلدي بالبصل', 240)">
+            <i data-lucide="plus" style="width: 16px;"></i> أضف للطلب
+          </button>
+        </div>
+      </div>
+
+      <!-- Item 4 -->
+      <div class="menu-card" data-category="oriental">
+        <div class="menu-thumb">
+          <img src="https://lookaside.fbsbx.com/lookaside/crawler/media/?media_id=100057412181889" alt="ميكس جريل مورانو" onerror="this.style.display='none'">
+          <span class="origin-badge">🇪🇬 مشويات</span>
+        </div>
+        <div class="menu-details">
+          <h4 class="menu-title">كباب وكفتة ضاني على الفحم</h4>
+          <p class="menu-desc">نصف كيلو مشويات مشكلة مع طحينة وسلطة بلدي وخبز طازج على طريقة ستانلي المميزة.</p>
+        </div>
+        <div class="menu-bottom">
+          <div class="price-tag">290 <small>ج.م</small></div>
+          <button class="add-btn" onclick="addToCart('كباب وكفتة ضاني مشكل', 290)">
+            <i data-lucide="plus" style="width: 16px;"></i> أضف للطلب
+          </button>
+        </div>
+      </div>
+
+      <!-- Item 5 -->
+      <div class="menu-card" data-category="cafe">
+        <div class="menu-thumb">
+          <img src="https://i.ytimg.com/vi/N18heD78-OI/maxresdefault.jpg" alt="لاتيه ومشروبات ساخنة" onerror="this.style.display='none'">
+          <span class="origin-badge">☕ كافيه</span>
+        </div>
+        <div class="menu-details">
+          <h4 class="menu-title">سبانش لاتيه مثلج & وافل بلجيكي</h4>
+          <p class="menu-desc">مزيج الإسبريسو الإيطالي الغني مع الحليب المحلى وشوكولاتة بلجيكية فاخرة.</p>
+        </div>
+        <div class="menu-bottom">
+          <div class="price-tag">95 <small>ج.م</small></div>
+          <button class="add-btn" onclick="addToCart('سبانش لاتيه ووافل', 95)">
+            <i data-lucide="plus" style="width: 16px;"></i> أضف للطلب
+          </button>
+        </div>
+      </div>
+
+      <!-- Item 6 -->
+      <div class="menu-card" data-category="cafe">
+        <div class="menu-thumb">
+          <img src="https://lh3.googleusercontent.com/grass-cs/AL4_8WiVDRaTfNysxAkvSlAgO6RZRCxSjsPrU-AIQ4BViabRyQmWUTpCQkKVaEpqf_jIxl30swqJ0TXFjRrjXfRXkfNjM9PYCSQYly04a0Igkr7NuOlPCuK4GJlde85lm3A0L-RjFmPu" alt="شيشة وموهيتو منعش" onerror="this.style.display='none'">
+          <span class="origin-badge">🍹 موهيتو</span>
+        </div>
+        <div class="menu-details">
+          <h4 class="menu-title">موهيتو توت أزرق فريش + نعناع</h4>
+          <p class="menu-desc">انتعاش بحر الإسكندرية مع قطع الليمون والنعناع وسيرب التوت الأزرق المركز الصيفي.</p>
+        </div>
+        <div class="menu-bottom">
+          <div class="price-tag">75 <small>ج.م</small></div>
+          <button class="add-btn" onclick="addToCart('موهيتو توت أزرق فريش', 75)">
+            <i data-lucide="plus" style="width: 16px;"></i> أضف للطلب
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- The Murano Experience (Tactile Depth Cards) -->
+  <section class="experience-section">
+    <div class="section-head">
+      <span class="section-pill">تجربة مورانو الفريدة</span>
+      <h2 class="section-title">ليه مورانو ستانلي اختيارك الأول على الكورنيش؟</h2>
+    </div>
+
+    <div class="experience-grid">
+      <div class="exp-card">
+        <div class="exp-icon bg-1">
+          <i data-lucide="clock"></i>
+        </div>
+        <h3>مفتوح 24 ساعة بدون انقطاع</h3>
+        <p>سواء أردت إفطار الصباح مع نسمات البحر الأولى، غداء عائلي بعد الظهر، أو سهرة ليلية هادئة في الفجر، أبوابنا مفتوحة دائماً لخدمتك.</p>
+      </div>
+
+      <div class="exp-card">
+        <div class="exp-icon bg-2">
+          <i data-lucide="chef-hat"></i>
+        </div>
+        <h3>الدمج الإيطالي والمصري المتقن</h3>
+        <p>لا نساوم على الجودة؛ نستخدم طهاة متخصصين في الباستا والبيتزا الإيطالية، إلى جانب خبراء المشويات والفرن البلدي المصري.</p>
+      </div>
+
+      <div class="exp-card">
+        <div class="exp-icon bg-3">
+          <i data-lucide="waves"></i>
+        </div>
+        <h3>إطلالة مباشرة على بحر ستانلي</h3>
+        <p>موقع استراتيجي على طريق الجيش بطاقة بصرية منعشة وجلسات مريحة مكيفة وجلسات مفتوحة تستمتع فيها برائحة اليود السكندري.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Real Photos Deck Gallery -->
+  <section class="gallery-section">
+    <div class="section-head">
+      <span class="section-pill">من قلب المكان</span>
+      <h2 class="section-title">لقطات واقعية من مطعم وكافيه مورانو</h2>
+    </div>
+
+    <div class="gallery-deck">
+      <div class="gallery-item">
+        <img src="https://lh3.googleusercontent.com/grass-cs/AL4_8WiVDRaTfNysxAkvSlAgO6RZRCxSjsPrU-AIQ4BViabRyQmWUTpCQkKVaEpqf_jIxl30swqJ0TXFjRrjXfRXkfNjM9PYCSQYly04a0Igkr7NuOlPCuK4GJlde85lm3A0L-RjFmPu" alt="Murano Sea Front" onerror="this.style.display='none'">
+      </div>
+      <div class="gallery-item">
+        <img src="https://lookaside.fbsbx.com/lookaside/crawler/media/?media_id=100057412181889" alt="Murano Cafe Alexandria" onerror="this.style.display='none'">
+      </div>
+      <div class="gallery-item">
+        <img src="https://lookaside.fbsbx.com/lookaside/crawler/media/?media_id=3279592752069604" alt="Murano Dishes" onerror="this.style.display='none'">
+      </div>
+      <div class="gallery-item">
+        <img src="https://img.restaurantguru.com/w550/h367/r275-Murano-Restaurant-and-Cafe-picture-2021-08-19678.jpg" alt="Murano Food" onerror="this.style.display='none'">
+      </div>
+    </div>
+  </section>
+
+  <!-- Table Booking Form -->
+  <section class="booking-card" id="reserve">
+    <div class="booking-info">
+      <span class="section-pill" style="margin-bottom: 8px;">حجز فوري مباشر</span>
+      <h3>احجز طاولتك المطلة على البحر مسبقاً</h3>
+      <p>وفّر وقت الانتظار خاصة في عطلات نهاية الأسبوع، وأكّد حجزك المباشر مع طاقم الضيافة بضغطة واحدة على واتساب.</p>
+      
+      <ul class="booking-features">
+        <li><i data-lucide="check-circle-2"></i> تأكيد فوري بدون بطاقة ائتمان</li>
+        <li><i data-lucide="check-circle-2"></i> إمكانية اختيار جلسة خارجية على البحر أو داخلية مكيفة</li>
+        <li><i data-lucide="check-circle-2"></i> ترتيبات خاصة لأعياد الميلاد والمناسبات السعيدة</li>
+      </ul>
+    </div>
+
+    <form class="booking-form" id="bookingForm" onsubmit="handleBookingSubmit(event)">
+      <div class="form-group">
+        <label>الاسم بالكامل</label>
+        <input type="text" class="form-input" id="bookName" placeholder="مثال: أحمد عبد الله" required>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>عدد الأفراد</label>
+          <select class="form-input" id="bookGuests">
+            <option value="فردين">فردين (2)</option>
+            <option value="3 إلى 4 أفراد">3 - 4 أفراد</option>
+            <option value="5 إلى 8 أفراد">5 - 8 أفراد</option>
+            <option value="عائلة كبيرة / مناسبة">عائلة كبيرة / مناسبة (+8)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>الوقت المفضل</label>
+          <input type="time" class="form-input" id="bookTime" required>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>نوع الجلسة</label>
+        <select class="form-input" id="bookZone">
+          <option value="فيو بحر خارجي">إطلالة بحر خارجية (Outdoor)</option>
+          <option value="صالة داخلية مكيفة">صالة داخلية مكيفة (Indoor)</option>
+          <option value="ركن هادئ للعمل أو المذاكرة">ركن هادئ للعمل والدراسة</option>
+        </select>
+      </div>
+
+      <button type="submit" class="btn-tactile" style="width: 100%; margin-top: 8px;">
+        <i data-lucide="send" style="width: 18px;"></i>
+        <span>إرسال الحجز للواتساب الرسمي</span>
+      </button>
+    </form>
+  </section>
+
+  <!-- Floating WhatsApp Cart Notification Pill -->
+  <div class="cart-drawer" id="cartDrawer">
+    <div class="cart-summary">
+      <div class="cart-counter" id="cartCount">0</div>
+      <div class="cart-text">
+        <span>إجمالي طلبك المحدد:</span>
+        <span id="cartTotal">0 ج.م</span>
+      </div>
+    </div>
+    <button onclick="checkoutCart()" class="btn-tactile" style="padding: 10px 20px; font-size: 0.9rem; background: #27AE60; box-shadow: 0 4px 0 #1E8449;">
+      <i data-lucide="shopping-bag" style="width: 18px;"></i>
+      <span>إتمام الطلب عبر واتساب</span>
+    </button>
+  </div>
+
+  <!-- Footer with Real Social Links -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <h4>Murano Restaurant & Cafe</h4>
+        <p>مورانو هو مطعم وكافيه إيطالي - شرقي يقدم أرقى تجارب المأكولات والمشروبات في ستانلي، الإسكندرية منذ سنوات عديدة.</p>
+        <div class="social-pills">
+          <a href="https://www.facebook.com/Murano.eg/" target="_blank" class="social-pill" title="Facebook">
+            <i data-lucide="facebook" style="width: 20px;"></i>
+          </a>
+          <a href="https://www.instagram.com/murano.eg/" target="_blank" class="social-pill" title="Instagram">
+            <i data-lucide="instagram" style="width: 20px;"></i>
+          </a>
+          <a href="https://www.youtube.com/watch?v=f3kDGo_V4s0" target="_blank" class="social-pill" title="YouTube">
+            <i data-lucide="youtube" style="width: 20px;"></i>
+          </a>
+          <a href="https://wa.me/201274444528" target="_blank" class="social-pill" title="WhatsApp">
+            <i data-lucide="phone" style="width: 20px;"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h5>روابط سريعة</h5>
+        <ul class="footer-links">
+          <li><a href="#menu">منيو الطعام والحلويات</a></li>
+          <li><a href="#reserve">حجز طاولة مسبقاً</a></li>
+          <li><a href="https://wa.me/201274444528?text=Hello%20Murano%2C%20Delivery%20Inquiry" target="_blank">خدمة التوصيل والدليفري</a></li>
+          <li><a href="https://maps.google.com/?q=Murano+Restaurant+Cafe+Alexandria" target="_blank">موقعنا على خريطة جوجل</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>تواصل معنا</h5>
+        <ul class="footer-links">
+          <li>📍 259 طريق الجيش، فلمنج / ستانلي، الإسكندرية</li>
+          <li>📞 هاتف / واتساب: +201274444528</li>
+          <li>⏰ العمل: متاح 24 ساعة طوال أيام الأسبوع</li>
+        </ul>
+      </div>
+    </div>
+    <div style="text-align: center; border-top: 1px solid #EFE4D6; margin-top: 40px; padding-top: 20px; font-size: 0.8rem; color: #8C7B73;">
+      © 2025 Murano Restaurant & Cafe. جميع الحقوق محفوظة — الإسكندرية، مصر.
+    </div>
+  </footer>
+
+  <!-- Sleek Sticky Owner Activation Bar -->
+  <aside class="activation-bar">
+    <div class="activation-text">
+      <span class="activation-tag">DEMO PREVIEW</span>
+      <span>معاينة حصرية لمطعم وكافيه مورانو ستانلي — صُممت بواسطة استوديو غريب الرقمي</span>
+    </div>
+    <a href="https://wa.me/201022670393?text=Hello%20GHAREEB%2C%20I%20want%20to%20activate%20the%20website%20for%20Murano%20Restaurant%20%26%20Cafe." class="activation-btn" target="_blank">
+      <i data-lucide="check-check" style="width: 16px;"></i>
+      <span>تفعيل الموقع الرسمي مع GHAREEB</span>
+    </a>
+  </aside>
+
+  <!-- Client Side Interactive Script -->
+  <script>
+    // Initialize Lucide Icons
+    lucide.createIcons();
+
+    // Cart State
+    const cart = [];
+    const cartDrawer = document.getElementById('cartDrawer');
+    const cartCountEl = document.getElementById('cartCount');
+    const cartTotalEl = document.getElementById('cartTotal');
+
+    function addToCart(itemName, price) {
+      cart.push({ name: itemName, price: price });
+      updateCartUI();
+
+      // Playful spring vibration feel
+      if (window.navigator && window.navigator.vibrate) {
+        window.navigator.vibrate(40);
+      }
+    }
+
+    function updateCartUI() {
+      const count = cart.length;
+      const total = cart.reduce((acc, curr) => acc + curr.price, 0);
+
+      cartCountEl.textContent = count;
+      cartTotalEl.textContent = `${total} ج.م`;
+
+      if (count > 0) {
+        cartDrawer.classList.add('active');
+      } else {
+        cartDrawer.classList.remove('active');
+      }
+    }
+
+    function checkoutCart() {
+      if (cart.length === 0) return;
+      
+      let message = "مرحباً مورانو كافيه ومطعم ستانلي 👋%0Aأود طلب الأصناف التالية مباشرة من الموقع:%0A%0A";
+      
+      // Group items for clean text
+      const counts = {};
+      let grandTotal = 0;
+      cart.forEach(item => {
+        counts[item.name] = (counts[item.name] || 0) + 1;
+        grandTotal += item.price;
+      });
+
+      for (let name in counts) {
+        message += `• ${name} (عدد: ${counts[name]})%0A`;
+      }
+
+      message += `%0A💰 الإجمالي التقريبي: ${grandTotal} ج.م%0A📍 العنوان / رقم الطاولة أو التوصيل:%20`;
+
+      const waURL = `https://wa.me/201274444528?text=${message}`;
+      window.open(waURL, '_blank');
+    }
+
+    // Category Filter
+    function filterCategory(category, btn) {
+      document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const cards = document.querySelectorAll('.menu-card');
+      cards.forEach(card => {
+        if (category === 'all' || card.getAttribute('data-category') === category) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    // Handle Table Booking
+    function handleBookingSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('bookName').value;
+      const guests = document.getElementById('bookGuests').value;
+      const time = document.getElementById('bookTime').value;
+      const zone = document.getElementById('bookZone').value;
+
+      const text = `مرحباً مورانو ستانلي 👋%0Aأود تأكيد حجز طاولة جديدة:%0A- الاسم: ${encodeURIComponent(name)}%0A- عدد الأفراد: ${encodeURIComponent(guests)}%0A- الميعاد المفضل: ${encodeURIComponent(time)}%0A- نوع الجلسة المطلوبة: ${encodeURIComponent(zone)}%0A%0Aبرجاء تأكيد الحجز المتاح. شكراً لكم!`;
+      
+      window.open(`https://wa.me/201274444528?text=${text}`, '_blank');
+    }
+
+    // GSAP Fallback Safe Animation
+    if (typeof gsap !== 'undefined') {
+      gsap.from('.hero-title', { opacity: 0, y: 30, duration: 0.9, ease: 'back.out(1.7)' });
+      gsap.from('.tactile-deck', { opacity: 0, scale: 0.85, duration: 1, delay: 0.2, ease: 'elastic.out(1, 0.75)' });
+    }
+  </script>
+</body>
+</html>
