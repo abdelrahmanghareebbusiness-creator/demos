@@ -1,0 +1,1851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport="width=device-width, initial-scale=1.0">
+  <title>Nashville Nursery & Landscape Supply | Premium Plants, Mulch & Custom Soil</title>
+  <meta name="description="content="Nashville's #1 premier wholesale & retail nursery and landscape supply. Custom soils, premium hardwood mulch, specimen trees, and native shrubs at 4225 Ashland City Hwy.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --brand-olive: #6D705A;
+      --brand-olive-light: #8E9276;
+      --brand-blue: #8BA8D2;
+      --brand-blue-glow: rgba(139, 168, 210, 0.45);
+      --bg-dark: #0B0E0D;
+      --bg-surface: rgba(22, 27, 24, 0.75);
+      --bg-card: rgba(30, 37, 33, 0.65);
+      --border-hud: rgba(139, 168, 210, 0.22);
+      --border-highlight: rgba(139, 168, 210, 0.6);
+      --text-main: #F4F7F4;
+      --text-muted: #A3ACA5;
+      --accent-gold: #E5B35C;
+      --glass-blur: blur(16px);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+      position: relative;
+      background-image: 
+        radial-gradient(circle at 15% 20%, rgba(109, 112, 90, 0.28) 0%, transparent 45%),
+        radial-gradient(circle at 85% 60%, rgba(139, 168, 210, 0.22) 0%, transparent 50%),
+        radial-gradient(circle at 50% 90%, rgba(109, 112, 90, 0.2) 0%, transparent 55%);
+      background-attachment: fixed;
+    }
+
+    /* Ambient Glow Orbs */
+    .ambient-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(90px);
+      z-index: 0;
+      pointer-events: none;
+      animation: pulseOrb 12s ease-in-out infinite alternate;
+    }
+    .orb-1 {
+      width: 480px;
+      height: 480px;
+      background: var(--brand-olive);
+      top: -100px;
+      left: -100px;
+      opacity: 0.35;
+    }
+    .orb-2 {
+      width: 520px;
+      height: 520px;
+      background: var(--brand-blue);
+      top: 45%;
+      right: -150px;
+      opacity: 0.25;
+      animation-delay: -5s;
+    }
+
+    @keyframes pulseOrb {
+      0% { transform: scale(0.9) translate(0, 0); opacity: 0.25; }
+      50% { transform: scale(1.15) translate(30px, 40px); opacity: 0.45; }
+      100% { transform: scale(1) translate(-20px, 20px); opacity: 0.3; }
+    }
+
+    /* Spatial Glassmorphism HUD panels */
+    .hud-panel {
+      background: var(--bg-surface);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--border-hud);
+      border-radius: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      position: relative;
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+      overflow: hidden;
+    }
+
+    .hud-panel::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--brand-blue), transparent);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .hud-panel:hover {
+      border-color: var(--border-highlight);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6), 0 0 25px rgba(139, 168, 210, 0.25);
+    }
+
+    .hud-panel:hover::before {
+      opacity: 1;
+    }
+
+    /* HUD Navigation */
+    nav.navbar {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 40px);
+      max-width: 1240px;
+      z-index: 1000;
+      padding: 14px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(14, 18, 16, 0.85);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(139, 168, 210, 0.28);
+      border-radius: 100px;
+      box-shadow: 0 12px 36px rgba(0,0,0,0.5);
+    }
+
+    .brand-id {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--brand-olive), var(--brand-blue));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      color: #fff;
+      font-size: 19px;
+      box-shadow: 0 0 16px var(--brand-blue-glow);
+    }
+
+    .brand-text {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-main);
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--brand-blue);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: #fff;
+    }
+
+    .nav-cta-btn {
+      background: linear-gradient(135deg, var(--brand-olive), #575A46);
+      border: 1px solid var(--brand-blue);
+      color: #fff;
+      padding: 10px 22px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 18px rgba(109, 112, 90, 0.4);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .nav-cta-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px var(--brand-blue-glow);
+      border-color: #fff;
+    }
+
+    /* Hero Section */
+    .hero-section {
+      position: relative;
+      min-height: 100vh;
+      padding: 150px 24px 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1;
+    }
+
+    .hero-container {
+      max-width: 1240px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1.2fr 0.9fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .badge-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(109, 112, 90, 0.35);
+      border: 1px solid var(--brand-olive-light);
+      padding: 6px 16px;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #E2E8F0;
+      margin-bottom: 24px;
+      backdrop-filter: blur(8px);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      background-color: #38ef7d;
+      border-radius: 50%;
+      box-shadow: 0 0 10px #38ef7d;
+      animation: blink 2s infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    .hero-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 3.4rem;
+      line-height: 1.08;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: 22px;
+      color: #FFFFFF;
+    }
+
+    .hero-title .text-gradient {
+      background: linear-gradient(135deg, #FFFFFF 30%, var(--brand-blue) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-lead {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      margin-bottom: 34px;
+      max-width: 580px;
+    }
+
+    .hero-stats-ribbon {
+      display: flex;
+      gap: 32px;
+      margin-top: 36px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .ribbon-item strong {
+      display: block;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.1;
+    }
+
+    .ribbon-item span {
+      font-size: 0.82rem;
+      color: var(--brand-blue);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 600;
+    }
+
+    /* HUD Quick Order / Estimator Box */
+    .hero-calculator-card {
+      padding: 34px;
+    }
+
+    .calc-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .calc-header h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.35rem;
+      color: #fff;
+    }
+
+    .calc-tag {
+      font-size: 0.72rem;
+      padding: 4px 10px;
+      border-radius: 20px;
+      background: rgba(139, 168, 210, 0.15);
+      color: var(--brand-blue);
+      border: 1px solid var(--border-hud);
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group.full {
+      grid-column: span 2;
+    }
+
+    .form-group label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .hud-input, .hud-select {
+      background: rgba(14, 18, 16, 0.7);
+      border: 1px solid var(--border-hud);
+      border-radius: 12px;
+      color: #fff;
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+
+    .hud-input:focus, .hud-select:focus {
+      border-color: var(--brand-blue);
+      box-shadow: 0 0 12px var(--brand-blue-glow);
+    }
+
+    .hud-select option {
+      background-color: #121815;
+      color: #fff;
+    }
+
+    .calc-result-box {
+      background: rgba(10, 14, 12, 0.6);
+      border: 1px dashed var(--border-hud);
+      border-radius: 14px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .result-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .result-amount {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .result-amount span {
+      font-size: 0.95rem;
+      color: var(--brand-blue);
+      font-weight: 500;
+    }
+
+    .btn-glow {
+      width: 100%;
+      background: linear-gradient(135deg, var(--brand-olive), var(--brand-olive-light));
+      border: 1px solid var(--brand-blue);
+      color: #fff;
+      padding: 15px;
+      border-radius: 14px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(109, 112, 90, 0.3);
+      transition: all 0.25s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn-glow:hover {
+      background: linear-gradient(135deg, #7c8065, #9da182);
+      box-shadow: 0 10px 30px var(--brand-blue-glow);
+      transform: translateY(-2px);
+    }
+
+    /* Marquee Reviews */
+    .reviews-ribbon-container {
+      padding: 30px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(14, 18, 16, 0.4);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .reviews-badge-holder {
+      max-width: 1240px;
+      margin: 0 auto 20px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .rating-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(229, 179, 92, 0.12);
+      border: 1px solid rgba(229, 179, 92, 0.4);
+      padding: 8px 18px;
+      border-radius: 50px;
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .stars-icon {
+      color: var(--accent-gold);
+      letter-spacing: 2px;
+      font-size: 1rem;
+    }
+
+    .marquee-track {
+      display: flex;
+      gap: 24px;
+      width: max-content;
+      animation: marqueeScroll 32s linear infinite;
+    }
+
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .marquee-card {
+      width: 380px;
+      background: rgba(26, 33, 29, 0.85);
+      border: 1px solid rgba(139, 168, 210, 0.2);
+      border-radius: 16px;
+      padding: 22px;
+      backdrop-filter: blur(10px);
+      flex-shrink: 0;
+    }
+
+    .reviewer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .reviewer-name {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #fff;
+    }
+
+    .review-text {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Section Common */
+    section.section-wrapper {
+      padding: 100px 24px;
+      max-width: 1240px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 60px;
+    }
+
+    .section-eyebrow {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--brand-blue);
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .section-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2.6rem;
+      color: #fff;
+      line-height: 1.2;
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
+    }
+
+    .section-subtitle {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+    }
+
+    /* Inventory & Supplies Grid */
+    .supplies-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 30px;
+    }
+
+    .supply-card {
+      padding: 0;
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .supply-media {
+      height: 220px;
+      position: relative;
+      overflow: hidden;
+      background: #18201b;
+      border-bottom: 1px solid rgba(139, 168, 210, 0.2);
+    }
+
+    .supply-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .supply-card:hover .supply-media img {
+      transform: scale(1.08);
+    }
+
+    .supply-category-pill {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: rgba(14, 18, 16, 0.85);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border-hud);
+      color: var(--brand-blue);
+      padding: 4px 12px;
+      border-radius: 30px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .supply-content {
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .supply-content h4 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.3rem;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+
+    .supply-content p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      flex-grow: 1;
+    }
+
+    .spec-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .spec-badge {
+      font-size: 0.75rem;
+      background: rgba(109, 112, 90, 0.25);
+      border: 1px solid rgba(109, 112, 90, 0.4);
+      color: #D3D8BE;
+      padding: 3px 10px;
+      border-radius: 6px;
+    }
+
+    .card-footer-action {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 16px;
+    }
+
+    .card-price-est {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .card-price-est span {
+      display: block;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .btn-quick-inquire {
+      background: transparent;
+      border: 1px solid var(--brand-blue);
+      color: var(--brand-blue);
+      padding: 8px 18px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-decoration: none;
+    }
+
+    .btn-quick-inquire:hover {
+      background: var(--brand-blue);
+      color: #0c120f;
+    }
+
+    /* Wholesale & Contractor Advantage */
+    .contractor-banner {
+      background: linear-gradient(135deg, rgba(34, 43, 37, 0.9), rgba(18, 24, 21, 0.95));
+      border: 1px solid var(--border-hud);
+      border-radius: 24px;
+      padding: 50px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .contractor-banner h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2.1rem;
+      color: #fff;
+      margin-bottom: 16px;
+    }
+
+    .features-checklist {
+      list-style: none;
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .features-checklist li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.95rem;
+      color: #E2E8F0;
+    }
+
+    .features-checklist li svg {
+      color: var(--brand-blue);
+      flex-shrink: 0;
+    }
+
+    .contractor-action-box {
+      background: rgba(10, 14, 12, 0.65);
+      border: 1px solid rgba(139, 168, 210, 0.3);
+      border-radius: 18px;
+      padding: 30px;
+      text-align: center;
+    }
+
+    .contractor-action-box h4 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.3rem;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .contractor-action-box p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+    }
+
+    /* Logistics & Yard Location */
+    .yard-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+      align-items: stretch;
+    }
+
+    .yard-info-panel {
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .hours-schedule {
+      margin: 28px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .schedule-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.92rem;
+    }
+
+    .schedule-row.active-today {
+      color: #38ef7d;
+      font-weight: 700;
+      border-color: rgba(56, 239, 125, 0.3);
+    }
+
+    .map-frame-box {
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--border-hud);
+      min-height: 420px;
+    }
+
+    .map-frame-box iframe {
+      width: 100%;
+      height: 100%;
+      min-height: 420px;
+      border: 0;
+      filter: grayscale(0.2) contrast(1.1);
+    }
+
+    /* FAQ Accordion */
+    .faq-container {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .faq-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hud);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: border-color 0.25s;
+    }
+
+    .faq-question {
+      padding: 22px 26px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #fff;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .faq-icon {
+      font-size: 1.3rem;
+      transition: transform 0.3s ease;
+      color: var(--brand-blue);
+    }
+
+    .faq-item.open .faq-icon {
+      transform: rotate(45deg);
+    }
+
+    .faq-answer {
+      padding: 0 26px 22px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      display: none;
+      line-height: 1.6;
+    }
+
+    .faq-item.open .faq-answer {
+      display: block;
+    }
+
+    /* Sticky Bottom Activation Bar */
+    .activation-sticky-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 9999;
+      background: rgba(11, 14, 13, 0.95);
+      backdrop-filter: blur(20px);
+      border-top: 1px solid var(--border-highlight);
+      box-shadow: 0 -10px 40px rgba(0,0,0,0.8);
+      padding: 14px 24px;
+    }
+
+    .activation-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .activation-meta {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .pulse-indicator {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #fff;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .pulse-point {
+      width: 10px;
+      height: 10px;
+      background-color: #ff4757;
+      border-radius: 50%;
+      box-shadow: 0 0 10px #ff4757;
+      animation: blink 1.2s infinite;
+    }
+
+    .countdown-display {
+      font-family: 'Space Grotesk', monospace;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--accent-gold);
+      background: rgba(229, 179, 92, 0.12);
+      padding: 4px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(229, 179, 92, 0.3);
+    }
+
+    .btn-claim-upgrade {
+      background: linear-gradient(135deg, #2ecc71, #27ae60);
+      color: #0b1a11;
+      font-weight: 800;
+      padding: 10px 24px;
+      border-radius: 50px;
+      border: none;
+      font-size: 0.92rem;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(46, 204, 113, 0.4);
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-claim-upgrade:hover {
+      transform: scale(1.04);
+      box-shadow: 0 6px 22px rgba(46, 204, 113, 0.6);
+    }
+
+    /* 3-Tier Modal */
+    .pricing-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(14px);
+      z-index: 10000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .pricing-modal-backdrop.active {
+      display: flex;
+    }
+
+    .pricing-modal-box {
+      background: #111613;
+      border: 1px solid var(--border-highlight);
+      border-radius: 24px;
+      max-width: 980px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 40px;
+      position: relative;
+      box-shadow: 0 25px 80px rgba(0, 0, 0, 0.9);
+    }
+
+    .modal-close-btn {
+      position: absolute;
+      top: 24px;
+      right: 24px;
+      background: rgba(255, 255, 255, 0.08);
+      border: none;
+      color: #fff;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-header {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .modal-header h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2rem;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .tier-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    .tier-card {
+      background: rgba(24, 31, 27, 0.85);
+      border: 1px solid var(--border-hud);
+      border-radius: 18px;
+      padding: 30px 24px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .tier-card.featured {
+      border-color: var(--brand-blue);
+      background: rgba(30, 40, 35, 0.95);
+      box-shadow: 0 0 30px rgba(139, 168, 210, 0.25);
+    }
+
+    .featured-badge {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--brand-blue);
+      color: #0c1410;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 4px 14px;
+      border-radius: 20px;
+      letter-spacing: 0.05em;
+    }
+
+    .tier-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.3rem;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+
+    .tier-price {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2.3rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 16px;
+    }
+
+    .tier-price span {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .tier-features {
+      list-style: none;
+      margin-bottom: 28px;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 0.88rem;
+      color: #CFD8D2;
+    }
+
+    .tier-features li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tier-features li::before {
+      content: '✔';
+      color: #2ecc71;
+      font-weight: 800;
+    }
+
+    .btn-tier-select {
+      display: block;
+      width: 100%;
+      text-align: center;
+      padding: 12px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+      transition: all 0.2s;
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      border: 1px solid var(--border-hud);
+    }
+
+    .tier-card.featured .btn-tier-select {
+      background: linear-gradient(135deg, var(--brand-olive), var(--brand-blue));
+      border-color: #fff;
+      color: #fff;
+    }
+
+    .btn-tier-select:hover {
+      background: #fff;
+      color: #0b110e;
+    }
+
+    /* Footer */
+    footer.site-footer {
+      padding: 70px 24px 120px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      background: #090C0A;
+      position: relative;
+      z-index: 2;
+    }
+
+    .footer-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1.5fr;
+      gap: 40px;
+    }
+
+    .footer-col h5 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.1rem;
+      color: #fff;
+      margin-bottom: 18px;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover {
+      color: var(--brand-blue);
+    }
+
+    .footer-bottom {
+      max-width: 1240px;
+      margin: 40px auto 0;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 968px) {
+      .hero-container {
+        grid-template-columns: 1fr;
+        text-align: left;
+      }
+      .hero-title {
+        font-size: 2.5rem;
+      }
+      .contractor-banner {
+        grid-template-columns: 1fr;
+        padding: 30px;
+      }
+      .yard-grid {
+        grid-template-columns: 1fr;
+      }
+      .footer-container {
+        grid-template-columns: 1fr 1fr;
+      }
+      nav.navbar {
+        padding: 10px 18px;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Ambient Floating Orbs -->
+  <div class="ambient-orb orb-1"></div>
+  <div class="ambient-orb orb-2"></div>
+
+  <!-- Top HUD Floating Navbar -->
+  <nav class="navbar">
+    <a href="#" class="brand-id">
+      <div class="brand-mark">NN</div>
+      <div class="brand-text">
+        Nashville Nursery
+        <span>& Landscape Supply</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#calculator">Instant Estimator</a></li>
+      <li><a href="#supplies">Yard Inventory</a></li>
+      <li><a href="#contractors">Commercial Wholesale</a></li>
+      <li><a href="#location">Yard Logistics</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <a href="tel:6152443478" class="nav-cta-btn">
+      <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+      (615) 244-3478
+    </a>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero-section">
+    <div class="hero-container">
+      <div class="hero-left">
+        <div class="badge-status">
+          <div class="status-dot"></div>
+          Open Monday–Friday from 7:00 AM | Ashland City Hwy Yard
+        </div>
+        <h1 class="hero-title">
+          Nashville’s Premier Source for <span class="text-gradient">Plants, Hardgoods</span> & Custom Soil.
+        </h1>
+        <p class="hero-lead">
+          Serving Middle Tennessee commercial landscapers and discerning homeowners. High-volume bulk mulch, nutrient-balanced custom soil blends, specimen shade trees, and landscape hardgoods ready for pickup or direct jobsite delivery.
+        </p>
+        <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+          <a href="#calculator" class="btn-glow" style="width: auto; padding: 14px 28px;">
+            Calculate Bulk Material
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
+          </a>
+          <a href="https://www.google.com/maps/search/?api=1&query=Nashville+Nursery+%26+Landscape+4225+Ashland+City+Hwy%2C+Nashville%2C+TN+37218" target="_blank" class="btn-quick-inquire" style="padding: 14px 24px; font-size: 0.95rem; display: inline-flex; align-items: center; gap: 8px;">
+            Get Directions to Yard
+          </a>
+        </div>
+        <div class="hero-stats-ribbon">
+          <div class="ribbon-item">
+            <strong>4.4 ★</strong>
+            <span>Google Rating (41 Verified)</span>
+          </div>
+          <div class="ribbon-item">
+            <strong>7:00 AM</strong>
+            <span>Early Contractor Load-Out</span>
+          </div>
+          <div class="ribbon-item">
+            <strong>100%</strong>
+            <span>Local Middle TN Soils</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Instant Material & Pricing HUD -->
+      <div class="hero-calculator-card hud-panel" id="calculator">
+        <div class="calc-header">
+          <h3>Instant Yardage & Cost HUD</h3>
+          <span class="calc-tag">Live Pricing Tool</span>
+        </div>
+        <p style="font-size: 0.86rem; color: var(--text-muted); margin-bottom: 20px;">
+          Eliminate project guesswork. Enter your square footage and layer depth for an instant cubic yard requirement and approximate price.
+        </p>
+
+        <div class="calc-grid">
+          <div class="form-group full">
+            <label for="matSelect">Material Type</label>
+            <select id="matSelect" class="hud-select" onchange="calculateMaterial()">
+              <option value="42" selected>Double-Shredded Hardwood Mulch ($42/yd)</option>
+              <option value="48">Black Dyed Premium Mulch ($48/yd)</option>
+              <option value="54">Screened Nutrient Topsoil ($54/yd)</option>
+              <option value="62">Custom Landscape Soil Mix ($62/yd)</option>
+              <option value="68">Organic Compost Enrichment ($68/yd)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="sqftInput">Coverage Area (Sq Ft)</label>
+            <input type="number" id="sqftInput" class="hud-input" value="600" min="50" max="50000" oninput="calculateMaterial()">
+          </div>
+          <div class="form-group">
+            <label for="depthSelect">Layer Depth</label>
+            <select id="depthSelect" class="hud-select" onchange="calculateMaterial()">
+              <option value="2">2 Inches (Standard Refreshes)</option>
+              <option value="3" selected>3 Inches (Optimal Weed Barrier)</option>
+              <option value="4">4 Inches (Deep Bed Preparation)</option>
+              <option value="6">6 Inches (Raised Garden Mix)</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label for="orderType">Fulfillment Speed</label>
+            <select id="orderType" class="hud-select" onchange="calculateMaterial()">
+              <option value="pickup" selected>Yard Pickup (Self-Load or Dump Truck/Trailer)</option>
+              <option value="delivery">Jobsite Tandem Delivery (Middle TN Metro)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="calc-result-box">
+          <div>
+            <span class="result-label">Calculated Material:</span>
+            <div id="yardsOutput" style="font-weight: 700; color: #8BA8D2; font-size: 1.15rem;">5.6 Cu. Yards</div>
+          </div>
+          <div style="text-align: right;">
+            <span class="result-label">Estimated Material Cost:</span>
+            <div class="result-amount" id="costOutput">$235<span>.00</span></div>
+          </div>
+        </div>
+
+        <a id="reserveBtn" href="tel:6152443478" class="btn-glow">
+          <span>Hold & Confirm Material at Yard</span>
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Live Marquee Customer Feedback -->
+  <div class="reviews-ribbon-container">
+    <div class="reviews-badge-holder">
+      <div class="rating-pill">
+        <span class="stars-icon">★★★★★</span>
+        <span>4.4 Google Star Rating · 41 Verified Reviews</span>
+      </div>
+      <span style="font-size: 0.85rem; color: var(--text-muted);">
+        Trusted by commercial crews & Middle TN property owners since founding.
+      </span>
+    </div>
+
+    <div class="marquee-track">
+      <!-- Set 1 -->
+      <div class="marquee-card">
+        <div class="reviewer-head">
+          <span class="reviewer-name">Marcus B. · Commercial Landscaper</span>
+          <span class="stars-icon">★★★★★</span>
+        </div>
+        <p class="review-text">“The early 7 AM yard loadout is an absolute lifesaver for our crews heading out to Belle Meade and Franklin jobs. Clean hardwood mulch, consistent color, and Bob's team loads fast.”</p>
+      </div>
+      <div class="marquee-card">
+        <div class="reviewer-head">
+          <span class="reviewer-name">Elena Vance · Homeowner</span>
+          <span class="stars-icon">★★★★★</span>
+        </div>
+        <p class="review-text">“We ordered 12 yards of their custom soil blend for raised beds. Germination was incredible. Truly Nashville’s top wholesale source that treats homeowners with genuine respect.”</p>
+      </div>
+      <div class="marquee-card">
+        <div class="reviewer-head">
+          <span class="reviewer-name">David G. · Property Manager</span>
+          <span class="stars-icon">★★★★★</span>
+        </div>
+        <p class="review-text">“Consistently reliable specimen trees and hardy shrubs. We buy all our seasonal perennials and hardgoods here. Their team actually knows plant pathology.”</p>
+      </div>
+      <div class="marquee-card">
+        <div class="reviewer-head">
+          <span class="reviewer-name">Clara R. · Brentwood Contractor</span>
+          <span class="stars-icon">★★★★★</span>
+        </div>
+        <p class="review-text">“Huge yard right on Ashland City Hwy. Super easy access for trailers and flatbeds. Their screened topsoil has virtually zero clay or debris clumps.”</p>
+      </div>
+      <!-- Duplicate for seamless infinite loop -->
+      <div class="marquee-card">
+        <div class="reviewer-head">
+          <span class="reviewer-name">Marcus B. · Commercial Landscaper</span>
+          <span class="stars-icon">★★★★★</span>
+        </div>
+        <p class="review-text">“The early 7 AM yard loadout is an absolute lifesaver for our crews heading out to Belle Meade and Franklin jobs. Clean hardwood mulch, consistent color, and Bob's team loads fast.”</p>
+      </div>
+      <div class="marquee-card">
+        <div class="reviewer-head">
+          <span class="reviewer-name">Elena Vance · Homeowner</span>
+          <span class="stars-icon">★★★★★</span>
+        </div>
+        <p class="review-text">“We ordered 12 yards of their custom soil blend for raised beds. Germination was incredible. Truly Nashville’s top wholesale source that treats homeowners with genuine respect.”</p>
+      </div>
+      <div class="marquee-card">
+        <div class="reviewer-head">
+          <span class="reviewer-name">David G. · Property Manager</span>
+          <span class="stars-icon">★★★★★</span>
+        </div>
+        <p class="review-text">“Consistently reliable specimen trees and hardy shrubs. We buy all our seasonal perennials and hardgoods here. Their team actually knows plant pathology.”</p>
+      </div>
+      <div class="marquee-card">
+        <div class="reviewer-head">
+          <span class="reviewer-name">Clara R. · Brentwood Contractor</span>
+          <span class="stars-icon">★★★★★</span>
+        </div>
+        <p class="review-text">“Huge yard right on Ashland City Hwy. Super easy access for trailers and flatbeds. Their screened topsoil has virtually zero clay or debris clumps.”</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Supplies Inventory Grid Section -->
+  <section class="section-wrapper" id="supplies">
+    <div class="section-header">
+      <span class="section-eyebrow">Wholesale & Retail Supplies</span>
+      <h2 class="section-title">Field-Tested Quality for Middle Tennessee Soil</h2>
+      <p class="section-subtitle">From nitrogen-rich custom soils engineered for regional clay resistance to robust specimen nursery stock.</p>
+    </div>
+
+    <div class="supplies-grid">
+      <!-- Item 1 -->
+      <div class="supply-card hud-panel">
+        <div class="supply-media">
+          <img src="https://lh3.googleusercontent.com/grass-cs/AABkmLctkYGjakw5PhZRrxBJDg_kHXkhrGkd0aNvAUQum_FV2jalWzs8Y5W0SWbTK1_ldMnCR2wLbKtqlcdT-yOohT4fm5QLg6kOJPV46l1CV0kDcRuswP_OI9C7y6ipNnRnJV8HNc4oJg" alt="Nashville Nursery Plant Inventory" onerror="this.style.display='none'">
+          <span class="supply-category-pill">Nursery Stock</span>
+        </div>
+        <div class="supply-content">
+          <h4>Specimen Shade & Ornamental Trees</h4>
+          <p>Acclimated Red Maples, Crepe Myrtles, River Birches, and seasonal flowering trees ready to establish immediately in Tennessee soil.</p>
+          <div class="spec-badges">
+            <span class="spec-badge">Container Grown</span>
+            <span class="spec-badge">B&B Available</span>
+            <span class="spec-badge">Disease Inspected</span>
+          </div>
+          <div class="card-footer-action">
+            <div class="card-price-est">Volume Tiers<span>Wholesale Rates</span></div>
+            <a href="tel:6152443478" class="btn-quick-inquire">Check Calipers</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Item 2 -->
+      <div class="supply-card hud-panel">
+        <div class="supply-media">
+          <img src="https://lookaside.fbsbx.com/lookaside/crawler/media/?media_id=1331020081859019" alt="Bulk Mulch Supplies" onerror="this.style.display='none'">
+          <span class="supply-category-pill">Bulk Hardgoods</span>
+        </div>
+        <div class="supply-content">
+          <h4>Premium Aged Bark & Hardwood Mulch</h4>
+          <p>Double-ground hardwood mulch that retains moisture, shields roots during hot Nashville summers, and breaks down into natural soil humus.</p>
+          <div class="spec-badges">
+            <span class="spec-badge">Natural Brown</span>
+            <span class="spec-badge">Black UV Dye</span>
+            <span class="spec-badge">Bulk Scoop</span>
+          </div>
+          <div class="card-footer-action">
+            <div class="card-price-est">Starting at<span>$42 / Cu. Yd</span></div>
+            <a href="#calculator" class="btn-quick-inquire">Calculate Bulk</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Item 3 -->
+      <div class="supply-card hud-panel">
+        <div class="supply-media">
+          <img src="https://images.squarespace-cdn.com/content/v1/65d5eba0feec371910c959ad/106c4102-0886-4e70-a047-dac9e89a905f/nashville+nursery+110623.png?format=1500w" alt="Nashville Nursery Soil blends" onerror="this.style.display='none'">
+          <span class="supply-category-pill">Custom Soils</span>
+        </div>
+        <div class="supply-content">
+          <h4>Screened Topsoil & Custom Planting Blends</h4>
+          <p>Zero oversized debris or nuisance weeds. Fine-screened native loam blended with decomposed organic matter for guaranteed root aeration.</p>
+          <div class="spec-badges">
+            <span class="spec-badge">Screened 1/2-Inch</span>
+            <span class="spec-badge">High Organic Matter</span>
+            <span class="spec-badge">Custom Blending</span>
+          </div>
+          <div class="card-footer-action">
+            <div class="card-price-est">Starting at<span>$54 / Cu. Yd</span></div>
+            <a href="tel:6152443478" class="btn-quick-inquire">Request Mix</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Wholesale Contractor Feature Section -->
+  <section class="section-wrapper" id="contractors">
+    <div class="contractor-banner">
+      <div>
+        <span class="section-eyebrow" style="color: #A3ACA5;">Middle TN Contractor Preferred</span>
+        <h3>Are You a Landscaping Contractor, Builder, or Grounds Director?</h3>
+        <p style="color: #C3C9C4;">
+          Avoid missed job start times and supply bottlenecks. We specialize in contractor volume accounts with direct line-of-credit support and guaranteed loading priority.
+        </p>
+        <ul class="features-checklist">
+          <li>
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"></path></svg>
+            <strong>Guaranteed 7:00 AM Fast Yard Turnaround:</strong> In and out in under 12 minutes.
+          </li>
+          <li>
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"></path></svg>
+            <strong>Direct Jobsite Tandem Dumps:</strong> Delivered straight to your residential or commercial job.
+          </li>
+          <li>
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"></path></svg>
+            <strong>Volume Price Tiers & Net-30 Accounts:</strong> Scaled specifically for licensed contractors.
+          </li>
+        </ul>
+      </div>
+
+      <div class="contractor-action-box">
+        <h4>Register Your Trade Account</h4>
+        <p>Talk directly with Bob Mills or our yard master to set your tax-exempt wholesale account today.</p>
+        <a href="tel:6152443478" class="btn-glow" style="margin-bottom: 12px;">
+          Call Commercial Desk
+        </a>
+        <a href="mailto:mills.bob@nashvillenursery.com" style="color: var(--brand-blue); font-size: 0.88rem; text-decoration: underline;">
+          mills.bob@nashvillenursery.com
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Location, Map, and Operational Logistics -->
+  <section class="section-wrapper" id="location">
+    <div class="section-header">
+      <span class="section-eyebrow">Convenient Ashland City Corridor</span>
+      <h2 class="section-title">Visit the Yard & Loading Docks</h2>
+      <p class="section-subtitle">Easily reachable via Ashland City Hwy with spacious turning room for multi-axle trailers and commercial dump rigs.</p>
+    </div>
+
+    <div class="yard-grid">
+      <div class="yard-info-panel hud-panel">
+        <div>
+          <h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 1.6rem; color: #fff; margin-bottom: 8px;">
+            Nashville Nursery & Landscape Supply
+          </h3>
+          <p style="color: var(--brand-blue); font-size: 0.95rem; font-weight: 600;">
+            4225 Ashland City Hwy, Nashville, TN 37218
+          </p>
+
+          <div class="hours-schedule">
+            <div class="schedule-row active-today">
+              <span>Monday – Friday</span>
+              <span>7:00 AM – 4:00 PM</span>
+            </div>
+            <div class="schedule-row">
+              <span>Saturday</span>
+              <span>7:00 AM – 11:00 AM</span>
+            </div>
+            <div class="schedule-row">
+              <span>Sunday</span>
+              <span>Closed for Maintenance</span>
+            </div>
+          </div>
+
+          <div style="background: rgba(14, 18, 16, 0.5); padding: 18px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.08); margin-bottom: 24px;">
+            <div style="font-weight: 700; color: #fff; margin-bottom: 4px; font-size: 0.9rem;">Hauling & Pickup Notice:</div>
+            <div style="font-size: 0.84rem; color: var(--text-muted);">
+              Open pickup truck beds, dual axle utility trailers, and single-axle dump trucks welcome. Full-sized front loader buckets operated by certified yard crews.
+            </div>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 14px; flex-wrap: wrap;">
+          <a href="https://www.google.com/maps/search/?api=1&query=Nashville+Nursery+%26+Landscape+4225+Ashland+City+Hwy%2C+Nashville%2C+TN+37218" target="_blank" class="btn-glow" style="width: auto; padding: 12px 22px;">
+            Get Turn-by-Turn GPS Directions
+          </a>
+          <a href="https://www.facebook.com/nashvillenursery/" target="_blank" class="btn-quick-inquire" style="padding: 12px 20px; display: inline-flex; align-items: center; gap: 8px;">
+            Facebook Updates
+          </a>
+        </div>
+      </div>
+
+      <div class="map-frame-box hud-panel">
+        <iframe 
+          src="https://maps.google.com/maps?q=Nashville+Nursery+%26+Landscape+4225+Ashland+City+Hwy%2C+Nashville%2C+TN+37218&t=&z=15&ie=UTF8&iwloc=&output=embed"
+          loading="lazy" 
+          allowfullscreen=""
+          title="Nashville Nursery & Landscape Supply Location Map">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Accordion: Solving Customer Pain Points -->
+  <section class="section-wrapper" id="faq">
+    <div class="section-header">
+      <span class="section-eyebrow">Clear Answers & Transparent Policies</span>
+      <h2 class="section-title">Frequently Asked Questions</h2>
+      <p class="section-subtitle">Everything you need to know about purchasing, loading, and deliveries.</p>
+    </div>
+
+    <div class="faq-container">
+      <div class="faq-item open">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>Do you sell to the general public or only contractors?</span>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">
+          We proudly welcome retail homeowners as well as wholesale landscape contractors! Whether you need two cubic yards of mulch for weekend gardening or eighty yards for a commercial subdivision, our yard team assists with accurate measurement and quick loading.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>How much material fits in a standard pickup truck bed?</span>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">
+          A standard 6.5-foot truck bed can typically hold 2 to 2.5 cubic yards of light mulch safely, or 1 to 1.5 cubic yards of heavier screened topsoil due to weight limitations. Use our interactive estimator above or call us to ensure safe payload handling.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>Can I have bulk material delivered to my driveway or jobsite?</span>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">
+          Yes! We offer tandem dump delivery across Davidson County, Williamson County, Cheatham County, and neighboring Middle Tennessee communities. Deliveries are typically scheduled within 24 to 48 hours.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>What custom soil blends do you formulate on-site?</span>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">
+          We mix enriched garden blends (compost + screened loam + sand/perlite) designed to prevent Middle Tennessee's heavy clay soil from choking delicate root systems. Custom ratios can be mixed for larger commercial orders.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact & Quick Inquiry Section -->
+  <section class="section-wrapper" id="contact" style="padding-top: 40px;">
+    <div class="hud-panel" style="padding: 50px 30px; text-align: center; max-width: 860px; margin: 0 auto;">
+      <span class="section-eyebrow">Direct Connection</span>
+      <h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 2.2rem; color: #fff; margin-bottom: 16px;">
+        Need a Material Estimate or Jobsite Delivery Date?
+      </h3>
+      <p style="color: var(--text-muted); max-width: 580px; margin: 0 auto 30px;">
+        Our yard desk is staffed live from 7:00 AM weekdays. Call for current inventory availability, tree caliper dimensions, or freight dispatch.
+      </p>
+      <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+        <a href="tel:6152443478" class="btn-glow" style="width: auto; padding: 14px 34px;">
+          Call (615) 244-3478
+        </a>
+        <a href="mailto:mills.bob@nashvillenursery.com" class="btn-quick-inquire" style="padding: 14px 28px;">
+          Email Bob Mills Directly
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-col">
+        <div class="brand-id" style="margin-bottom: 16px;">
+          <div class="brand-mark">NN</div>
+          <div class="brand-text">
+            Nashville Nursery
+            <span>& Landscape Supply</span>
+          </div>
+        </div>
+        <p style="color: var(--text-muted); font-size: 0.88rem; max-width: 320px;">
+          Nashville's authentic landscape supply headquarters. Serving licensed landscape professionals and regional homeowners with premium plants, mulch, hardgoods, and custom soils.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h5>Quick Links</h5>
+        <ul class="footer-links">
+          <li><a href="#calculator">Material Estimator</a></li>
+          <li><a href="#supplies">Yard Inventory</a></li>
+          <li><a href="#contractors">Commercial Wholesale</a></li>
+          <li><a href="#location">Yard Logistics</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Connect</h5>
+        <ul class="footer-links">
+          <li><a href="https://www.facebook.com/nashvillenursery/" target="_blank">Facebook Page</a></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&query=Nashville+Nursery+%26+Landscape+4225+Ashland+City+Hwy%2C+Nashville%2C+TN+37218" target="_blank">Google Maps Listing</a></li>
+          <li><a href="tel:6152443478">Phone: (615) 244-3478</a></li>
+          <li><span style="color: #6D705A;">Fax: 615-244-4769</span></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Hours of Operation</h5>
+        <div style="font-size: 0.86rem; color: var(--text-muted); line-height: 1.8;">
+          Mon – Fri: 7:00 a.m. – 4:00 p.m.<br>
+          Saturday: 7:00 a.m. – 11:00 a.m.<br>
+          Sunday: Closed<br>
+          <span style="color: var(--brand-blue); font-size: 0.8rem;">4225 Ashland City Hwy, Nashville, TN 37218</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div>© <span id="currYear"></span> Nashville Nursery & Landscape Supply, Inc. All rights reserved.</div>
+      <div style="color: #555e58; font-size: 0.8rem;">
+        Bespoke Digital Experience Concept engineered by GHAREEB Digital Studio
+      </div>
+    </div>
+  </footer>
+
+  <!-- Sticky Bottom Activation Bar with 7-Day Countdown -->
+  <div class="activation-sticky-bar">
+    <div class="activation-inner">
+      <div class="activation-meta">
+        <div class="pulse-indicator">
+          <span class="pulse-point"></span>
+          <span>Exclusive Digital Redesign Offer</span>
+        </div>
+        <div class="countdown-display" id="countdownTimer">
+          Expires: 06d 23h 59m 59s
+        </div>
+      </div>
+      <button class="btn-claim-upgrade" onclick="openModal()">
+        <span>Unlock Official Website Upgrade</span>
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- 3-Tier Pricing Modal -->
+  <div class="pricing-modal-backdrop" id="pricingModal" onclick="modalBgClick(event)">
+    <div class="pricing-modal-box">
+      <button class="modal-close-btn" onclick="closeModal()">✕</button>
+      <div class="modal-header">
+        <span class="section-eyebrow">Zero Technical Friction · Turnkey Deployment</span>
+        <h3>Select Your Upgrade Package</h3>
+        <p style="color: var(--text-muted); font-size: 0.95rem;">
+          Secure HTTPS, instant mobile material quoting, and dominant Google Maps visibility for Nashville Nursery & Landscape.
+        </p>
+      </div>
+
+      <div class="tier-cards-grid">
+        <!-- Tier 1 -->
+        <div class="tier-card">
+          <div class="tier-title">Essential Launch</div>
+          <div class="tier-price">$450 <span>one-time</span></div>
+          <ul class="tier-features">
+            <li>Full High-Speed SSL/HTTPS Setup</li>
+            <li>Mobile-Optimized Spatial Interface</li>
+            <li>Bulk Yardage & Mulch Calculator</li>
+            <li>Yard Hours & Live Google Directions</li>
+            <li>Standard Turnaround (5 Days)</li>
+          </ul>
+          <a href="https://wa.me/+201022670393?text=Hello%20GHAREEB,%20I%20want%20to%20activate%20Tier%201%20($450)%20for%20Nashville%20Nursery%20%26%20Landscape" target="_blank" class="btn-tier-select">
+            Activate Tier 1
+          </a>
+        </div>
+
+        <!-- Tier 2 (Featured) -->
+        <div class="tier-card featured">
+          <span class="featured-badge">Recommended</span>
+          <div class="tier-title">Local Growth Engine</div>
+          <div class="tier-price">$750 <span>one-time</span></div>
+          <ul class="tier-features">
+            <li><strong>Everything in Tier 1</strong></li>
+            <li><strong>Google Maps & Local SEO Optimization</strong></li>
+            <li>Custom Contractor In-Yard QR Signage</li>
+            <li>Commercial B2B Wholesale Portal</li>
+            <li>High-Priority Fast-Track Launch</li>
+          </ul>
+          <a href="https://wa.me/+201022670393?text=Hello%20GHAREEB,%20I%20want%20to%20activate%20Tier%202%20(+Google%20Maps%20%26%20QR)%20($750)%20for%20Nashville%20Nursery%20%26%20Landscape" target="_blank" class="btn-tier-select">
+            Activate Tier 2 ($750)
+          </a>
+        </div>
+
+        <!-- Tier 3 -->
+        <div class="tier-card">
+          <div class="tier-title">VIP Enterprise & CRM</div>
+          <div class="tier-price">$1,150 <span>one-time</span></div>
+          <ul class="tier-features">
+            <li><strong>Everything in Tier 2</strong></li>
+            <li>Automated Google Sheets Quote Sync</li>
+            <li>Real-Time SMS Lead & Dispatch Alerts</li>
+            <li>Dedicated Technical Support (1 Year)</li>
+            <li>VIP Contractor Portal Management</li>
+          </ul>
+          <a href="https://wa.me/+201022670393?text=Hello%20GHAREEB,%20I%20want%20to%20activate%20Tier%203%20(VIP%20+%20Sheets)%20($1,150)%20for%20Nashville%20Nursery%20%26%20Landscape" target="_blank" class="btn-tier-select">
+            Activate Tier 3 ($1,150)
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Dynamic Year
+    document.getElementById('currYear').textContent = new Date().getFullYear();
+
+    // Material Calculator HUD Logic
+    function calculateMaterial() {
+      const sqft = parseFloat(document.getElementById('sqftInput').value) || 0;
+      const depth = parseFloat(document.getElementById('depthSelect').value) || 3;
+      const pricePerYard = parseFloat(document.getElementById('matSelect').value) || 42;
+      const orderType = document.getElementById('orderType').value;
+
+      // Formula: (Sq Ft * Depth in Inches / 12) / 27 = Cubic Yards
+      const cubicYards = (sqft * (depth / 12)) / 27;
+      const roundedYards = Math.max(0.5, Math.ceil(cubicYards * 10) / 10);
+
+      let materialCost = roundedYards * pricePerYard;
+      if (orderType === 'delivery') {
+        materialCost += 65; // standard base local tandem delivery surcharge
+      }
+
+      document.getElementById('yardsOutput').textContent = roundedYards.toFixed(1) + ' Cu. Yards';
+      document.getElementById('costOutput').innerHTML = '$' + Math.round(materialCost) + '<span>.00</span>';
+    }
+    calculateMaterial();
+
+    // FAQ Accordion Handler
+    function toggleFaq(el) {
+      const item = el.parentElement;
+      item.classList.toggle('open');
+    }
+
+    // Modal Handlers
+    function openModal() {
+      document.getElementById('pricingModal').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      document.getElementById('pricingModal').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    function modalBgClick(e) {
+      if (e.target.id === 'pricingModal') {
+        closeModal();
+      }
+    }
+
+    // 7-Day Live Countdown Timer
+    const storageKey = 'nn_offer_expire_time';
+    let targetTime = localStorage.getItem(storageKey);
+    if (!targetTime) {
+      targetTime = Date.now() + (7 * 24 * 60 * 60 * 1000);
+      localStorage.setItem(storageKey, targetTime);
+    } else {
+      targetTime = parseInt(targetTime, 10);
+    }
+
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = Math.max(0, targetTime - now);
+      
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const s = Math.floor((diff % (1000 * 60)) / 1000);
+
+      const pad = (n) => String(n).padStart(2, '0');
+      const display = `Expires: ${pad(d)}d ${pad(h)}h ${pad(m)}m ${pad(s)}s`;
+      
+      const elem = document.getElementById('countdownTimer');
+      if (elem) elem.textContent = display;
+    }
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+  </script>
+</body>
+</html>
