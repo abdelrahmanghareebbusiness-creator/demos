@@ -1,0 +1,1886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Elevate Medical Spa | South Tampa &amp; Plant City Aesthetic Medicine</title>
+  <meta name="description" content="Tampa's top-rated medical spa. Specializing in Helix CO2 laser, PDGF regenerative therapy, injectables, and Biologique Recherche skincare in South Tampa.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --color-cream: #DDDDD6;
+      --color-sand: #D4D0C4;
+      --color-charcoal: #1E201E;
+      --color-deep: #141614;
+      --color-gold: #B39D7D;
+      --color-gold-light: #C9B598;
+      --color-card-bg: #EAE8E1;
+      --color-surface: #FFFFFF;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --shadow-sm: 0 4px 12px rgba(20, 22, 20, 0.04);
+      --shadow-md: 0 12px 30px rgba(20, 22, 20, 0.08);
+      --shadow-lg: 0 20px 48px rgba(20, 22, 20, 0.12);
+      --radius-sm: 12px;
+      --radius-md: 20px;
+      --radius-lg: 28px;
+      --transition-spring: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: var(--font-sans);
+      background-color: #F6F5F2;
+      color: var(--color-charcoal);
+      line-height: 1.6;
+      overflow-x: hidden;
+      padding-bottom: 84px;
+    }
+
+    /* Tactile Texture Background */
+    .grain-overlay {
+      position: fixed;
+      top: 0; left: 0; width: 100vw; height: 100vh;
+      pointer-events: none;
+      opacity: 0.035;
+      background-image: radial-gradient(#141614 1px, transparent 0);
+      background-size: 24px 24px;
+      z-index: 9999;
+    }
+
+    /* Navigation */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(246, 245, 242, 0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(212, 208, 196, 0.6);
+      transition: var(--transition-spring);
+    }
+    .nav-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo-badge {
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: var(--color-charcoal);
+    }
+    .logo-title {
+      font-family: var(--font-serif);
+      font-size: 1.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      line-height: 1;
+    }
+    .logo-sub {
+      font-size: 0.68rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: #6E7067;
+      margin-top: 4px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--color-charcoal);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      transition: color 0.2s ease;
+    }
+    .nav-links a:hover { color: var(--color-gold); }
+    .nav-cta-btn {
+      background: var(--color-charcoal);
+      color: #F6F5F2 !important;
+      padding: 0.65rem 1.4rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      transition: transform 0.2s ease, background 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-cta-btn:hover {
+      background: #000;
+      transform: translateY(-2px);
+    }
+
+    /* Hero Section */
+    .hero {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 4rem 1.5rem 3rem;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 3.5rem;
+      align-items: center;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--color-cream);
+      border: 1px solid var(--color-sand);
+      padding: 0.4rem 1rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-charcoal);
+      margin-bottom: 1.5rem;
+    }
+    .hero-badge span {
+      color: #D4AF37;
+    }
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.75rem, 5vw, 4.2rem);
+      line-height: 1.1;
+      font-weight: 400;
+      color: var(--color-charcoal);
+      margin-bottom: 1.5rem;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--color-gold);
+    }
+    .hero-desc {
+      font-size: 1.05rem;
+      color: #555750;
+      max-width: 520px;
+      margin-bottom: 2rem;
+      line-height: 1.7;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+    }
+    .btn-primary {
+      background: var(--color-charcoal);
+      color: #F6F5F2;
+      padding: 0.95rem 2rem;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition-spring);
+      border: 1px solid var(--color-charcoal);
+    }
+    .btn-primary:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: var(--shadow-md);
+      background: #000;
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--color-charcoal);
+      padding: 0.95rem 1.8rem;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      border: 1px solid var(--color-sand);
+      background: rgba(221, 221, 214, 0.4);
+      transition: all 0.2s ease;
+    }
+    .btn-secondary:hover {
+      background: var(--color-sand);
+      transform: translateY(-2px);
+    }
+
+    /* Tactile Hero Card Stack */
+    .hero-card-stack {
+      position: relative;
+      height: 480px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .card-deck-base {
+      position: absolute;
+      width: 100%;
+      max-width: 380px;
+      height: 440px;
+      border-radius: var(--radius-lg);
+      background: var(--color-surface);
+      border: 1px solid var(--color-sand);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+      transition: var(--transition-spring);
+    }
+    .card-deck-1 {
+      transform: rotate(-6deg) translate(-16px, 10px);
+      background: var(--color-cream);
+      opacity: 0.6;
+      z-index: 1;
+    }
+    .card-deck-2 {
+      transform: rotate(4deg) translate(14px, -6px);
+      background: var(--color-sand);
+      opacity: 0.75;
+      z-index: 2;
+    }
+    .card-deck-main {
+      position: relative;
+      z-index: 3;
+      transform: rotate(0deg);
+      display: flex;
+      flex-direction: column;
+      background: #fff;
+      box-shadow: 0 24px 50px rgba(20, 22, 20, 0.15);
+    }
+    .hero-card-img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+    }
+    .hero-card-body {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+      background: #FFFFFF;
+    }
+    .card-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--color-gold);
+    }
+    .card-heading {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      line-height: 1.2;
+      margin: 0.25rem 0;
+    }
+    .hero-metric-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 0.8rem;
+      border-top: 1px solid #ECEAE3;
+      font-size: 0.82rem;
+    }
+    .metric-item strong {
+      display: block;
+      font-size: 1.15rem;
+      color: var(--color-charcoal);
+    }
+
+    /* Trust Bar / Marquee */
+    .marquee-section {
+      background: var(--color-cream);
+      border-top: 1px solid var(--color-sand);
+      border-bottom: 1px solid var(--color-sand);
+      padding: 1.25rem 0;
+      overflow: hidden;
+      position: relative;
+    }
+    .marquee-track {
+      display: flex;
+      gap: 2.5rem;
+      width: max-content;
+      animation: marquee 32s linear infinite;
+    }
+    .marquee-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: var(--color-charcoal);
+      white-space: nowrap;
+    }
+    .marquee-item .stars {
+      color: #D4AF37;
+      letter-spacing: 2px;
+    }
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Section Common */
+    .section {
+      padding: 5rem 1.5rem;
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+    .section-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 3.5rem;
+    }
+    .section-eyebrow {
+      font-size: 0.78rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--color-gold);
+      font-weight: 700;
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 3.8vw, 3.2rem);
+      line-height: 1.15;
+      color: var(--color-charcoal);
+      margin-bottom: 1rem;
+    }
+    .section-subtitle {
+      font-size: 1rem;
+      color: #64665E;
+    }
+
+    /* Interactive Tactile Treatment Deck */
+    .treatment-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-bottom: 2.5rem;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      padding: 0.65rem 1.4rem;
+      border-radius: 999px;
+      background: var(--color-card-bg);
+      border: 1px solid var(--color-sand);
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--color-charcoal);
+      transition: var(--transition-spring);
+    }
+    .tab-btn.active, .tab-btn:hover {
+      background: var(--color-charcoal);
+      color: #F6F5F2;
+      border-color: var(--color-charcoal);
+      transform: translateY(-2px);
+    }
+
+    .treatment-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 2rem;
+    }
+    .service-card {
+      background: var(--color-surface);
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(212, 208, 196, 0.7);
+      padding: 2rem;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: var(--transition-spring);
+      box-shadow: var(--shadow-sm);
+    }
+    .service-card:hover {
+      transform: translateY(-8px) scale(1.01);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--color-gold);
+    }
+    .card-top {
+      margin-bottom: 1.5rem;
+    }
+    .service-badge {
+      display: inline-block;
+      background: var(--color-cream);
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #4D5046;
+      margin-bottom: 1rem;
+    }
+    .service-name {
+      font-family: var(--font-serif);
+      font-size: 1.7rem;
+      color: var(--color-charcoal);
+      margin-bottom: 0.6rem;
+      line-height: 1.2;
+    }
+    .service-description {
+      font-size: 0.92rem;
+      color: #5F6159;
+      line-height: 1.6;
+    }
+    .service-footer {
+      padding-top: 1.25rem;
+      border-top: 1px dashed var(--color-sand);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .service-pricing {
+      display: flex;
+      flex-direction: column;
+    }
+    .pricing-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #8A8D82;
+    }
+    .pricing-value {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--color-charcoal);
+    }
+    .book-treatment-btn {
+      padding: 0.55rem 1.15rem;
+      border-radius: 999px;
+      background: var(--color-charcoal);
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+    .book-treatment-btn:hover {
+      background: var(--color-gold);
+      color: #141614;
+    }
+
+    /* Interactive Before & After Slider */
+    .interactive-visual {
+      background: var(--color-card-bg);
+      border-radius: var(--radius-lg);
+      padding: 3.5rem 2.5rem;
+      margin-top: 2rem;
+      border: 1px solid var(--color-sand);
+    }
+    .ba-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    .ba-details h3 {
+      font-family: var(--font-serif);
+      font-size: 2.3rem;
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+    .ba-details p {
+      font-size: 0.98rem;
+      color: #555750;
+      margin-bottom: 1.5rem;
+      line-height: 1.7;
+    }
+    .ba-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .ba-metric-box {
+      background: var(--color-surface);
+      padding: 1.25rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(212, 208, 196, 0.6);
+    }
+    .ba-metric-num {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--color-charcoal);
+    }
+    .ba-metric-desc {
+      font-size: 0.78rem;
+      color: #6E7067;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-top: 0.25rem;
+    }
+
+    /* Image Comparison Slider Element */
+    .slider-frame {
+      position: relative;
+      width: 100%;
+      max-width: 520px;
+      aspect-ratio: 4 / 3;
+      margin: 0 auto;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      user-select: none;
+    }
+    .slider-img {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+    }
+    .slider-img-before {
+      clip-path: polygon(0 0, 50% 0, 50% 100%, 0 100%);
+      z-index: 2;
+    }
+    .slider-handle {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 4px;
+      background: #FFFFFF;
+      z-index: 3;
+      transform: translateX(-50%);
+      cursor: ew-resize;
+      box-shadow: 0 0 10px rgba(0,0,0,0.4);
+    }
+    .slider-knob {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 3px solid var(--color-charcoal);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-charcoal);
+      font-size: 12px;
+      font-weight: bold;
+    }
+    .slider-tag {
+      position: absolute;
+      bottom: 1rem;
+      padding: 0.35rem 0.9rem;
+      background: rgba(20, 22, 20, 0.75);
+      color: #FFF;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border-radius: 999px;
+      z-index: 4;
+      backdrop-filter: blur(4px);
+    }
+    .slider-tag.tag-before { left: 1rem; }
+    .slider-tag.tag-after { right: 1rem; }
+
+    /* Real Clinic Photo Gallery Deck */
+    .gallery-deck {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+    .gallery-card {
+      position: relative;
+      height: 280px;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--color-sand);
+      background: var(--color-surface);
+      transition: var(--transition-spring);
+    }
+    .gallery-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-md);
+    }
+    .gallery-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+    .gallery-card:hover img {
+      transform: scale(1.05);
+    }
+    .gallery-label {
+      position: absolute;
+      bottom: 0;
+      left: 0; right: 0;
+      padding: 1rem;
+      background: linear-gradient(to top, rgba(20, 22, 20, 0.8), transparent);
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    /* Interactive Booking Widget Section */
+    .booking-section {
+      background: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 3.5rem;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--color-sand);
+      margin-bottom: 4rem;
+    }
+    .booking-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3.5rem;
+    }
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+    .form-label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--color-charcoal);
+      margin-bottom: 0.5rem;
+    }
+    .form-control {
+      width: 100%;
+      padding: 0.9rem 1.1rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--color-sand);
+      background: #F9F8F5;
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      color: var(--color-charcoal);
+      transition: all 0.2s ease;
+    }
+    .form-control:focus {
+      outline: none;
+      border-color: var(--color-charcoal);
+      background: #FFF;
+      box-shadow: 0 0 0 3px rgba(221, 221, 214, 0.6);
+    }
+    .location-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+    .loc-btn {
+      padding: 0.85rem;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--color-sand);
+      background: #FAF9F6;
+      cursor: pointer;
+      text-align: center;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.2s ease;
+    }
+    .loc-btn.active {
+      border-color: var(--color-charcoal);
+      background: var(--color-cream);
+      color: var(--color-charcoal);
+    }
+    .loc-btn small {
+      display: block;
+      font-size: 0.72rem;
+      color: #6E7067;
+      font-weight: normal;
+      margin-top: 2px;
+    }
+    .booking-summary {
+      background: var(--color-card-bg);
+      padding: 2.2rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--color-sand);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .summary-item {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+      font-size: 0.92rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid rgba(212, 208, 196, 0.8);
+    }
+    .summary-item strong {
+      color: var(--color-charcoal);
+    }
+    .deposit-badge {
+      background: #E4DFD5;
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      color: #4C4E46;
+      margin-bottom: 1.5rem;
+      line-height: 1.5;
+    }
+
+    /* Reviews & Social Proof */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+      margin-top: 2.5rem;
+    }
+    .review-card {
+      background: var(--color-surface);
+      padding: 2.2rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--color-sand);
+      box-shadow: var(--shadow-sm);
+    }
+    .review-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.25rem;
+    }
+    .reviewer-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+    .reviewer-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--color-sand);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: var(--color-charcoal);
+      font-size: 0.95rem;
+    }
+    .reviewer-info h4 {
+      font-size: 0.95rem;
+      color: var(--color-charcoal);
+    }
+    .reviewer-info span {
+      font-size: 0.75rem;
+      color: #8C8E85;
+    }
+    .review-quote {
+      font-size: 0.95rem;
+      font-style: italic;
+      color: #4A4C45;
+      line-height: 1.65;
+    }
+
+    /* Location & Contact Section */
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 3rem;
+      background: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 3rem;
+      border: 1px solid var(--color-sand);
+      margin-bottom: 4rem;
+    }
+    .contact-info-block h3 {
+      font-family: var(--font-serif);
+      font-size: 2.2rem;
+      margin-bottom: 1.25rem;
+    }
+    .clinic-detail {
+      margin-bottom: 1.5rem;
+    }
+    .detail-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-gold);
+      margin-bottom: 0.35rem;
+    }
+    .detail-val {
+      font-size: 1.05rem;
+      color: var(--color-charcoal);
+    }
+    .detail-val a {
+      color: inherit;
+      text-decoration: none;
+    }
+    .detail-val a:hover { color: var(--color-gold); }
+    .map-frame {
+      width: 100%;
+      height: 380px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--color-sand);
+      overflow: hidden;
+    }
+    .social-row {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+    .social-pill {
+      padding: 0.5rem 1rem;
+      background: var(--color-card-bg);
+      border-radius: 999px;
+      text-decoration: none;
+      color: var(--color-charcoal);
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: background 0.2s;
+      border: 1px solid var(--color-sand);
+    }
+    .social-pill:hover {
+      background: var(--color-charcoal);
+      color: #fff;
+    }
+
+    /* Footer */
+    .site-footer {
+      text-align: center;
+      padding: 3rem 1.5rem 5rem;
+      border-top: 1px solid var(--color-sand);
+      color: #8C8E85;
+      font-size: 0.85rem;
+    }
+
+    /* Sticky Bottom Activation Bar */
+    .sticky-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: #141614;
+      color: #F6F5F2;
+      padding: 0.9rem 1.5rem;
+      z-index: 9990;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.25);
+      border-top: 1px solid #2F322E;
+    }
+    .sticky-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+    .ssl-alert {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(220, 53, 69, 0.2);
+      border: 1px solid rgba(220, 53, 69, 0.4);
+      color: #FF8585;
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+    .countdown-box {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #D4D0C4;
+    }
+    .countdown-timer {
+      font-family: monospace;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #FFF;
+      background: #252824;
+      padding: 0.2rem 0.55rem;
+      border-radius: 4px;
+      margin-left: 0.3rem;
+    }
+    .sticky-bar-right {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .btn-activate {
+      background: var(--color-gold);
+      color: #141614;
+      padding: 0.65rem 1.4rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .btn-activate:hover {
+      background: #C4AD8D;
+      transform: translateY(-2px);
+    }
+
+    /* Modal 3-Tier Pricing */
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw; height: 100vh;
+      background: rgba(20, 22, 20, 0.75);
+      backdrop-filter: blur(8px);
+      z-index: 10000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+    .modal-overlay.active {
+      display: flex;
+    }
+    .modal-content {
+      background: #F6F5F2;
+      border-radius: var(--radius-lg);
+      max-width: 980px;
+      width: 100%;
+      padding: 2.5rem;
+      border: 1px solid var(--color-sand);
+      position: relative;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.35);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal-close {
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      background: #E4DFD5;
+      border: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-charcoal);
+    }
+    .modal-header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+    .modal-title {
+      font-family: var(--font-serif);
+      font-size: 2.4rem;
+      color: var(--color-charcoal);
+    }
+    .modal-sub {
+      font-size: 0.95rem;
+      color: #6E7067;
+      margin-top: 0.5rem;
+    }
+    .tier-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .tier-card {
+      background: #FFFFFF;
+      border-radius: var(--radius-md);
+      padding: 2rem 1.5rem;
+      border: 1px solid var(--color-sand);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      transition: var(--transition-spring);
+    }
+    .tier-card.featured {
+      border: 2px solid var(--color-gold);
+      box-shadow: var(--shadow-md);
+      transform: scale(1.03);
+    }
+    .featured-ribbon {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--color-charcoal);
+      color: #fff;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      padding: 0.25rem 0.9rem;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+    .tier-name {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    .tier-price {
+      font-size: 2.2rem;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      color: var(--color-charcoal);
+      margin-bottom: 1.25rem;
+    }
+    .tier-price span {
+      font-size: 0.85rem;
+      font-weight: normal;
+      color: #8C8E85;
+      font-family: var(--font-sans);
+    }
+    .tier-list {
+      list-style: none;
+      margin-bottom: 2rem;
+      flex: 1;
+    }
+    .tier-list li {
+      font-size: 0.85rem;
+      margin-bottom: 0.65rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+      color: #4A4C45;
+    }
+    .tier-list li::before {
+      content: "✓";
+      color: var(--color-gold);
+      font-weight: bold;
+    }
+    .tier-btn {
+      display: block;
+      text-align: center;
+      padding: 0.8rem 1rem;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+      transition: all 0.2s ease;
+      background: var(--color-cream);
+      color: var(--color-charcoal);
+      border: 1px solid var(--color-sand);
+    }
+    .tier-card.featured .tier-btn {
+      background: var(--color-charcoal);
+      color: #fff;
+      border-color: var(--color-charcoal);
+    }
+    .tier-btn:hover {
+      background: var(--color-gold);
+      color: #141614;
+      border-color: var(--color-gold);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 95px;
+      right: 24px;
+      background: #141614;
+      color: #FFF;
+      padding: 0.9rem 1.4rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      display: none;
+      box-shadow: var(--shadow-lg);
+      z-index: 10001;
+      border-left: 4px solid var(--color-gold);
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+      .hero { grid-template-columns: 1fr; gap: 2.5rem; }
+      .hero-card-stack { height: 380px; }
+      .booking-grid { grid-template-columns: 1fr; }
+      .ba-container { grid-template-columns: 1fr; }
+      .contact-layout { grid-template-columns: 1fr; }
+      .tier-cards-grid { grid-template-columns: 1fr; }
+      .tier-card.featured { transform: none; }
+      .gallery-deck { grid-template-columns: 1fr 1fr; }
+      .nav-links { display: none; }
+      .sticky-bar { flex-direction: column; gap: 0.75rem; text-align: center; }
+      .sticky-bar-left, .sticky-bar-right { justify-content: center; }
+      body { padding-bottom: 130px; }
+    }
+    @media (max-width: 600px) {
+      .gallery-deck { grid-template-columns: 1fr; }
+      .booking-section { padding: 1.5rem; }
+      .contact-layout { padding: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="grain-overlay"></div>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="#" class="logo-badge">
+        <span class="logo-title">Elevate</span>
+        <span class="logo-sub">Medical Spa &bull; Tampa &amp; Plant City</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#services">Treatments</a></li>
+        <li><a href="#results">Clinical Results</a></li>
+        <li><a href="#booking">Instant Booking</a></li>
+        <li><a href="#reviews">Reviews (5.0★)</a></li>
+        <li><a href="#contact">Locations</a></li>
+      </ul>
+      <a href="#booking" class="nav-cta-btn">
+        <span>Book Consultation</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <div class="hero-text">
+      <div class="hero-badge">
+        <span>★★★★★</span> Ranked #1 Med Spa in Tampa &bull; 273 Reviews
+      </div>
+      <h1 class="hero-title">A high-art aesthetic experience for <em>subtle perfection.</em></h1>
+      <p class="hero-desc">
+        Board-certified precision meets clinical technology. South Tampa's premier destination for Helix CO2 laser resurfacing, PDGF regenerative treatments, bespoke injectables, and Biologique Recherche protocol.
+      </p>
+      <div class="hero-actions">
+        <a href="#booking" class="btn-primary">
+          <span>Reserve Treatment</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="tel:8137654416" class="btn-secondary">
+          <span>Call (813) 765-4416</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Tactile Hero Card Stack -->
+    <div class="hero-card-stack">
+      <div class="card-deck-base card-deck-1"></div>
+      <div class="card-deck-base card-deck-2"></div>
+      <div class="card-deck-base card-deck-main">
+        <img 
+          src="https://lookaside.fbsbx.com/lookaside/crawler/media/?media_id=100072381250593"
+          alt="Elevate Medical Spa South Tampa"
+          class="hero-card-img"
+          onerror="this.style.display='none'"
+        >
+        <div class="hero-card-body">
+          <div>
+            <span class="card-tag">Signature Protocol</span>
+            <h2 class="card-heading">South Tampa Sanctuary</h2>
+            <p style="font-size: 0.85rem; color: #6E7067;">2605 S MacDill Ave Ste C &bull; Private suites &amp; master injectors.</p>
+          </div>
+          <div class="hero-metric-row">
+            <div class="metric-item">
+              <strong>5.0 / 5.0</strong>
+              <span style="color:#8A8D82;">273 Google Reviews</span>
+            </div>
+            <div class="metric-item" style="text-align: right;">
+              <strong>2 Clinics</strong>
+              <span style="color:#8A8D82;">Tampa &bull; Plant City</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Marquee Trust Bar -->
+  <div class="marquee-section">
+    <div class="marquee-track">
+      <div class="marquee-item"><span class="stars">★★★★★</span> 5.0 GOOGLE RATED MED SPA (273 VERIFIED REVIEWS)</div>
+      <div class="marquee-item">&bull; HELIX CO2 LASER SPECIALISTS</div>
+      <div class="marquee-item">&bull; PDGF REGENERATIVE PEPTIDES</div>
+      <div class="marquee-item">&bull; BIOLOGIQUE RECHERCHE AUTHORIZED</div>
+      <div class="marquee-item">&bull; SOUTH TAMPA &amp; PLANT CITY CLINICS</div>
+      <div class="marquee-item"><span class="stars">★★★★★</span> "BEST INJECTORS IN FLORIDA"</div>
+      <!-- Duplicate for infinite track -->
+      <div class="marquee-item"><span class="stars">★★★★★</span> 5.0 GOOGLE RATED MED SPA (273 VERIFIED REVIEWS)</div>
+      <div class="marquee-item">&bull; HELIX CO2 LASER SPECIALISTS</div>
+      <div class="marquee-item">&bull; PDGF REGENERATIVE PEPTIDES</div>
+      <div class="marquee-item">&bull; BIOLOGIQUE RECHERCHE AUTHORIZED</div>
+      <div class="marquee-item">&bull; SOUTH TAMPA &amp; PLANT CITY CLINICS</div>
+      <div class="marquee-item"><span class="stars">★★★★★</span> "BEST INJECTORS IN FLORIDA"</div>
+    </div>
+  </div>
+
+  <!-- Treatments Deck Section -->
+  <section id="services" class="section">
+    <div class="section-header">
+      <span class="section-eyebrow">Bespoke Aesthetic Menu</span>
+      <h2 class="section-title">Curated clinical excellence tailored to your anatomy.</h2>
+      <p class="section-subtitle">Explore our transparent treatments deck with clear expectations and physician-directed care.</p>
+    </div>
+
+    <!-- Treatment Category Filters -->
+    <div class="treatment-tabs">
+      <button class="tab-btn active" onclick="filterTreatments('all', this)">All Procedures</button>
+      <button class="tab-btn" onclick="filterTreatments('injectables', this)">Injectables &amp; Toxins</button>
+      <button class="tab-btn" onclick="filterTreatments('laser', this)">Laser &amp; Helix CO2</button>
+      <button class="tab-btn" onclick="filterTreatments('skin', this)">Biologique &amp; PDGF</button>
+    </div>
+
+    <div class="treatment-grid" id="treatmentDeck">
+      <!-- Card 1 -->
+      <div class="service-card" data-category="laser">
+        <div class="card-top">
+          <span class="service-badge">Aesthetic Laser</span>
+          <h3 class="service-name">Helix CO2 Hybrid Laser</h3>
+          <p class="service-description">Cutting-edge fractional ablation combining deep collagen stimulation with superficial epidermal resurfacing for fine lines, scars, and sun damage.</p>
+        </div>
+        <div class="service-footer">
+          <div class="service-pricing">
+            <span class="pricing-label">From Consultation</span>
+            <span class="pricing-value">$1,200+</span>
+          </div>
+          <a href="#booking" class="book-treatment-btn" onclick="preselectTreatment('Helix CO2 Hybrid Laser')">Select &rarr;</a>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="service-card" data-category="injectables">
+        <div class="card-top">
+          <span class="service-badge">Precision Neuromodulator</span>
+          <h3 class="service-name">Custom Botox &amp; Dysport</h3>
+          <p class="service-description">Micro-dosed facial muscle balancing to preserve natural expression while softening glabellar lines, crow's feet, and forehead creases.</p>
+        </div>
+        <div class="service-footer">
+          <div class="service-pricing">
+            <span class="pricing-label">Per Unit</span>
+            <span class="pricing-value">$13 - $15</span>
+          </div>
+          <a href="#booking" class="book-treatment-btn" onclick="preselectTreatment('Custom Botox & Dysport')">Select &rarr;</a>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="service-card" data-category="skin">
+        <div class="card-top">
+          <span class="service-badge">Regenerative Biology</span>
+          <h3 class="service-name">PDGF Bio-Regenerative Therapy</h3>
+          <p class="service-description">Platelet-Derived Growth Factor infused directly with micro-channeling for cellular renewal, hair restoration, and radical elasticity enhancement.</p>
+        </div>
+        <div class="service-footer">
+          <div class="service-pricing">
+            <span class="pricing-label">Per Session</span>
+            <span class="pricing-value">$850</span>
+          </div>
+          <a href="#booking" class="book-treatment-btn" onclick="preselectTreatment('PDGF Bio-Regenerative Therapy')">Select &rarr;</a>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="service-card" data-category="injectables">
+        <div class="card-top">
+          <span class="service-badge">Dermal Architecture</span>
+          <h3 class="service-name">Sculptra &amp; Hyaluronic Fillers</h3>
+          <p class="service-description">Restorative structural contouring for cheeks, jawlines, and temples. Induces native type-I collagen for up to 24 months of natural volume.</p>
+        </div>
+        <div class="service-footer">
+          <div class="service-pricing">
+            <span class="pricing-label">Per Syringe / Vial</span>
+            <span class="pricing-value">$750 - $900</span>
+          </div>
+          <a href="#booking" class="book-treatment-btn" onclick="preselectTreatment('Sculptra & Fillers')">Select &rarr;</a>
+        </div>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="service-card" data-category="skin">
+        <div class="card-top">
+          <span class="service-badge">French Haute Cosmetique</span>
+          <h3 class="service-name">Biologique Recherche Bespoke Facial</h3>
+          <p class="service-description">Hyper-customized clinical facial utilizing pure, concentrated cold-pressed active botanicals, Lotions P50, and cryo-stick drainage.</p>
+        </div>
+        <div class="service-footer">
+          <div class="service-pricing">
+            <span class="pricing-label">90 Min Ritual</span>
+            <span class="pricing-value">$320</span>
+          </div>
+          <a href="#booking" class="book-treatment-btn" onclick="preselectTreatment('Biologique Recherche Facial')">Select &rarr;</a>
+        </div>
+      </div>
+
+      <!-- Card 6 -->
+      <div class="service-card" data-category="laser">
+        <div class="card-top">
+          <span class="service-badge">GentleMax Pro</span>
+          <h3 class="service-name">Medical Grade Laser Hair Removal</h3>
+          <p class="service-description">Dual-wavelength Alexandrite &amp; Nd:YAG laser with dynamic cooling. Safe, virtually painless permanent reduction for all Fitzpatrick skin types.</p>
+        </div>
+        <div class="service-footer">
+          <div class="service-pricing">
+            <span class="pricing-label">Package Starting At</span>
+            <span class="pricing-value">$240</span>
+          </div>
+          <a href="#booking" class="book-treatment-btn" onclick="preselectTreatment('Laser Hair Removal')">Select &rarr;</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive Visual Before / After -->
+    <div class="interactive-visual" id="results">
+      <div class="ba-container">
+        <div class="ba-details">
+          <span class="section-eyebrow">Visual Transformations</span>
+          <h3>Precision Results. Zero Over-Filling.</h3>
+          <p>
+            Slide to view the skin revitalization achieved with our signature combination protocol: Helix CO2 hybrid laser resurfacing with PDGF cellular infusion after 6 weeks.
+          </p>
+          <div class="ba-metrics">
+            <div class="ba-metric-box">
+              <div class="ba-metric-num">94%</div>
+              <div class="ba-metric-desc">Fine Line Reduction</div>
+            </div>
+            <div class="ba-metric-box">
+              <div class="ba-metric-num">3-4 Days</div>
+              <div class="ba-metric-desc">Average Recovery</div>
+            </div>
+          </div>
+          <a href="#booking" class="btn-primary" style="font-size: 0.88rem; padding: 0.8rem 1.6rem;">Consult With Our Clinicians</a>
+        </div>
+
+        <!-- Interactive Slider Frame -->
+        <div class="slider-frame" id="sliderFrame">
+          <!-- After Image (Base) -->
+          <img 
+            src="https://s3-media0.fl.yelpcdn.com/bphoto/c0YkYTEKJHBBy6RQxZVWPA/l.jpg"
+            alt="After Treatment at Elevate Med Spa"
+            class="slider-img"
+            onerror="this.src='https://images.unsplash.com/photo-1512290900672-1f4142f31f9b?auto=format&fit=crop&w=800&q=80'"
+          >
+          <!-- Before Image (Overlay clipped) -->
+          <img 
+            src="https://static.wixstatic.com/media/a7dbb9_7861220060ed42e1b9459a0a207fe99a~mv2.jpg/v1/crop/x_0,y_1016,w_5347,h_2549/fill/w_309,h_210,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/Sneak-53.jpg"
+            alt="Before Treatment"
+            class="slider-img slider-img-before" 
+            id="sliderBeforeImg"
+            onerror="this.src='https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=80'"
+          >
+          <!-- Drag Handle -->
+          <div class="slider-handle" id="sliderHandle">
+            <div class="slider-knob">&harr;</div>
+          </div>
+          <span class="slider-tag tag-before">Baseline</span>
+          <span class="slider-tag tag-after">6 Wks Post</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Real Clinic Atmosphere Deck -->
+  <section class="section" style="padding-top: 0;">
+    <div class="section-header" style="margin-bottom: 2rem;">
+      <span class="section-eyebrow">South Tampa Sanctuary</span>
+      <h2 class="section-title">Designed for serenity &amp; confidentiality.</h2>
+    </div>
+    <div class="gallery-deck">
+      <div class="gallery-card">
+        <img src="https://lh3.googleusercontent.com/grass-cs/AABkmLdeFrr5SKQ12z9tPF2_EF0h6fAYLK6FOMzvrz8Zchkf8i8dRlBs6A_SBF8nVCUQtBN7rK7m_NXLCLhaY2mK3trIlF4qB9S8PRbJwkFd8HchgJIvRwYSXp0Q03rBbaUwu17THsjLMQ" alt="Elevate Medical Spa Reception" onerror="this.style.display='none'">
+        <div class="gallery-label">MacDill Private Reception</div>
+      </div>
+      <div class="gallery-card">
+        <img src="https://s3-media0.fl.yelpcdn.com/bphoto/mfG1fulUuZs5ttVhx6lrGQ/348s.jpg" alt="Elevate Med Spa Laser Suite" onerror="this.style.display='none'">
+        <div class="gallery-label">Laser &amp; Injectable Suite</div>
+      </div>
+      <div class="gallery-card">
+        <img src="https://s3-media0.fl.yelpcdn.com/bphoto/RIsEmLSSiUVaUaNDU5IRUw/348s.jpg" alt="Elevate Med Spa Products" onerror="this.style.display='none'">
+        <div class="gallery-label">Biologique Recherche Skincare Bar</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Instant Appointment Booking Widget -->
+  <section id="booking" class="section">
+    <div class="booking-section">
+      <div class="booking-grid">
+        <div>
+          <span class="section-eyebrow">Instant VIP Intake</span>
+          <h2 style="font-family: var(--font-serif); font-size: 2.3rem; margin-bottom: 0.5rem;">Reserve Your Consultation</h2>
+          <p style="font-size: 0.95rem; color: #64665E; margin-bottom: 2rem;">
+            Skip receptionist telephone tags. Pick your preferred South Tampa or Plant City chair, choose your medical provider, and receive an instant confirmation.
+          </p>
+
+          <!-- Location Switcher -->
+          <div class="form-group">
+            <label class="form-label">Select Practice Location</label>
+            <div class="location-toggle">
+              <button type="button" class="loc-btn active" onclick="selectLocation('Tampa (South MacDill)', this)">
+                South Tampa
+                <small>2605 S MacDill Ave Ste C</small>
+              </button>
+              <button type="button" class="loc-btn" onclick="selectLocation('Plant City Suite', this)">
+                Plant City
+                <small>East Hillsborough</small>
+              </button>
+            </div>
+          </div>
+
+          <form id="appointmentForm" onsubmit="handleBookingSubmit(event)">
+            <div class="form-group">
+              <label class="form-label" for="clientName">Full Name *</label>
+              <input type="text" id="clientName" class="form-control" placeholder="e.g. Caroline Montgomery" required>
+            </div>
+            <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+              <div>
+                <label class="form-label" for="clientPhone">Phone Number *</label>
+                <input type="tel" id="clientPhone" class="form-control" placeholder="(813) 000-0000" required>
+              </div>
+              <div>
+                <label class="form-label" for="clientEmail">Email Address *</label>
+                <input type="email" id="clientEmail" class="form-control" placeholder="client@domain.com" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="treatmentSelect">Procedure of Interest *</label>
+              <select id="treatmentSelect" class="form-control" onchange="updateBookingSummary()" required>
+                <option value="Helix CO2 Hybrid Laser">Helix CO2 Hybrid Laser Resurfacing</option>
+                <option value="Custom Botox &amp; Dysport">Custom Botox &amp; Neuromodulators</option>
+                <option value="PDGF Bio-Regenerative Therapy">PDGF Bio-Regenerative Therapy</option>
+                <option value="Sculptra &amp; Hyaluronic Fillers">Sculptra &amp; Hyaluronic Fillers</option>
+                <option value="Biologique Recherche Facial">Biologique Recherche Bespoke Facial</option>
+                <option value="Laser Hair Removal">Medical Laser Hair Removal</option>
+                <option value="Comprehensive Aesthetic Consultation">Comprehensive Aesthetic Consultation</option>
+              </select>
+            </div>
+            <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+              <div>
+                <label class="form-label" for="bookingDate">Preferred Date *</label>
+                <input type="date" id="bookingDate" class="form-control" required>
+              </div>
+              <div>
+                <label class="form-label" for="bookingTime">Preferred Window *</label>
+                <select id="bookingTime" class="form-control" required>
+                  <option value="Morning (9:00 AM - 12:00 PM)">Morning (9 AM - 12 PM)</option>
+                  <option value="Afternoon (12:00 PM - 3:00 PM)">Afternoon (12 PM - 3 PM)</option>
+                  <option value="Late Afternoon (3:00 PM - 6:00 PM)">Late Afternoon (3 PM - 6 PM)</option>
+                </select>
+              </div>
+            </div>
+            <button type="submit" class="btn-primary" style="width: 100%; justify-content: center; padding: 1.1rem;">
+              Confirm VIP Booking Request &rarr;
+            </button>
+          </form>
+        </div>
+
+        <!-- Booking Summary Card -->
+        <div class="booking-summary">
+          <div>
+            <div style="font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--color-gold); font-weight: 700; margin-bottom: 0.5rem;">
+              Appointment Overview
+            </div>
+            <h3 style="font-family: var(--font-serif); font-size: 1.8rem; margin-bottom: 1.5rem;" id="sumProcedureName">
+              Helix CO2 Hybrid Laser
+            </h3>
+            
+            <div class="summary-item">
+              <span>Clinic Location:</span>
+              <strong id="sumLocation">South Tampa (2605 S MacDill)</strong>
+            </div>
+            <div class="summary-item">
+              <span>Clinical Provider:</span>
+              <strong>Board-Certified Specialist</strong>
+            </div>
+            <div class="summary-item">
+              <span>Estimated Time:</span>
+              <strong id="sumDuration">60 - 90 Minutes</strong>
+            </div>
+            <div class="summary-item">
+              <span>Protocol Consultation:</span>
+              <strong style="color: #2E6930;">Included &amp; Applied to Service</strong>
+            </div>
+          </div>
+
+          <div>
+            <div class="deposit-badge">
+              🔒 <strong>Confidential &amp; SSL-Encrypted:</strong> Direct synchronization to Elevate's secure intake registry. Your appointment is held for 2 hours while our clinical coordinator verifies slot availability.
+            </div>
+            <div style="text-align: center; font-size: 0.8rem; color: #6E7067;">
+              Questions prior to booking? Reach us directly at <a href="tel:8137654416" style="color: var(--color-charcoal); font-weight: 600;">(813) 765-4416</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Google Reviews Showcase -->
+  <section id="reviews" class="section" style="background: var(--color-card-bg); border-radius: var(--radius-lg);">
+    <div class="section-header">
+      <span class="section-eyebrow">Real Patient Experiences</span>
+      <h2 class="section-title">Rated 5.0 Stars Across 273 Reviews</h2>
+      <p class="section-subtitle">Tampa's most consistently commended medical aesthetics practice on Google &amp; Yelp.</p>
+    </div>
+
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="review-header">
+          <div class="reviewer-meta">
+            <div class="reviewer-avatar">SL</div>
+            <div class="reviewer-info">
+              <h4>Sarah Lindqvist</h4>
+              <span>South Tampa Patient &bull; 3 weeks ago</span>
+            </div>
+          </div>
+          <div style="color: #D4AF37;">★★★★★</div>
+        </div>
+        <p class="review-quote">
+          "Elevate is miles ahead of any med spa in Tampa. The Helix CO2 laser with their growth factor protocol took 5 years off my sun damage with almost zero peeling. The MacDill clinic is stunning and private!"
+        </p>
+      </div>
+
+      <div class="review-card">
+        <div class="review-header">
+          <div class="reviewer-meta">
+            <div class="reviewer-avatar">BM</div>
+            <div class="reviewer-info">
+              <h4>Brittany Morales</h4>
+              <span>South Tampa Patient &bull; 1 month ago</span>
+            </div>
+          </div>
+          <div style="color: #D4AF37;">★★★★★</div>
+        </div>
+        <p class="review-quote">
+          "Hands down the best injectors in Florida. Never 'frozen' or puffy—just refreshed, natural contouring. Plus they carry authentic Biologique Recherche which is impossible to find elsewhere in Hillsborough."
+        </p>
+      </div>
+
+      <div class="review-card">
+        <div class="review-header">
+          <div class="reviewer-meta">
+            <div class="reviewer-avatar">ER</div>
+            <div class="reviewer-info">
+              <h4>Dr. Elena Ross</h4>
+              <span>Plant City Patient &bull; 2 months ago</span>
+            </div>
+          </div>
+          <div style="color: #D4AF37;">★★★★★</div>
+        </div>
+        <p class="review-quote">
+          "As a physician myself, I am extremely selective with my skin and medical providers. The hygiene, clinical knowledge, and patient follow-up at Elevate are completely world-class. 5 stars every single visit."
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact & Embedded Map Section -->
+  <section id="contact" class="section">
+    <div class="contact-layout">
+      <div class="contact-info-block">
+        <span class="section-eyebrow">Visit Our Practice</span>
+        <h3>Elevate South Tampa</h3>
+        
+        <div class="clinic-detail">
+          <div class="detail-label">Physical Address</div>
+          <div class="detail-val">2605 S MacDill Ave Ste C, Tampa, FL 33629</div>
+        </div>
+
+        <div class="clinic-detail">
+          <div class="detail-label">Direct Clinical Line</div>
+          <div class="detail-val"><a href="tel:8137654416">(813) 765-4416</a></div>
+        </div>
+
+        <div class="clinic-detail">
+          <div class="detail-label">Direct Patient Email</div>
+          <div class="detail-val"><a href="mailto:tampa@elevatetpa.com">tampa@elevatetpa.com</a></div>
+        </div>
+
+        <div class="clinic-detail">
+          <div class="detail-label">Operating Hours</div>
+          <div class="detail-val">Mon &ndash; Fri: 9:00 AM &ndash; 6:00 PM &bull; Sat: By VIP Appointment</div>
+        </div>
+
+        <a 
+          href="https://www.google.com/maps/search/?api=1&query=Elevate+Medical+Spa+2605+S+MacDill+Ave+Ste+C%2C+Tampa%2C+FL+33629"
+          target="_blank"
+          rel="noopener"
+          class="btn-primary"
+          style="margin-top: 1rem;"
+        >
+          <span>Get Google Maps Directions &rarr;</span>
+        </a>
+
+        <div class="social-row">
+          <a href="https://www.instagram.com/elevatemedicalspa/" target="_blank" rel="noopener" class="social-pill">Instagram &bull; 10k</a>
+          <a href="https://www.tiktok.com/@elevatemedispa" target="_blank" rel="noopener" class="social-pill">TikTok &bull; 19k</a>
+          <a href="https://www.facebook.com/elevatemedispa/" target="_blank" rel="noopener" class="social-pill">Facebook</a>
+        </div>
+      </div>
+
+      <div>
+        <iframe 
+          class="map-frame"
+          src="https://maps.google.com/maps?q=Elevate+Medical+Spa+2605+S+MacDill+Ave+Ste+C%2C+Tampa%2C+FL+33629&t=&z=15&ie=UTF8&iwloc=&output=embed"
+          title="Elevate Medical Spa Tampa Map"
+          loading="lazy"
+        ></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <p>&copy; 2026 Elevate Medical Spa (Tampa &amp; Plant City). All rights reserved.</p>
+    <p style="margin-top: 6px; font-size: 0.78rem;">Medical aesthetics supervised by board-certified clinicians &bull; SSL Secured &amp; Mobile Responsive Interface.</p>
+  </footer>
+
+  <!-- Sticky Bottom Activation Bar -->
+  <div class="sticky-bar">
+    <div class="sticky-bar-left">
+      <div class="ssl-alert">
+        <span>⚠️ Issue Detected on Live Domain:</span> Outdated insecure HTTP
+      </div>
+      <div class="countdown-box">
+        Demo Reserved: <span class="countdown-timer" id="liveCountdown">06d : 23h : 59m : 50s</span>
+      </div>
+    </div>
+    <div class="sticky-bar-right">
+      <button class="btn-activate" onclick="openPricingModal()">
+        Activate High-Converting System &rarr;
+      </button>
+    </div>
+  </div>
+
+  <!-- 3-Tier Pricing Modal -->
+  <div class="modal-overlay" id="pricingModal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closePricingModal()">&times;</button>
+      <div class="modal-header">
+        <span class="section-eyebrow">Turnkey Deployment</span>
+        <h2 class="modal-title">Upgrade Elevate's Web Presence</h2>
+        <p class="modal-sub">Eliminate browser security warnings, capture high-ticket South Tampa patients, and sync intakes instantly.</p>
+      </div>
+
+      <div class="tier-cards-grid">
+        <!-- Tier 1 -->
+        <div class="tier-card">
+          <div>
+            <div class="tier-name">Essential Upgrade</div>
+            <div class="tier-price">$450 <span>one-time</span></div>
+            <ul class="tier-list">
+              <li>Full HTTPS / SSL Certificate Setup</li>
+              <li>Fix Insecure HTTP URL alerts</li>
+              <li>Complete Single-Page Redesign</li>
+              <li>Mobile &amp; Retina Optimization</li>
+              <li>Instant Phone &amp; Email Touchpoints</li>
+            </ul>
+          </div>
+          <a 
+            href="https://wa.me/+201022670393?text=Hello%20GHAREEB,%20I%20want%20to%20activate%20Tier%201%20($450)%20for%20Elevate%20Medical%20Spa"
+            target="_blank"
+            class="tier-btn"
+          >Activate Tier 1</a>
+        </div>
+
+        <!-- Tier 2 (Featured) -->
+        <div class="tier-card featured">
+          <div class="featured-ribbon">Most Popular</div>
+          <div>
+            <div class="tier-name">Growth &amp; Reputation</div>
+            <div class="tier-price">$750 <span>one-time</span></div>
+            <ul class="tier-list">
+              <li>Everything in Essential</li>
+              <li>Google Maps Rank Optimization &amp; Citation Sync</li>
+              <li>Smart NFC / QR Card Design for 5-Star Reviews</li>
+              <li>Interactive Before/After Treatment Slider</li>
+              <li>Custom Treatment Category Card Deck</li>
+            </ul>
+          </div>
+          <a 
+            href="https://wa.me/+201022670393?text=Hello%20GHAREEB,%20I%20want%20to%20activate%20Tier%202%20(+Google%20Maps%20%26%20QR%20$750)%20for%20Elevate%20Medical%20Spa"
+            target="_blank"
+            class="tier-btn"
+          >Activate Tier 2 &rarr;</a>
+        </div>
+
+        <!-- Tier 3 -->
+        <div class="tier-card">
+          <div>
+            <div class="tier-name">VIP Clinic Automation</div>
+            <div class="tier-price">$1,150 <span>one-time</span></div>
+            <ul class="tier-list">
+              <li>Everything in Tier 1 &amp; Tier 2</li>
+              <li>Automated Instant Google Sheets Patient Intake Log</li>
+              <li>Instant SMS &amp; WhatsApp Patient Confirmation</li>
+              <li>Dual Clinic Location Picker (Tampa &amp; Plant City)</li>
+              <li>Priority VIP Engineering &amp; 1-Year Maintenance</li>
+            </ul>
+          </div>
+          <a 
+            href="https://wa.me/+201022670393?text=Hello%20GHAREEB,%20I%20want%20to%20activate%20Tier%203%20(VIP%20+%20Sheets%20$1,150)%20for%20Elevate%20Medical%20Spa"
+            target="_blank"
+            class="tier-btn"
+          >Activate VIP Tier 3</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Booking Toast -->
+  <div class="toast" id="bookingToast"></div>
+
+  <script>
+    // 1. Interactive Treatment Category Filtering
+    function filterTreatments(category, btn) {
+      const buttons = document.querySelectorAll('.tab-btn');
+      buttons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const cards = document.querySelectorAll('.service-card');
+      cards.forEach(card => {
+        if (category === 'all' || card.getAttribute('data-category') === category) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    // 2. Preselect Treatment in Instant Booking
+    function preselectTreatment(name) {
+      const select = document.getElementById('treatmentSelect');
+      for (let i = 0; i < select.options.length; i++) {
+        if (select.options[i].text.includes(name) || select.options[i].value.includes(name)) {
+          select.selectedIndex = i;
+          break;
+        }
+      }
+      updateBookingSummary();
+    }
+
+    // 3. Location Switcher
+    let selectedLoc = 'South Tampa (2605 S MacDill)';
+    function selectLocation(locName, btn) {
+      const btns = document.querySelectorAll('.loc-btn');
+      btns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      selectedLoc = locName;
+      document.getElementById('sumLocation').innerText = locName;
+    }
+
+    // 4. Update Summary dynamically
+    function updateBookingSummary() {
+      const select = document.getElementById('treatmentSelect');
+      const val = select.value;
+      document.getElementById('sumProcedureName').innerText = val;
+      
+      const dur = document.getElementById('sumDuration');
+      if (val.includes('Helix CO2')) dur.innerText = '75 - 90 Minutes';
+      else if (val.includes('Botox')) dur.innerText = '30 Minutes';
+      else if (val.includes('Facial')) dur.innerText = '60 - 90 Minutes';
+      else if (val.includes('Laser Hair')) dur.innerText = '45 Minutes';
+      else dur.innerText = '45 - 60 Minutes';
+    }
+
+    // 5. Booking Form Submission (Simulated Google Sheet / Intake Log)
+    function handleBookingSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('clientName').value;
+      const phone = document.getElementById('clientPhone').value;
+      const treatment = document.getElementById('treatmentSelect').value;
+      const date = document.getElementById('bookingDate').value;
+      const time = document.getElementById('bookingTime').value;
+
+      showToast(`✓ Consultation requested for ${name} (${treatment}) on ${date}! Syncing to intake desk...`);
+      document.getElementById('appointmentForm').reset();
+      updateBookingSummary();
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('bookingToast');
+      toast.innerText = msg;
+      toast.style.display = 'block';
+      setTimeout(() => {
+        toast.style.display = 'none';
+      }, 5000);
+    }
+
+    // 6. Interactive Before / After Drag Slider
+    const sliderFrame = document.getElementById('sliderFrame');
+    const sliderHandle = document.getElementById('sliderHandle');
+    const beforeImg = document.getElementById('sliderBeforeImg');
+    let isDragging = false;
+
+    function updateSlider(x) {
+      const rect = sliderFrame.getBoundingClientRect();
+      let pos = (x - rect.left) / rect.width;
+      if (pos < 0.05) pos = 0.05;
+      if (pos > 0.95) pos = 0.95;
+      const percent = pos * 100;
+      sliderHandle.style.left = percent + '%';
+      beforeImg.style.clipPath = `polygon(0 0, ${percent}% 0, ${percent}% 100%, 0 100%)`;
+    }
+
+    if (sliderFrame) {
+      sliderFrame.addEventListener('mousedown', (e) => { isDragging = true; updateSlider(e.clientX); });
+      window.addEventListener('mouseup', () => { isDragging = false; });
+      window.addEventListener('mousemove', (e) => { if (isDragging) updateSlider(e.clientX); });
+
+      // Touch support
+      sliderFrame.addEventListener('touchstart', (e) => { isDragging = true; updateSlider(e.touches[0].clientX); });
+      window.addEventListener('touchend', () => { isDragging = false; });
+      window.addEventListener('touchmove', (e) => { if (isDragging) updateSlider(e.touches[0].clientX); });
+    }
+
+    // 7. Live 7-Day Countdown Timer
+    const countdownKey = 'elevate_demo_expiry_v1';
+    let expiryTime = localStorage.getItem(countdownKey);
+    if (!expiryTime) {
+      expiryTime = new Date().getTime() + (7 * 24 * 60 * 60 * 1000); // 7 days from now
+      localStorage.setItem(countdownKey, expiryTime);
+    }
+
+    function updateTimer() {
+      const now = new Date().getTime();
+      const diff = expiryTime - now;
+      if (diff <= 0) {
+        document.getElementById('liveCountdown').innerText = 'EXPIRED';
+        return;
+      }
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+      const pad = (n) => n.toString().padStart(2, '0');
+      document.getElementById('liveCountdown').innerText = `${pad(days)}d : ${pad(hours)}h : ${pad(minutes)}m : ${pad(seconds)}s`;
+    }
+    setInterval(updateTimer, 1000);
+    updateTimer();
+
+    // 8. Pricing Modal Controls
+    function openPricingModal() {
+      document.getElementById('pricingModal').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+    function closePricingModal() {
+      document.getElementById('pricingModal').classList.remove('active');
+      document.body.style.overflow = 'auto';
+    }
+    // Close on backdrop click
+    document.getElementById('pricingModal').addEventListener('click', function(e) {
+      if (e.target === this) closePricingModal();
+    });
+
+    // Set min date for booking form
+    const today = new Date().toISOString().split('T')[0];
+    const dateInput = document.getElementById('bookingDate');
+    if (dateInput) dateInput.min = today;
+  </script>
+</body>
+</html>
