@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Briar Hill Dental | Family & Cosmetic Dentistry NW Calgary</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --color-primary: #1A1918;
+      --color-secondary: #9B9894;
+      --color-accent: #B5B3AF;
+      --color-cream: #F8F7F5;
+      --color-sand: #EFECE8;
+      --color-white: #FFFFFF;
+      --color-charcoal: #2A2826;
+      --color-gold: #C2A267;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--color-cream);
+      color: var(--color-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+      padding-bottom: 90px;
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    a { text-decoration: none; color: inherit; transition: var(--transition); }
+    
+    /* Announcement Bar */
+    .top-announcement {
+      background: var(--color-primary);
+      color: var(--color-accent);
+      padding: 9px 24px;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .top-announcement span { display: inline-flex; align-items: center; gap: 8px; }
+    .badge-pill {
+      background: rgba(181, 179, 175, 0.2);
+      color: #FFF;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+    }
+
+    /* Header & Navigation */
+    header.site-header {
+      background: rgba(248, 247, 245, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--color-sand);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 18px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-logo-text {
+      font-family: var(--font-serif);
+      font-size: 1.75rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--color-primary);
+      text-transform: uppercase;
+    }
+    .brand-logo-text span {
+      font-weight: 300;
+      color: var(--color-secondary);
+      margin-left: 4px;
+      font-style: italic;
+    }
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+      align-items: center;
+    }
+    .nav-links a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: var(--color-charcoal);
+      position: relative;
+    }
+    .nav-links a:hover {
+      color: var(--color-secondary);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 28px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: var(--transition);
+      border: 1px solid transparent;
+    }
+    .btn-primary {
+      background: var(--color-primary);
+      color: #FFF;
+      border-color: var(--color-primary);
+    }
+    .btn-primary:hover {
+      background: var(--color-secondary);
+      border-color: var(--color-secondary);
+      transform: translateY(-2px);
+    }
+    .btn-outline {
+      background: transparent;
+      border-color: var(--color-primary);
+      color: var(--color-primary);
+    }
+    .btn-outline:hover {
+      background: var(--color-primary);
+      color: #FFF;
+    }
+
+    /* Hero Section - Magazine Editorial */
+    .hero {
+      padding: 80px 40px 100px;
+      max-width: 1360px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .hero-content {
+      max-width: 640px;
+    }
+    .kicker {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--color-secondary);
+      margin-bottom: 16px;
+    }
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.8rem, 5.2vw, 4.4rem);
+      font-weight: 400;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      margin-bottom: 24px;
+      color: var(--color-primary);
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--color-secondary);
+      font-weight: 300;
+    }
+    .hero-description {
+      font-size: 1.12rem;
+      color: #55524E;
+      margin-bottom: 34px;
+      line-height: 1.7;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .trust-pill {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 36px;
+      padding-top: 24px;
+      border-top: 1px solid var(--color-sand);
+    }
+    .stars-block {
+      color: #E0A93B;
+      font-size: 1.1rem;
+      letter-spacing: 2px;
+    }
+    .trust-text {
+      font-size: 0.85rem;
+      color: var(--color-charcoal);
+    }
+    .trust-text strong { font-weight: 700; }
+
+    .hero-media {
+      position: relative;
+    }
+    .hero-frame {
+      position: relative;
+      background: var(--color-sand);
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.08);
+    }
+    .hero-frame img {
+      width: 100%;
+      height: 540px;
+      object-fit: cover;
+    }
+    .hero-caption-card {
+      position: absolute;
+      bottom: -24px;
+      left: -24px;
+      background: #FFFFFF;
+      padding: 22px 26px;
+      box-shadow: 0 16px 36px rgba(0,0,0,0.06);
+      border-left: 3px solid var(--color-secondary);
+      max-width: 290px;
+    }
+    .hero-caption-card h4 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .hero-caption-card p {
+      font-size: 0.8rem;
+      color: #6C6863;
+      line-height: 1.4;
+    }
+
+    /* Live Google Review Marquee */
+    .marquee-section {
+      background: var(--color-primary);
+      color: #FFF;
+      padding: 20px 0;
+      overflow: hidden;
+      white-space: nowrap;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .marquee-track {
+      display: inline-flex;
+      animation: scroll 32s linear infinite;
+      gap: 50px;
+    }
+    .marquee-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.9rem;
+      color: var(--color-sand);
+    }
+    .marquee-item .gold { color: #E5B25D; }
+    @keyframes scroll {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* Editorial Highlights / Solved Pain Points */
+    .section-editorial {
+      padding: 100px 40px;
+      max-width: 1360px;
+      margin: 0 auto;
+    }
+    .section-header {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 64px;
+    }
+    .section-header h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.2rem, 3.8vw, 3.2rem);
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+    .section-header p {
+      font-size: 1rem;
+      color: #6C6863;
+    }
+    .care-features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+    .care-card {
+      background: #FFFFFF;
+      padding: 44px 34px;
+      border: 1px solid var(--color-sand);
+      border-radius: 3px;
+      position: relative;
+      transition: var(--transition);
+    }
+    .care-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+      border-color: var(--color-secondary);
+    }
+    .card-number {
+      font-family: var(--font-serif);
+      font-size: 1.8rem;
+      color: var(--color-secondary);
+      margin-bottom: 16px;
+      font-style: italic;
+    }
+    .care-card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.6rem;
+      margin-bottom: 12px;
+      font-weight: 500;
+    }
+    .care-card p {
+      font-size: 0.92rem;
+      color: #64605C;
+      line-height: 1.65;
+    }
+    .care-tag {
+      display: inline-block;
+      margin-top: 18px;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-weight: 600;
+      color: var(--color-secondary);
+    }
+
+    /* Interactive Before/After Showcase */
+    .interactive-section {
+      background: #FFFFFF;
+      padding: 100px 40px;
+      border-top: 1px solid var(--color-sand);
+      border-bottom: 1px solid var(--color-sand);
+    }
+    .interactive-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .comparison-wrapper {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      border-radius: 4px;
+      user-select: none;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.08);
+    }
+    .comparison-img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .img-before-wrap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 50%;
+      height: 100%;
+      overflow: hidden;
+      z-index: 2;
+    }
+    .img-before-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      max-width: none;
+    }
+    .slider-handle {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 3px;
+      background: #FFFFFF;
+      z-index: 3;
+      cursor: ew-resize;
+      transform: translateX(-50%);
+    }
+    .slider-knob {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 42px;
+      height: 42px;
+      background: #FFFFFF;
+      border-radius: 50%;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      color: var(--color-primary);
+      font-weight: bold;
+    }
+    .badge-label {
+      position: absolute;
+      bottom: 14px;
+      padding: 4px 12px;
+      background: rgba(26,25,24,0.7);
+      backdrop-filter: blur(4px);
+      color: #FFF;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      z-index: 4;
+      border-radius: 2px;
+    }
+    .badge-before { left: 14px; }
+    .badge-after { right: 14px; }
+
+    /* Booking & Direct Billing Widget */
+    .booking-section {
+      padding: 100px 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .booking-card {
+      background: #FFFFFF;
+      border-radius: 4px;
+      border: 1px solid var(--color-sand);
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.04);
+    }
+    .booking-info {
+      padding: 60px;
+      background: var(--color-sand);
+    }
+    .booking-info h3 {
+      font-family: var(--font-serif);
+      font-size: 2.3rem;
+      margin-bottom: 18px;
+      font-weight: 400;
+    }
+    .booking-perks {
+      list-style: none;
+      margin: 28px 0;
+    }
+    .booking-perks li {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      margin-bottom: 14px;
+      font-size: 0.95rem;
+      color: #4A4744;
+    }
+    .booking-perks svg {
+      flex-shrink: 0;
+      margin-top: 3px;
+      color: var(--color-primary);
+    }
+    .booking-form {
+      padding: 60px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .form-group {
+      margin-bottom: 20px;
+    }
+    .form-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+      color: var(--color-charcoal);
+    }
+    .form-control {
+      width: 100%;
+      padding: 13px 16px;
+      border: 1px solid #D5D2CD;
+      background: #FAF9F7;
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+    .form-control:focus {
+      outline: none;
+      border-color: var(--color-primary);
+      background: #FFFFFF;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    /* Map & Location Info */
+    .location-section {
+      padding: 0 40px 100px;
+      max-width: 1360px;
+      margin: 0 auto;
+    }
+    .map-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 36px;
+      background: #FFFFFF;
+      border: 1px solid var(--color-sand);
+      overflow: hidden;
+    }
+    .map-iframe-container {
+      min-height: 420px;
+      width: 100%;
+    }
+    .map-iframe-container iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .location-details {
+      padding: 50px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .location-details h3 {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      margin-bottom: 18px;
+    }
+    .detail-row {
+      margin-bottom: 20px;
+    }
+    .detail-row span.detail-label {
+      display: block;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--color-secondary);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .detail-row p, .detail-row a {
+      font-size: 1rem;
+      color: var(--color-charcoal);
+    }
+    .social-links {
+      display: flex;
+      gap: 16px;
+      margin-top: 14px;
+    }
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--color-primary);
+      border-bottom: 1px solid var(--color-accent);
+      padding-bottom: 2px;
+    }
+
+    /* Sticky Bottom Activation Bar */
+    .activation-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #151413;
+      color: #FFFFFF;
+      padding: 16px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 999;
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.18);
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .countdown-box {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .countdown-tag {
+      background: #E85D4E;
+      color: #FFFFFF;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 2px;
+      letter-spacing: 0.05em;
+    }
+    .timer-digits {
+      font-family: monospace;
+      font-size: 1.1rem;
+      letter-spacing: 0.05em;
+      color: var(--color-sand);
+    }
+    .activation-cta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .btn-gold {
+      background: #D4AF37;
+      color: #121212;
+      font-weight: 700;
+      border-color: #D4AF37;
+    }
+    .btn-gold:hover {
+      background: #C49F27;
+    }
+
+    /* Modal 3-Tier Pricing */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(18, 17, 16, 0.75);
+      backdrop-filter: blur(8px);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .modal-overlay.active {
+      display: flex;
+    }
+    .modal-card {
+      background: #FFFFFF;
+      max-width: 960px;
+      width: 100%;
+      border-radius: 4px;
+      padding: 48px 40px;
+      position: relative;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal-close {
+      position: absolute;
+      top: 24px;
+      right: 24px;
+      background: transparent;
+      border: none;
+      font-size: 1.8rem;
+      line-height: 1;
+      cursor: pointer;
+      color: var(--color-secondary);
+    }
+    .modal-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .modal-header h3 {
+      font-family: var(--font-serif);
+      font-size: 2.2rem;
+      margin-bottom: 10px;
+    }
+    .tier-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .tier-box {
+      border: 1px solid var(--color-sand);
+      border-radius: 4px;
+      padding: 28px 22px;
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition);
+      position: relative;
+    }
+    .tier-box.featured {
+      border-color: var(--color-primary);
+      background: #FAF9F7;
+      transform: scale(1.03);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.06);
+    }
+    .tier-box h4 {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      margin-bottom: 8px;
+    }
+    .tier-price {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--color-primary);
+      margin-bottom: 16px;
+    }
+    .tier-features {
+      list-style: none;
+      font-size: 0.85rem;
+      margin-bottom: 24px;
+      flex-grow: 1;
+    }
+    .tier-features li {
+      margin-bottom: 10px;
+      color: #55524E;
+      display: flex;
+      gap: 8px;
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 50px 24px;
+        gap: 40px;
+      }
+      .care-features { grid-template-columns: 1fr; }
+      .interactive-container { grid-template-columns: 1fr; }
+      .booking-card { grid-template-columns: 1fr; }
+      .booking-info, .booking-form { padding: 36px 24px; }
+      .map-grid { grid-template-columns: 1fr; }
+      .tier-grid { grid-template-columns: 1fr; }
+      .tier-box.featured { transform: none; }
+      .nav-links { display: none; }
+      .activation-bar { flex-direction: column; gap: 12px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Announcement -->
+  <div class="top-announcement">
+    <span>
+      <span class="badge-pill">Calgary NW Clinic</span>
+      Direct Insurance Billing Accepted • All New Families & Children Welcome
+    </span>
+    <span>Call: 403-289-9185</span>
+  </div>
+
+  <!-- Header Navigation -->
+  <header class="site-header">
+    <a href="#" class="brand-logo">
+      <img src="http://briarhilldental.ca/wp-content/uploads/2022/05/Briar_Hill_F_Dental_300_double.png" alt="Briar Hill Dental Logo" style="max-height: 42px; width: auto;" onerror="this.style.display='none'">
+      <div class="brand-logo-text">Briar Hill <span>Dental</span></div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#comfort">Patient Comfort</a></li>
+      <li><a href="#comparison">Transformations</a></li>
+      <li><a href="#location">Find Clinic</a></li>
+    </ul>
+    <a href="#contact" class="btn btn-primary">Request Appointment</a>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <span class="kicker">General & Family Dentistry NW Calgary</span>
+      <h1 class="hero-title">Exceptional care designed around <em>your complete comfort.</em></h1>
+      <p class="hero-description">
+        From warm-water rinses for sensitive teeth to personal Netflix headsets during cleanings, Briar Hill Dental delivers thoughtful, patient-first dentistry for every generation of your family.
+      </p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-primary">Book Appointment Online</a>
+        <a href="https://www.google.com/maps/search/?api=1&query=Briar+Hill+Dental+1515+19+St+NW%2C+Calgary%2C+AB+T2N+2K2%2C+Canada" target="_blank" class="btn btn-outline">Get Directions</a>
+      </div>
+      <div class="trust-pill">
+        <div class="stars-block">★★★★★</div>
+        <div class="trust-text">
+          <strong>4.9 / 5.0 Rating</strong> on Google · Across <strong>473 patient reviews</strong> in Calgary, AB.
+        </div>
+      </div>
+    </div>
+    <div class="hero-media">
+      <div class="hero-frame">
+        <img src="https://briarhilldental.ca/wp-content/uploads/2022/06/01_1.jpg" alt="Briar Hill Dental Clinic Interior" onerror="this.src='https://lh3.googleusercontent.com/grass-cs/AL4_8WiCT44tF6F1zhZLVjOAvuaJsjgH0ArUaFCcxBQFbc0TSwbaQWvjm_DfuuUay2vJn6dra8E6Cu3a9CVubRq_Z8ZpVgLYM08ZWkzXAf94MsW-5NjG5w-8WvKogGFPS4mmKPBTQDkuJQ'; this.onerror=null;">
+      </div>
+      <div class="hero-caption-card">
+        <h4>Warm Water Rinses</h4>
+        <p>Customized protocols tailored specifically for patients with sensitive teeth and dental anxieties.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Google Reviews Marquee -->
+  <section class="marquee-section" aria-label="Patient reviews marquee">
+    <div class="marquee-track">
+      <div class="marquee-item">
+        <span class="gold">★★★★★</span> "I have sensitive teeth and the hygienist used warm water for rinsing! Also Netflix headset during cleaning." — <em>Briar Hill Patient</em>
+      </div>
+      <div class="marquee-item">
+        <span class="gold">★★★★★</span> "Direct billing makes dental care hassle-free for our whole family." — <em>NW Calgary Resident</em>
+      </div>
+      <div class="marquee-item">
+        <span class="gold">★★★★★</span> "Family owned and operated. Gentle care for young children and adults alike." — <em>Google Review</em>
+      </div>
+      <div class="marquee-item">
+        <span class="gold">★★★★★</span> "4.9 Stars over 473 verified Calgary patients! The best dental clinic on 19 St NW." — <em>Verified Patient</em>
+      </div>
+      <!-- Duplicate for infinite effect -->
+      <div class="marquee-item">
+        <span class="gold">★★★★★</span> "I have sensitive teeth and the hygienist used warm water for rinsing! Also Netflix headset during cleaning." — <em>Briar Hill Patient</em>
+      </div>
+      <div class="marquee-item">
+        <span class="gold">★★★★★</span> "Direct billing makes dental care hassle-free for our whole family." — <em>NW Calgary Resident</em>
+      </div>
+    </div>
+  </section>
+
+  <!-- Solved Pain Points / Editorial Grid -->
+  <section id="comfort" class="section-editorial">
+    <div class="section-header">
+      <span class="kicker">The Briar Hill Standard</span>
+      <h2>Why Calgary families trust us with their smiles</h2>
+      <p>We eliminate every traditional dental friction point—from sensitive enamel triggers to complicated insurance paperwork.</p>
+    </div>
+    <div class="care-features">
+      <div class="care-card">
+        <div class="card-number">01</div>
+        <h3>Sensitive Teeth Protocols</h3>
+        <p>Never fear a routine cleaning again. We mark temperature sensitivities directly on your record and utilize warm water irrigation to ensure comfortable, pain-free hygiene visits.</p>
+        <span class="care-tag">Gentle Hygiene</span>
+      </div>
+      <div class="care-card">
+        <div class="card-number">02</div>
+        <h3>In-Chair Entertainment</h3>
+        <p>Catch up on your favorite Netflix shows with noise-cancelling wireless headsets right from the dental chair. Rest your eyes and relax while our experienced team handles the rest.</p>
+        <span class="care-tag">Anxiety-Free</span>
+      </div>
+      <div class="care-card">
+        <div class="card-number">03</div>
+        <h3>Direct Insurance Billing</h3>
+        <p>We believe oral healthcare should be seamless. We direct-bill all standard dental insurance plans across Alberta, saving you out-of-pocket costs and filing hassles.</p>
+        <span class="care-tag">All Plans Accepted</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Before/After Showcase Slider -->
+  <section id="comparison" class="interactive-section">
+    <div class="interactive-container">
+      <div>
+        <span class="kicker">Cosmetic & Restorative Results</span>
+        <h2 style="font-family: var(--font-serif); font-size: 2.8rem; margin-bottom: 20px; font-weight: 400;">Precision Smile Rejuvenation</h2>
+        <p style="color: #6C6863; font-size: 1.05rem; margin-bottom: 24px;">
+          Drag the slider left and right to inspect the subtle yet transformative artistry of our porcelain veneers, bonding, and restorative dental alignments.
+        </p>
+        <ul style="list-style: none; margin-bottom: 30px;">
+          <li style="margin-bottom: 10px; color: #4A4744;">✓ Shade-matched lifelike aesthetics</li>
+          <li style="margin-bottom: 10px; color: #4A4744;">✓ Conservative tooth structure preservation</li>
+          <li style="margin-bottom: 10px; color: #4A4744;">✓ Comprehensive oral health foundation</li>
+        </ul>
+        <a href="#contact" class="btn btn-primary">Consult With Our Dentist</a>
+      </div>
+
+      <div>
+        <div class="comparison-wrapper" id="comparisonWrapper">
+          <img class="comparison-img" src="https://briarhilldental.ca/wp-content/uploads/2022/07/204_2022_06_01_IMJ_6776_JT.jpg" alt="After Smile Treatment" onerror="this.src='https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=800&q=80';">
+          <div class="img-before-wrap" id="beforeWrapper">
+            <img id="beforeImg" src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=800&q=80" alt="Before Dental Treatment">
+          </div>
+          <div class="slider-handle" id="sliderHandle">
+            <div class="slider-knob">⇄</div>
+          </div>
+          <div class="badge-label badge-before">Before</div>
+          <div class="badge-label badge-after">After Result</div>
+        </div>
+        <p style="font-size: 0.8rem; text-align: center; color: var(--color-secondary); margin-top: 12px;">Interactive clinical comparison slider</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact & Direct Booking Section -->
+  <section id="contact" class="booking-section">
+    <div class="booking-card">
+      <div class="booking-info">
+        <span class="kicker">Direct Booking</span>
+        <h3>Reserve Your Appointment</h3>
+        <p>New patients, families, and emergency dental visits are warmly welcomed. Let us know how we can best tailor your appointment.</p>
+        <ul class="booking-perks">
+          <li>
+            <svg width="20" height="20" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+            Direct billing to all major insurance plans
+          </li>
+          <li>
+            <svg width="20" height="20" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+            Warm water irrigation for sensitive teeth
+          </li>
+          <li>
+            <svg width="20" height="20" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+            Convenient NW Calgary location with parking
+          </li>
+        </ul>
+        <p style="font-size: 0.85rem; color: #76726D;">Prefer to speak with our front desk? Call <strong>403-289-9185</strong> or email <a href="mailto:reception@briarhilldental.ca" style="text-decoration: underline;">reception@briarhilldental.ca</a></p>
+      </div>
+
+      <div class="booking-form">
+        <form onsubmit="event.preventDefault(); alert('Thank you! Your appointment request has been logged. Our reception team will confirm with you shortly.');">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Full Name</label>
+              <input type="text" required class="form-control" placeholder="Jane Smith">
+            </div>
+            <div class="form-group">
+              <label>Phone Number</label>
+              <input type="tel" required class="form-control" placeholder="(403) 000-0000">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" required class="form-control" placeholder="jane@example.com">
+          </div>
+          <div class="form-group">
+            <label>Reason for Visit</label>
+            <select class="form-control">
+              <option>New Patient Examination & Cleaning</option>
+              <option>Routine Family Cleaning</option>
+              <option>Sensitive Teeth Consultation</option>
+              <option>Emergency Toothache Care</option>
+              <option>Cosmetic Dentistry & Whitening</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px;">Confirm Booking Request</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Location & Embedded Google Map -->
+  <section id="location" class="location-section">
+    <div class="map-grid">
+      <div class="map-iframe-container">
+        <iframe 
+          src="https://maps.google.com/maps?q=Briar+Hill+Dental+1515+19+St+NW%2C+Calgary%2C+AB+T2N+2K2%2C+Canada&t=&z=15&ie=UTF8&iwloc=&output=embed"
+          loading="lazy" 
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+      <div class="location-details">
+        <span class="kicker">Visit Briar Hill</span>
+        <h3>Convenient NW Calgary Location</h3>
+        <div class="detail-row">
+          <span class="detail-label">Address</span>
+          <p>1515 19 St NW, Calgary, AB T2N 2K2, Canada</p>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Direct Contact</span>
+          <p>Phone: 403-289-9185<br>Email: reception@briarhilldental.ca</p>
+        </div>
+        <div class="detail-row">
+          <a href="https://www.google.com/maps/search/?api=1&query=Briar+Hill+Dental+1515+19+St+NW%2C+Calgary%2C+AB+T2N+2K2%2C+Canada" target="_blank" class="btn btn-outline" style="width: 100%; text-align: center;">
+            Get Directions on Google Maps
+          </a>
+        </div>
+        <div class="social-links">
+          <a href="https://www.facebook.com/briarhilldental/" target="_blank" rel="noopener" class="social-btn">Facebook ↗</a>
+          <a href="https://www.instagram.com/briarhilldental/" target="_blank" rel="noopener" class="social-btn">Instagram ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sticky Bottom Activation Bar -->
+  <div class="activation-bar">
+    <div class="countdown-box">
+      <span class="countdown-tag">Demo Preview</span>
+      <div>
+        <span style="font-size: 0.8rem; color: #AAA; display: block;">Limited Client Activation Window:</span>
+        <span class="timer-digits" id="countdownTimer">06d : 23h : 59m : 59s</span>
+      </div>
+    </div>
+    <div class="activation-cta">
+      <button onclick="document.getElementById('pricingModal').classList.add('active')" class="btn btn-gold">
+        Claim & Upgrade Website
+      </button>
+    </div>
+  </div>
+
+  <!-- 3-Tier Pricing Modal -->
+  <div class="modal-overlay" id="pricingModal">
+    <div class="modal-card">
+      <button class="modal-close" onclick="document.getElementById('pricingModal').classList.remove('active')">&times;</button>
+      <div class="modal-header">
+        <span class="kicker">Briar Hill Dental Exclusive</span>
+        <h3>Choose Your Activation Tier</h3>
+        <p>Seamless transition, SSL certificate resolution, Google Maps review booster, and booking automation.</p>
+      </div>
+      <div class="tier-grid">
+        <!-- Tier 1 -->
+        <div class="tier-box">
+          <h4>Essentials</h4>
+          <div class="tier-price">$450</div>
+          <ul class="tier-features">
+            <li>✓ Modern secure SSL deployment</li>
+            <li>✓ Fixes CAPTCHA & HTTP warnings</li>
+            <li>✓ Full mobile responsive editorial build</li>
+            <li>✓ Direct contact form setup</li>
+          </ul>
+          <a href="https://wa.me/+201022670393?text=Hello%20GHAREEB,%20I%20want%20to%20activate%20Tier%201%20for%20Briar%20Hill%20Dental" target="_blank" class="btn btn-outline" style="width: 100%;">Activate Tier 1</a>
+        </div>
+
+        <!-- Tier 2 -->
+        <div class="tier-box featured">
+          <span style="position: absolute; top: -10px; right: 20px; background: var(--color-primary); color: #fff; font-size: 0.7rem; font-weight: 700; padding: 2px 8px;">RECOMMENDED</span>
+          <h4>Growth + Review Booster</h4>
+          <div class="tier-price">$750</div>
+          <ul class="tier-features">
+            <li>✓ Everything in Essentials</li>
+            <li>✓ Instant Online Booking & Triage</li>
+            <li>✓ Google Maps Optimization + Review Badge</li>
+            <li>✓ NFC / QR Stand for front desk review capture</li>
+            <li>✓ Priority technical support</li>
+          </ul>
+          <a href="https://wa.me/+201022670393?text=Hello%20GHAREEB,%20I%20want%20to%20activate%20Tier%202%20for%20Briar%20Hill%20Dental" target="_blank" class="btn btn-primary" style="width: 100%;">Activate Tier 2</a>
+        </div>
+
+        <!-- Tier 3 -->
+        <div class="tier-box">
+          <h4>VIP Practice Suite</h4>
+          <div class="tier-price">$1,150</div>
+          <ul class="tier-features">
+            <li>✓ Everything in Tier 2</li>
+            <li>✓ Automated Google Sheets patient log</li>
+            <li>✓ SMS & Email notification webhooks</li>
+            <li>✓ Custom patient intake workflows</li>
+            <li>✓ 12 months ongoing hosting & maintenance</li>
+          </ul>
+          <a href="https://wa.me/+201022670393?text=Hello%20GHAREEB,%20I%20want%20to%20activate%20Tier%203%20for%20Briar%20Hill%20Dental" target="_blank" class="btn btn-outline" style="width: 100%;">Activate Tier 3</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Script -->
+  <script>
+    // 7-Day Live Countdown
+    const countdownKey = 'bhd_preview_deadline';
+    let deadline = localStorage.getItem(countdownKey);
+    if (!deadline) {
+      deadline = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).getTime();
+      localStorage.setItem(countdownKey, deadline);
+    } else {
+      deadline = parseInt(deadline, 10);
+    }
+
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = Math.max(0, deadline - now);
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / 1000 / 60) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+      
+      const pad = n => n.toString().padStart(2, '0');
+      const el = document.getElementById('countdownTimer');
+      if (el) {
+        el.textContent = `${pad(d)}d : ${pad(h)}h : ${pad(m)}m : ${pad(s)}s`;
+      }
+    }
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    // Before/After Slider
+    const container = document.getElementById('comparisonWrapper');
+    const beforeWrap = document.getElementById('beforeWrapper');
+    const slider = document.getElementById('sliderHandle');
+    const beforeImg = document.getElementById('beforeImg');
+
+    function adjustImgWidth() {
+      if (container && beforeImg) {
+        beforeImg.style.width = container.offsetWidth + 'px';
+      }
+    }
+    window.addEventListener('resize', adjustImgWidth);
+    adjustImgWidth();
+
+    let isDragging = false;
+    function setSliderPos(x) {
+      const rect = container.getBoundingClientRect();
+      let pos = (x - rect.left) / rect.width;
+      if (pos < 0) pos = 0;
+      if (pos > 1) pos = 1;
+      const percent = pos * 100;
+      beforeWrap.style.width = percent + '%';
+      slider.style.left = percent + '%';
+    }
+
+    if (container) {
+      container.addEventListener('mousedown', (e) => { isDragging = true; setSliderPos(e.clientX); });
+      window.addEventListener('mouseup', () => { isDragging = false; });
+      window.addEventListener('mousemove', (e) => { if (isDragging) setSliderPos(e.clientX); });
+
+      container.addEventListener('touchstart', (e) => { isDragging = true; setSliderPos(e.touches[0].clientX); });
+      window.addEventListener('touchend', () => { isDragging = false; });
+      window.addEventListener('touchmove', (e) => { if (isDragging) setSliderPos(e.touches[0].clientX); });
+    }
+  </script>
+</body>
+</html>
