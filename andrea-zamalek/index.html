@@ -1,0 +1,1533 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Andrea Zamalek | أندريا الزمالك - المشويات والأجواء النيلية الأصيلة</title>
+  <meta name="description" content="استمتع بأشهر دجاج مشوي ومقبلات أندريا العريقة بإطلالة بانورامية ساحرة على ممشى نيل الزمالك. حجز طاولات ومنيو تفاعلي سريع." />
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --color-primary: #122834;
+      --color-secondary: #B7CEDA;
+      --color-accent: #9A9E99;
+      --color-dark: #0a171e;
+      --color-gold: #e2b053;
+      --color-light: #f5f8fa;
+      --color-surface: rgba(18, 40, 52, 0.75);
+      --color-border: rgba(183, 206, 218, 0.22);
+      --glass-bg: rgba(255, 255, 255, 0.04);
+      --font-ar: 'Cairo', sans-serif;
+      --font-en: 'Plus Jakarta Sans', sans-serif;
+      --transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: var(--font-ar);
+      background-color: var(--color-dark);
+      color: #e6edf2;
+      line-height: 1.6;
+      overflow-x: hidden;
+      background-image: radial-gradient(circle at 15% 20%, rgba(183, 206, 218, 0.08) 0%, transparent 45%),
+                        radial-gradient(circle at 85% 80%, rgba(154, 158, 153, 0.08) 0%, transparent 50%);
+      background-attachment: fixed;
+    }
+
+    body.lang-en {
+      font-family: var(--font-en);
+      direction: ltr;
+    }
+
+    /* Header / Nav */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      backdrop-filter: blur(14px);
+      background: rgba(10, 23, 30, 0.85);
+      border-bottom: 1px solid var(--color-border);
+      padding: 1rem 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: var(--transition);
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: #fff;
+    }
+
+    .brand-logo .logo-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--color-secondary), var(--color-accent));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-primary);
+      font-weight: 900;
+      font-size: 1.35rem;
+      box-shadow: 0 4px 15px rgba(183, 206, 218, 0.3);
+    }
+
+    .brand-logo .title-wrap h1 {
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: #ffffff;
+      line-height: 1.2;
+    }
+
+    .brand-logo .title-wrap span {
+      font-size: 0.75rem;
+      color: var(--color-secondary);
+      display: block;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .lang-toggle-btn {
+      background: rgba(183, 206, 218, 0.12);
+      border: 1px solid var(--color-border);
+      color: #fff;
+      padding: 6px 14px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.85rem;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .lang-toggle-btn:hover {
+      background: var(--color-secondary);
+      color: var(--color-primary);
+    }
+
+    .btn-nile-book {
+      background: linear-gradient(135deg, var(--color-secondary) 0%, #87a7b8 100%);
+      color: #0b1c24;
+      padding: 9px 20px;
+      border-radius: 24px;
+      font-weight: 800;
+      text-decoration: none;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: var(--transition);
+      box-shadow: 0 4px 14px rgba(183, 206, 218, 0.3);
+    }
+
+    .btn-nile-book:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(183, 206, 218, 0.45);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 130px 5% 50px;
+      min-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(183, 206, 218, 0.1);
+      border: 1px solid rgba(183, 206, 218, 0.25);
+      padding: 6px 16px;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      color: var(--color-secondary);
+      margin-bottom: 1.2rem;
+      width: fit-content;
+    }
+
+    .hero-title {
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      font-weight: 900;
+      line-height: 1.18;
+      max-width: 900px;
+      margin-bottom: 1.2rem;
+      color: #ffffff;
+    }
+
+    .hero-title span.glow {
+      color: var(--color-secondary);
+      text-shadow: 0 0 30px rgba(183, 206, 218, 0.4);
+    }
+
+    .hero-lead {
+      font-size: 1.15rem;
+      color: #bdcbd3;
+      max-width: 680px;
+      margin-bottom: 2rem;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-bottom: 2.5rem;
+    }
+
+    .btn-primary-hero {
+      background: #25D366;
+      color: #fff;
+      padding: 14px 28px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1rem;
+      transition: var(--transition);
+      box-shadow: 0 8px 25px rgba(37, 211, 102, 0.3);
+    }
+
+    .btn-primary-hero:hover {
+      background: #20ba59;
+      transform: translateY(-3px);
+    }
+
+    .btn-ghost-hero {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--color-border);
+      color: #ffffff;
+      padding: 14px 28px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1rem;
+      transition: var(--transition);
+    }
+
+    .btn-ghost-hero:hover {
+      background: rgba(183, 206, 218, 0.15);
+      border-color: var(--color-secondary);
+    }
+
+    /* Pain Point Solver Bar */
+    .solve-bar {
+      background: linear-gradient(90deg, rgba(18, 40, 52, 0.95), rgba(28, 55, 71, 0.85));
+      border: 1px solid var(--color-border);
+      border-radius: 16px;
+      padding: 20px 25px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+      backdrop-filter: blur(10px);
+    }
+
+    .solve-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .solve-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: rgba(183, 206, 218, 0.15);
+      color: var(--color-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .solve-text h4 {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 3px;
+    }
+
+    .solve-text p {
+      font-size: 0.8rem;
+      color: #a4b4be;
+      line-height: 1.4;
+    }
+
+    /* Bento Grid Section */
+    .section-wrap {
+      padding: 60px 5%;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 45px;
+    }
+
+    .section-head .tag {
+      color: var(--color-secondary);
+      font-weight: 800;
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.8rem, 3.5vw, 2.7rem);
+      font-weight: 900;
+      color: #fff;
+    }
+
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 22px;
+    }
+
+    .bento-card {
+      background: rgba(18, 40, 52, 0.55);
+      border: 1px solid var(--color-border);
+      border-radius: 20px;
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+      transition: var(--transition);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .bento-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(183, 206, 218, 0.5);
+      box-shadow: 0 20px 45px rgba(183, 206, 218, 0.12);
+    }
+
+    .bento-col-8 { grid-column: span 8; }
+    .bento-col-4 { grid-column: span 4; }
+    .bento-col-6 { grid-column: span 6; }
+    .bento-col-12 { grid-column: span 12; }
+
+    @media (max-width: 992px) {
+      .bento-col-8, .bento-col-4, .bento-col-6 { grid-column: span 12; }
+    }
+
+    .bento-photo {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      border-radius: 14px;
+      margin-bottom: 16px;
+    }
+
+    /* Marquee Reviews */
+    .reviews-stream {
+      overflow: hidden;
+      position: relative;
+      padding: 10px 0;
+      mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+      -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+    }
+
+    .reviews-track {
+      display: flex;
+      gap: 20px;
+      width: max-content;
+      animation: marquee 35s linear infinite;
+    }
+
+    .reviews-track:hover {
+      animation-play-state: paused;
+    }
+
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(calc(-50% - 10px)); }
+    }
+
+    body.lang-en .reviews-track {
+      animation-direction: reverse;
+    }
+
+    .review-bubble {
+      background: rgba(18, 40, 52, 0.8);
+      border: 1px solid var(--color-border);
+      border-radius: 14px;
+      padding: 16px 20px;
+      width: 320px;
+      flex-shrink: 0;
+    }
+
+    .reviewer-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .reviewer-name {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #fff;
+    }
+
+    .stars {
+      color: #f59e0b;
+      font-size: 0.85rem;
+    }
+
+    .review-bubble p {
+      font-size: 0.85rem;
+      color: #c4d2dc;
+      line-height: 1.45;
+    }
+
+    /* Menu & WhatsApp Order Builder */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .menu-item-card {
+      background: rgba(18, 40, 52, 0.6);
+      border: 1px solid var(--color-border);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: var(--transition);
+    }
+
+    .menu-item-card:hover {
+      border-color: var(--color-secondary);
+      background: rgba(22, 50, 66, 0.8);
+    }
+
+    .item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 8px;
+    }
+
+    .item-title {
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: #fff;
+    }
+
+    .item-price {
+      color: var(--color-secondary);
+      font-weight: 800;
+      font-size: 1.1rem;
+      background: rgba(183, 206, 218, 0.12);
+      padding: 3px 10px;
+      border-radius: 20px;
+    }
+
+    .item-desc {
+      font-size: 0.85rem;
+      color: #a6b8c3;
+      margin-bottom: 15px;
+      line-height: 1.4;
+    }
+
+    .item-add-btn {
+      background: rgba(183, 206, 218, 0.15);
+      border: 1px solid var(--color-border);
+      color: #fff;
+      border-radius: 10px;
+      padding: 8px 14px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.85rem;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .item-add-btn:hover {
+      background: var(--color-secondary);
+      color: var(--color-primary);
+    }
+
+    /* Live Cart Drawer Sticky Bar */
+    .cart-summary-box {
+      background: linear-gradient(135deg, rgba(18, 40, 52, 0.98), rgba(10, 23, 30, 0.95));
+      border: 2px solid var(--color-secondary);
+      border-radius: 16px;
+      padding: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+    }
+
+    .cart-info {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .cart-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--color-secondary);
+      color: var(--color-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      font-weight: 900;
+    }
+
+    .cart-details h4 {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .cart-details p {
+      font-size: 0.85rem;
+      color: #a4b4be;
+    }
+
+    .cart-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-send-order {
+      background: #25D366;
+      color: #ffffff;
+      padding: 12px 24px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: none;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .btn-send-order:hover {
+      background: #1eb757;
+      transform: translateY(-2px);
+    }
+
+    .btn-clear-cart {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #aaa;
+      padding: 12px 18px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.85rem;
+      transition: var(--transition);
+    }
+
+    .btn-clear-cart:hover {
+      border-color: #ff6b6b;
+      color: #ff6b6b;
+    }
+
+    /* Location Map & Details */
+    .location-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 25px;
+      align-items: center;
+    }
+
+    @media (max-width: 860px) {
+      .location-wrapper {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .map-frame-box {
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--color-border);
+      height: 380px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+
+    .map-frame-box iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .location-card {
+      background: rgba(18, 40, 52, 0.6);
+      border: 1px solid var(--color-border);
+      border-radius: 18px;
+      padding: 30px;
+    }
+
+    .loc-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .loc-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(183, 206, 218, 0.15);
+      color: var(--color-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .loc-text h4 {
+      font-size: 1.05rem;
+      color: #fff;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .loc-text p {
+      font-size: 0.9rem;
+      color: #a4b4be;
+    }
+
+    /* Sticky Bottom Activation Bar */
+    .bottom-activation-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(10, 23, 30, 0.96);
+      border-top: 1px solid var(--color-secondary);
+      padding: 12px 5%;
+      z-index: 9999;
+      backdrop-filter: blur(15px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 -8px 25px rgba(0,0,0,0.5);
+    }
+
+    .bar-pitch {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .countdown-pill {
+      background: rgba(183, 206, 218, 0.15);
+      border: 1px solid var(--color-secondary);
+      color: var(--color-secondary);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .bar-text {
+      font-size: 0.9rem;
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .bar-text span {
+      color: var(--color-secondary);
+      font-weight: 800;
+    }
+
+    .btn-pricing-trigger {
+      background: linear-gradient(135deg, var(--color-secondary), #81a4b6);
+      color: #08171f;
+      padding: 10px 22px;
+      border-radius: 10px;
+      font-weight: 900;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+      transition: var(--transition);
+      white-space: nowrap;
+      box-shadow: 0 4px 15px rgba(183, 206, 218, 0.4);
+    }
+
+    .btn-pricing-trigger:hover {
+      transform: scale(1.03);
+    }
+
+    @media (max-width: 768px) {
+      .bottom-activation-bar {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+        padding: 10px 4%;
+      }
+      .bar-pitch {
+        flex-direction: column;
+        gap: 4px;
+      }
+    }
+
+    /* Modal 3-Tier Pricing */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(5, 12, 17, 0.88);
+      backdrop-filter: blur(8px);
+      z-index: 10000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .pricing-modal {
+      background: #0f222d;
+      border: 1px solid var(--color-border);
+      border-radius: 24px;
+      max-width: 980px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 35px;
+      position: relative;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+    }
+
+    .modal-close-btn {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: rgba(255,255,255,0.1);
+      border: none;
+      color: #fff;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      transition: var(--transition);
+    }
+
+    body.lang-en .modal-close-btn {
+      right: auto;
+      left: 20px;
+    }
+
+    .modal-close-btn:hover {
+      background: rgba(255, 60, 60, 0.3);
+      color: #ff6b6b;
+    }
+
+    .modal-header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .modal-header h3 {
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .modal-header p {
+      color: var(--color-secondary);
+      font-size: 0.95rem;
+    }
+
+    .tiers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .tier-card {
+      background: rgba(18, 40, 52, 0.7);
+      border: 1px solid var(--color-border);
+      border-radius: 18px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      transition: var(--transition);
+    }
+
+    .tier-card.featured {
+      border-color: var(--color-secondary);
+      background: rgba(28, 58, 76, 0.7);
+      transform: scale(1.02);
+      box-shadow: 0 10px 30px rgba(183, 206, 218, 0.15);
+    }
+
+    .tier-badge {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--color-secondary);
+      color: #09171e;
+      padding: 4px 14px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+    }
+
+    .tier-name {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    .tier-price {
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: var(--color-secondary);
+      margin-bottom: 16px;
+    }
+
+    .tier-price span {
+      font-size: 0.85rem;
+      color: #92a4b0;
+      font-weight: 600;
+    }
+
+    .tier-features {
+      list-style: none;
+      margin-bottom: 25px;
+    }
+
+    .tier-features li {
+      font-size: 0.85rem;
+      color: #cdd9e2;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tier-features li i {
+      color: #25D366;
+      font-size: 0.9rem;
+    }
+
+    .btn-tier-select {
+      background: rgba(183, 206, 218, 0.15);
+      border: 1px solid var(--color-border);
+      color: #fff;
+      text-align: center;
+      padding: 12px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.9rem;
+      transition: var(--transition);
+      display: block;
+    }
+
+    .tier-card.featured .btn-tier-select {
+      background: var(--color-secondary);
+      color: #0b1a22;
+    }
+
+    .btn-tier-select:hover {
+      background: #ffffff;
+      color: #0b1a22;
+    }
+
+    /* Footer */
+    footer {
+      padding: 40px 5% 100px;
+      border-top: 1px solid var(--color-border);
+      background: #09161d;
+      text-align: center;
+    }
+
+    .footer-meta {
+      max-width: 600px;
+      margin: 0 auto 20px;
+      font-size: 0.9rem;
+      color: #8c9da8;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .social-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: rgba(183, 206, 218, 0.1);
+      border: 1px solid var(--color-border);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .social-btn:hover {
+      background: var(--color-secondary);
+      color: #0b1a22;
+      transform: translateY(-3px);
+    }
+
+    .creator-tag {
+      font-size: 0.8rem;
+      color: #637682;
+    }
+
+    .creator-tag a {
+      color: var(--color-secondary);
+      text-decoration: none;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <a href="#" class="brand-logo">
+      <div class="logo-mark">A</div>
+      <div class="title-wrap">
+        <h1 data-ar="أندريا الزمالك" data-en="Andrea Zamalek">أندريا الزمالك</h1>
+        <span data-ar="ممشى كورنيش النيل • منذ عقود" data-en="Nile Corniche Promenade • Iconic">ممشى كورنيش النيل • منذ عقود</span>
+      </div>
+    </a>
+    <div class="nav-actions">
+      <button id="langToggle" class="lang-toggle-btn" aria-label="Toggle Language">
+        <i class="fa-solid fa-globe"></i> <span id="langLabel">English</span>
+      </button>
+      <a href="https://wa.me/201007866633?text=Hello%20Andrea%20Zamalek%2C%20I%27d%20like%20to%20inquire%20about%20a%20Nile%20view%20table" target="_blank" class="btn-nile-book">
+        <i class="fa-solid fa-utensils"></i>
+        <span data-ar="احجز طاولة نيلية" data-en="Book Nile Table">احجز طاولة نيلية</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-badge">
+      <i class="fa-solid fa-star text-gold"></i>
+      <span data-ar="تقييم 4.3 من أكثر من 962 زائر لممشى الزمالك" data-en="Rated 4.3 ★ from 962+ Nile guests">تقييم 4.3 من أكثر من 962 زائر لممشى الزمالك</span>
+    </div>
+    <h1 class="hero-title">
+      <span data-ar="أشهر فراخ مشوية في مصر،" data-en="Egypt's Most Iconic Grilled Feast,">أشهر فراخ مشوية في مصر،</span><br />
+      <span class="glow" data-ar="بإطلالة لا تنتهي على نيل الزمالك" data-en="With Zamalek's Endless Nile Vista">بإطلالة لا تنتهي على نيل الزمالك</span>
+    </h1>
+    <p class="hero-lead" data-ar="تذوق خلطة أندريا الأصلية، العيش الطازج من الفرن، والمزة الشامية الأصيلة. تجربة طعام هادئة على ممشى النيل بدون ارتباك أو انتظار طويل." data-en="Savor the heritage grilled chicken, hot oven-baked bread, and classic mezzes directly on the Zamalek promenade. Fast ordering, zero delays.">
+      تذوق خلطة أندريا الأصلية، العيش الطازج من الفرن، والمزة الشامية الأصيلة. تجربة طعام هادئة على ممشى النيل بدون ارتباك أو انتظار طويل.
+    </p>
+    <div class="hero-cta-group">
+      <a href="#menuSection" class="btn-primary-hero">
+        <i class="fa-brands fa-whatsapp text-xl"></i>
+        <span data-ar="اطلب وجبتك الآن واتساب" data-en="Order Directly via WhatsApp">اطلب وجبتك الآن واتساب</span>
+      </a>
+      <a href="https://www.google.com/maps/search/?api=1&query=Andrea+Zamalek+Mamsha%2C+Nile+Corniche%2C+Zamalek%2C+Egypt" target="_blank" class="btn-ghost-hero">
+        <i class="fa-solid fa-location-arrow"></i>
+        <span data-ar="طريقة الوصول للممشى" data-en="Get Directions">طريقة الوصول للممشى</span>
+      </a>
+    </div>
+
+    <!-- Pain Point Solver Bar -->
+    <div class="solve-bar">
+      <div class="solve-item">
+        <div class="solve-icon"><i class="fa-solid fa-bolt"></i></div>
+        <div class="solve-text">
+          <h4 data-ar="طلب فوري بدون بطء أو ارتباك" data-en="Instant Order System">طلب فوري بدون بطء أو ارتباك</h4>
+          <p data-ar="نظام رقمي موثق يرسل تفاصيل طلبك مباشرة للمطبخ لمنع أي تأخير" data-en="Direct kitchen dispatching prevents missed items and slow waiting."></p>
+        </div>
+      </div>
+      <div class="solve-item">
+        <div class="solve-icon"><i class="fa-solid fa-water"></i></div>
+        <div class="solve-text">
+          <h4 data-ar="أفضل مقاعد الصف الأول على النيل" data-en="Prime Frontline Nile Seats">أفضل مقاعد الصف الأول على النيل</h4>
+          <p data-ar="تأكيد فوري لطاولتك الخارجية للاستمتاع بغروب وهواء الزمالك العليل" data-en="Guaranteed outdoor terrace seating for scenic sunset gatherings."></p>
+        </div>
+      </div>
+      <div class="solve-item">
+        <div class="solve-icon"><i class="fa-solid fa-wallet"></i></div>
+        <div class="solve-text">
+          <h4 data-ar="أسعار واضحة وتوفير عمولات" data-en="Zero Markup & Transparent Pricing">أسعار واضحة وتوفير عمولات</h4>
+          <p data-ar="توفير 20% عمولات تطبيقات التوصيل عند الطلب مباشرة من الموقع" data-en="Save delivery app fees with direct WhatsApp ordering."></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Bento Gallery Section -->
+  <section class="section-wrap">
+    <div class="section-head">
+      <span class="tag" data-ar="أجواء أندريا الزمالك" data-en="The Nile Experience">أجواء أندريا الزمالك</span>
+      <h2 data-ar="لحظات من قلب الممشى النهري" data-en="Moments by the Historic Waterfront">لحظات من قلب الممشى النهري</h2>
+    </div>
+
+    <div class="bento-grid">
+      <!-- Bento 1: Food & View -->
+      <div class="bento-card bento-col-8">
+        <img src="https://airial.travel/_next/image?url=https:%2F%2Fmedia-cdn.tripadvisor.com%2Fmedia%2Fphoto-m%2F1280%2F29%2F44%2F55%2F7e%2Fexcellent-food-and-view.jpg&w=2048&q=70" alt="طعام أندريا مع فيو النيل" class="bento-photo" onerror="this.style.display='none'">
+        <h3 style="color:#fff; font-size:1.3rem; margin-bottom:8px;" data-ar="مائدة متكاملة وإطلالة لا تُنسى" data-en="Feast with Zamalek Waterfront">مائدة متكاملة وإطلالة لا تُنسى</h3>
+        <p style="color:#a4b4be; font-size:0.9rem;" data-ar="الدجاج المشوي على الفحم بتتبيلتنا السرية، يقدم مع البطاطس المقلية المقرمشة، الطحينة، والعيش البلدي الساخن مباشرة من الفرن." data-en="Signature charcoal-grilled chicken served with crisp potatoes, creamy tahini, and piping-hot baladi flatbread.">
+          الدجاج المشوي على الفحم بتتبيلتنا السرية، يقدم مع البطاطس المقلية المقرمشة، الطحينة، والعيش البلدي الساخن مباشرة من الفرن.
+        </p>
+      </div>
+
+      <!-- Bento 2: Rating & Stats -->
+      <div class="bento-card bento-col-4" style="display:flex; flex-direction:column; justify-content:center; text-align:center;">
+        <div style="font-size:3.5rem; font-weight:900; color:var(--color-secondary); line-height:1;">4.3★</div>
+        <div style="color:#f59e0b; margin:10px 0; font-size:1.2rem;">
+          <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+        </div>
+        <h4 style="color:#fff; font-size:1.1rem;" data-ar="موثق على خرائط جوجل" data-en="Verified on Google Maps">موثق على خرائط جوجل</h4>
+        <p style="color:#a4b4be; font-size:0.85rem; margin-top:5px;" data-ar="أكثر من 962 تقييم ومراجعة من رواد الزمالك والسياح" data-en="Over 962 genuine visitor reviews & recommendations">أكثر من 962 تقييم ومراجعة من رواد الزمالك والسياح</p>
+        <div style="margin-top:20px;">
+          <a href="https://www.google.com/maps/search/?api=1&query=Andrea+Zamalek+Mamsha%2C+Nile+Corniche%2C+Zamalek%2C+Egypt" target="_blank" class="btn-ghost-hero" style="font-size:0.85rem; padding:8px 16px;">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i> <span data-ar="عرض التقييمات" data-en="Read All Reviews">عرض التقييمات</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Bento 3: Ambience -->
+      <div class="bento-card bento-col-6">
+        <img src="https://img.restaurantguru.com/w550/h367/rf8a-interior-Andrea-Zamalek.jpg" alt="جلسات أندريا الداخلية والخارجية" class="bento-photo" onerror="this.style.display='none'">
+        <h3 style="color:#fff; font-size:1.2rem; margin-bottom:8px;" data-ar="جلسات تناسب العائلات والأصدقاء" data-en="Welcoming Spaces for Families & Groups">جلسات تناسب العائلات والأصدقاء</h3>
+        <p style="color:#a4b4be; font-size:0.85rem;" data-ar="مساحات رحبة مكيفة وجلسات روف مفتوحة مباشرة على مجرى النيل لضمان الخصوصية والراحة التامة." data-en="Spacious climate-controlled lounges alongside breezy riverside alfresco decks for every family occasion.">
+          مساحات رحبة مكيفة وجلسات روف مفتوحة مباشرة على مجرى النيل لضمان الخصوصية والراحة التامة.
+        </p>
+      </div>
+
+      <!-- Bento 4: Mezze & Platters -->
+      <div class="bento-card bento-col-6">
+        <img src="https://img.restaurantguru.com/c6b8-Restaurant-Andrea-Zamalek-food.jpg" alt="مقبلات أندريا الطازجة" class="bento-photo" onerror="this.style.display='none'">
+        <h3 style="color:#fff; font-size:1.2rem; margin-bottom:8px;" data-ar="تشكيلة المزة والمقبلات الشرقية" data-en="Artisanal Mezzes & Starters">تشكيلة المزة والمقبلات الشرقية</h3>
+        <p style="color:#a4b4be; font-size:0.85rem;" data-ar="حمص بالطحينة، بابا غنوج، ورق عنب بالليمون، كبدة دجاج بدبس الرمان، وأصناف الكبيبة المقرمشة." data-en="Authentic hummus, smoky baba ghanoush, vine leaves, savory chicken liver, and crispy kibbeh made fresh daily.">
+          حمص بالطحينة، بابا غنوج، ورق عنب بالليمون، كبدة دجاج بدبس الرمان، وأصناف الكبيبة المقرمشة.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Google Live Reviews Stream -->
+  <section style="padding: 20px 0 60px; overflow: hidden;">
+    <div class="section-head" style="margin-bottom:25px;">
+      <span class="tag" data-ar="آراء زوارنا الحقيقية" data-en="Live Guest Feedback">آراء زوارنا الحقيقية</span>
+      <h2 data-ar="ماذا يقول ضيوف أندريا في الزمالك؟" data-en="What Guests Say on Google">ماذا يقول ضيوف أندريا في الزمالك؟</h2>
+    </div>
+    <div class="reviews-stream">
+      <div class="reviews-track">
+        <!-- Review 1 -->
+        <div class="review-bubble">
+          <div class="reviewer-meta">
+            <span class="reviewer-name">Tamer El-Shamy</span>
+            <span class="stars">★★★★★</span>
+          </div>
+          <p data-ar="أجمل فيو نيل في الزمالك بلا منازع. الفراخ المشوية بنفس الطعم التاريخي والعيش السخن بينزل طازة علطول!" data-en="Unbeatable Nile scenery in Zamalek. The grilled chicken retains its iconic historical flavor with warm bread!">أجمل فيو نيل في الزمالك بلا منازع. الفراخ المشوية بنفس الطعم التاريخي والعيش السخن بينزل طازة علطول!</p>
+        </div>
+        <!-- Review 2 -->
+        <div class="review-bubble">
+          <div class="reviewer-meta">
+            <span class="reviewer-name">Nourhan Mostafa</span>
+            <span class="stars">★★★★★</span>
+          </div>
+          <p data-ar="المكان ممتاز للعائلات، قعدة هادية ونسيم النيل يرد الروح، خدمة سريعة بعد التحديث الجديد وسلطات ممتازة." data-en="Wonderful family spot. Calm breeze, very responsive service, and delicious fresh salads.">المكان ممتاز للعائلات، قعدة هادية ونسيم النيل يرد الروح، خدمة سريعة بعد التحديث الجديد وسلطات ممتازة.</p>
+        </div>
+        <!-- Review 3 -->
+        <div class="review-bubble">
+          <div class="reviewer-meta">
+            <span class="reviewer-name">Karim Waly</span>
+            <span class="stars">★★★★☆</span>
+          </div>
+          <p data-ar="وجبة الدجاج الكاملة مشوية بإتقان شديد، أحسن اختيار للغداء على الكورنيش مع أصحابك أو ضيوف من برة مصر." data-en="Whole grilled chicken cooked to perfection. The top recommendation for lunch on the Corniche.">وجبة الدجاج الكاملة مشوية بإتقان شديد، أحسن اختيار للغداء على الكورنيش مع أصحابك أو ضيوف من برة مصر.</p>
+        </div>
+        <!-- Review 4 -->
+        <div class="review-bubble">
+          <div class="reviewer-meta">
+            <span class="reviewer-name">Sherif Mansour</span>
+            <span class="stars">★★★★★</span>
+          </div>
+          <p data-ar="اللوكيشن على ممشى النيل تحفة، الشيش طاووق والريش وطبق الكبدة يستاهلوا كل جنيه." data-en="The location right on Mamsha Nile is splendid. Shish tawook and chicken liver are exquisite.">اللوكيشن على ممشى النيل تحفة، الشيش طاووق والريش وطبق الكبدة يستاهلوا كل جنيه.</p>
+        </div>
+        <!-- Repeat for continuous marquee -->
+        <div class="review-bubble">
+          <div class="reviewer-meta">
+            <span class="reviewer-name">Tamer El-Shamy</span>
+            <span class="stars">★★★★★</span>
+          </div>
+          <p data-ar="أجمل فيو نيل في الزمالك بلا منازع. الفراخ المشوية بنفس الطعم التاريخي والعيش السخن بينزل طازة علطول!" data-en="Unbeatable Nile scenery in Zamalek. The grilled chicken retains its iconic historical flavor with warm bread!">أجمل فيو نيل في الزمالك بلا منازع. الفراخ المشوية بنفس الطعم التاريخي والعيش السخن بينزل طازة علطول!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Menu & WhatsApp Order Builder -->
+  <section id="menuSection" class="section-wrap" style="background: rgba(14, 32, 42, 0.4); border-radius: 28px; border: 1px solid var(--color-border);">
+    <div class="section-head">
+      <span class="tag" data-ar="منيو أندريا التفاعلي" data-en="Instant Digital Menu">منيو أندريا التفاعلي</span>
+      <h2 data-ar="اختر وجبتك واطلب مباشرة إلى طاولتك أو منزلك" data-en="Select Your Dishes & Order to Table / Delivery">اختر وجبتك واطلب مباشرة إلى طاولتك أو منزلك</h2>
+      <p style="color:#a4b4be; font-size:0.9rem; margin-top:8px;" data-ar="اختر أطباقك لتجهيز الطلب مباشرة عبر الواتساب لتفادي أي تأخير أو ارتباك" data-en="Select dishes to populate your WhatsApp cart for rapid dispatch">اختر أطباقك لتجهيز الطلب مباشرة عبر الواتساب لتفادي أي تأخير أو ارتباك</p>
+    </div>
+
+    <div class="menu-grid">
+      <!-- Item 1 -->
+      <div class="menu-item-card" data-id="1" data-name-ar="دجاجة أندريا المشوية الكاملة" data-name-en="Andrea Whole Grilled Chicken" data-price="320">
+        <div>
+          <div class="item-top">
+            <h4 class="item-title" data-ar="دجاجة أندريا المشوية الكاملة" data-en="Andrea Whole Grilled Chicken">دجاجة أندريا المشوية الكاملة</h4>
+            <span class="item-price">320 EGP</span>
+          </div>
+          <p class="item-desc" data-ar="الدجاجة المشوية بتتبيلة الأعشاب التاريخية، تقدم مع بطاطس مقلية، طحينة، وعيش بلدي ساخن." data-en="Charcoal grilled chicken with secret herbs, served with fries, tahini & warm flatbread.">الدجاجة المشوية بتتبيلة الأعشاب التاريخية، تقدم مع بطاطس مقلية، طحينة، وعيش بلدي ساخن.</p>
+        </div>
+        <button class="item-add-btn" onclick="addToCart(1, 'دجاجة أندريا المشوية الكاملة', 'Andrea Whole Grilled Chicken', 320)">
+          <i class="fa-solid fa-cart-plus"></i> <span data-ar="إضافة للطلب" data-en="Add to Cart">إضافة للطلب</span>
+        </button>
+      </div>
+
+      <!-- Item 2 -->
+      <div class="menu-item-card" data-id="2" data-name-ar="نصف دجاجة مشوية أندريا" data-name-en="Andrea Half Grilled Chicken" data-price="175">
+        <div>
+          <div class="item-top">
+            <h4 class="item-title" data-ar="نصف دجاجة مشوية أندريا" data-en="Andrea Half Grilled Chicken">نصف دجاجة مشوية أندريا</h4>
+            <span class="item-price">175 EGP</span>
+          </div>
+          <p class="item-desc" data-ar="نصف دجاجة بتتبيلة أندريا المقرمشة الشهية مع بطاطس، عيش طازج، وطحينة فاخرة." data-en="Half chicken with our crispy herb skin, fries, warm bread, and savory tahini.">نصف دجاجة بتتبيلة أندريا المقرمشة الشهية مع بطاطس، عيش طازج، وطحينة فاخرة.</p>
+        </div>
+        <button class="item-add-btn" onclick="addToCart(2, 'نصف دجاجة مشوية أندريا', 'Andrea Half Grilled Chicken', 175)">
+          <i class="fa-solid fa-cart-plus"></i> <span data-ar="إضافة للطلب" data-en="Add to Cart">إضافة للطلب</span>
+        </button>
+      </div>
+
+      <!-- Item 3 -->
+      <div class="menu-item-card" data-id="3" data-name-ar="طبق شيش طاووق فاخر" data-name-en="Prime Shish Tawook Platter" data-price="260">
+        <div>
+          <div class="item-top">
+            <h4 class="item-title" data-ar="طبق شيش طاووق فاخر" data-en="Prime Shish Tawook Platter">طبق شيش طاووق فاخر</h4>
+            <span class="item-price">260 EGP</span>
+          </div>
+          <p class="item-desc" data-ar="شيش طاووق دجاج طري متبل بالزبادي والزعتر والخضروات المشوية مع الأرز والصلصة." data-en="Tender chicken skewers marinated with yogurt, thyme & grilled vegetables over spiced rice.">شيش طاووق دجاج طري متبل بالزبادي والزعتر والخضروات المشوية مع الأرز والصلصة.</p>
+        </div>
+        <button class="item-add-btn" onclick="addToCart(3, 'طبق شيش طاووق فاخر', 'Prime Shish Tawook Platter', 260)">
+          <i class="fa-solid fa-cart-plus"></i> <span data-ar="إضافة للطلب" data-en="Add to Cart">إضافة للطلب</span>
+        </button>
+      </div>
+
+      <!-- Item 4 -->
+      <div class="menu-item-card" data-id="4" data-name-ar="كبدة دجاج بدبس الرمان" data-name-en="Chicken Liver with Pomegranate" data-price="145">
+        <div>
+          <div class="item-top">
+            <h4 class="item-title" data-ar="كبدة دجاج بدبس الرمان" data-en="Chicken Liver with Pomegranate">كبدة دجاج بدبس الرمان</h4>
+            <span class="item-price">145 EGP</span>
+          </div>
+          <p class="item-desc" data-ar="كبدة دجاج طازجة مطهوة بصوص دبس الرمان المركز والثوم والكزبرة الخضراء." data-en="Fresh chicken livers sautéed in tangy pomegranate molasses, garlic, and fresh herbs.">كبدة دجاج طازجة مطهوة بصوص دبس الرمان المركز والثوم والكزبرة الخضراء.</p>
+        </div>
+        <button class="item-add-btn" onclick="addToCart(4, 'كبدة دجاج بدبس الرمان', 'Chicken Liver with Pomegranate', 145)">
+          <i class="fa-solid fa-cart-plus"></i> <span data-ar="إضافة للطلب" data-en="Add to Cart">إضافة للطلب</span>
+        </button>
+      </div>
+
+      <!-- Item 5 -->
+      <div class="menu-item-card" data-id="5" data-name-ar="مقبلات المزة المشكلة" data-name-en="Grand Mezze Combo Platter" data-price="130">
+        <div>
+          <div class="item-top">
+            <h4 class="item-title" data-ar="مقبلات المزة المشكلة" data-en="Grand Mezze Combo Platter">مقبلات المزة المشكلة</h4>
+            <span class="item-price">130 EGP</span>
+          </div>
+          <p class="item-desc" data-ar="حمص بيروتي، متبل باذنجان مدخن، تبولة خضراء، وورق عنب شهي مع زيت الزيتون البكر." data-en="Smoky moutabal, creamy hummus, freshly chopped tabbouleh, and olive-oil vine leaves.">حمص بيروتي، متبل باذنجان مدخن، تبولة خضراء، وورق عنب شهي مع زيت الزيتون البكر.</p>
+        </div>
+        <button class="item-add-btn" onclick="addToCart(5, 'مقبلات المزة المشكلة', 'Grand Mezze Combo Platter', 130)">
+          <i class="fa-solid fa-cart-plus"></i> <span data-ar="إضافة للطلب" data-en="Add to Cart">إضافة للطلب</span>
+        </button>
+      </div>
+
+      <!-- Item 6 -->
+      <div class="menu-item-card" data-id="6" data-name-ar="سلة فطير مشلتت بالعسل" data-name-en="Feteer Meshaltet & Honey" data-price="120">
+        <div>
+          <div class="item-top">
+            <h4 class="item-title" data-ar="سلة فطير مشلتت بالعسل" data-en="Feteer Meshaltet & Honey">سلة فطير مشلتت بالعسل</h4>
+            <span class="item-price">120 EGP</span>
+          </div>
+          <p class="item-desc" data-ar="فطير ريفي مورق بالسمن البلدي الفلاحي يقدم مع عسل النحل الأبيض والقشطة الطبيعية." data-en="Crispy, flaky traditional Egyptian layered pastry served with pure raw honey & clotted cream.">فطير ريفي مورق بالسمن البلدي الفلاحي يقدم مع عسل النحل الأبيض والقشطة الطبيعية.</p>
+        </div>
+        <button class="item-add-btn" onclick="addToCart(6, 'سلة فطير مشلتت بالعسل', 'Feteer Meshaltet & Honey', 120)">
+          <i class="fa-solid fa-cart-plus"></i> <span data-ar="إضافة للطلب" data-en="Add to Cart">إضافة للطلب</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Cart Summary Box -->
+    <div class="cart-summary-box">
+      <div class="cart-info">
+        <div class="cart-badge" id="cartCount">0</div>
+        <div class="cart-details">
+          <h4 id="cartTotalLabel">إجمالي الأطباق المختارة: <span id="cartTotalPrice" style="color:var(--color-secondary);">0</span> جنيه</h4>
+          <p id="cartItemsListTxt" data-ar="لم تختر أي أصناف بعد - اضغط على إضافة للطلب بالأعلى" data-en="No items added yet. Click 'Add to Cart' above.">لم تختر أي أصناف بعد - اضغط على إضافة للطلب بالأعلى</p>
+        </div>
+      </div>
+      <div class="cart-actions">
+        <button class="btn-clear-cart" onclick="clearCart()" data-ar="إفراغ السلة" data-en="Clear">إفراغ السلة</button>
+        <button class="btn-send-order" onclick="sendCartToWhatsApp()">
+          <i class="fa-brands fa-whatsapp text-lg"></i>
+          <span data-ar="إرسال الطلب فوراً للواتساب" data-en="Send Order via WhatsApp">إرسال الطلب فوراً للواتساب</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Location & Map -->
+  <section class="section-wrap">
+    <div class="section-head">
+      <span class="tag" data-ar="الموقع وسهولة الوصول" data-en="Location & Hours">الموقع وسهولة الوصول</span>
+      <h2 data-ar="زورونا في أرقى بقعة على كورنيش الزمالك" data-en="Visit Andrea on Zamalek's Nile Corniche">زورونا في أرقى بقعة على كورنيش الزمالك</h2>
+    </div>
+
+    <div class="location-wrapper">
+      <!-- Map -->
+      <div class="map-frame-box">
+        <iframe 
+          src="https://maps.google.com/maps?q=Andrea+Zamalek+Mamsha%2C+Nile+Corniche%2C+Zamalek%2C+Egypt&t=&z=15&ie=UTF8&iwloc=&output=embed"
+          loading="lazy" 
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+
+      <!-- Info -->
+      <div class="location-card">
+        <div class="loc-row">
+          <div class="loc-icon"><i class="fa-solid fa-map-pin"></i></div>
+          <div class="loc-text">
+            <h4 data-ar="العنوان الدقيق" data-en="Physical Address">العنوان الدقيق</h4>
+            <p data-ar="ممشى كورنيش النيل، شارع محمد مظهر، الزمالك، القاهرة، مصر." data-en="Mamsha, Nile Corniche, Mohammed Mazhar, Zamalek, Cairo, Egypt.">ممشى كورنيش النيل، شارع محمد مظهر، الزمالك، القاهرة، مصر.</p>
+          </div>
+        </div>
+
+        <div class="loc-row">
+          <div class="loc-icon"><i class="fa-solid fa-phone"></i></div>
+          <div class="loc-text">
+            <h4 data-ar="خط الحجوزات المباشر" data-en="Reservation Hotline">خط الحجوزات المباشر</h4>
+            <p><a href="tel:+201007866633" style="color:#fff; text-decoration:none; font-weight:700;">+20 100 786 6633</a></p>
+          </div>
+        </div>
+
+        <div class="loc-row">
+          <div class="loc-icon"><i class="fa-solid fa-clock"></i></div>
+          <div class="loc-text">
+            <h4 data-ar="مواعيد العمل" data-en="Opening Hours">مواعيد العمل</h4>
+            <p data-ar="يومياً من 11:00 صباحاً حتى 02:00 بعد منتصف الليل" data-en="Daily from 11:00 AM to 02:00 AM midnight">يومياً من 11:00 صباحاً حتى 02:00 بعد منتصف الليل</p>
+          </div>
+        </div>
+
+        <div style="margin-top:25px;">
+          <a href="https://www.google.com/maps/search/?api=1&query=Andrea+Zamalek+Mamsha%2C+Nile+Corniche%2C+Zamalek%2C+Egypt" target="_blank" class="btn-ghost-hero" style="width:100%; justify-content:center;">
+            <i class="fa-solid fa-compass"></i>
+            <span data-ar="فتح الاتجاهات عبر Google Maps" data-en="Open in Google Maps">فتح الاتجاهات عبر Google Maps</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sticky Activation Pitch Bar -->
+  <div class="bottom-activation-bar">
+    <div class="bar-pitch">
+      <div class="countdown-pill">
+        <i class="fa-regular fa-clock"></i>
+        <span id="countdownTimer">باقي 6 أيام و23 ساعة</span>
+      </div>
+      <div class="bar-text">
+        <span data-ar="عرض خاص لأندريا الزمالك:" data-en="Exclusive Demo for Andrea Zamalek:">عرض خاص لأندريا الزمالك:</span>
+        <span data-ar="وفّر 20-25% من عمولات الدليفري واطلب موقعك المتكامل الآن" data-en="Save 20-25% delivery fees and activate your digital platform.">وفّر 20-25% من عمولات الدليفري واطلب موقعك المتكامل الآن</span>
+      </div>
+    </div>
+    <button class="btn-pricing-trigger" onclick="openPricingModal()">
+      <i class="fa-solid fa-bolt"></i>
+      <span data-ar="تفعيل الموقع (3 باقات)" data-en="Activate Site (3 Tiers)">تفعيل الموقع (3 باقات)</span>
+    </button>
+  </div>
+
+  <!-- 3-Tier Pricing Modal -->
+  <div id="pricingModal" class="modal-overlay">
+    <div class="pricing-modal">
+      <button class="modal-close-btn" onclick="closePricingModal()">×</button>
+      <div class="modal-header">
+        <h3 data-ar="باقات تفعيل المنظومة الرقمية لأندريا الزمالك" data-en="Digital Activation Plans for Andrea Zamalek">باقات تفعيل المنظومة الرقمية لأندريا الزمالك</h3>
+        <p data-ar="استثمار لمرة واحدة بدون اشتراكات شهرية متكررة أو عمولات مقتطعة من أرباحك" data-en="One-time investment, zero monthly commissions on your orders">استثمار لمرة واحدة بدون اشتراكات شهرية متكررة أو عمولات مقتطعة من أرباحك</p>
+      </div>
+
+      <div class="tiers-grid">
+        <!-- Tier 1 -->
+        <div class="tier-card">
+          <div>
+            <h4 class="tier-name" data-ar="الباقة الأساسية" data-en="Starter Web Presence">الباقة الأساسية</h4>
+            <div class="tier-price">3,500 <span>EGP</span></div>
+            <ul class="tier-features">
+              <li><i class="fa-solid fa-circle-check"></i> <span data-ar="موقع إلكتروني سريع متوافق مع الموبايل" data-en="Fast mobile-first website">موقع إلكتروني سريع متوافق مع الموبايل</span></li>
+              <li><i class="fa-solid fa-circle-check"></i> <span data-ar="عرض المنيو مع صور عالية الدقة" data-en="High-res visual menu display">عرض المنيو مع صور عالية الدقة</span></li>
+              <li><i class="fa-solid fa-circle-check"></i> <span data-ar="زر اتصال وحجز واتساب مباشر" data-en="WhatsApp table reservation link">زر اتصال وحجز واتساب مباشر</span></li>
+              <li><i class="fa-solid fa-circle-check"></i> <span data-ar="ربط خريطة جوجل الرسمية" data-en="Google Maps integration">ربط خريطة جوجل الرسمية</span></li>
+            </ul>
+          </div>
+          <a href="https://wa.me/+201022670393?text=Hello%20GHAREEB%2C%20I%20want%20to%20activate%20Tier%201%20for%20Andrea%20Zamalek" target="_blank" class="btn-tier-select" data-ar="تفعيل الباقة الأولى" data-en="Select Tier 1">تفعيل الباقة الأولى</a>
+        </div>
+
+        <!-- Tier 2: Featured -->
+        <div class="tier-card featured">
+          <div class="tier-badge" data-ar="الأكثر طلباً للمطاعم" data-en="Most Popular">الأكثر طلباً للمطاعم</div>
+          <div>
+            <h4 class="tier-name" data-ar="منظومة النمو الذكية" data-en="Growth + NFC Stands">منظومة النمو الذكية</h4>
+            <div class="tier-price">6,000 <span>EGP</span></div>
+            <ul class="tier-features">
+              <li><i class="fa-solid fa-circle-check"></i> <span data-ar="كل ما في الباقة الأساسية وزيادة" data-en="Everything in Starter package">كل ما في الباقة الأساسية وزيادة</span></li>
+              <li><i class="fa-solid fa-circle-check"></i> <span data-ar="سلة طلبات واتساب متكاملة مع إجمالي الحساب" data-en="Live interactive WhatsApp cart">سلة طلبات واتساب متكاملة مع إجمالي الحساب</span></li>
+              <li><i class="fa-solid fa-circle-check"></i> <span data-ar="10 ستاندات طاولة ذكية NFC + QR لممشى النيل" data-en="10 Smart NFC + QR table stands">10 ستاندات طاولة ذكية NFC + QR لممشى النيل</span></li>
+              <li><i class="fa-solid fa-circle-check"></i> <span data-ar="تحسين ملف Google Maps لرفع التقييمات" data-en="Google Business SEO optimization">تحسين ملف Google Maps لرفع التقييمات</span></li>
+            </ul>
+          </div>
+          <a href="https://wa.me/+201022670393?text=Hello%20GHAREEB%2C%20I%20want%20to%20activate%20Tier%202%20for%20Andrea%20Zamalek" target="_blank" class="btn-tier-select" data-ar="تفعيل الباقة الذكية (الأفضل)" data-en="Select Tier 2 (Recommended)">تفعيل الباقة الذكية (الأفضل)</a>
+        </div>
+
+        <!-- Tier 3: VIP -->
+        <div class="tier-card">
+          <div>
+            <h4 class="tier-name" data-ar="باقة الـ VIP المتكاملة" data-en="VIP Enterprise + Sheets">باقة الـ VIP المتكاملة</h4>
+            <div class="tier-price">9,500 <span>EGP</span></div>
+            <ul class="tier-features">
+              <li><i class="fa-solid fa-circle-check"></i> <span data-ar="كل مميزات باقة النمو الذكية" data-en="Everything in Growth package">كل مميزات باقة النمو الذكية</span></li>
+              <li><i class="fa-solid fa-circle-check"></i> <span data-ar="ربط الطلبات بـ Google Sheets لإدارة المبيعات" data-en="Automated Google Sheets order tracking">ربط الطلبات بـ Google Sheets لإدارة المبيعات</span></li>
+              <li><i class="fa-solid fa-circle-check"></i> <span data-ar="25 ستاند NFC مخصصة بشعار أندريا الزمالك" data-en="25 Branded NFC stands for all tables">25 ستاند NFC مخصصة بشعار أندريا الزمالك</span></li>
+              <li><i class="fa-solid fa-circle-check"></i> <span data-ar="دعم فني خاص وتحديثات أسبوعية مجانية" data-en="Priority VIP 24/7 technical support">دعم فني خاص وتحديثات أسبوعية مجانية</span></li>
+            </ul>
+          </div>
+          <a href="https://wa.me/+201022670393?text=Hello%20GHAREEB%2C%20I%20want%20to%20activate%20Tier%203%20for%20Andrea%20Zamalek" target="_blank" class="btn-tier-select" data-ar="تفعيل باقة VIP الكاملة" data-en="Select Tier 3 VIP">تفعيل باقة VIP الكاملة</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="social-links">
+      <a href="https://www.facebook.com/Andreagroup/posts/good-food-tastes-even-better-when-shared-a-full-table-happy-faces-and-endless-go/1569085615255873/" target="_blank" class="social-btn" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+      <a href="https://wa.me/201007866633" target="_blank" class="social-btn" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+      <a href="tel:+201007866633" class="social-btn" aria-label="Phone"><i class="fa-solid fa-phone"></i></a>
+    </div>
+    <p class="footer-meta" data-ar="أندريا الزمالك • ممشى كورنيش النيل • تراث المشويات المصرية الأصيلة منذ أجيال." data-en="Andrea Zamalek • Nile Corniche Promenade • Egypt's Heritage Charcoal Grill.">
+      أندريا الزمالك • ممشى كورنيش النيل • تراث المشويات المصرية الأصيلة منذ أجيال.
+    </p>
+    <p class="creator-tag">
+      Crafted with precision for Andrea Zamalek by <a href="https://wa.me/+201022670393" target="_blank">GHAREEB Digital Studio</a>
+    </p>
+  </footer>
+
+  <!-- Interactive Script -->
+  <script>
+    // Language Switcher Logic
+    let currentLang = 'ar';
+    const langToggleBtn = document.getElementById('langToggle');
+    const langLabel = document.getElementById('langLabel');
+
+    langToggleBtn.addEventListener('click', () => {
+      currentLang = currentLang === 'ar' ? 'en' : 'ar';
+      document.body.classList.toggle('lang-en', currentLang === 'en');
+      document.documentElement.setAttribute('dir', currentLang === 'ar' ? 'rtl' : 'ltr');
+      document.documentElement.setAttribute('lang', currentLang);
+      langLabel.textContent = currentLang === 'ar' ? 'English' : 'عربي';
+      
+      // Translate text nodes
+      document.querySelectorAll('[data-ar]').forEach(el => {
+        const val = currentLang === 'ar' ? el.getAttribute('data-ar') : el.getAttribute('data-en');
+        if (val) el.textContent = val;
+      });
+      updateCartSummary();
+    });
+
+    // Cart State
+    const cart = {};
+
+    function addToCart(id, nameAr, nameEn, price) {
+      if (!cart[id]) {
+        cart[id] = { nameAr, nameEn, price, qty: 1 };
+      } else {
+        cart[id].qty++;
+      }
+      updateCartSummary();
+    }
+
+    function clearCart() {
+      for (let k in cart) delete cart[k];
+      updateCartSummary();
+    }
+
+    function updateCartSummary() {
+      let totalItems = 0;
+      let totalPrice = 0;
+      const itemsNames = [];
+
+      for (let id in cart) {
+        const item = cart[id];
+        totalItems += item.qty;
+        totalPrice += (item.price * item.qty);
+        const name = currentLang === 'ar' ? item.nameAr : item.nameEn;
+        itemsNames.push(`${item.qty}x ${name}`);
+      }
+
+      document.getElementById('cartCount').textContent = totalItems;
+      document.getElementById('cartTotalPrice').textContent = totalPrice;
+      
+      const listTxt = document.getElementById('cartItemsListTxt');
+      const totalLabel = document.getElementById('cartTotalLabel');
+      
+      if (currentLang === 'ar') {
+        totalLabel.innerHTML = `إجمالي الأطباق المختارة: <span style="color:var(--color-secondary);">${totalPrice}</span> جنيه`;
+        listTxt.textContent = totalItems > 0 ? itemsNames.join(' | ') : 'لم تختر أي أصناف بعد - اضغط على إضافة للطلب بالأعلى';
+      } else {
+        totalLabel.innerHTML = `Selected Order Total: <span style="color:var(--color-secondary);">${totalPrice}</span> EGP`;
+        listTxt.textContent = totalItems > 0 ? itemsNames.join(' | ') : 'No items selected yet. Click Add to Cart above.';
+      }
+    }
+
+    function sendCartToWhatsApp() {
+      let totalItems = 0;
+      let totalPrice = 0;
+      const itemsArr = [];
+
+      for (let id in cart) {
+        const item = cart[id];
+        totalItems += item.qty;
+        totalPrice += (item.price * item.qty);
+        const name = currentLang === 'ar' ? item.nameAr : item.nameEn;
+        itemsArr.push(`- ${item.qty}x ${name} (${item.price * item.qty} EGP)`);
+      }
+
+      if (totalItems === 0) {
+        const msg = currentLang === 'ar' 
+          ? 'من فضلك أضف بعض الأطباق أولاً من القائمة' 
+          : 'Please select dishes from the menu first';
+        alert(msg);
+        return;
+      }
+
+      const message = currentLang === 'ar'
+        ? `مرحباً أندريا الزمالك، أرغب في تأكيد طلبي على النيل:
+
+${itemsArr.join('\n')}
+
+الإجمالي: ${totalPrice} جنيه مصري.
+يرجى تأكيد التوصيل / الحجز للطاولة.`
+        : `Hello Andrea Zamalek, I would like to order:
+
+${itemsArr.join('\n')}
+
+Total: ${totalPrice} EGP.
+Please confirm my table / delivery details.`;
+
+      const waUrl = `https://wa.me/201007866633?text=${encodeURIComponent(message)}`;
+      window.open(waUrl, '_blank');
+    }
+
+    // 7-Day Countdown Timer Simulation
+    let timeLeft = 7 * 24 * 3600 - 3600; // ~6 days 23 hours
+    function updateTimer() {
+      const days = Math.floor(timeLeft / 86400);
+      const hours = Math.floor((timeLeft % 86400) / 3600);
+      const mins = Math.floor((timeLeft % 3600) / 60);
+      const timerEl = document.getElementById('countdownTimer');
+      if (currentLang === 'ar') {
+        timerEl.textContent = `باقي ${days} أيام و ${hours} ساعة`;
+      } else {
+        timerEl.textContent = `Preview expires in: ${days}d ${hours}h`;
+      }
+      if (timeLeft > 0) timeLeft -= 60;
+    }
+    setInterval(updateTimer, 60000);
+
+    // Pricing Modal Controls
+    const pricingModal = document.getElementById('pricingModal');
+    function openPricingModal() {
+      pricingModal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+    function closePricingModal() {
+      pricingModal.classList.remove('active');
+      document.body.style.overflow = 'auto';
+    }
+    pricingModal.addEventListener('click', (e) => {
+      if (e.target === pricingModal) closePricingModal();
+    });
+  </script>
+</body>
+</html>
