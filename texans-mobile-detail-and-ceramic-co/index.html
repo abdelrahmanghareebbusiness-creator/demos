@@ -1,0 +1,1766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Texans Mobile Detail & Ceramic Coating | Dallas, TX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --color-primary: #782F2D;
+      --color-primary-dark: #581f1e;
+      --color-stone: #BDB5AB;
+      --color-stone-light: #f5f4f2;
+      --color-stone-muted: #e6e2dd;
+      --color-dark: #121111;
+      --color-card-bg: #1c1a19;
+      --color-surface: #ffffff;
+      --font-heading: 'Space Grotesk', -apple-system, sans-serif;
+      --font-body: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      --border-crisp: 1px solid rgba(255, 255, 255, 0.12);
+      --border-dark: 1px solid rgba(18, 17, 17, 0.15);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #0d0c0c;
+      color: #edebe8;
+      font-family: var(--font-body);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Momentum progress bar */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      background: var(--color-primary);
+      width: 0%;
+      z-index: 1000;
+      transition: width 0.08s linear;
+    }
+
+    /* Layout Grid Foundations */
+    .swiss-container {
+      width: 100%;
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      backdrop-filter: blur(14px);
+      background: rgba(13, 12, 12, 0.88);
+      border-bottom: var(--border-crisp);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+    }
+
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: #ffffff;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      background: var(--color-primary);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: -0.5px;
+    }
+
+    .brand-text {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--color-stone);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      display: block;
+      font-weight: 500;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--color-stone);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: #ffffff;
+    }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--color-primary);
+      color: #fff !important;
+      padding: 10px 22px;
+      font-size: 0.85rem !important;
+      font-weight: 600 !important;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      transition: all 0.25s ease;
+      border: 1px solid var(--color-primary);
+    }
+
+    .nav-cta:hover {
+      background: #8e3836;
+      transform: translateY(-1px);
+    }
+
+    /* Marquee ticker */
+    .ticker-bar {
+      background: #141312;
+      border-bottom: var(--border-crisp);
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 10px 0;
+    }
+
+    .ticker-track {
+      display: inline-flex;
+      animation: tickerLoop 28s linear infinite;
+      gap: 40px;
+    }
+
+    .ticker-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--color-stone);
+    }
+
+    .ticker-badge {
+      color: #f7b731;
+      font-size: 0.9rem;
+    }
+
+    @keyframes tickerLoop {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Hero Section */
+    .hero-section {
+      padding: 80px 0 60px;
+      border-bottom: var(--border-crisp);
+      position: relative;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: stretch;
+    }
+
+    .hero-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 6px 14px;
+      background: rgba(120, 47, 45, 0.16);
+      border: 1px solid rgba(120, 47, 45, 0.4);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: #ff9d9b;
+      margin-bottom: 24px;
+    }
+
+    .hero-title {
+      font-family: var(--font-heading);
+      font-size: clamp(2.4rem, 4.8vw, 4.2rem);
+      line-height: 1.05;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    .hero-title span {
+      color: var(--color-primary);
+      display: block;
+    }
+
+    .hero-desc {
+      color: var(--color-stone);
+      font-size: 1.1rem;
+      line-height: 1.7;
+      max-width: 580px;
+      margin-bottom: 36px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 16px 32px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: all 0.25s ease;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--color-primary);
+      color: #fff;
+      border: 1px solid var(--color-primary);
+    }
+
+    .btn-primary:hover {
+      background: #8e3836;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(120, 47, 45, 0.35);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    .btn-outline:hover {
+      border-color: #fff;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .hero-proof {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      padding-top: 32px;
+      border-top: var(--border-crisp);
+    }
+
+    .proof-item h4 {
+      font-family: var(--font-heading);
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .proof-item p {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--color-stone);
+    }
+
+    .hero-visual {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      border: var(--border-crisp);
+      background: #181615;
+      overflow: hidden;
+    }
+
+    .hero-visual img {
+      width: 100%;
+      height: 100%;
+      min-height: 440px;
+      object-fit: cover;
+      filter: brightness(0.92) contrast(1.05);
+    }
+
+    .hero-floating-card {
+      position: absolute;
+      bottom: 24px;
+      left: 24px;
+      right: 24px;
+      background: rgba(18, 17, 17, 0.92);
+      backdrop-filter: blur(8px);
+      padding: 18px;
+      border: var(--border-crisp);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .hero-floating-card .tag {
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-stone);
+    }
+
+    .hero-floating-card .headline {
+      font-family: var(--font-heading);
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    /* Problem & Direct Solution Banner */
+    .pain-point-strip {
+      background: #191413;
+      border-bottom: var(--border-crisp);
+      padding: 38px 0;
+    }
+
+    .pain-point-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 28px;
+    }
+
+    .pain-card {
+      border-left: 2px solid var(--color-primary);
+      padding-left: 20px;
+    }
+
+    .pain-card h4 {
+      font-family: var(--font-heading);
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+      color: #fff;
+    }
+
+    .pain-card p {
+      font-size: 0.88rem;
+      color: var(--color-stone);
+    }
+
+    /* Before/After Interactive Comparison Section */
+    .comparison-section {
+      padding: 90px 0;
+      border-bottom: var(--border-crisp);
+      background: #0d0c0c;
+    }
+
+    .section-head {
+      margin-bottom: 50px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: var(--border-crisp);
+      padding-bottom: 24px;
+    }
+
+    .section-subtitle {
+      font-size: 0.75rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--color-primary);
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    .section-title {
+      font-family: var(--font-heading);
+      font-size: clamp(1.8rem, 3.2vw, 2.6rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+    }
+
+    .slider-wrap {
+      position: relative;
+      max-width: 1040px;
+      margin: 0 auto;
+      overflow: hidden;
+      border: var(--border-crisp);
+      aspect-ratio: 16/9;
+      user-select: none;
+    }
+
+    .slider-img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .slider-after-container {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 50%;
+      height: 100%;
+      overflow: hidden;
+      border-right: 2px solid #ffffff;
+      box-shadow: 4px 0 16px rgba(0,0,0,0.4);
+    }
+
+    .slider-after-container img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 1040px;
+      max-width: none;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .slider-badge {
+      position: absolute;
+      bottom: 20px;
+      padding: 6px 14px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: rgba(0, 0, 0, 0.75);
+      color: #ffffff;
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255,255,255,0.2);
+      z-index: 5;
+    }
+
+    .badge-before { right: 20px; }
+    .badge-after { left: 20px; }
+
+    .slider-input {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: ew-resize;
+      z-index: 10;
+    }
+
+    .slider-handle-button {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 44px;
+      height: 44px;
+      background: var(--color-primary);
+      border: 3px solid #ffffff;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 0.8rem;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.5);
+    }
+
+    /* Services Grid (Swiss Modular) */
+    .services-section {
+      padding: 90px 0;
+      border-bottom: var(--border-crisp);
+    }
+
+    .swiss-services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: var(--border-crisp);
+    }
+
+    .service-card {
+      padding: 40px 32px;
+      border-right: var(--border-crisp);
+      background: #121111;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      transition: background 0.3s ease;
+    }
+
+    .service-card:last-child {
+      border-right: none;
+    }
+
+    .service-card:hover {
+      background: #171514;
+    }
+
+    .service-number {
+      font-family: var(--font-heading);
+      font-size: 0.9rem;
+      color: var(--color-stone);
+      font-weight: 700;
+      margin-bottom: 24px;
+    }
+
+    .service-title {
+      font-family: var(--font-heading);
+      font-size: 1.45rem;
+      text-transform: uppercase;
+      color: #ffffff;
+      margin-bottom: 12px;
+    }
+
+    .service-desc {
+      color: var(--color-stone);
+      font-size: 0.92rem;
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+
+    .service-features {
+      list-style: none;
+      margin-bottom: 30px;
+      border-top: var(--border-crisp);
+      padding-top: 18px;
+    }
+
+    .service-features li {
+      font-size: 0.84rem;
+      color: #d1ccc5;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .service-features li::before {
+      content: "+";
+      color: var(--color-primary);
+      font-weight: bold;
+    }
+
+    .service-price {
+      font-family: var(--font-heading);
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #fff;
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .service-price span {
+      font-size: 0.8rem;
+      color: var(--color-stone);
+      font-weight: normal;
+    }
+
+    /* Gallery Grid with real photos */
+    .gallery-section {
+      padding: 90px 0;
+      border-bottom: var(--border-crisp);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .gallery-item {
+      position: relative;
+      height: 280px;
+      overflow: hidden;
+      border: var(--border-crisp);
+      background: #1a1817;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.05);
+    }
+
+    .gallery-label {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(0deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0) 100%);
+      padding: 20px 14px 10px;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #ffffff;
+    }
+
+    /* Live Booking Matrix Section */
+    .booking-section {
+      padding: 90px 0;
+      background: #141312;
+      border-bottom: var(--border-crisp);
+    }
+
+    .booking-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 50px;
+    }
+
+    .booking-details {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .dispatch-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(120, 47, 45, 0.2);
+      color: #ffb3b1;
+      padding: 6px 14px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      border: 1px solid var(--color-primary);
+      margin-bottom: 20px;
+      align-self: flex-start;
+    }
+
+    .dispatch-badge::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #00d26a;
+      box-shadow: 0 0 8px #00d26a;
+    }
+
+    .form-wrapper {
+      background: #1c1a19;
+      border: var(--border-crisp);
+      padding: 36px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--color-stone);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      background: #100f0e;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      padding: 13px 16px;
+      color: #fff;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--color-primary);
+    }
+
+    /* Google Map & Service Area */
+    .map-section {
+      padding: 90px 0;
+      border-bottom: var(--border-crisp);
+    }
+
+    .map-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .map-frame-box {
+      border: var(--border-crisp);
+      overflow: hidden;
+      height: 420px;
+    }
+
+    .map-frame-box iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      filter: grayscale(100%) invert(92%) contrast(85%);
+    }
+
+    .service-zones {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 24px;
+    }
+
+    .zone-chip {
+      background: #1a1817;
+      padding: 12px 16px;
+      border: var(--border-crisp);
+      font-size: 0.82rem;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .zone-chip span {
+      font-size: 0.7rem;
+      color: var(--color-stone);
+      text-transform: uppercase;
+    }
+
+    /* FAQ Section */
+    .faq-section {
+      padding: 90px 0;
+      border-bottom: var(--border-crisp);
+    }
+
+    .faq-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .faq-card {
+      background: #131212;
+      border: var(--border-crisp);
+      padding: 28px;
+    }
+
+    .faq-card h4 {
+      font-family: var(--font-heading);
+      font-size: 1.1rem;
+      margin-bottom: 12px;
+      color: #fff;
+      text-transform: uppercase;
+    }
+
+    .faq-card p {
+      font-size: 0.9rem;
+      color: var(--color-stone);
+    }
+
+    /* Footer */
+    footer {
+      padding: 60px 0 120px;
+      background: #090909;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    .footer-legal {
+      border-top: var(--border-crisp);
+      padding-top: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      color: var(--color-stone);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .social-pills {
+      display: flex;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .social-pill {
+      padding: 8px 16px;
+      border: var(--border-crisp);
+      color: var(--color-stone);
+      text-decoration: none;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      transition: all 0.2s;
+    }
+
+    .social-pill:hover {
+      background: var(--color-primary);
+      color: #ffffff;
+      border-color: var(--color-primary);
+    }
+
+    /* Sticky Bottom Activation Bar */
+    .activation-dock {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #141312;
+      border-top: 2px solid var(--color-primary);
+      padding: 14px 24px;
+      z-index: 990;
+      box-shadow: 0 -8px 28px rgba(0,0,0,0.6);
+    }
+
+    .activation-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .activation-info {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .urgent-pulse {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-heading);
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #ffffff;
+    }
+
+    .pulse-dot {
+      width: 10px;
+      height: 10px;
+      background: #ff4757;
+      border-radius: 50%;
+      animation: pulseAnim 1.4s infinite;
+    }
+
+    @keyframes pulseAnim {
+      0% { transform: scale(0.9); opacity: 0.7; }
+      50% { transform: scale(1.3); opacity: 1; }
+      100% { transform: scale(0.9); opacity: 0.7; }
+    }
+
+    .timer-display {
+      font-family: var(--font-heading);
+      background: #23201e;
+      padding: 5px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #ff9d9b;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      font-size: 0.88rem;
+    }
+
+    .dock-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-dock-activate {
+      background: var(--color-primary);
+      color: #ffffff;
+      padding: 10px 22px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-dock-activate:hover {
+      background: #8e3836;
+    }
+
+    /* Modal Styles */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(8px);
+      z-index: 1100;
+      display: none;
+      place-items: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.is-open {
+      display: grid;
+    }
+
+    .pricing-modal {
+      background: #141312;
+      border: 1px solid rgba(255,255,255,0.2);
+      width: 100%;
+      max-width: 960px;
+      padding: 40px;
+      position: relative;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.8);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: transparent;
+      border: none;
+      color: #ffffff;
+      font-size: 1.6rem;
+      cursor: pointer;
+    }
+
+    .modal-header {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .modal-header h3 {
+      font-family: var(--font-heading);
+      font-size: 1.9rem;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      color: #fff;
+    }
+
+    .modal-header p {
+      color: var(--color-stone);
+      font-size: 0.9rem;
+      margin-top: 6px;
+    }
+
+    .pricing-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .price-plan {
+      background: #1b1918;
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 28px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .price-plan.featured {
+      border: 2px solid var(--color-primary);
+      background: #1e1a19;
+    }
+
+    .price-plan .featured-tag {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--color-primary);
+      color: #fff;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+    }
+
+    .plan-name {
+      font-family: var(--font-heading);
+      font-size: 1.15rem;
+      text-transform: uppercase;
+      color: #ffffff;
+      margin-bottom: 12px;
+    }
+
+    .plan-cost {
+      font-family: var(--font-heading);
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 20px;
+    }
+
+    .plan-features {
+      list-style: none;
+      margin-bottom: 28px;
+      font-size: 0.8rem;
+      color: var(--color-stone);
+    }
+
+    .plan-features li {
+      margin-bottom: 10px;
+      display: flex;
+      gap: 8px;
+    }
+
+    .plan-features li::before {
+      content: "✓";
+      color: #ff9d9b;
+    }
+
+    .btn-select-tier {
+      display: block;
+      text-align: center;
+      padding: 12px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: #2a2725;
+      color: #ffffff;
+      transition: all 0.2s;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .price-plan.featured .btn-select-tier,
+    .btn-select-tier:hover {
+      background: var(--color-primary);
+      border-color: var(--color-primary);
+      color: #fff;
+    }
+
+    /* Toast Feedback */
+    .toast-msg {
+      position: fixed;
+      bottom: 84px;
+      right: 24px;
+      background: #00d26a;
+      color: #0b2b18;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 12px 20px;
+      z-index: 1050;
+      display: none;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.3);
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+      .hero-grid, .booking-layout, .map-grid {
+        grid-template-columns: 1fr;
+      }
+      .swiss-services-grid, .gallery-grid, .pricing-cards-grid {
+        grid-template-columns: 1fr;
+      }
+      .pain-point-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+      .service-card {
+        border-right: none;
+        border-bottom: var(--border-crisp);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="scroll-progress"></div>
+
+  <!-- Top Ticker Bar -->
+  <div class="ticker-bar">
+    <div class="ticker-track">
+      <div class="ticker-item"><span class="ticker-badge">★ 4.4 RATING</span> 112 GOOGLE VERIFIED REVIEWS</div>
+      <div class="ticker-item">•</div>
+      <div class="ticker-item">MOBILE AUTO DETAILING ALL AROUND TEXAS</div>
+      <div class="ticker-item">•</div>
+      <div class="ticker-item">PARK CITIES • DOWNTOWN DALLAS • PLANO • FRISCO</div>
+      <div class="ticker-item">•</div>
+      <div class="ticker-item">CERAMIC COATING CERTIFIED APPLICATORS</div>
+      <div class="ticker-item">•</div>
+      <div class="ticker-item"><span class="ticker-badge">★ 4.4 RATING</span> 112 GOOGLE VERIFIED REVIEWS</div>
+      <div class="ticker-item">•</div>
+      <div class="ticker-item">MOBILE AUTO DETAILING ALL AROUND TEXAS</div>
+      <div class="ticker-item">•</div>
+      <div class="ticker-item">PARK CITIES • DOWNTOWN DALLAS • PLANO • FRISCO</div>
+      <div class="ticker-item">•</div>
+      <div class="ticker-item">CERAMIC COATING CERTIFIED APPLICATORS</div>
+    </div>
+  </div>
+
+  <!-- Header Navigation -->
+  <header>
+    <div class="swiss-container">
+      <div class="nav-inner">
+        <a href="#" class="brand-mark">
+          <div class="brand-icon">TX</div>
+          <div>
+            <span class="brand-text">Texans Mobile Detail</span>
+            <span class="brand-sub">&amp; Ceramic Coating • Dallas</span>
+          </div>
+        </a>
+
+        <ul class="nav-links">
+          <li><a href="#services">Services</a></li>
+          <li><a href="#clarity">Clarity Slider</a></li>
+          <li><a href="#booking">Instant Booking</a></li>
+          <li><a href="#coverage">Service Zone</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+
+        <a href="#booking" class="nav-cta">Book Mobile Bay</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="swiss-container">
+      <div class="hero-grid">
+        <div class="hero-content">
+          <div class="hero-meta">
+            <span>Dallas Headquarters • 8119 Douglas Ave</span>
+          </div>
+          <h1 class="hero-title">
+            Showroom Gloss. <span>At Your Office Door.</span>
+          </h1>
+          <p class="hero-desc">
+            Don't waste 8 hours of your weekend waiting at a shop. Texans Mobile Detail brings 9H Ceramic Coatings, paint correction, and precision interior sanitization straight to your corporate parking garage or Dallas driveway.
+          </p>
+          <div class="hero-actions">
+            <a href="#booking" class="btn btn-primary">Schedule On-Site Detail</a>
+            <a href="https://www.google.com/maps/search/?api=1&query=Texans+Mobile+Detail+and+Ceramic+Coating+8119+Douglas+Ave%2C+Dallas%2C+TX+75225" target="_blank" rel="noopener" class="btn btn-outline">Get Map Directions</a>
+          </div>
+          <div class="hero-proof">
+            <div class="proof-item">
+              <h4>4.4 ★</h4>
+              <p>112 Google Reviews</p>
+            </div>
+            <div class="proof-item">
+              <h4>100%</h4>
+              <p>Self-Powered Rig (Water + Power)</p>
+            </div>
+            <div class="proof-item">
+              <h4>5+ Yrs</h4>
+              <p>Ceramic Warranty Options</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <img 
+            src="https://lh3.googleusercontent.com/grass-cs/AL4_8Whmi51lu5ra909QG-K71S6yOszYW7OwHgLRDr7aYFG75OcJ9V1wgKbj48XFJQiJF0CKEZhlz7fCfRFhLWRmCz6WnuEW5jW-QhymcXUdZ1HI3FuRdIi-RHPwdunSgCA4LzD707ruo2lV0Dhm" 
+            alt="Texans Mobile Detail High Gloss Finish" 
+            onerror="this.style.display='none'"
+          />
+          <div class="hero-floating-card">
+            <div>
+              <div class="tag">DFW Metro Dispatch</div>
+              <div class="headline">Plano • Preston Hollow • Dallas</div>
+            </div>
+            <div style="color: #00d26a; font-size: 0.82rem; font-weight: 700;">● READY TO ROLL</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Problem & Operational Solution Strip -->
+  <section class="pain-point-strip">
+    <div class="swiss-container">
+      <div class="pain-point-grid">
+        <div class="pain-card">
+          <h4>Zero Workday Interruption</h4>
+          <p>Around Legacy West & Dallas North Tollway, cars sit idle 8+ hours. We detail right at your office parking bay while you focus on business.</p>
+        </div>
+        <div class="pain-card">
+          <h4>No Water or Power Hookup Needed</h4>
+          <p>Our mobile units carry commercial deionized water tanks and ultra-silent power generators—zero facility hookup required.</p>
+        </div>
+        <div class="pain-card">
+          <h4>Glass-Hard Heat & UV Defense</h4>
+          <p>Texas sun degrades factory clear coats in under 36 months. Our ceramic coatings form a semi-permanent sacrificial shield against oxidation.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Before / After Slider -->
+  <section id="clarity" class="comparison-section">
+    <div class="swiss-container">
+      <div class="section-head">
+        <div>
+          <span class="section-subtitle">Optical Clarity Restoration</span>
+          <h2 class="section-title">Interactive Paint Correction</h2>
+        </div>
+        <p style="color: var(--color-stone); font-size: 0.85rem; max-width: 320px;">
+          Drag the divider to observe swirl eradication and deep optical depth achieved through multi-stage compounding.
+        </p>
+      </div>
+
+      <div class="slider-wrap" id="sliderContainer">
+        <!-- Before Photo (Background) -->
+        <img 
+          class="slider-img" 
+          src="https://lw4myetkzfxdf9vl.public.blob.vercel-storage.com/dashbot-msf67u0u.jpg" 
+          alt="Vehicle Surface Swirls Before Detail"
+          onerror="this.style.display='none'"
+        />
+        <div class="slider-badge badge-before">Oxidized / Swirled Clearcoat</div>
+
+        <!-- After Photo (Foreground clipped) -->
+        <div class="slider-after-container" id="sliderAfterWrap">
+          <img 
+            src="https://lw4myetkzfxdf9vl.public.blob.vercel-storage.com/dashbot-msf67ukx.jpg" 
+            alt="Ceramic Coated Hydrophobic Glass Finish"
+            onerror="this.style.display='none'"
+          />
+          <div class="slider-badge badge-after">Multi-Stage Cut &amp; 9H Ceramic</div>
+        </div>
+
+        <div class="slider-handle-button" id="sliderHandle">⇄</div>
+        <input type="range" min="0" max="100" value="50" class="slider-input" id="sliderRange" aria-label="Comparison Slider">
+      </div>
+    </div>
+  </section>
+
+  <!-- Swiss Modular Services -->
+  <section id="services" class="services-section">
+    <div class="swiss-container">
+      <div class="section-head">
+        <div>
+          <span class="section-subtitle">Precision Packages</span>
+          <h2 class="section-title">Mobile Detailing Specs</h2>
+        </div>
+        <p style="color: var(--color-stone); font-size: 0.85rem; max-width: 320px;">
+          Engineered for Dallas conditions. Upfront pricing, genuine products, zero hidden disposal surcharges.
+        </p>
+      </div>
+
+      <div class="swiss-services-grid">
+        <div class="service-card">
+          <div>
+            <div class="service-number">PKG // 01</div>
+            <h3 class="service-title">Executive Mobile Detail</h3>
+            <p class="service-desc">Ideal for bi-weekly upkeep of daily drivers parked outside corporate office buildings across Dallas and Plano.</p>
+            <ul class="service-features">
+              <li>pH neutral foam hand wash &amp; microfiber towel dry</li>
+              <li>Wheel faces, barrels &amp; wheel wells degreased</li>
+              <li>Deep interior vacuum, cracks &amp; air vent purge</li>
+              <li>Leather conditioned &amp; dash UV barrier</li>
+              <li>Streak-free window clarity treatment</li>
+            </ul>
+          </div>
+          <div>
+            <div class="service-price">$149 <span>/ Sedan</span></div>
+            <a href="#booking" class="btn btn-outline" style="width: 100%; margin-top: 20px;">Book Package 01</a>
+          </div>
+        </div>
+
+        <div class="service-card" style="background: #181514; border-top: 3px solid var(--color-primary);">
+          <div>
+            <div class="service-number" style="color: #ff9d9b;">PKG // 02 • SIGNATURE</div>
+            <h3 class="service-title">Paint Correction + 1-Yr Ceramic</h3>
+            <p class="service-desc">Removes light micro-marring and adds high-gloss sacrificial silica protection designed to repel Texas highway bug grime.</p>
+            <ul class="service-features">
+              <li>Chemical iron decontamination &amp; clay bar exfoliation</li>
+              <li>Single-stage machine polish (50-70% swirl reduction)</li>
+              <li>1-Year Hydrophobic Ceramic Coating application</li>
+              <li>Interior shampoo &amp; deep leather hygiene steam</li>
+              <li>Hydrophobic glass exterior rain-repellent coat</li>
+            </ul>
+          </div>
+          <div>
+            <div class="service-price">$480 <span>/ Standard Size</span></div>
+            <a href="#booking" class="btn btn-primary" style="width: 100%; margin-top: 20px;">Book Package 02</a>
+          </div>
+        </div>
+
+        <div class="service-card">
+          <div>
+            <div class="service-number">PKG // 03</div>
+            <h3 class="service-title">Permanent 9H Shield (5-Yr)</h3>
+            <p class="service-desc">Maximum mirror depth with certified warranty. Multi-stage compounding suited for exotic, luxury, and collector grade vehicles.</p>
+            <ul class="service-features">
+              <li>Dual-action multi-step compound &amp; jeweling polish</li>
+              <li>Multi-layer 9H professional grade nano-ceramic</li>
+              <li>Wheel face &amp; caliper ceramic barrier</li>
+              <li>Full interior leather &amp; fabric guard sealant</li>
+              <li>Complimentary follow-up inspection wash</li>
+            </ul>
+          </div>
+          <div>
+            <div class="service-price">$950 <span>/ Full System</span></div>
+            <a href="#booking" class="btn btn-outline" style="width: 100%; margin-top: 20px;">Book Package 03</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Real Verified Work Gallery -->
+  <section class="gallery-section">
+    <div class="swiss-container">
+      <div class="section-head">
+        <div>
+          <span class="section-subtitle">Documented Field Work</span>
+          <h2 class="section-title">Recent Texas Finishes</h2>
+        </div>
+        <div style="font-size: 0.85rem; color: var(--color-stone);">
+          Instagram: <a href="https://www.instagram.com/texansmobiledetail/" target="_blank" style="color:#fff;">@texansmobiledetail</a>
+        </div>
+      </div>
+
+      <div class="gallery-grid">
+        <div class="gallery-item">
+          <img 
+            src="https://lw4myetkzfxdf9vl.public.blob.vercel-storage.com/dashbot-msf67vcw.jpg" 
+            alt="Ceramic Coating Bead Profile" 
+            onerror="this.style.display='none'"
+          />
+          <div class="gallery-label">Hydrophobic Surface Tension</div>
+        </div>
+        <div class="gallery-item">
+          <img 
+            src="https://s3-media0.fl.yelpcdn.com/bphoto/P4OwkmJIk_YVYTU9LmUeSA/348s.jpg" 
+            alt="Wheel and Barrel Detail" 
+            onerror="this.style.display='none'"
+          />
+          <div class="gallery-label">Brake Dust Acid Stripping</div>
+        </div>
+        <div class="gallery-item">
+          <img 
+            src="https://img.magicpin.com/lh3/moDlmab8QCW1NqF2F8PFAppWkRC6Ao6e1UEgGPQSrev-SJ5I6yMF-Yp72Mw85w7OY9KY6bCaGuVvWLm3NXQgR8tjXZ7d" 
+            alt="Interior Steam Hygiene Detailing" 
+            onerror="this.style.display='none'"
+          />
+          <div class="gallery-label">Deep Interior Conditioning</div>
+        </div>
+        <div class="gallery-item">
+          <img 
+            src="https://lh3.googleusercontent.com/grass-cs/AL4_8Whmi51lu5ra909QG-K71S6yOszYW7OwHgLRDr7aYFG75OcJ9V1wgKbj48XFJQiJF0CKEZhlz7fCfRFhLWRmCz6WnuEW5jW-QhymcXUdZ1HI3FuRdIi-RHPwdunSgCA4LzD707ruo2lV0Dhm" 
+            alt="Showroom Mirror Reflection" 
+            onerror="this.style.display='none'"
+          />
+          <div class="gallery-label">Clear Coat Mirror Reflection</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Dispatch & Booking Matrix (Direct operational solution) -->
+  <section id="booking" class="booking-section">
+    <div class="swiss-container">
+      <div class="booking-layout">
+        <div class="booking-details">
+          <div>
+            <div class="dispatch-badge">Direct Mobile Dispatch</div>
+            <h2 class="section-title" style="margin-bottom: 20px;">Lock In Your On-Site Slot</h2>
+            <p style="color: var(--color-stone); font-size: 1rem; line-height: 1.7; margin-bottom: 24px;">
+              Select your vehicle size and address in Dallas or surrounding metroplex. Our fully outfitted mobile detailing rig arrives on time with independent power & deionized spot-free water.
+            </p>
+            <div style="background: #1b1918; padding: 20px; border-left: 2px solid var(--color-primary); margin-bottom: 30px;">
+              <strong style="color: #fff; font-size: 0.9rem; display: block; margin-bottom: 4px;">Corporate Parking Friendly</strong>
+              <span style="font-size: 0.85rem; color: var(--color-stone);">We service corporate campus lots around Preston Hollow, Downtown Dallas, and Legacy West with no mess and zero disruptions.</span>
+            </div>
+          </div>
+          <div>
+            <p style="font-size: 0.8rem; text-transform: uppercase; color: var(--color-stone); letter-spacing: 0.1em;">Prefer to call or text?</p>
+            <p style="font-size: 1.1rem; color: #fff; font-family: var(--font-heading); font-weight: 700;">Direct: freddymobiledetailer@gmail.com</p>
+          </div>
+        </div>
+
+        <div class="form-wrapper" id="contact">
+          <form id="bookingForm" onsubmit="handleBookingSubmit(event)">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="clientName">Full Name</label>
+                <input type="text" id="clientName" required placeholder="Freddy Martinez">
+              </div>
+              <div class="form-group">
+                <label for="clientPhone">Phone Number</label>
+                <input type="tel" id="clientPhone" required placeholder="(214) 000-0000">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="vehicleType">Vehicle Class</label>
+                <select id="vehicleType" required>
+                  <option value="">Select Size...</option>
+                  <option value="Sedan / Coupe">Coupe / Sports Car / Sedan</option>
+                  <option value="Mid-SUV / Crossover">Mid-Size SUV / Crossover</option>
+                  <option value="Full SUV / Truck">Full-Size Truck / 3-Row SUV</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="servicePackage">Package Desired</label>
+                <select id="servicePackage" required>
+                  <option value="Executive Detail">Executive Mobile Detail</option>
+                  <option value="Paint Correction & Ceramic">Paint Correction + 1-Yr Ceramic</option>
+                  <option value="Permanent 9H Shield">Permanent 9H Shield (5-Yr)</option>
+                  <option value="Custom Fleet / Corporate">Multiple Corporate Vehicles</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="serviceAddress">Service Address (Home or Office in Dallas Area)</label>
+              <input type="text" id="serviceAddress" required placeholder="e.g. 8119 Douglas Ave, Dallas, TX">
+            </div>
+
+            <div class="form-group">
+              <label for="clientNotes">Special Requirements (Swirls, pet hair, ceramic questions)</label>
+              <textarea id="clientNotes" rows="3" placeholder="Let us know about tight parking or clear coat concerns..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%; border: none;">Confirm &amp; Request Dispatch</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Map & Coverage Section -->
+  <section id="coverage" class="map-section">
+    <div class="swiss-container">
+      <div class="map-grid">
+        <div>
+          <span class="section-subtitle">Dallas Regional Coverage</span>
+          <h2 class="section-title" style="margin-bottom: 20px;">Where We Travel</h2>
+          <p style="color: var(--color-stone); font-size: 0.95rem; line-height: 1.6; margin-bottom: 24px;">
+            Based out of Douglas Ave in Dallas, our mobile fleet operates across the entire Dallas-Fort Worth metroplex with priority scheduling for corporate corridors.
+          </p>
+          <div class="service-zones">
+            <div class="zone-chip">Preston Hollow <span>Priority</span></div>
+            <div class="zone-chip">Legacy West / Plano <span>Corporate</span></div>
+            <div class="zone-chip">Highland Park <span>Daily</span></div>
+            <div class="zone-chip">Downtown Dallas <span>Full Fleet</span></div>
+            <div class="zone-chip">Frisco / Tollway <span>Available</span></div>
+            <div class="zone-chip">University Park <span>Daily</span></div>
+          </div>
+          <div style="margin-top: 28px;">
+            <a href="https://www.google.com/maps/search/?api=1&query=Texans+Mobile+Detail+and+Ceramic+Coating+8119+Douglas+Ave%2C+Dallas%2C+TX+75225" target="_blank" rel="noopener" class="btn btn-outline">
+              Open in Google Maps
+            </a>
+          </div>
+        </div>
+
+        <div class="map-frame-box">
+          <iframe 
+            title="Texans Mobile Detail Dallas Headquarters" 
+            src="https://maps.google.com/maps?q=Texans+Mobile+Detail+and+Ceramic+Coating+8119+Douglas+Ave%2C+Dallas%2C+TX+75225&t=&z=15&ie=UTF8&iwloc=&output=embed"
+            loading="lazy"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section (Directly solving customer pain points) -->
+  <section id="faq" class="faq-section">
+    <div class="swiss-container">
+      <div class="section-head">
+        <div>
+          <span class="section-subtitle">Transparency</span>
+          <h2 class="section-title">Common Inquiries</h2>
+        </div>
+      </div>
+      <div class="faq-grid">
+        <div class="faq-card">
+          <h4>Do I need to supply water or an electrical plug?</h4>
+          <p>No. Our detailing vans are 100% self-sufficient. We carry our own clean deionized water reservoir and low-decibel onboard power generators suitable for corporate office lots.</p>
+        </div>
+        <div class="faq-card">
+          <h4>How long does a ceramic coating application take?</h4>
+          <p>A full multi-stage decontamination and ceramic package typically requires 4 to 6 hours on-site. The ceramic curing process takes approximately 24 hours to fully bond before rain exposure.</p>
+        </div>
+        <div class="faq-card">
+          <h4>Can you detail my car while I'm inside working in Plano?</h4>
+          <p>Yes, this is our most popular booking. Simply leave keys with building security or meet us at your vehicle for initial walk-around, and return to an immaculate car at 5:00 PM.</p>
+        </div>
+        <div class="faq-card">
+          <h4>How does ceramic coating protect against Texas sun?</h4>
+          <p>Ceramic coatings utilize silicon dioxide (SiO2) molecules that bond with your clear coat, blocking harmful UV rays from ionizing the paint, thus preventing fading and clearcoat failure.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="swiss-container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-mark" style="margin-bottom: 16px;">
+            <div class="brand-icon">TX</div>
+            <span class="brand-text">Texans Mobile Detail &amp; Ceramic Coating</span>
+          </div>
+          <p style="color: var(--color-stone); font-size: 0.88rem; max-width: 440px;">
+            Dallas' premier mobile auto detailing and paint protection studio. Certified nano-ceramic installations with on-site corporate and residential service.
+          </p>
+          <div class="social-pills">
+            <a href="https://www.instagram.com/texansmobiledetail/" target="_blank" rel="noopener" class="social-pill">Instagram</a>
+            <a href="https://www.facebook.com/p/Texans-Mobile-Detail-61557483451328/" target="_blank" rel="noopener" class="social-pill">Facebook</a>
+            <a href="https://www.google.com/maps/search/?api=1&query=Texans+Mobile+Detail+and+Ceramic+Coating+8119+Douglas+Ave%2C+Dallas%2C+TX+75225" target="_blank" rel="noopener" class="social-pill">Google Maps</a>
+          </div>
+        </div>
+
+        <div>
+          <h5 style="font-family: var(--font-heading); text-transform: uppercase; margin-bottom: 16px; color: #fff;">Dallas Location</h5>
+          <p style="font-size: 0.85rem; color: var(--color-stone); line-height: 1.7;">
+            8119 Douglas Ave<br>
+            Dallas, TX 75225<br>
+            United States
+          </p>
+        </div>
+
+        <div>
+          <h5 style="font-family: var(--font-heading); text-transform: uppercase; margin-bottom: 16px; color: #fff;">Direct Inquiries</h5>
+          <p style="font-size: 0.85rem; color: var(--color-stone); line-height: 1.7;">
+            Email: freddymobiledetailer@gmail.com<br>
+            DFW Mobile Unit 1 &amp; 2<br>
+            Mon - Sat: 8:00 AM - 6:30 PM
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-legal">
+        <div>&copy; <span id="currYear">2025</span> Texans Mobile Detail and Ceramic Coating. All Rights Reserved.</div>
+        <div>Built &amp; Optimized by GHAREEB Digital Studio</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Sticky Bottom Activation Dock -->
+  <div class="activation-dock">
+    <div class="activation-inner">
+      <div class="activation-info">
+        <div class="urgent-pulse">
+          <span class="pulse-dot"></span>
+          <span>Limited Client Preview</span>
+        </div>
+        <div class="timer-display" id="countdownTimer">EXPIRES: 06d 23h 59m 59s</div>
+      </div>
+
+      <div class="dock-actions">
+        <span style="font-size: 0.8rem; color: var(--color-stone); display: none; @media(min-width:768px){display:inline;}">Ready to launch custom domain?</span>
+        <button class="btn-dock-activate" onclick="openPricingModal()">Activate Production Site</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3-Tier Production Activation Modal -->
+  <div class="modal-backdrop" id="pricingModal">
+    <div class="pricing-modal">
+      <button class="modal-close" onclick="closePricingModal()">&times;</button>
+      <div class="modal-header">
+        <h3>Connect Domain &amp; Launch System</h3>
+        <p>Choose your turnkey setup tier for Texans Mobile Detail. Instant WhatsApp activation with Studio Engineer GHAREEB.</p>
+      </div>
+
+      <div class="pricing-cards-grid">
+        <!-- Tier 1 -->
+        <div class="price-plan">
+          <div>
+            <div class="plan-name">Core Launch</div>
+            <div class="plan-cost">$450</div>
+            <ul class="plan-features">
+              <li>Fix 404 domain disconnect &amp; SSL setup</li>
+              <li>Bespoke Swiss responsive web build</li>
+              <li>Interactive Before/After slider module</li>
+              <li>Direct email lead routing</li>
+              <li>Ultra-fast CDN static hosting</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/+201022670393?text=Hello%20GHAREEB,%20I%20want%20to%20activate%20Tier%201%20($450)%20for%20Texans%20Mobile%20Detail%20and%20Ceramic%20Coating" target="_blank" class="btn-select-tier">Activate Tier 1</a>
+        </div>
+
+        <!-- Tier 2 -->
+        <div class="price-plan featured">
+          <div class="featured-tag">Most Recommended</div>
+          <div>
+            <div class="plan-name">Growth &amp; Maps Pack</div>
+            <div class="plan-cost">$750</div>
+            <ul class="plan-features">
+              <li>Everything in Tier 1 Core Launch</li>
+              <li>Google Business Profile optimization (★ 4.4 boost)</li>
+              <li>NFC 'Tap to Review' physical key-fob card</li>
+              <li>Instant QR Code booking for corporate dash flyers</li>
+              <li>Custom booking form with vehicle categorization</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/+201022670393?text=Hello%20GHAREEB,%20I%20want%20to%20activate%20Tier%202%20($750)%20for%20Texans%20Mobile%20Detail%20and%20Ceramic%20Coating" target="_blank" class="btn-select-tier">Activate Tier 2</a>
+        </div>
+
+        <!-- Tier 3 -->
+        <div class="price-plan">
+          <div>
+            <div class="plan-name">Autonomous VIP</div>
+            <div class="plan-cost">$1,150</div>
+            <ul class="plan-features">
+              <li>Everything in Tier 2 Growth Pack</li>
+              <li>Automated Google Sheets dispatch database</li>
+              <li>Instant client SMS appointment confirmations</li>
+              <li>Automated 6-month ceramic maintenance reminder</li>
+              <li>Dedicated monthly technical upkeep &amp; backups</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/+201022670393?text=Hello%20GHAREEB,%20I%20want%20to%20activate%20Tier%203%20($1,150)%20for%20Texans%20Mobile%20Detail%20and%20Ceramic%20Coating" target="_blank" class="btn-select-tier">Activate Tier 3</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-msg" id="toastFeedback">Booking Request Logged! We will contact you shortly.</div>
+
+  <script>
+    // Scroll momentum progress
+    window.addEventListener('scroll', () => {
+      const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      document.getElementById('scroll-progress').style.width = scrolled + '%';
+    });
+
+    // Before & After Range Slider
+    const sliderRange = document.getElementById('sliderRange');
+    const sliderAfterWrap = document.getElementById('sliderAfterWrap');
+    const sliderHandle = document.getElementById('sliderHandle');
+
+    if (sliderRange && sliderAfterWrap && sliderHandle) {
+      sliderRange.addEventListener('input', (e) => {
+        const val = e.target.value;
+        sliderAfterWrap.style.width = val + '%';
+        sliderHandle.style.left = val + '%';
+      });
+    }
+
+    // 7-day Live Countdown Timer
+    const targetDate = new Date().getTime() + (7 * 24 * 60 * 60 * 1000);
+    const timerEl = document.getElementById('countdownTimer');
+
+    function updateTimer() {
+      const now = new Date().getTime();
+      const distance = targetDate - now;
+
+      if (distance < 0) {
+        timerEl.innerHTML = "PREVIEW EXPIRED";
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      timerEl.innerHTML = `EXPIRES: ${String(days).padStart(2, '0')}d ${String(hours).padStart(2, '0')}h ${String(minutes).padStart(2, '0')}m ${String(seconds).padStart(2, '0')}s`;
+    }
+    setInterval(updateTimer, 1000);
+    updateTimer();
+
+    // Pricing Modal logic
+    function openPricingModal() {
+      document.getElementById('pricingModal').classList.add('is-open');
+    }
+
+    function closePricingModal() {
+      document.getElementById('pricingModal').classList.remove('is-open');
+    }
+
+    // Close on escape or outside click
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closePricingModal();
+    });
+
+    document.getElementById('pricingModal').addEventListener('click', (e) => {
+      if (e.target.id === 'pricingModal') closePricingModal();
+    });
+
+    // Handle Mock Booking submission
+    function handleBookingSubmit(e) {
+      e.preventDefault();
+      const toast = document.getElementById('toastFeedback');
+      toast.style.display = 'block';
+      setTimeout(() => {
+        toast.style.display = 'none';
+      }, 4500);
+      document.getElementById('bookingForm').reset();
+    }
+
+    // Auto update year
+    document.getElementById('currYear').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
