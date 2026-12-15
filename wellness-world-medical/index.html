@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://unpkg.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https: data: blob:; frame-src https://maps.google.com https://www.google.com;">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+
+<meta charset='UTF-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1.0'>
+<title>Wellness World Medical | Precision Aesthetics Tampa</title>
+<meta name='description' content='Board Certified MD Dr Mike. Botox, Jeuveau, and dermal fillers in Tampa, FL. Secure, modern aesthetic care at Wellness World Medical.'>
+<meta property='og:title' content='Wellness World Medical | Tampa Aesthetics'>
+<meta property='og:description' content='Personalized medical care with a focus on skin health and aesthetic treatments in Tampa, FL.'>
+<meta property='og:type' content='website'>
+<meta property='og:url' content='https://abdelrahmanghareebbusiness-creator.github.io/demos/wellness-world-medical/'>
+<link rel='preconnect' href='https://fonts.googleapis.com'>
+<link rel='preconnect' href='https://fonts.gstatic.com' crossorigin>
+<link href='https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap' rel='stylesheet'>
+<link rel='stylesheet' href='https://unpkg.com/aos@2.3.1/dist/aos.css'>
+<link rel='stylesheet' href='https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css'>
+<style>
+:root{--primary:#AEA291;--secondary:#C4C3C2;--ink:#111;--paper:#fff;--hairline:#C4C3C2;--glass:rgba(255,255,255,0.65)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',sans-serif;color:var(--ink);background:var(--paper);line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:'Playfair Display',serif;color:var(--ink)}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block;border-radius:4px}
+.hairline{border-top:1px solid var(--secondary);width:100%}
+.container{width:100%;max-width:1200px;margin:0 auto;padding:0 1.5rem}
+.section{padding:7rem 0}
+.section-title{font-size:3rem;font-weight:700;text-align:center;letter-spacing:-0.02em;margin-bottom:1rem}
+.section-sub{text-align:center;color:#555;margin-bottom:4rem;font-size:1.1rem;max-width:600px;margin-left:auto;margin-right:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:0.5rem;padding:1rem 1.75rem;border:1px solid var(--ink);background:var(--ink);color:var(--paper);font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:0.95rem;border-radius:6px;cursor:pointer;transition:all 0.3s ease}
+.btn:hover{background:var(--primary);border-color:var(--primary);color:var(--ink)}
+.btn-ghost{background:transparent;border-color:var(--secondary);color:var(--ink)}
+.btn-ghost:hover{background:var(--secondary)}
+.btn-whatsapp{background:#25D366;border-color:#25D366;color:#fff}
+.btn-whatsapp:hover{background:#128C7E}
+.navbar{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(255,255,255,0.8);backdrop-filter:blur(12px);border-bottom:1px solid var(--secondary)}
+.navbar .container{display:flex;align-items:center;justify-content:space-between;height:72px}
+.brand{font-family:'Playfair Display',serif;font-weight:700;font-size:1.5rem;letter-spacing:-0.03em}
+.nav-links{display:flex;gap:2.5rem;align-items:center}
+.nav-links a{font-size:0.9rem;font-weight:500;color:#333}
+.nav-links a:hover{color:var(--primary)}
+.hero{position:relative;padding:140px 0 100px;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 15% 25%, rgba(174,162,145,0.18) 0%, transparent 45%), radial-gradient(circle at 85% 75%, rgba(196,195,194,0.18) 0%, transparent 45%);z-index:0}
+.hero .container{position:relative;z-index:1}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.hero h1{font-size:clamp(2.5rem,5vw,4.5rem);font-weight:900;line-height:1.1;letter-spacing:-0.04em}
+.hero h1 .accent{color:var(--primary)}
+.hero p{font-size:1.15rem;color:#444;margin:1.5rem 0;max-width:480px}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap;margin-top:1.5rem}
+.trust-badge{display:inline-flex;align-items:center;gap:0.5rem;padding:0.6rem 1rem;border:1px solid var(--secondary);border-radius:40px;font-size:0.85rem;font-weight:600;color:#333;background:rgba(255,255,255,0.8);backdrop-filter:blur(8px);margin-bottom:2rem}
+.hero-gallery.swiper{height:420px;border-radius:8px;overflow:hidden;border:1px solid var(--secondary)}
+.hero-gallery .swiper-slide{display:flex;align-items:center;justify-content:center}
+.hero-gallery .swiper-slide img{max-height:100%;width:auto;object-fit:cover;opacity:0.9;transition:opacity 0.3s}
+.hero-gallery .swiper-slide img:hover{opacity:1}
+.trust{background:#f8f8f8;border-top:1px solid var(--secondary);border-bottom:1px solid var(--secondary)}
+.trust-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2rem;text-align:center}
+.trust-item h3{font-size:2.5rem;font-weight:700;color:var(--primary);margin-bottom:0.25rem}
+.trust-item p{font-size:0.9rem;color:#666}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.about h2{font-size:2.5rem;margin-bottom:1.5rem}
+.about p{margin-bottom:1rem;color:#333}
+.feature-list{display:flex;flex-direction:column;gap:1rem;margin-top:2rem}
+.feature-item{display:flex;align-items:flex-start;gap:1rem}
+.feature-item i{color:var(--primary);font-size:1.25rem;margin-top:0.1rem}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:2rem}
+.service-card{border:1px solid var(--secondary);padding:2rem;border-radius:8px;transition:transform 0.3s,border-color 0.3s}
+.service-card:hover{border-color:var(--primary);transform:translateY(-4px)}
+.service-card h3{font-size:1.5rem;margin-bottom:0.75rem}
+.service-card p{font-size:0.95rem;color:#555}
+.service-card .price{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:var(--primary);margin-top:1.5rem;display:block}
+.ba-section{background:#f8f8f8}
+.ba-container{position:relative;max-width:900px;margin:0 auto;border:1px solid var(--secondary);border-radius:8px;overflow:hidden}
+.ba-slider{position:relative;width:100%;height:500px}
+.ba-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba-after{clip:rect(0, auto, auto, 0)}
+.ba-handle{position:absolute;left:50%;top:0;bottom:0;width:4px;background:var(--ink);cursor:ew-resize;z-index:10;transform:translateX(-50%)}
+.ba-handle::before{content:'';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:20px;height:20px;background:var(--ink);border-radius:50%;border:2px solid var(--paper);box-shadow:0 2px 6px rgba(0,0,0,0.2)}
+.ba-label{position:absolute;top:1rem;padding:0.5rem 1rem;background:rgba(255,255,255,0.9);border:1px solid var(--secondary);border-radius:4px;font-size:0.85rem;font-weight:600;z-index:10}
+.ba-before-label{left:1rem}
+.ba-after-label{right:1rem}
+.reviews{overflow:hidden;background:var(--paper)}
+.marquee{white-space:nowrap;overflow:hidden;animation:marquee 20s linear infinite;padding:1.5rem 0;border-top:1px solid var(--secondary);border-bottom:1px solid var(--secondary)}
+.marquee-track{display:inline-block;animation:marquee 20s linear infinite}
+.marquee span{display:inline-block;margin:0 2rem;font-weight:600;font-size:1.1rem;color:var(--primary)}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.rating-badge{text-align:center;padding:3rem 0}
+.rating-badge .stars{font-size:2.5rem;color:var(--primary);margin-bottom:0.5rem}
+.rating-badge .count{font-size:1.25rem;color:#666}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+.contact-info h2{font-size:2.5rem;margin-bottom:1.5rem}
+.contact-item{display:flex;align-items:flex-start;gap:1rem;margin-bottom:1.5rem}
+.contact-item i{color:var(--primary);margin-top:0.15rem}
+.contact-item a{color:#333;transition:color 0.2s}
+.contact-item a:hover{color:var(--primary)}
+.map-wrap{border:1px solid var(--secondary);border-radius:8px;overflow:hidden;height:450px;width:100%}
+.map-wrap iframe{width:100%;height:100%;border:0}
+.qr-wrap{text-align:center;margin-top:2rem}
+.qr-wrap img{border:1px solid var(--secondary);padding:0.5rem;background:var(--paper)}
+.socials{display:flex;gap:1.5rem;margin-top:2rem}
+.socials a{font-size:1.25rem;color:#333;transition:color 0.2s}
+.socials a:hover{color:var(--primary)}
+footer{border-top:1px solid var(--secondary);padding:4rem 0;text-align:center;color:#666;font-size:0.85rem}
+.sticky-bar{position:fixed;bottom:0;left:0;right:0;background:var(--ink);color:var(--paper);z-index:9999;padding:1rem 1.5rem;display:flex;flex-direction:column;gap:0.75rem}
+.sticky-bar .countdown{display:flex;align-items:center;justify-content:space-between;font-size:0.85rem;font-weight:600}
+.sticky-bar .timer{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--primary)}
+.sticky-bar .btn{width:100%;background:var(--primary);border-color:var(--primary);color:var(--ink);font-size:0.9rem}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:10000;display:none;align-items:center;justify-content:center;padding:1rem;backdrop-filter:blur(6px)}
+.modal-overlay.open{display:flex}
+.modal{background:var(--paper);border:1px solid var(--secondary);border-radius:10px;padding:2.5rem;max-width:560px;width:100%;max-height:90vh;overflow-y:auto}
+.modal h2{font-size:2rem;margin-bottom:0.5rem}
+.modal p{color:#666;margin-bottom:2rem;font-size:0.9rem}
+.tier-grid{display:grid;gap:1rem}
+.tier{border:1px solid var(--secondary);padding:1.5rem;border-radius:8px;display:flex;flex-direction:column;gap:0.75rem}
+.tier h3{font-size:1.25rem}
+.tier .price{font-family:'Playfair Display',serif;font-size:1.75rem;font-weight:700;color:var(--primary)}
+.tier ul{list-style:none;display:flex;flex-direction:column;gap:0.4rem;font-size:0.85rem;color:#555;margin-top:auto}
+.tier ul li::before{content:'✓';color:var(--primary);font-weight:bold;margin-right:0.5rem}
+.tier-btn{margin-top:auto;width:100%;background:var(--ink);color:var(--paper);border:1px solid var(--ink);padding:0.85rem;border-radius:6px;font-weight:600;cursor:pointer;transition:0.3s}
+.tier-btn:hover{background:var(--primary);border-color:var(--primary);color:var(--ink)}
+.close-modal{position:absolute;top:1rem;right:1rem;background:none;border:none;font-size:1.5rem;color:#666;cursor:pointer}
+@media(max-width:768px){.hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr}.hero h1{font-size:2.5rem}.section{padding:4rem 0}}
+</style>
+</head>
+<body>
+
+<script type='application/ld+json'>
+{
+ "@context": "https://schema.org",
+ "@type": "LocalBusiness",
+ "name": "Wellness World Medical",
+ "image": [
+ "https://lh3.googleusercontent.com/grass-cs/AL4_8WigV5YvpemBUB5QGPBSzlj1vbmGLBfuRz-GKqIbjNkHzcc0xpP04OcLl63v3xY_kQkTlrQIvjRYFVFKMjeVGipYS7T0Qp57WLyP73WK1xM19hQHBD0R2rRPjtXIGdBW5jYLssVG-2rlTwlz",
+ "https://s3-media0.fl.yelpcdn.com/bphoto/FV2KxzH6bMVN4BpSGSBEhQ/348s.jpg"
+ ],
+ "address": {
+ "@type": "PostalAddress",
+ "streetAddress": "214 N Howard Ave",
+ "addressLocality": "Tampa",
+ "addressRegion": "FL",
+ "postalCode": "33606",
+ "addressCountry": "US"
+ },
+ "telephone": "(813) 240-5521",
+ "email": "drmike@wwmed.co",
+ "url": "https://abdelrahmanghareebbusiness-creator.github.io/demos/wellness-world-medical/",
+ "aggregateRating": {
+ "@type": "AggregateRating",
+ "ratingValue": "5.0",
+ "reviewCount": "141"
+ }
+}
+</script>
+
+<nav class='navbar' aria-label='Main navigation'>
+  <div class='container'>
+    <a href='#home' class='brand'>Wellness World Medical</a>
+    <div class='nav-links'>
+      <a href='#about'>About</a>
+      <a href='#services'>Services</a>
+      <a href='#beforeafter'>Before &amp; After</a>
+      <a href='#reviews'>Reviews</a>
+      <a href='#contact'>Contact</a>
+      <a href='tel:8132405521' class='btn btn-ghost' style='padding:0.6rem 1rem;font-size:0.85rem'>(813) 240-5521</a>
+    </div>
+  </div>
+</nav>
+
+<section class='hero' id='home' aria-label='Hero section'>
+  <div class='container'>
+    <div class='hero-grid'>
+      <div class='hero-content' data-aos='fade-right'>
+        <div class='trust-badge' data-aos='zoom-in'><i data-lucide='star'></i> 5.0 · 141 Google Reviews</div>
+        <h1 data-aos='fade-up'>Precision <span class='accent'>Aesthetics.</span> Trusted Care.</h1>
+        <p data-aos='fade-up' data-aos-delay='100'>Board Certified MD Dr Mike delivers Botox, Jeuveau, and dermal fillers with surgical precision in Tampa, Florida. Personalized medical care focused on skin health and natural results.</p>
+        <div class='hero-actions' data-aos='fade-up' data-aos-delay='200'>
+          <a href='tel:8132405521' class='btn'><i data-lucide='phone'></i> Call (813) 240-5521</a>
+          <a href='https://wa.me/+201022670393?text=Hello GHAREEB, I want to book a free consultation at Wellness World Medical' class='btn btn-whatsapp' rel='noopener noreferrer' target='_blank'><i data-lucide='messages-square'></i> Book Free Consult</a>
+        </div>
+      </div>
+      <div class='hero-gallery swiper' data-aos='fade-left' data-aos-delay='100'>
+        <div class='swiper-wrapper'>
+          <div class='swiper-slide'><img src='https://lh3.googleusercontent.com/grass-cs/AL4_8WigV5YvpemBUB5QGPBSzlj1vbmGLBfuRz-GKqIbjNkHzcc0xpP04OcLl63v3xY_kQkTlrQIvjRYFVFKMjeVGipYS7T0Qp57WLyP73WK1xM19hQHBD0R2rRPjtXIGdBW5jYLssVG-2rlTwlz' alt='Wellness World Medical Tampa' onerror="this.style.display='none'"></div>
+          <div class='swiper-slide'><img src='https://s3-media0.fl.yelpcdn.com/bphoto/FV2KxzH6bMVN4BpSGSBEhQ/348s.jpg' alt='Wellness World Medical Interior' onerror="this.style.display='none'"></div>
+          <div class='swiper-slide'><img src='https://img1.wsimg.com/isteam/ip/d99e3451-0e9f-4043-b540-3a57cb57a4ff/blob-0008.png/:/rs=h:200,cg:true,m/qt=q:95' alt='Wellness World Medical Brand' onerror="this.style.display='none'"></div>
+          <div class='swiper-slide'><img src='https://s3-media0.fl.yelpcdn.com/bphoto/galmpUciCX-gYGyXbJcarA/348s.jpg' alt='Wellness World Medical Treatment' onerror="this.style.display='none'"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class='trust' aria-label='Trust metrics'>
+  <div class='container'>
+    <div class='trust-grid'>
+      <div class='trust-item' data-aos='fade-up'><h3>5.0</h3><p>Star Google Rating</p></div>
+      <div class='trust-item' data-aos='fade-up' data-aos-delay='100'><h3>141</h3><p>Verified Reviews</p></div>
+      <div class='trust-item' data-aos='fade-up' data-aos-delay='200'><h3>Board Certified</h3><p>MD Dr Mike</p></div>
+      <div class='trust-item' data-aos='fade-up' data-aos-delay='300'><h3>Tampa, FL</h3><p>214 N Howard Ave</p></div>
+    </div>
+  </div>
+</section>
+
+<section class='about' id='about' aria-label='About us'>
+  <div class='container'>
+    <div class='about-grid'>
+      <div data-aos='fade-right'>
+        <h2>About Wellness World Medical</h2>
+        <p>Wellness World Medical PA was created to provide personalized, high-quality aesthetic care in Tampa. Dr Mike is a Board Certified MD specializing in Botox, Jeuveau, dermal fillers, and SkinMedica skin health protocols.</p>
+        <p>We serve Tampa, Palm Harbor, St. Pete, Westchase, Fort Myers/Naples, and New Smyrna Beach with precision and discretion.</p>
+        <div class='feature-list'>
+          <div class='feature-item'><i data-lucide='droplet'></i><div><strong>Botox / Jeuveau</strong><span>Wrinkle relaxation with natural expression.</span></div></div>
+          <div class='feature-item'><i data-lucide='syringe'></i><div><strong>Dermal Fillers</strong><span>Volume and contour for balanced beauty.</span></div></div>
+          <div class='feature-item'><i data-lucide='leaf'></i><div><strong>SkinMedica</strong><span>Clinical-grade skincare for lasting health.</span></div></div>
+        </div>
+      </div>
+      <div class='hero-gallery' data-aos='fade-left' data-aos-delay='100' style='grid-template-columns:1fr 1fr;gap:0.75rem;height:auto'>
+        <img src='https://lh3.googleusercontent.com/grass-cs/AL4_8WigV5YvpemBUB5QGPBSzlj1vbmGLBfuRz-GKqIbjNkHzcc0xpP04OcLl63v3xY_kQkTlrQIvjRYFVFKMjeVGipYS7T0Qp57WLyP73WK1xM19hQHBD0R2rRPjtXIGdBW5jYLssVG-2rlTwlz' alt='Dr Mike Wellness World Medical' onerror="this.style.display='none'" style='grid-column:1 / -1;height:350px'>
+        <img src='https://img1.wsimg.com/isteam/ip/d99e3451-0e9f-4043-b540-3a57cb57a4ff/blob-0008.png/:/rs=h:200,cg:true,m/qt=q:95' alt='Wellness World Medical PA' onerror="this.style.display='none'" style='height:250px'>
+        <img src='https://lookaside.fbsbx.com/lookaside/crawler/instagram/wellnessworldmedical/profile_pic.jpg' alt='Instagram Profile' onerror="this.style.display='none'" style='height:250px;border-radius:50%'>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class='services' id='services' aria-label='Services'>
+  <div class='container'>
+    <h2 class='section-title' data-aos='fade-up'>Our Treatments</h2>
+    <p class='section-sub' data-aos='fade-up' data-aos-delay='100'>Curated aesthetic services delivered with architectural precision.</p>
+    <div class='services-grid'>
+      <div class='service-card' data-aos='fade-up' data-aos-delay='100'>
+        <i data-lucide='droplet' style='font-size:2rem;color:var(--primary);margin-bottom:1rem'></i>
+        <h3>Botox / Jeuveau</h3>
+        <p>Precision neuromodulators to smooth dynamic wrinkles while preserving natural movement.</p>
+        <span class='price'>From $250</span>
+      </div>
+      <div class='service-card' data-aos='fade-up' data-aos-delay='200'>
+        <i data-lucide='syringe' style='font-size:2rem;color:var(--primary);margin-bottom:1rem'></i>
+        <h3>Dermal Fillers</h3>
+        <p>Hyaluronic acid fillers to restore volume, define lips, and sculpt facial contours.</p>
+        <span class='price'>From $600</span>
+      </div>
+      <div class='service-card' data-aos='fade-up' data-aos-delay='300'>
+        <i data-lucide='leaf' style='font-size:2rem;color:var(--primary);margin-bottom:1rem'></i>
+        <h3>SkinMedica</h3>
+        <p>Physician-dispensed skincare systems to protect, correct, and enhance your skin health.</p>
+        <span class='price'>Consultation</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class='ba-section' id='beforeafter' aria-label='Before and after'>
+  <div class='container'>
+    <h2 class='section-title' data-aos='fade-up'>Real Results</h2>
+    <p class='section-sub' data-aos='fade-up' data-aos-delay='100'>Interactive before/after comparison from actual Wellness World Medical patients.</p>
+    <div class='ba-container' data-aos='fade-up' data-aos-delay='200'>
+      <div class='ba-slider'>
+        <img class='ba-image ba-before' src='https://s3-media0.fl.yelpcdn.com/bphoto/FV2KxzH6bMVN4BpSGSBEhQ/348s.jpg' alt='Before' onerror="this.style.display='none'">
+        <img class='ba-image ba-after' src='https://s3-media0.fl.yelpcdn.com/bphoto/galmpUciCX-gYGyXbJcarA/348s.jpg' alt='After' onerror="this.style.display='none'">
+        <div class='ba-handle'></div>
+        <div class='ba-label ba-before-label'>Before</div>
+        <div class='ba-label ba-after-label'>After</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class='reviews' id='reviews' aria-label='Customer reviews'>
+  <div class='marquee'>
+    <div class='marquee-track'><span>★ 5.0 from 141 verified patients</span><span>|</span><span>Wellness World Medical Tampa</span><span>|</span><span>Board Certified MD Dr Mike</span><span>|</span><span>Botox &amp; Filler Specialist</span><span>|</span><span>214 N Howard Ave</span><span>★ 5.0 from 141 verified patients</span><span>|</span><span>Wellness World Medical Tampa</span><span>|</span><span>Board Certified MD Dr Mike</span><span>|</span><span>Botox &amp; Filler Specialist</span><span>|</span><span>214 N Howard Ave</span><span>|</span></div>
+  </div>
+  <div class='rating-badge' data-aos='zoom-in'>
+    <div class='stars'><i data-lucide='star'></i><i data-lucide='star'></i><i data-lucide='star'></i><i data-lucide='star'></i><i data-lucide='star'></i></div>
+    <div class='count'>5.0 · 141 Google Reviews</div>
+  </div>
+</section>
+
+<section class='contact' id='contact' aria-label='Contact and location'>
+  <div class='container'>
+    <div class='contact-grid'>
+      <div data-aos='fade-right'>
+        <h2>Visit Us</h2>
+        <div class='contact-item'><i data-lucide='map-pin'></i><div>214 N Howard Ave<br>Tampa, FL 33606<br>USA</div></div>
+        <div class='contact-item'><i data-lucide='phone'></i><div><a href='tel:8132405521'>(813) 240-5521</a></div></div>
+        <div class='contact-item'><i data-lucide='mail'></i><div><a href='mailto:drmike@wwmed.co'>drmike@wwmed.co</a></div></div>
+        <div class='contact-item'><i data-lucide='clock'></i><div>By appointment. Free consultations available.</div></div>
+        <div class='socials'>
+          <a href='https://www.facebook.com/wellnessworldmedical/' rel='noopener noreferrer' target='_blank' aria-label='Facebook'><i data-lucide='facebook'></i></a>
+          <a href='https://www.instagram.com/wellnessworldmedical/' rel='noopener noreferrer' target='_blank' aria-label='Instagram'><i data-lucide='instagram'></i></a>
+          <a href='https://www.tiktok.com/@wellnessworldmedical' rel='noopener noreferrer' target='_blank' aria-label='TikTok'><i data-lucide='tiktok'></i></a>
+        </div>
+      </div>
+      <div data-aos='fade-left' data-aos-delay='100'>
+        <div class='map-wrap'>
+          <iframe src='https://maps.google.com/maps?q=Wellness+World+Medical+214+N+Howard+Ave%2C+Tampa%2C+FL+33606&t=&z=15&ie=UTF8&iwloc=&output=embed' loading='lazy' referrerpolicy='no-referrer-when-downgrade'></iframe>
+        </div>
+        <a href='https://www.google.com/maps/search/?api=1&query=Wellness+World+Medical+214+N+Howard+Ave%2C+Tampa%2C+FL+33606' class='btn btn-whatsapp' style='width:100%;justify-content:center;margin-top:1rem' rel='noopener noreferrer' target='_blank'><i data-lucide='compass'></i> Get Directions</a>
+        <div class='qr-wrap'>
+          <img src='https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=https%3A//abdelrahmanghareebbusiness-creator.github.io/demos/wellness-world-medical/' alt='QR Code Wellness World Medical'>
+          <p style='margin-top:0.5rem;font-size:0.8rem;color:#666'>Scan to open our secure site</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer aria-label='Footer'>
+  <div class='container'>
+    <p>&copy; 2026 Wellness World Medical. Secure site preview by <strong>GHAREEB Digital Studio</strong>.</p>
+  </div>
+</footer>
+
+<div class='sticky-bar' aria-label='Activation countdown'>
+  <div class='countdown'>
+    <span>Custom preview expires in:</span>
+    <span class='timer' id='countdown'>07d 00h 00m 00s</span>
+  </div>
+  <button class='btn btn-whatsapp' id='openModal'>View Pricing Tiers</button>
+</div>
+
+<div class='modal-overlay' id='modalOverlay'>
+  <div class='modal'>
+    <button class='close-modal' id='closeModal'>&times;</button>
+    <h2>Activation Pricing</h2>
+    <p>Upgrade Wellness World Medical to a secure, high-converting presence.</p>
+    <div class='tier-grid'>
+      <div class='tier'>
+        <h3>Tier 1 — Foundation</h3>
+        <span class='price'>$450</span>
+        <ul>
+          <li>SSL / HTTPS security</li>
+          <li>Mobile-responsive design</li>
+          <li>LocalBusiness SEO schema</li>
+        </ul>
+        <button class='tier-btn'>Activate via WhatsApp</button>
+      </div>
+      <div class='tier' style='border-color:var(--primary)'>
+        <h3>Tier 2 — Growth</h3>
+        <span class='price'>$750</span>
+        <ul>
+          <li>Everything in Tier 1</li>
+          <li>Google Maps integration</li>
+          <li>QR code + reviews marquee</li>
+        </ul>
+        <button class='tier-btn'>Activate via WhatsApp</button>
+      </div>
+      <div class='tier'>
+        <h3>Tier 3 — VIP</h3>
+        <span class='price'>$1,150</span>
+        <ul>
+          <li>Everything in Tier 2</li>
+          <li>Booking sheets integration</li>
+          <li>12 months maintenance</li>
+        </ul>
+        <button class='tier-btn'>Activate via WhatsApp</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src='https://unpkg.com/lucide@latest'></script>
+<script src='https://unpkg.com/aos@2.3.1/dist/aos.js'></script>
+<script src='https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js'></script>
+<script>
+lucide.createIcons();
+AOS.init({duration:800,easing:'ease-out',once:true});
+new Swiper('.hero-gallery.swiper',{loop:true,autoplay:{delay:3000},spaceBetween:16});
+const end = new Date().getTime() + 7 * 24 * 60 * 60 * 1000;
+const el = document.getElementById('countdown');
+const tick = function() {
+  const now = new Date().getTime();
+  const diff = end - now;
+  if (diff <= 0) { el.textContent = 'Expired'; return; }
+  const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+  const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+  const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+  const s = Math.floor((diff % (1000 * 60)) / 1000);
+  el.textContent = d.toString().padStart(2,'0') + 'd ' + h.toString().padStart(2,'0') + 'h ' + m.toString().padStart(2,'0') + 'm ' + s.toString().padStart(2,'0') + 's';
+};
+setInterval(tick, 1000);
+tick();
+const slider = document.querySelector('.ba-slider');
+const after = document.querySelector('.ba-after');
+const handle = document.querySelector('.ba-handle');
+let active = false;
+const move = function(e) {
+  if (!active) return;
+  const rect = slider.getBoundingClientRect();
+  const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+  let pct = ((clientX - rect.left) / rect.width) * 100;
+  if (pct < 0) pct = 0;
+  if (pct > 100) pct = 100;
+  after.style.clipPath = 'inset(0 ' + (100 - pct).toString() + '% 0 0)';
+  after.style.webkitClipPath = 'inset(0 ' + (100 - pct).toString() + '% 0 0)';
+  handle.style.left = pct.toString() + '%';
+};
+slider.addEventListener('mousedown', function() { active = true; });
+window.addEventListener('mouseup', function() { active = false; });
+window.addEventListener('mousemove', move);
+slider.addEventListener('touchstart', function() { active = true; }, {passive:true});
+window.addEventListener('touchend', function() { active = false; });
+window.addEventListener('touchmove', move, {passive:false});
+move({clientX: slider.getBoundingClientRect().left + (slider.getBoundingClientRect().width / 2)});
+const overlay = document.getElementById('modalOverlay');
+const openBtn = document.getElementById('openModal');
+const closeBtn = document.getElementById('closeModal');
+const tierBtns = document.querySelectorAll('.tier-btn');
+const tiers = ['Tier 1', 'Tier 2', 'Tier 3'];
+openBtn.addEventListener('click', function() { overlay.classList.add('open'); });
+closeBtn.addEventListener('click', function() { overlay.classList.remove('open'); });
+overlay.addEventListener('click', function(e) { if (e.target === overlay) overlay.classList.remove('open'); });
+tierBtns.forEach(function(btn, idx) {
+  btn.addEventListener('click', function() {
+    const text = 'Hello GHAREEB, I want to activate ' + tiers[idx] + ' for Wellness World Medical';
+    window.open('https://wa.me/+201022670393?text=' + encodeURIComponent(text), '_blank');
+    overlay.classList.remove('open');
+  });
+});
+</script>
+</body>
+</html>
