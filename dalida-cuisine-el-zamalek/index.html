@@ -1,0 +1,1307 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dalida Cuisine | داليدا كويزين - الزمالك</title>
+  <meta name="description" content="Dalida Cuisine el zamalek - تجربة طعام استثنائية في قلب أبو الفدا بالزمالك، قهوة مختصة، ألحان الكمان الحية، وأشهى الأطباق الشرقية والغربية." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --color-primary: #2A2D25;
+      --color-accent: #5B5C56;
+      --color-sand: #EAE6DF;
+      --color-cream: #F8F7F4;
+      --color-gold: #C2A267;
+      --color-gold-dark: #9F8043;
+      --text-dark: #1E201B;
+      --text-muted: #6E7069;
+      --font-display: 'Playfair Display', 'Cinzel', serif;
+      --font-body: 'Cairo', sans-serif;
+      --transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      background-color: var(--color-cream);
+      color: var(--text-dark);
+      line-height: 1.6;
+      overflow-x: hidden;
+      padding-bottom: 80px;
+    }
+    [dir="ltr"] body { font-family: 'Playfair Display', -apple-system, sans-serif; }
+    [dir="ltr"] .ar-only { display: none !important; }
+    [dir="rtl"] .en-only { display: none !important; }
+    
+    /* NAVIGATION */
+    nav.navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 76px;
+      background: rgba(248, 247, 244, 0.94);
+      backdrop-filter: blur(12px);
+      z-index: 1000;
+      border-bottom: 1px solid rgba(91, 92, 86, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 4vw;
+    }
+    .logo {
+      font-family: 'Cinzel', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--color-primary);
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+    .logo span {
+      font-size: 0.7rem;
+      letter-spacing: 4px;
+      color: var(--color-gold-dark);
+      font-weight: 400;
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+    .lang-toggle {
+      border: 1px solid var(--color-accent);
+      background: transparent;
+      color: var(--color-primary);
+      padding: 6px 14px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      border-radius: 40px;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+    .lang-toggle:hover {
+      background: var(--color-primary);
+      color: #fff;
+    }
+    .btn-reserve {
+      background: var(--color-primary);
+      color: #fff;
+      padding: 8px 18px;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      text-decoration: none;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      transition: var(--transition);
+    }
+    .btn-reserve:hover {
+      background: var(--color-gold-dark);
+    }
+
+    /* HERO */
+    .hero {
+      position: relative;
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+      padding: 100px 5vw 40px;
+      background: linear-gradient(135deg, rgba(42, 45, 37, 0.04) 0%, rgba(91, 92, 86, 0.08) 100%);
+    }
+    .hero-container {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 50px;
+      max-width: 1300px;
+      margin: 0 auto;
+      align-items: center;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      background: rgba(194, 162, 103, 0.15);
+      color: var(--color-gold-dark);
+      border-radius: 30px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 4vw, 3.8rem);
+      color: var(--color-primary);
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+    .hero-subtitle {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      margin-bottom: 30px;
+      max-width: 520px;
+    }
+    .hero-cta {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: var(--color-primary);
+      color: #fff;
+      padding: 12px 28px;
+      border-radius: 40px;
+      text-decoration: none;
+      font-weight: 700;
+      transition: var(--transition);
+      box-shadow: 0 10px 20px rgba(42, 45, 37, 0.15);
+    }
+    .btn-primary:hover {
+      background: var(--color-gold-dark);
+      transform: translateY(-2px);
+    }
+    .btn-secondary {
+      background: transparent;
+      border: 1.5px solid var(--color-primary);
+      color: var(--color-primary);
+      padding: 12px 26px;
+      border-radius: 40px;
+      text-decoration: none;
+      font-weight: 700;
+      transition: var(--transition);
+    }
+    .btn-secondary:hover {
+      background: rgba(42, 45, 37, 0.05);
+    }
+    .hero-image-frame {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 25px 50px -12px rgba(42, 45, 37, 0.25);
+      border: 6px solid #fff;
+    }
+    .hero-image-frame img {
+      width: 100%;
+      height: 480px;
+      object-fit: cover;
+      display: block;
+    }
+    .hero-floating-card {
+      position: absolute;
+      bottom: 20px;
+      right: 20px;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      padding: 14px 20px;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      border-left: 4px solid var(--color-gold);
+    }
+    [dir="ltr"] .hero-floating-card { right: auto; left: 20px; border-left: none; border-right: 4px solid var(--color-gold); }
+    .hero-floating-card h4 { font-size: 0.95rem; color: var(--color-primary); }
+    .hero-floating-card p { font-size: 0.75rem; color: var(--text-muted); }
+
+    /* MARQUEE REVIEWS */
+    .marquee-section {
+      background: var(--color-primary);
+      color: #fff;
+      padding: 20px 0;
+      overflow: hidden;
+      white-space: nowrap;
+      position: relative;
+    }
+    .marquee-track {
+      display: inline-flex;
+      animation: marquee 35s linear infinite;
+      gap: 30px;
+    }
+    .marquee-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 10px 22px;
+      border-radius: 40px;
+      font-size: 0.9rem;
+    }
+    .marquee-stars { color: #f59e0b; font-size: 0.85rem; }
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* AMENITIES & SOLVING PAIN POINTS */
+    .section-padding {
+      padding: 80px 5vw;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+    .section-header {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+    .section-header h2 {
+      font-family: var(--font-display);
+      font-size: 2.3rem;
+      color: var(--color-primary);
+      margin-bottom: 12px;
+    }
+    .section-header p {
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    .solutions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+    }
+    .solution-card {
+      background: #fff;
+      border: 1px solid rgba(91, 92, 86, 0.15);
+      padding: 30px 25px;
+      border-radius: 16px;
+      transition: var(--transition);
+      position: relative;
+    }
+    .solution-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 30px rgba(42, 45, 37, 0.08);
+      border-color: var(--color-gold);
+    }
+    .card-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      background: var(--color-sand);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      font-size: 1.4rem;
+    }
+    .solution-card h3 {
+      font-size: 1.25rem;
+      color: var(--color-primary);
+      margin-bottom: 10px;
+    }
+    .solution-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* INTERACTIVE MENU & CART */
+    .menu-section {
+      background: #fff;
+      border-radius: 30px;
+      padding: 60px 4vw;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.03);
+    }
+    .menu-layout {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 35px;
+      align-items: start;
+    }
+    .menu-categories {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding-bottom: 15px;
+      margin-bottom: 25px;
+    }
+    .cat-btn {
+      background: var(--color-cream);
+      border: 1px solid var(--color-accent);
+      color: var(--color-primary);
+      padding: 8px 20px;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      white-space: nowrap;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+    .cat-btn.active {
+      background: var(--color-primary);
+      color: #fff;
+      border-color: var(--color-primary);
+    }
+    .dishes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .dish-card {
+      background: var(--color-cream);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid rgba(0,0,0,0.05);
+      transition: var(--transition);
+    }
+    .dish-card:hover {
+      border-color: var(--color-gold);
+    }
+    .dish-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 8px;
+    }
+    .dish-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--color-primary);
+    }
+    .dish-price {
+      font-weight: 700;
+      color: var(--color-gold-dark);
+      font-size: 1rem;
+    }
+    .dish-desc {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+    .dish-add-btn {
+      background: var(--color-primary);
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+    .dish-add-btn:hover {
+      background: var(--color-gold-dark);
+    }
+
+    /* CART SIDEBAR */
+    .cart-box {
+      background: var(--color-cream);
+      border: 1px solid rgba(91, 92, 86, 0.2);
+      border-radius: 18px;
+      padding: 24px;
+      position: sticky;
+      top: 95px;
+    }
+    .cart-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--color-primary);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .cart-items {
+      max-height: 280px;
+      overflow-y: auto;
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #fff;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+    }
+    .cart-item-info span {
+      display: block;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+    }
+    .cart-total {
+      border-top: 1px dashed rgba(91, 92, 86, 0.3);
+      padding-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--color-primary);
+      margin-bottom: 16px;
+    }
+    .btn-checkout {
+      width: 100%;
+      background: #25D366;
+      color: #fff;
+      border: none;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: var(--transition);
+    }
+    .btn-checkout:hover {
+      background: #1eb956;
+    }
+    .empty-cart-msg {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      text-align: center;
+      padding: 20px 0;
+    }
+
+    /* GALLERY */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+      margin-top: 30px;
+    }
+    .gallery-grid img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      border-radius: 12px;
+      transition: var(--transition);
+    }
+    .gallery-grid img:hover {
+      transform: scale(1.02);
+    }
+
+    /* MAP & LOCATION */
+    .location-card {
+      background: #fff;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .map-frame iframe {
+      width: 100%;
+      height: 100%;
+      min-height: 380px;
+      border: none;
+    }
+    .location-details {
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .location-details h3 {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      color: var(--color-primary);
+      margin-bottom: 15px;
+    }
+    .loc-item {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 16px;
+      color: var(--text-dark);
+      font-size: 0.95rem;
+    }
+    .social-row {
+      display: flex;
+      gap: 12px;
+      margin-top: 20px;
+    }
+    .social-icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--color-sand);
+      color: var(--color-primary);
+      text-decoration: none;
+      font-weight: 700;
+      transition: var(--transition);
+    }
+    .social-icon-btn:hover {
+      background: var(--color-primary);
+      color: #fff;
+    }
+
+    /* STICKY BOTTOM BAR */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #111310;
+      color: #fff;
+      padding: 12px 25px;
+      z-index: 9999;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 2px solid var(--color-gold);
+      box-shadow: 0 -5px 20px rgba(0,0,0,0.2);
+    }
+    .bar-info {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .bar-tag {
+      background: var(--color-gold);
+      color: #000;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
+    .countdown {
+      font-family: monospace;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #e5e7eb;
+      letter-spacing: 1px;
+    }
+    .bar-cta {
+      background: linear-gradient(135deg, var(--color-gold) 0%, var(--color-gold-dark) 100%);
+      color: #000;
+      padding: 10px 22px;
+      border-radius: 30px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      border: none;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .bar-cta:hover {
+      filter: brightness(1.1);
+      transform: scale(1.02);
+    }
+
+    /* PRICING MODAL */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.75);
+      backdrop-filter: blur(6px);
+      z-index: 10001;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-overlay.open {
+      display: flex;
+    }
+    .pricing-modal {
+      background: #fff;
+      width: 100%;
+      max-width: 950px;
+      border-radius: 20px;
+      padding: 35px;
+      position: relative;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal-close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: #eee;
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+    [dir="ltr"] .modal-close { right: auto; left: 20px; }
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 30px;
+    }
+    .pricing-tier {
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 25px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+    .pricing-tier.featured {
+      border: 2px solid var(--color-gold);
+      background: #FAFAF7;
+    }
+    .tier-badge {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--color-gold);
+      color: #000;
+      font-size: 0.7rem;
+      padding: 2px 10px;
+      border-radius: 10px;
+      font-weight: 700;
+    }
+    .tier-name { font-size: 1.2rem; font-weight: 700; color: var(--color-primary); }
+    .tier-price {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--color-primary);
+      margin: 15px 0;
+    }
+    .tier-price span { font-size: 0.85rem; font-weight: 400; color: var(--text-muted); }
+    .tier-features {
+      list-style: none;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 25px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .tier-features li::before {
+      content: "✓ ";
+      color: var(--color-gold-dark);
+      font-weight: bold;
+    }
+    .tier-btn {
+      display: block;
+      text-align: center;
+      background: var(--color-primary);
+      color: #fff;
+      text-decoration: none;
+      padding: 10px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      transition: var(--transition);
+    }
+    .pricing-tier.featured .tier-btn {
+      background: var(--color-gold-dark);
+    }
+    .tier-btn:hover { opacity: 0.9; }
+
+    @media (max-width: 900px) {
+      .hero-container { grid-template-columns: 1fr; }
+      .menu-layout { grid-template-columns: 1fr; }
+      .location-card { grid-template-columns: 1fr; }
+      .pricing-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; }
+      .bottom-bar { flex-direction: column; gap: 8px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <a href="#" class="logo">
+      DALIDA
+      <span>CUISINE • ZAMALEK</span>
+    </a>
+    <div class="nav-actions">
+      <button class="lang-toggle" id="langBtn" onclick="toggleLanguage()">English</button>
+      <a href="https://wa.me/201033000071?text=Hello%20Dalida%20Cuisine%20el%20zamalek%2C%20I%27d%20like%20to%20inquire." target="_blank" class="btn-reserve">
+        <span class="ar-only">احجز طاولتك</span>
+        <span class="en-only">Book a Table</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <header class="hero">
+    <div class="hero-container">
+      <div class="hero-content">
+        <div class="hero-badge">
+          ★ <span class="ar-only">4.5 نجوم (1,342+ تقييم حقيقي في الزمالك)</span>
+          <span class="en-only">4.5 Stars (1,342+ Verified Reviews)</span>
+        </div>
+        <h1 class="hero-title">
+          <span class="ar-only">أناقة النيل، سحر الكمان، ونكهات صُنعت بشغف في الزمالك</span>
+          <span class="en-only">Nile Elegance, Live Violin & Culinary Passion in Zamalek</span>
+        </h1>
+        <p class="hero-subtitle">
+          <span class="ar-only">في 33 شارع أبو الفدا، نجمع لك بين فخامة الضيافة المصرية، القهوة المختصة V60، وألذ الحلويات والمشويات في أجواء صممت لراحتك.</span>
+          <span class="en-only">At 33b Abou El Feda St, immerse in bespoke Egyptian hospitality, specialty V60 brews, divine cheesecakes, and tranquil live violin notes.</span>
+        </p>
+        <div class="hero-cta">
+          <a href="#menu" class="btn-primary">
+            <span class="ar-only">تصفح المنيو والطلب الفوري</span>
+            <span class="en-only">Explore Menu & Order</span>
+          </a>
+          <a href="https://www.google.com/maps/search/?api=1&query=Dalida+Cuisine+el+zamalek+33b+Abou+El+Feda%2C+Mohammed+Mazhar%2C+Zamalek%2C+Giza+Governorate+4271111%2C+Egypt" target="_blank" class="btn-secondary">
+            <span class="ar-only">الاتجاهات عبر الخريطة</span>
+            <span class="en-only">Get Directions</span>
+          </a>
+        </div>
+      </div>
+      <div class="hero-image-frame">
+        <img src="https://lh3.googleusercontent.com/grass-cs/AABkmLegjA302v3XBtOnQykIul7s-iTVgRi_U82czrl4EPAlA3VsVrJvlpK3fnyqu5liMhuYmwbv5BUQqgJAmWEVcsOZMbpAqA6LjqQYglcWZ2Wd4WMVVwf2xqYZ2ITsF_yclxxi58Zo" onerror="this.src='https://img.restaurantguru.com/c6c7-Restaurant-Dalida-Cuisine-el-zamalek-facade.jpg?@m@t@s@d'" alt="Dalida Cuisine Ambience Zamalek" />
+        <div class="hero-floating-card">
+          <h4>33b Abou El Feda</h4>
+          <p class="ar-only">مفتوح 24 ساعة لخدمتك في الزمالك</p>
+          <p class="en-only">Open 24/7 in Mohammed Mazhar, Zamalek</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MARQUEE GOOGLE REVIEWS -->
+  <section class="marquee-section">
+    <div class="marquee-track">
+      <div class="marquee-item">
+        <span class="marquee-stars">★★★★★</span>
+        <span>"الكمان جميل جداً والقهوة لذيذة مرة واللاتيه رهيب ومظبوط" — عميل موثّق</span>
+      </div>
+      <div class="marquee-item">
+        <span class="marquee-stars">★★★★★</span>
+        <span>"The violin is beautiful, coffee is absolutely delicious, V60 was spot-on!" — Verified Diner</span>
+      </div>
+      <div class="marquee-item">
+        <span class="marquee-stars">★★★★★</span>
+        <span>"خدمة راقية جداً وأصطف محترم وعسول، تجربة ممتازة في الزمالك" — زائر معتمد</span>
+      </div>
+      <div class="marquee-item">
+        <span class="marquee-stars">★★★★★</span>
+        <span>"Cheesecake was heavenly, warm ambience by Abou El Feda." — Google Review</span>
+      </div>
+      <div class="marquee-item">
+        <span class="marquee-stars">★★★★★</span>
+        <span>"أجواء راقية وطاقم عمل خدوم وخلوق جداً.. المكان المفضل دائماً" — أحمد س.</span>
+      </div>
+      <!-- Duplicate for infinite marquee loop -->
+      <div class="marquee-item">
+        <span class="marquee-stars">★★★★★</span>
+        <span>"الكمان جميل جداً والقهوة لذيذة مرة واللاتيه رهيب ومظبوط" — عميل موثّق</span>
+      </div>
+      <div class="marquee-item">
+        <span class="marquee-stars">★★★★★</span>
+        <span>"The violin is beautiful, coffee is absolutely delicious, V60 was spot-on!" — Verified Diner</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOLVING OPERATIONAL PAIN POINTS -->
+  <section class="section-padding">
+    <div class="section-header">
+      <h2>
+        <span class="ar-only">تجربة سلسة صُممت لراحتك التامة</span>
+        <span class="en-only">A Flawless Dining & Visit Experience</span>
+      </h2>
+      <p>
+        <span class="ar-only">عالجنا كل تفاصيل الزيارة في أبو الفدا لتستمتع بليلتك دون قلق من أوقات الذروة أو الانتظار.</span>
+        <span class="en-only">We solved every inconvenience—from peak-hour reservations to direct ordering and convenient Zamalek arrival.</span>
+      </p>
+    </div>
+    <div class="solutions-grid">
+      <div class="solution-card">
+        <div class="card-icon">🎻</div>
+        <h3>
+          <span class="ar-only">أمسيات الكمان الحية</span>
+          <span class="en-only">Live Violin Evenings</span>
+        </h3>
+        <p>
+          <span class="ar-only">استمتع بنغمات الكمان الرائعة التي يعشقها زوارنا يومياً لتجعل عشاءك أو لقاءك لحظة لا تُنسى.</span>
+          <span class="en-only">Enchanting daily live violin performances complimenting the cozy aesthetic and riverside breeze.</span>
+        </p>
+      </div>
+      <div class="solution-card">
+        <div class="card-icon">⚡</div>
+        <h3>
+          <span class="ar-only">حجز مباشر بدون انتظار الذروة</span>
+          <span class="en-only">Direct Instant Booking</span>
+        </h3>
+        <p>
+          <span class="ar-only">تجنب ازدحام ساعات المساء بحجز طاولتك بضغطة زر وتأكيد فوري مباشرة عبر الواتساب.</span>
+          <span class="en-only">Avoid Zamalek peak hour delays with seamless advance table reservations and dedicated host reception.</span>
+        </p>
+      </div>
+      <div class="solution-card">
+        <div class="card-icon">☕</div>
+        <h3>
+          <span class="ar-only">قهوة مختصة & تشيز كيك</span>
+          <span class="en-only">Specialty Brews & Desserts</span>
+        </h3>
+        <p>
+          <span class="ar-only">تقطير يدوي V60، لاتيه موزون باحترافية، وتشيز كيك طازج حاز على إشادة مئات المسافرين.</span>
+          <span class="en-only">Handcrafted V60 drip, perfectly dialed-in lattes, and artisanal cheesecakes celebrated by guests worldwide.</span>
+        </p>
+      </div>
+      <div class="solution-card">
+        <div class="card-icon">🚗</div>
+        <h3>
+          <span class="ar-only">موقع سهل وتوصيات الركن</span>
+          <span class="en-only">Abou El Feda Accessibility</span>
+        </h3>
+        <p>
+          <span class="ar-only">دليل وصول مباشر مع لوكيشن دقيق وتوجيه لأقرب مواقف سيارات متاحة في شارع أبو الفدا.</span>
+          <span class="en-only">Accurate GPS routing and parking tips right by Abou El Feda & Mohammed Mazhar street.</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE MENU & WHATSAPP CART -->
+  <section class="section-padding" id="menu">
+    <div class="section-header">
+      <h2>
+        <span class="ar-only">قائمة الطعام والطلب المباشر</span>
+        <span class="en-only">Interactive Menu & WhatsApp Cart</span>
+      </h2>
+      <p>
+        <span class="ar-only">اختر أطباقك المفضلة وأرسل طلبك مباشرة لواتساب المطعم بدون عمولات تطبيقات التوصيل.</span>
+        <span class="en-only">Select dishes to your cart and send your order straight to Dalida Cuisine without middleman commissions.</span>
+      </p>
+    </div>
+
+    <div class="menu-section">
+      <div class="menu-layout">
+        <div>
+          <div class="menu-categories">
+            <button class="cat-btn active" onclick="filterMenu('all', this)">
+              <span class="ar-only">الكل</span><span class="en-only">All</span>
+            </button>
+            <button class="cat-btn" onclick="filterMenu('coffee', this)">
+              <span class="ar-only">قهوة & حلويات</span><span class="en-only">Coffee & Dessert</span>
+            </button>
+            <button class="cat-btn" onclick="filterMenu('mains', this)">
+              <span class="ar-only">الأطباق الرئيسية</span><span class="en-only">Mains & Grills</span>
+            </button>
+            <button class="cat-btn" onclick="filterMenu('appetizers', this)">
+              <span class="ar-only">مقبلات و مقرمشات</span><span class="en-only">Appetizers</span>
+            </button>
+          </div>
+
+          <div class="dishes-grid" id="dishesGrid">
+            <!-- Item 1 -->
+            <div class="dish-card" data-category="coffee">
+              <div class="dish-header">
+                <div class="dish-title"><span class="ar-only">قهوة V60 مقطرة</span><span class="en-only">Specialty V60 Drip</span></div>
+                <div class="dish-price">95 EGP</div>
+              </div>
+              <p class="dish-desc"><span class="ar-only">بن فاخر مختص يُحضر طازجاً بنكهات متوازنة.</span><span class="en-only">Premium single origin beans precisely filtered.</span></p>
+              <button class="dish-add-btn" onclick="addToCart('Specialty V60', 95)"><span class="ar-only">+ أضف للطلب</span><span class="en-only">+ Add to Order</span></button>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="dish-card" data-category="coffee">
+              <div class="dish-header">
+                <div class="dish-title"><span class="ar-only">تشيز كيك داليدا الخاص</span><span class="en-only">Dalida Signature Cheesecake</span></div>
+                <div class="dish-price">140 EGP</div>
+              </div>
+              <p class="dish-desc"><span class="ar-only">قوام كريمي ناعم مع صوص التوت البري الطازج.</span><span class="en-only">Rich velvety texture topped with wild berry compote.</span></p>
+              <button class="dish-add-btn" onclick="addToCart('Dalida Signature Cheesecake', 140)"><span class="ar-only">+ أضف للطلب</span><span class="en-only">+ Add to Order</span></button>
+            </div>
+
+            <!-- Item 3 -->
+            <div class="dish-card" data-category="mains">
+              <div class="dish-header">
+                <div class="dish-title"><span class="ar-only">ميكس جريل مشوي على الفحم</span><span class="en-only">Charcoal Mixed Grill</span></div>
+                <div class="dish-price">380 EGP</div>
+              </div>
+              <p class="dish-desc"><span class="ar-only">تشكيلة كباب وكفتة وشيش طاووق مع أرز شرقي.</span><span class="en-only">Skewers of spiced kebab, kofta, and shish tawook with basmati rice.</span></p>
+              <button class="dish-add-btn" onclick="addToCart('Charcoal Mixed Grill', 380)"><span class="ar-only">+ أضف للطلب</span><span class="en-only">+ Add to Order</span></button>
+            </div>
+
+            <!-- Item 4 -->
+            <div class="dish-card" data-category="mains">
+              <div class="dish-header">
+                <div class="dish-title"><span class="ar-only">بيف فيليه مع صوص المشروم</span><span class="en-only">Beef Fillet w/ Mushroom</span></div>
+                <div class="dish-price">420 EGP</div>
+              </div>
+              <p class="dish-desc"><span class="ar-only">قطعة لحم تندرلوين طرية مع بطاطس بوريه وخضار سوتيه.</span><span class="en-only">Tenderloin steak drenched in rich wild mushroom cream.</span></p>
+              <button class="dish-add-btn" onclick="addToCart('Beef Fillet Steak', 420)"><span class="ar-only">+ أضف للطلب</span><span class="en-only">+ Add to Order</span></button>
+            </div>
+
+            <!-- Item 5 -->
+            <div class="dish-card" data-category="coffee">
+              <div class="dish-header">
+                <div class="dish-title"><span class="ar-only">سبانش لاتيه مميز</span><span class="en-only">Iced / Hot Spanish Latte</span></div>
+                <div class="dish-price">110 EGP</div>
+              </div>
+              <p class="dish-desc"><span class="ar-only">مزيج الإسبريسو الفاخر مع حليب مكثف محلى.</span><span class="en-only">Balanced espresso with silky condensed milk.</span></p>
+              <button class="dish-add-btn" onclick="addToCart('Spanish Latte', 110)"><span class="ar-only">+ أضف للطلب</span><span class="en-only">+ Add to Order</span></button>
+            </div>
+
+            <!-- Item 6 -->
+            <div class="dish-card" data-category="appetizers">
+              <div class="dish-header">
+                <div class="dish-title"><span class="ar-only">مقبلات شرقية مشكلة</span><span class="en-only">Oriental Mezze Platter</span></div>
+                <div class="dish-price">160 EGP</div>
+              </div>
+              <p class="dish-desc"><span class="ar-only">حمص بيروتي، متبل باذنجان، ورق عنب وسمبوسك جبنة.</span><span class="en-only">Hummus, mutabbal, vine leaves, and crispy cheese sambousek.</span></p>
+              <button class="dish-add-btn" onclick="addToCart('Oriental Mezze', 160)"><span class="ar-only">+ أضف للطلب</span><span class="en-only">+ Add to Order</span></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- CART BOX -->
+        <aside class="cart-box">
+          <div class="cart-title">
+            <span>
+              <span class="ar-only">🛒 سلة الطلب</span>
+              <span class="en-only">🛒 Your Cart</span>
+            </span>
+            <span id="cartCount" style="font-size:0.85rem; color:var(--color-gold-dark);">0 أطباق</span>
+          </div>
+          <div class="cart-items" id="cartList">
+            <p class="empty-cart-msg">
+              <span class="ar-only">لم تقم بإضافة أي أصناف بعد</span>
+              <span class="en-only">Your order is empty</span>
+            </p>
+          </div>
+          <div class="cart-total">
+            <span class="ar-only">الإجمالي:</span>
+            <span class="en-only">Total:</span>
+            <span id="cartTotal">0 EGP</span>
+          </div>
+          <button class="btn-checkout" onclick="sendWhatsAppOrder()">
+            <span>📲</span>
+            <span class="ar-only">إرسال الطلب عبر الواتساب</span>
+            <span class="en-only">Order via WhatsApp</span>
+          </button>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ATMOSPHERE GALLERY -->
+  <section class="section-padding">
+    <div class="section-header">
+      <h2>
+        <span class="ar-only">أجواء Dalida بالزمالك</span>
+        <span class="en-only">Dalida Atmosphere & Moments</span>
+      </h2>
+      <p>
+        <span class="ar-only">لقطات واقعية من مطعمنا في 33 شارع أبو الفدا</span>
+        <span class="en-only">Real captures from our Abou El Feda dining haven</span>
+      </p>
+    </div>
+    <div class="gallery-grid">
+      <img src="https://scenenow.com/Content/editor_api/images/235943624_508686956888439_5543795742762790794_n-560c7fcb-df76-42f2-b9a5-7ea7fb4d6040.jpg" onerror="this.style.display='none'" alt="Dalida Cuisine Interior">
+      <img src="https://img.restaurantguru.com/r885-Dalida-el-zamalek-meat.jpg" onerror="this.style.display='none'" alt="Dalida Meals">
+      <img src="https://img.restaurantguru.com/cae5-Restaurant-Dalida-Cuisine-el-zamalek-meals.jpg?@m@t@s@d" onerror="this.style.display='none'" alt="Dalida Food Platter">
+    </div>
+  </section>
+
+  <!-- EMBEDDED MAP & CONTACT -->
+  <section class="section-padding">
+    <div class="location-card">
+      <div class="location-details">
+        <h3>Dalida Cuisine</h3>
+        <div class="loc-item">
+          <span>📍</span>
+          <div>
+            <strong><span class="ar-only">العنوان:</span><span class="en-only">Address:</span></strong><br>
+            33b Abou El Feda, Mohammed Mazhar, Zamalek, Giza Governorate 4271111, Egypt
+          </div>
+        </div>
+        <div class="loc-item">
+          <span>📞</span>
+          <div>
+            <strong><span class="ar-only">الهاتف:</span><span class="en-only">Phone:</span></strong><br>
+            <a href="tel:+201033000071" style="color: inherit; text-decoration: none;">+20 103 300 0071</a>
+          </div>
+        </div>
+        <div class="loc-item">
+          <span>⏰</span>
+          <div>
+            <strong><span class="ar-only">ساعات العمل:</span><span class="en-only">Hours:</span></strong><br>
+            <span class="ar-only">مفتوح 24 ساعة يومياً</span>
+            <span class="en-only">Open 24 hours daily</span>
+          </div>
+        </div>
+        <div style="margin-top: 15px;">
+          <a href="https://www.google.com/maps/search/?api=1&query=Dalida+Cuisine+el+zamalek+33b+Abou+El+Feda%2C+Mohammed+Mazhar%2C+Zamalek%2C+Giza+Governorate+4271111%2C+Egypt" target="_blank" class="btn-primary" style="display: inline-block; padding: 10px 22px; font-size: 0.85rem;">
+            <span class="ar-only">فتح في خرائط Google</span>
+            <span class="en-only">Open in Google Maps</span>
+          </a>
+        </div>
+        <div class="social-row">
+          <a href="https://www.instagram.com/reel/Ctno4OqN3Hd/" target="_blank" class="social-icon-btn" title="Instagram">IG</a>
+          <a href="https://www.tiktok.com/discover/dalida-cuisine-el-zamalek" target="_blank" class="social-icon-btn" title="TikTok">TT</a>
+          <a href="https://www.facebook.com/Dalida-Egypt-100779202275313/" target="_blank" class="social-icon-btn" title="Facebook">FB</a>
+        </div>
+      </div>
+      <div class="map-frame">
+        <iframe 
+          src="https://maps.google.com/maps?q=Dalida+Cuisine+el+zamalek+33b+Abou+El+Feda%2C+Mohammed+Mazhar%2C+Zamalek%2C+Giza+Governorate+4271111%2C+Egypt&t=&z=15&ie=UTF8&iwloc=&output=embed"
+          loading="lazy"
+          allowfullscreen>
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- STICKY BOTTOM ACTIVATION BAR -->
+  <div class="bottom-bar">
+    <div class="bar-info">
+      <span class="bar-tag">GHAREEB STUDIO DEMO</span>
+      <div>
+        <span class="ar-only">صلاحية العرض المسبق المخصص لـ Dalida Cuisine: </span>
+        <span class="en-only">Bespoke Preview Expiring for Dalida Cuisine: </span>
+        <span class="countdown" id="countdownClock">06d : 23h : 59m : 50s</span>
+      </div>
+    </div>
+    <button class="bar-cta" onclick="openPricingModal()">
+      <span class="ar-only">تفعيل موقع المطعم وحزم الأسعار ←</span>
+      <span class="en-only">Activate Website & View Tiers →</span>
+    </button>
+  </div>
+
+  <!-- 3-TIER PRICING MODAL -->
+  <div class="modal-overlay" id="pricingModal">
+    <div class="pricing-modal">
+      <button class="modal-close" onclick="closePricingModal()">&times;</button>
+      <div style="text-align: center;">
+        <h2 style="font-size: 1.8rem; color: var(--color-primary); margin-bottom: 8px;">
+          <span class="ar-only">باقات التفعيل والانطلاق الرقمي لمطعم داليدا</span>
+          <span class="en-only">Digital Activation Packages for Dalida Cuisine</span>
+        </h2>
+        <p style="color: var(--text-muted); font-size: 0.9rem;">
+          <span class="ar-only">امتلك موقعك بالكامل، وفر عمولات التوصيل، واربط كل طاولات الزمالك بمنيو NFC ذكي</span>
+          <span class="en-only">Own your direct channel, eliminate 20-25% delivery app cuts & elevate customer service</span>
+        </p>
+      </div>
+
+      <div class="pricing-grid">
+        <!-- TIER 1 -->
+        <div class="pricing-tier">
+          <div>
+            <div class="tier-name">
+              <span class="ar-only">الباقة الأساسية</span>
+              <span class="en-only">Essential Presence</span>
+            </div>
+            <div class="tier-price">3,500 <span>EGP</span></div>
+            <ul class="tier-features">
+              <li>موقع إلكتروني كامل أحادي الصفحة</li>
+              <li>دعم ثنائي اللغة (عربي / English)</li>
+              <li>عرض تقييمات جوجل الحية وموقع أبو الفدا</li>
+              <li>سلة طلبات واتساب تفاعلية مباشرة</li>
+              <li>استضافة فائقة السرعة ودومين خاص</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/+201022670393?text=Hello%20GHAREEB%2C%20I%20want%20to%20activate%20Tier%201%20for%20Dalida%20Cuisine%20el%20zamalek" target="_blank" class="tier-btn">
+            <span class="ar-only">اختيار الباقة الأساسية</span>
+            <span class="en-only">Select Essential</span>
+          </a>
+        </div>
+
+        <!-- TIER 2 -->
+        <div class="pricing-tier featured">
+          <span class="tier-badge"><span class="ar-only">الأكثر طلباً للمطاعم</span><span class="en-only">Best Value</span></span>
+          <div>
+            <div class="tier-name">
+              <span class="ar-only">باقة الطاولات والخرائط</span>
+              <span class="en-only">Pro + NFC Stands</span>
+            </div>
+            <div class="tier-price">6,000 <span>EGP</span></div>
+            <ul class="tier-features">
+              <li>كل مزايا الباقة الأساسية</li>
+              <li>تحسين وتصدر بروفايل Google Maps بالزمالك</li>
+              <li>15 ستاند طاولة NFC أنيق مع باركود ذكي للمنيو</li>
+              <li>نظام حجز مسبق للطاولات يخفف زحمة الذروة</li>
+              <li>توفير 20-25% من عمولات تطبيقات التوصيل</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/+201022670393?text=Hello%20GHAREEB%2C%20I%20want%20to%20activate%20Tier%202%20for%20Dalida%20Cuisine%20el%20zamalek" target="_blank" class="tier-btn">
+            <span class="ar-only">تفعيل باقة الـ Pro</span>
+            <span class="en-only">Select Pro & NFC</span>
+          </a>
+        </div>
+
+        <!-- TIER 3 -->
+        <div class="pricing-tier">
+          <div>
+            <div class="tier-name">
+              <span class="ar-only">باقة VIP المتكاملة</span>
+              <span class="en-only">VIP Full Operations</span>
+            </div>
+            <div class="tier-price">9,500 <span>EGP</span></div>
+            <ul class="tier-features">
+              <li>كل مميزات باقة الـ Pro + استاندات إضافية</li>
+              <li>ربط تلقائي بالطلبات في Google Sheets و CRM</li>
+              <li>نظام نقاط وولاء وتكرار زيارة الزبائن</li>
+              <li>جلسة تصوير فوتوغرافي احترافية لأطباق القائمة</li>
+              <li>دعم وصيانة أولوية على مدار 12 شهراً</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/+201022670393?text=Hello%20GHAREEB%2C%20I%20want%20to%20activate%20Tier%203%20for%20Dalida%20Cuisine%20el%20zamalek" target="_blank" class="tier-btn">
+            <span class="ar-only">تفعيل باقة VIP الكاملة</span>
+            <span class="en-only">Select VIP Full Suite</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCRIPT -->
+  <script>
+    // Language Toggle State
+    let currentLang = 'ar';
+    function toggleLanguage() {
+      const html = document.documentElement;
+      const langBtn = document.getElementById('langBtn');
+      if (currentLang === 'ar') {
+        html.setAttribute('lang', 'en');
+        html.setAttribute('dir', 'ltr');
+        langBtn.textContent = 'عربي';
+        currentLang = 'en';
+      } else {
+        html.setAttribute('lang', 'ar');
+        html.setAttribute('dir', 'rtl');
+        langBtn.textContent = 'English';
+        currentLang = 'ar';
+      }
+      renderCart();
+    }
+
+    // Menu Filter
+    function filterMenu(category, btn) {
+      document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const dishes = document.querySelectorAll('.dish-card');
+      dishes.forEach(dish => {
+        if (category === 'all' || dish.dataset.category === category) {
+          dish.style.display = 'flex';
+        } else {
+          dish.style.display = 'none';
+        }
+      });
+    }
+
+    // WhatsApp Cart System
+    let cart = [];
+
+    function addToCart(name, price) {
+      const existing = cart.find(item => item.name === name);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ name, price, qty: 1 });
+      }
+      renderCart();
+    }
+
+    function removeFromCart(name) {
+      const index = cart.findIndex(item => item.name === name);
+      if (index !== -1) {
+        if (cart[index].qty > 1) {
+          cart[index].qty -= 1;
+        } else {
+          cart.splice(index, 1);
+        }
+      }
+      renderCart();
+    }
+
+    function renderCart() {
+      const cartList = document.getElementById('cartList');
+      const cartTotal = document.getElementById('cartTotal');
+      const cartCount = document.getElementById('cartCount');
+      
+      let total = 0;
+      let totalItems = 0;
+      cart.forEach(item => {
+        total += item.price * item.qty;
+        totalItems += item.qty;
+      });
+
+      cartCount.textContent = currentLang === 'ar' ? `${totalItems} أصناف` : `${totalItems} items`;
+      cartTotal.textContent = `${total} EGP`;
+
+      if (cart.length === 0) {
+        cartList.innerHTML = `<p class="empty-cart-msg">${currentLang === 'ar' ? 'لم تقم بإضافة أي أصناف بعد' : 'Your order is empty'}</p>`;
+        return;
+      }
+
+      cartList.innerHTML = cart.map(item => `
+        <div class="cart-item">
+          <div class="cart-item-info">
+            <strong>${item.name}</strong>
+            <span>${item.qty} × ${item.price} EGP</span>
+          </div>
+          <div style="display:flex; gap:6px; align-items:center;">
+            <button onclick="removeFromCart('${item.name}')" style="background:#e2e8f0; border:none; width:24px; height:24px; border-radius:4px; cursor:pointer;">-</button>
+            <span style="font-weight:700;">${item.qty}</span>
+            <button onclick="addToCart('${item.name}', ${item.price})" style="background:var(--color-gold); border:none; width:24px; height:24px; border-radius:4px; cursor:pointer;">+</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function sendWhatsAppOrder() {
+      if (cart.length === 0) {
+        alert(currentLang === 'ar' ? 'الرجاء اختيار صنف واحد على الأقل للمتابعة.' : 'Please add at least one dish to order.');
+        return;
+      }
+      let total = 0;
+      let orderLines = cart.map(i => {
+        total += i.price * i.qty;
+        return `- ${i.qty}x ${i.name} (${i.qty * i.price} EGP)`;
+      }).join('%0A');
+
+      const text = `Hello Dalida Cuisine Zamalek,%0A%0AI would like to place an order:%0A${orderLines}%0A%0A*Total: ${total} EGP*%0A%0APlease confirm my order & delivery details.`;
+      window.open(`https://wa.me/201033000071?text=${text}`, '_blank');
+    }
+
+    // 7-Day Countdown Timer
+    const storageKey = 'dalida_timer_target';
+    let targetDate = localStorage.getItem(storageKey);
+    if (!targetDate) {
+      targetDate = new Date().getTime() + (7 * 24 * 60 * 60 * 1000);
+      localStorage.setItem(storageKey, targetDate);
+    } else {
+      targetDate = parseInt(targetDate, 10);
+    }
+
+    function updateClock() {
+      const now = new Date().getTime();
+      const diff = targetDate - now;
+      if (diff <= 0) {
+        document.getElementById('countdownClock').textContent = "00d : 00h : 00m : 00s";
+        return;
+      }
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+      const pad = n => String(n).padStart(2, '0');
+      document.getElementById('countdownClock').textContent = `${pad(days)}d : ${pad(hours)}h : ${pad(minutes)}m : ${pad(seconds)}s`;
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    // Modal Functions
+    function openPricingModal() {
+      document.getElementById('pricingModal').classList.add('open');
+    }
+    function closePricingModal() {
+      document.getElementById('pricingModal').classList.remove('open');
+    }
+    window.onclick = function(event) {
+      const modal = document.getElementById('pricingModal');
+      if (event.target === modal) {
+        closePricingModal();
+      }
+    };
+  </script>
+</body>
+</html>
