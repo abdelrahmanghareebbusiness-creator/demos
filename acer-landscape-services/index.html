@@ -1,0 +1,1600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Acer Landscape Services | Commercial & Residential Grounds Architecture | Nashville, TN</title>
+  <meta name="description" content="Founded in 1981. Premier commercial landscaping, grounds maintenance, irrigation, and landscape construction in Nashville, Tennessee." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --color-primary: #51593D;
+      --color-dark: #323425;
+      --color-accent: #8E9970;
+      --color-sand: #F7F6F1;
+      --color-cream: #EFECE3;
+      --color-text-main: #23251B;
+      --color-text-muted: #5E6252;
+      --color-white: #FFFFFF;
+      --font-display: 'Cinzel', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --transition-editorial: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--color-sand);
+      color: var(--color-text-main);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      overflow-x: hidden;
+      line-height: 1.6;
+      padding-bottom: 74px;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    /* NAVIGATION */
+    .editorial-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(247, 246, 241, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(50, 52, 37, 0.08);
+      z-index: 1000;
+      transition: var(--transition-editorial);
+    }
+
+    .nav-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 1.25rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .brand-logo-img {
+      height: 48px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .brand-title-wrap h1 {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-dark);
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .brand-title-wrap span {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--color-primary);
+      font-weight: 600;
+      display: block;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2.25rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: var(--color-dark);
+      position: relative;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0%;
+      height: 1.5px;
+      background-color: var(--color-primary);
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .phone-cta {
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      color: var(--color-dark);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-primary {
+      background: var(--color-dark);
+      color: var(--color-sand);
+      padding: 0.8rem 1.6rem;
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 600;
+      border: 1px solid var(--color-dark);
+      border-radius: 2px;
+      cursor: pointer;
+      transition: var(--transition-editorial);
+      display: inline-block;
+    }
+
+    .btn-primary:hover {
+      background: var(--color-primary);
+      border-color: var(--color-primary);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(50, 52, 37, 0.15);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--color-dark);
+      padding: 0.8rem 1.6rem;
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 600;
+      border: 1px solid var(--color-dark);
+      border-radius: 2px;
+      cursor: pointer;
+      transition: var(--transition-editorial);
+      display: inline-block;
+    }
+
+    .btn-outline:hover {
+      background: var(--color-dark);
+      color: var(--color-sand);
+    }
+
+    /* HERO SECTION */
+    .hero-editorial {
+      padding: 10rem 2rem 5rem;
+      max-width: 1360px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .hero-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: rgba(81, 89, 61, 0.1);
+      border-left: 3px solid var(--color-primary);
+      padding: 0.45rem 1rem;
+      margin-bottom: 1.5rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--color-dark);
+    }
+
+    .hero-editorial h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 5vw, 4.2rem);
+      line-height: 1.08;
+      color: var(--color-dark);
+      margin-bottom: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-editorial h2 em {
+      font-style: italic;
+      font-weight: 500;
+      color: var(--color-primary);
+    }
+
+    .hero-lead {
+      font-size: 1.15rem;
+      color: var(--color-text-muted);
+      margin-bottom: 2.25rem;
+      line-height: 1.7;
+      max-width: 580px;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+      margin-bottom: 3rem;
+    }
+
+    .hero-badges {
+      display: flex;
+      align-items: center;
+      gap: 2.5rem;
+      border-top: 1px solid rgba(50, 52, 37, 0.12);
+      padding-top: 2rem;
+    }
+
+    .badge-stat h4 {
+      font-family: var(--font-display);
+      font-size: 2.1rem;
+      font-weight: 700;
+      color: var(--color-dark);
+      line-height: 1;
+    }
+
+    .badge-stat p {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--color-text-muted);
+      font-weight: 600;
+      margin-top: 0.35rem;
+    }
+
+    .hero-visual-frame {
+      position: relative;
+    }
+
+    .visual-main-container {
+      position: relative;
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 30px 60px rgba(50, 52, 37, 0.2);
+    }
+
+    .visual-main-container img {
+      width: 100%;
+      height: 520px;
+      object-fit: cover;
+      transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .visual-main-container:hover img {
+      transform: scale(1.04);
+    }
+
+    .floating-accent-card {
+      position: absolute;
+      bottom: -2rem;
+      left: -2rem;
+      background: var(--color-white);
+      padding: 1.75rem;
+      border-radius: 4px;
+      box-shadow: 0 20px 40px rgba(50, 52, 37, 0.15);
+      border-left: 4px solid var(--color-primary);
+      max-width: 280px;
+    }
+
+    .floating-accent-card .stars {
+      color: #E29B12;
+      font-size: 1.1rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .floating-accent-card h5 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--color-dark);
+    }
+
+    .floating-accent-card p {
+      font-size: 0.78rem;
+      color: var(--color-text-muted);
+      margin-top: 0.2rem;
+    }
+
+    /* LIVE SOCIAL PROOF MARQUEE */
+    .proof-banner {
+      background: var(--color-dark);
+      color: var(--color-sand);
+      padding: 1.25rem 0;
+      overflow: hidden;
+      white-space: nowrap;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .marquee-track {
+      display: inline-flex;
+      animation: marquee 32s linear infinite;
+      gap: 4rem;
+    }
+
+    .marquee-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.85rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+
+    .marquee-item span.stars {
+      color: #E2B452;
+      letter-spacing: 2px;
+    }
+
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* PROBLEM / SOLUTION STATEMENT */
+    .section-statement {
+      padding: 6rem 2rem;
+      background: var(--color-cream);
+      border-top: 1px solid rgba(50, 52, 37, 0.08);
+      border-bottom: 1px solid rgba(50, 52, 37, 0.08);
+    }
+
+    .statement-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .statement-title h3 {
+      font-family: var(--font-display);
+      font-size: 2.3rem;
+      color: var(--color-dark);
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+
+    .statement-title p {
+      color: var(--color-primary);
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+    }
+
+    .pain-point-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .pain-box {
+      background: var(--color-sand);
+      padding: 1.5rem;
+      border-radius: 4px;
+      border-left: 3px solid var(--color-primary);
+    }
+
+    .pain-box h4 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--color-dark);
+      margin-bottom: 0.4rem;
+    }
+
+    .pain-box p {
+      font-size: 0.88rem;
+      color: var(--color-text-muted);
+    }
+
+    /* CAPABILITIES / SERVICES */
+    .section-services {
+      padding: 7rem 2rem;
+      max-width: 1360px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto 4rem;
+    }
+
+    .section-tag {
+      display: inline-block;
+      color: var(--color-primary);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-header h3 {
+      font-family: var(--font-display);
+      font-size: 2.6rem;
+      color: var(--color-dark);
+      margin-bottom: 1rem;
+      letter-spacing: -0.01em;
+    }
+
+    .section-header p {
+      color: var(--color-text-muted);
+      font-size: 1.05rem;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    .service-card {
+      background: var(--color-white);
+      border: 1px solid rgba(50, 52, 37, 0.08);
+      padding: 2.5rem 2rem;
+      border-radius: 4px;
+      transition: var(--transition-editorial);
+      position: relative;
+    }
+
+    .service-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0%;
+      height: 3px;
+      background: var(--color-primary);
+      transition: width 0.4s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px rgba(50, 52, 37, 0.09);
+    }
+
+    .service-card:hover::after {
+      width: 100%;
+    }
+
+    .service-number {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--color-accent);
+      margin-bottom: 1.25rem;
+    }
+
+    .service-card h4 {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      color: var(--color-dark);
+      margin-bottom: 0.85rem;
+    }
+
+    .service-card p {
+      font-size: 0.92rem;
+      color: var(--color-text-muted);
+      line-height: 1.65;
+      margin-bottom: 1.5rem;
+    }
+
+    .service-card ul {
+      list-style: none;
+      border-top: 1px solid rgba(50, 52, 37, 0.08);
+      padding-top: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .service-card ul li {
+      font-size: 0.82rem;
+      color: var(--color-text-muted);
+      padding: 0.35rem 0;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .service-card ul li::before {
+      content: '✓';
+      color: var(--color-primary);
+      font-weight: 700;
+    }
+
+    /* INTERACTIVE QUOTE ESTIMATOR */
+    .section-calculator {
+      padding: 6rem 2rem;
+      background: var(--color-cream);
+      border-top: 1px solid rgba(50, 52, 37, 0.08);
+      border-bottom: 1px solid rgba(50, 52, 37, 0.08);
+    }
+
+    .calc-container {
+      max-width: 1080px;
+      margin: 0 auto;
+      background: var(--color-white);
+      padding: 3.5rem;
+      border-radius: 6px;
+      box-shadow: 0 20px 50px rgba(50, 52, 37, 0.08);
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 3.5rem;
+    }
+
+    .calc-inputs h4 {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      color: var(--color-dark);
+      margin-bottom: 0.5rem;
+    }
+
+    .calc-inputs p {
+      color: var(--color-text-muted);
+      font-size: 0.92rem;
+      margin-bottom: 2rem;
+    }
+
+    .input-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--color-dark);
+      margin-bottom: 0.5rem;
+    }
+
+    .input-group select, .input-group input {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border: 1px solid rgba(50, 52, 37, 0.2);
+      border-radius: 4px;
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      background: var(--color-sand);
+      color: var(--color-text-main);
+      outline: none;
+      transition: border-color 0.3s ease;
+    }
+
+    .input-group select:focus, .input-group input:focus {
+      border-color: var(--color-primary);
+    }
+
+    .calc-result-box {
+      background: var(--color-sand);
+      border: 2px dashed var(--color-primary);
+      border-radius: 6px;
+      padding: 2.5rem 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .result-badge {
+      display: inline-block;
+      align-self: center;
+      background: var(--color-primary);
+      color: #fff;
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      font-weight: 700;
+      padding: 0.3rem 0.8rem;
+      border-radius: 20px;
+      margin-bottom: 1.25rem;
+    }
+
+    .estimated-range {
+      font-family: var(--font-display);
+      font-size: 2.75rem;
+      font-weight: 700;
+      color: var(--color-dark);
+      line-height: 1.1;
+      margin-bottom: 0.5rem;
+    }
+
+    .estimated-note {
+      font-size: 0.82rem;
+      color: var(--color-text-muted);
+      margin-bottom: 2rem;
+    }
+
+    /* TESTIMONIALS & REVIEWS SECTION */
+    .section-testimonials {
+      padding: 7rem 2rem;
+      max-width: 1360px;
+      margin: 0 auto;
+    }
+
+    .testimonial-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 3.5rem;
+    }
+
+    .review-card {
+      background: var(--color-white);
+      padding: 2.25rem;
+      border-radius: 4px;
+      border-top: 3px solid var(--color-primary);
+      box-shadow: 0 10px 30px rgba(50, 52, 37, 0.05);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .review-stars {
+      color: #E29B12;
+      font-size: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .review-card blockquote {
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: var(--color-text-main);
+      font-style: italic;
+      margin-bottom: 1.5rem;
+    }
+
+    .review-author {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--color-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .review-meta {
+      font-size: 0.75rem;
+      color: var(--color-text-muted);
+    }
+
+    /* MAP & CONTACT SECTION */
+    .section-contact {
+      padding: 6rem 2rem;
+      background: var(--color-sand);
+      border-top: 1px solid rgba(50, 52, 37, 0.1);
+    }
+
+    .contact-container {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+    }
+
+    .contact-details h3 {
+      font-family: var(--font-display);
+      font-size: 2.4rem;
+      color: var(--color-dark);
+      margin-bottom: 1rem;
+    }
+
+    .contact-info-list {
+      list-style: none;
+      margin: 2rem 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      font-size: 0.95rem;
+    }
+
+    .contact-item strong {
+      display: block;
+      color: var(--color-dark);
+      text-transform: uppercase;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+    }
+
+    .map-frame-box {
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 15px 35px rgba(50, 52, 37, 0.1);
+      border: 1px solid rgba(50, 52, 37, 0.12);
+      position: relative;
+      height: 420px;
+    }
+
+    .map-frame-box iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .directions-overlay-btn {
+      position: absolute;
+      bottom: 1rem;
+      right: 1rem;
+      background: var(--color-dark);
+      color: #fff;
+      padding: 0.6rem 1.2rem;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-weight: 700;
+      border-radius: 2px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    .directions-overlay-btn:hover {
+      background: var(--color-primary);
+    }
+
+    .social-row {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem;
+      background: var(--color-cream);
+      border: 1px solid rgba(50, 52, 37, 0.15);
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--color-dark);
+      border-radius: 2px;
+    }
+
+    .social-btn:hover {
+      background: var(--color-dark);
+      color: #fff;
+    }
+
+    /* FOOTER */
+    .editorial-footer {
+      background: var(--color-dark);
+      color: var(--color-sand);
+      padding: 3.5rem 2rem;
+      font-size: 0.85rem;
+    }
+
+    .footer-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    /* STICKY BOTTOM BAR */
+    .sticky-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: #1D1E16;
+      color: var(--color-sand);
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      padding: 0.85rem 1.5rem;
+      z-index: 9999;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    .bar-info {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      font-size: 0.85rem;
+    }
+
+    .live-pulse {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      background: #4ADE80;
+      border-radius: 50%;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.3); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    .timer-text {
+      font-family: monospace;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 0.2rem 0.6rem;
+      border-radius: 3px;
+      color: #FACC15;
+      font-weight: 700;
+    }
+
+    .btn-upgrade {
+      background: #E29B12;
+      color: #12130E;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-size: 0.78rem;
+      padding: 0.6rem 1.4rem;
+      border-radius: 2px;
+      border: none;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .btn-upgrade:hover {
+      background: #FBBF24;
+    }
+
+    /* MODAL STYLES */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(18, 19, 14, 0.85);
+      backdrop-filter: blur(8px);
+      z-index: 10000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: var(--color-sand);
+      border-radius: 6px;
+      max-width: 980px;
+      width: 100%;
+      padding: 3rem 2.5rem;
+      position: relative;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.5);
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      font-size: 1.75rem;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      color: var(--color-dark);
+      line-height: 1;
+    }
+
+    .modal-header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .modal-header h3 {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      color: var(--color-dark);
+      margin-bottom: 0.5rem;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .pricing-tier {
+      background: var(--color-white);
+      border: 1px solid rgba(50, 52, 37, 0.15);
+      border-radius: 4px;
+      padding: 2rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      transition: var(--transition-editorial);
+    }
+
+    .pricing-tier.featured {
+      border: 2px solid var(--color-primary);
+      box-shadow: 0 10px 25px rgba(81, 89, 61, 0.15);
+    }
+
+    .tier-badge {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--color-primary);
+      color: #fff;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.8rem;
+      border-radius: 12px;
+    }
+
+    .tier-title {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      color: var(--color-dark);
+      margin-bottom: 0.5rem;
+      font-weight: 700;
+    }
+
+    .tier-price {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--color-dark);
+      margin-bottom: 1.25rem;
+      font-family: var(--font-sans);
+    }
+
+    .tier-features {
+      list-style: none;
+      margin-bottom: 2rem;
+    }
+
+    .tier-features li {
+      font-size: 0.8rem;
+      color: var(--color-text-muted);
+      padding: 0.4rem 0;
+      border-bottom: 1px dashed rgba(50,52,37,0.1);
+    }
+
+    .btn-tier {
+      display: block;
+      text-align: center;
+      padding: 0.75rem;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-weight: 700;
+      border-radius: 2px;
+      transition: var(--transition-editorial);
+    }
+
+    .tier-1-btn {
+      background: var(--color-cream);
+      color: var(--color-dark);
+      border: 1px solid var(--color-dark);
+    }
+
+    .tier-2-btn {
+      background: var(--color-primary);
+      color: #fff;
+      border: 1px solid var(--color-primary);
+    }
+
+    .tier-3-btn {
+      background: var(--color-dark);
+      color: #fff;
+      border: 1px solid var(--color-dark);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 992px) {
+      .hero-editorial, .statement-inner, .calc-container, .contact-container {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+      .services-grid, .testimonial-cards, .pricing-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-links { display: none; }
+      .floating-accent-card { position: static; margin-top: 1rem; max-width: 100%; }
+      .visual-main-container img { height: 360px; }
+      .sticky-bar { flex-direction: column; gap: 0.5rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <header class="editorial-nav">
+    <div class="nav-inner">
+      <div class="brand-mark">
+        <img 
+          src="https://acerlandscapeservices.com/wp-content/uploads/2025/03/thumbnail_tag_7.22.24-md.png" 
+          alt="Acer Landscape Services Logo" 
+          class="brand-logo-img"
+          onerror="this.style.display='none'"
+        />
+        <div class="brand-title-wrap">
+          <h1>Acer Landscape</h1>
+          <span>Est. 1981 · Nashville, TN</span>
+        </div>
+      </div>
+      
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#services">Capabilities</a></li>
+          <li><a href="#calculator">Instant Quote</a></li>
+          <li><a href="#reputation">Track Record</a></li>
+          <li><a href="#contact">Our Office</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="tel:+16153508030" class="phone-cta">
+          <span>615-350-8030</span>
+        </a>
+        <a href="#calculator" class="btn-primary">Estimate Project</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero-editorial">
+    <div class="hero-content">
+      <div class="hero-meta">
+        <span>Verified Family Heritage Since 1981</span>
+      </div>
+      <h2>Architectural Grounds & Commercial <em>Excellence.</em></h2>
+      <p class="hero-lead">
+        Subcontractors who communicate proactively, pricing that respects your bottom line, and pristine grounds management for Nashville’s premier commercial complexes and private estates.
+      </p>
+      <div class="hero-cta-group">
+        <a href="#calculator" class="btn-primary">Calculate Estimate</a>
+        <a href="tel:+16153508030" class="btn-outline">Call Jason & Crew</a>
+      </div>
+      <div class="hero-badges">
+        <div class="badge-stat">
+          <h4>43+</h4>
+          <p>Years in Nashville</p>
+        </div>
+        <div class="badge-stat">
+          <h4>★ 4.3</h4>
+          <p>47 Verified Reviews</p>
+        </div>
+        <div class="badge-stat">
+          <h4>100%</h4>
+          <p>Local & Insured</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual-frame">
+      <div class="visual-main-container">
+        <img 
+          src="https://acerlandscapeservices.com/wp-content/uploads/2025/03/DSC_0484-scaled.jpg" 
+          alt="Commercial Landscaping Project in Nashville by Acer Landscape Services" 
+          onerror="this.src='https://lh3.googleusercontent.com/grass-cs/AABkmLfrXhgJiHI-1OdIHSoXLLRPQajJte0_iXQUSuuJ-kmtQsIN7Q7ltHqph45tTKOHfpJNTY1grvOABuOhecwWNqfnYnC2iel4IPFRm01Xh20dAhXF1B5qFR6gs_npYrHOSDy84FY'"
+        />
+      </div>
+      <div class="floating-accent-card">
+        <div class="stars">★★★★★</div>
+        <h5>Prompt & Reliable Subcontracting</h5>
+        <p>“Jason Stewarts has been a pleasure to work with! His responses are always prompt.” — Steve L.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIVE PROOF MARQUEE -->
+  <div class="proof-banner">
+    <div class="marquee-track">
+      <div class="marquee-item"><span class="stars">★★★★★</span> "Very responsive which is hard to find in subcontractors."</div>
+      <div class="marquee-item"><span class="stars">★★★★★</span> Alfred & Julia Stewart Founded 1981 in Nashville, TN</div>
+      <div class="marquee-item"><span class="stars">★★★★★</span> 4.3 Star Rated with 47 Google Client Reviews</div>
+      <div class="marquee-item"><span class="stars">★★★★★</span> Complete Redo of Yards, Irrigation, Storm Water & Trees</div>
+      <div class="marquee-item"><span class="stars">★★★★★</span> Commercial Grounds Maintenance & Certified Tree Care</div>
+      <!-- duplicate for seamless loop -->
+      <div class="marquee-item"><span class="stars">★★★★★</span> "Very responsive which is hard to find in subcontractors."</div>
+      <div class="marquee-item"><span class="stars">★★★★★</span> Alfred & Julia Stewart Founded 1981 in Nashville, TN</div>
+      <div class="marquee-item"><span class="stars">★★★★★</span> 4.3 Star Rated with 47 Google Client Reviews</div>
+      <div class="marquee-item"><span class="stars">★★★★★</span> Complete Redo of Yards, Irrigation, Storm Water & Trees</div>
+      <div class="marquee-item"><span class="stars">★★★★★</span> Commercial Grounds Maintenance & Certified Tree Care</div>
+    </div>
+  </div>
+
+  <!-- SOLVING OPERATIONAL PAIN POINTS -->
+  <section class="section-statement">
+    <div class="statement-inner">
+      <div class="statement-title">
+        <p>Why Property Managers Switch To Acer</p>
+        <h3>No More Subcontractor Ghosting or Murky Bids.</h3>
+        <p style="color: var(--color-text-muted); font-size: 0.95rem; line-height: 1.7; margin-top: 1rem;">
+          Commercial directors in Middle Tennessee don't have time to chase crews. Since 1981, Jason and the Acer team have eliminated the traditional landscape friction with direct updates, predictable timelines, and crystal-clear itemization.
+        </p>
+      </div>
+      <div class="pain-point-grid">
+        <div class="pain-box">
+          <h4>Always-On Direct Communication</h4>
+          <p>No waiting 48 hours for a call back. As our clients testify, we respond promptly to questions, inspections, and project revisions.</p>
+        </div>
+        <div class="pain-box">
+          <h4>Transparent, Competitive Pricing</h4>
+          <p>We scope our grounds maintenance and landscape construction with exact line items, removing unexpected surcharges.</p>
+        </div>
+        <div class="pain-box">
+          <h4>Four-Season Turnkey Responsibility</h4>
+          <p>From summer irrigation and storm-water management to winter ice removal, one contract safeguards your entire property envelope.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES ARCHITECTURE -->
+  <section id="services" class="section-services">
+    <div class="section-header">
+      <span class="section-tag">Nashville Commercial & Estate Care</span>
+      <h3>Engineered Grounds Management</h3>
+      <p>Decades of horticultural skill adapted specifically to Middle Tennessee soil, storm runoff, and seasonal weather patterns.</p>
+    </div>
+
+    <div class="services-grid">
+      <!-- Card 1 -->
+      <div class="service-card">
+        <div class="service-number">01</div>
+        <h4>Grounds Maintenance</h4>
+        <p>Weekly precision turf cutting, edging, seasonal floral rotations, and soil nourishment tailored for corporate campuses and multi-family communities.</p>
+        <ul>
+          <li>Scheduled weekly maintenance visits</li>
+          <li>Agronomic turf health programs</li>
+          <li>Shrub shaping and mulch bed refreshment</li>
+        </ul>
+        <a href="#calculator" class="btn-outline" style="padding: 0.5rem 1rem; font-size: 0.75rem;">Inquire Now</a>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="service-card">
+        <div class="service-number">02</div>
+        <h4>Landscape Construction</h4>
+        <p>Masterful exterior architectural installations, hardscaping, boulder retaining systems, and complete estate redos built for generational longevity.</p>
+        <ul>
+          <li>Architectural plant selection</li>
+          <li>Retaining walls & permeable pavers</li>
+          <li>Commercial site prep & grading</li>
+        </ul>
+        <a href="#calculator" class="btn-outline" style="padding: 0.5rem 1rem; font-size: 0.75rem;">Inquire Now</a>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="service-card">
+        <div class="service-number">03</div>
+        <h4>Irrigation & Water Mgmt</h4>
+        <p>Smart flow controllers, winterization, backflow certification, and drainage systems that keep green spaces healthy while cutting water utility waste.</p>
+        <ul>
+          <li>Smart sensor water conservation</li>
+          <li>Certified backflow prevention</li>
+          <li>Seasonal startup & winter blowouts</li>
+        </ul>
+        <a href="#calculator" class="btn-outline" style="padding: 0.5rem 1rem; font-size: 0.75rem;">Inquire Now</a>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="service-card">
+        <div class="service-number">04</div>
+        <h4>Storm Water Management</h4>
+        <p>Engineered bioswales, retention pond maintenance, and French drain integrations engineered to comply with Nashville Metro watershed mandates.</p>
+        <ul>
+          <li>Metro Nashville storm water compliance</li>
+          <li>Retention & detention basin clearing</li>
+          <li>Erosion stabilization control</li>
+        </ul>
+        <a href="#calculator" class="btn-outline" style="padding: 0.5rem 1rem; font-size: 0.75rem;">Inquire Now</a>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="service-card">
+        <div class="service-number">05</div>
+        <h4>Certified Tree Care</h4>
+        <p>Expert canopy thinning, hazard mitigation, structural pruning, and emergency limb removal protecting structures and foot traffic.</p>
+        <ul>
+          <li>Canopy elevation & sightline trimming</li>
+          <li>Deep root fertilization & insect defense</li>
+          <li>Safe crane-assisted tree dismantling</li>
+        </ul>
+        <a href="#calculator" class="btn-outline" style="padding: 0.5rem 1rem; font-size: 0.75rem;">Inquire Now</a>
+      </div>
+
+      <!-- Card 6 -->
+      <div class="service-card">
+        <div class="service-number">06</div>
+        <h4>Snow & Ice Removal</h4>
+        <p>Zero-tolerance winter road, parking lot, and walkway de-icing to maintain commercial accessibility during Tennessee winter cold snaps.</p>
+        <ul>
+          <li>Pre-storm anti-icing brine applications</li>
+          <li>Commercial lot plowing fleets</li>
+          <li>Safe walkway salt and clearing</li>
+        </ul>
+        <a href="#calculator" class="btn-outline" style="padding: 0.5rem 1rem; font-size: 0.75rem;">Inquire Now</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE CALCULATOR (SOLVING PAIN POINT: TRANSPARENT PRICING) -->
+  <section id="calculator" class="section-calculator">
+    <div class="calc-container">
+      <div class="calc-inputs">
+        <span class="section-tag">Transparent Commercial Tool</span>
+        <h4>Instant Project Estimator</h4>
+        <p>Get a quick, estimated budget range for your property. Select your parameters below for an instant ballpark assessment.</p>
+        
+        <div class="input-group">
+          <label for="calc-service">Primary Service Required</label>
+          <select id="calc-service" onchange="updateEstimate()">
+            <option value="maintenance">Commercial Grounds Maintenance (Annual Contract)</option>
+            <option value="construction">Landscape Construction & Redesign</option>
+            <option value="irrigation">Irrigation Installation / Overhaul</option>
+            <option value="trees">Tree Care & Hazard Management</option>
+            <option value="stormwater">Storm Water & Drainage Solutions</option>
+          </select>
+        </div>
+
+        <div class="input-group">
+          <label for="calc-size">Property / Lot Scale</label>
+          <select id="calc-size" onchange="updateEstimate()">
+            <option value="small">Under 1 Acre (Boutique Commercial / Estate)</option>
+            <option value="medium" selected>1 to 3 Acres (Standard Commercial Lot)</option>
+            <option value="large">3 to 7 Acres (Office Campus / Industrial)</option>
+            <option value="campus">7+ Acres (Enterprise Facility)</option>
+          </select>
+        </div>
+
+        <div class="input-group">
+          <label for="calc-frequency">Service Priority</label>
+          <select id="calc-frequency" onchange="updateEstimate()">
+            <option value="standard">Standard Seasonal Schedule</option>
+            <option value="urgent">Urgent / Expedited Timeline</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="calc-result-box">
+        <span class="result-badge">Estimated Investment</span>
+        <div class="estimated-range" id="estimateDisplay">$1,850 - $2,900</div>
+        <p class="estimated-note" id="estimateDetail">Based on typical monthly contract for a 1-3 acre commercial property in the Nashville metro area.</p>
+        <a href="#contact" class="btn-primary" style="width: 100%; text-align: center;">Lock In On-Site Inspection</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS & REPUTATION -->
+  <section id="reputation" class="section-testimonials">
+    <div class="section-header">
+      <span class="section-tag">Client Endorsements</span>
+      <h3>Direct From Nashville Property Owners</h3>
+      <p>Read what commercial clients and private estate owners say about Jason and the Acer crew.</p>
+    </div>
+
+    <div class="testimonial-cards">
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <blockquote>
+          "Jason and his team were VERY responsive which is hard to find in subcontractors. Their pricing was competitive and they communicated throughout the project (complete redo of our yard, trees, and all landscaping). We will be using them again for all of our landscaping projects." 
+        </blockquote>
+        <div>
+          <div class="review-author">Nashville Estate Client</div>
+          <div class="review-meta">Verified Google Review · 5.0 Stars</div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <blockquote>
+          "Jason Stewarts has been a pleasure to work with! His responses are always prompt and he is quick to address/answer any concerns or questions that I have, which isn't always the norm with landscape companies these days! I highly recommend Acer." 
+        </blockquote>
+        <div>
+          <div class="review-author">Steve Long</div>
+          <div class="review-meta">Verified Google Review · Commercial Account</div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <blockquote>
+          "Founded in 1981 by Alfred and Julia Stewart, Acer carries that rare multi-generational pride. They keep our corporate entrance looking pristine all four seasons. True craftsmanship and integrity." 
+        </blockquote>
+        <div>
+          <div class="review-author">Commercial Facility Manager</div>
+          <div class="review-meta">Nashville, TN · Partner since 2018</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT & LOCATION -->
+  <section id="contact" class="section-contact">
+    <div class="contact-container">
+      <div class="contact-details">
+        <span class="section-tag">Headquarters & Dispatch</span>
+        <h3>Visit or Connect with Acer</h3>
+        <p style="color: var(--color-text-muted);">
+          Centrally located on Stewarts Lane, our dispatch yard covers Davidson County, Williamson County, and the broader Middle Tennessee corridor.
+        </p>
+
+        <ul class="contact-info-list">
+          <li class="contact-item">
+            <div>📍</div>
+            <div>
+              <strong>Headquarters Address</strong>
+              <p>3737 Stewarts Ln, Nashville, TN 37218</p>
+            </div>
+          </li>
+          <li class="contact-item">
+            <div>📞</div>
+            <div>
+              <strong>Direct Dispatch</strong>
+              <p><a href="tel:+16153508030" style="text-decoration: underline;">615-350-8030</a></p>
+            </div>
+          </li>
+          <li class="contact-item">
+            <div>✉️</div>
+            <div>
+              <strong>Email Correspondence</strong>
+              <p><a href="mailto:contact@acerlandscapeservices.com" style="text-decoration: underline;">contact@acerlandscapeservices.com</a></p>
+            </div>
+          </li>
+          <li class="contact-item">
+            <div>⏰</div>
+            <div>
+              <strong>Hours of Operation</strong>
+              <p>Monday – Friday: 7:00 AM – 5:00 PM</p>
+            </div>
+          </li>
+        </ul>
+
+        <div class="social-row">
+          <a href="https://www.instagram.com/acerlandscapeservices/" target="_blank" rel="noopener" class="social-btn">Instagram</a>
+          <a href="https://www.facebook.com/acerlandscapeservices/" target="_blank" rel="noopener" class="social-btn">Facebook</a>
+        </div>
+      </div>
+
+      <div class="map-frame-box">
+        <iframe 
+          title="Acer Landscape Services Location Map"
+          src="https://maps.google.com/maps?q=Acer+Landscape+Services+3737+Stewarts+Ln%2C+Nashville%2C+TN+37218&t=&z=15&ie=UTF8&iwloc=&output=embed"
+          loading="lazy">
+        </iframe>
+        <a href="https://www.google.com/maps/search/?api=1&query=Acer+Landscape+Services+3737+Stewarts+Ln%2C+Nashville%2C+TN+37218" target="_blank" rel="noopener" class="directions-overlay-btn">Get Directions</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="editorial-footer">
+    <div class="footer-inner">
+      <div>
+        <p>© 1981 – 2025 Acer Landscape Services. All Rights Reserved.</p>
+        <p style="font-size: 0.75rem; color: #8E9970; margin-top: 0.25rem;">3737 Stewarts Ln, Nashville, TN 37218 · Commercial & Residential Grounds Architecture</p>
+      </div>
+      <div>
+        <span style="font-size: 0.75rem; color: #8E9970;">Editorial Concept crafted by GHAREEB Digital Studio</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- STICKY BOTTOM ACTIVATION BAR -->
+  <div class="sticky-bar">
+    <div class="bar-info">
+      <span class="live-pulse"></span>
+      <span><strong>Client Upgrade Preview</strong> · Custom Build For Acer Landscape Services</span>
+      <span>Demo Active: <span class="timer-text" id="countdownTimer">6d 23h 59m 59s</span></span>
+    </div>
+    <button class="btn-upgrade" onclick="openPricingModal()">Activate Production Site</button>
+  </div>
+
+  <!-- 3-TIER PRICING MODAL -->
+  <div class="modal-backdrop" id="pricingModal">
+    <div class="modal-content">
+      <button class="close-modal" onclick="closePricingModal()">×</button>
+      <div class="modal-header">
+        <span class="section-tag">Fast Deployment & Secure Transition</span>
+        <h3>Production Activation Packages</h3>
+        <p>Transfer this bespoke high-speed site to your primary domain with SSL, Google Maps optimization, and automated lead capture.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <!-- TIER 1 -->
+        <div class="pricing-tier">
+          <div>
+            <div class="tier-title">Essential Launch</div>
+            <div class="tier-price">$450</div>
+            <ul class="tier-features">
+              <li>Full Editorial Web Redesign</li>
+              <li>Fix Insecure HTTP (SSL Setup)</li>
+              <li>Mobile Responsive & Ultra Fast</li>
+              <li>Interactive Quote Calculator</li>
+              <li>Hosting Migration Assistance</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/+201022670393?text=Hello%20GHAREEB,%20I%20want%20to%20activate%20Tier%201%20for%20Acer%20Landscape%20Services" target="_blank" class="btn-tier tier-1-btn">Select Tier 1</a>
+        </div>
+
+        <!-- TIER 2 -->
+        <div class="pricing-tier featured">
+          <span class="tier-badge">Recommended</span>
+          <div>
+            <div class="tier-title">Growth & Maps</div>
+            <div class="tier-price">$750</div>
+            <ul class="tier-features">
+              <li>Everything in Essential Launch</li>
+              <li><strong>Google Maps & Local SEO Setup</strong></li>
+              <li>Branded QR Review Stand for Trucks</li>
+              <li>47 Review Showcase Sync</li>
+              <li>Speed & Core Web Vitals 95+</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/+201022670393?text=Hello%20GHAREEB,%20I%20want%20to%20activate%20Tier%202%20(+Google%20Maps%20&%20QR)%20for%20Acer%20Landscape%20Services" target="_blank" class="btn-tier tier-2-btn">Select Tier 2</a>
+        </div>
+
+        <!-- TIER 3 -->
+        <div class="pricing-tier">
+          <div>
+            <div class="tier-title">VIP Enterprise</div>
+            <div class="tier-price">$1,150</div>
+            <ul class="tier-features">
+              <li>Everything in Growth & Maps</li>
+              <li><strong>Google Sheets Direct Lead Sync</strong></li>
+              <li>SMS Alerts for Jason on New Quotes</li>
+              <li>Career Application Intake Portal</li>
+              <li>1 Year Maintenance & VIP Support</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/+201022670393?text=Hello%20GHAREEB,%20I%20want%20to%20activate%20Tier%203%20(VIP%20+%20Sheets)%20for%20Acer%20Landscape%20Services" target="_blank" class="btn-tier tier-3-btn">Select Tier 3</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT LOGIC -->
+  <script>
+    // Interactive Quote Estimator Logic
+    function updateEstimate() {
+      const service = document.getElementById('calc-service').value;
+      const size = document.getElementById('calc-size').value;
+      const frequency = document.getElementById('calc-frequency').value;
+      
+      let baseMin = 1200;
+      let baseMax = 2000;
+      let note = 'Estimated monthly contract for Nashville commercial grounds.';
+
+      if (service === 'construction') {
+        baseMin = 8500;
+        baseMax = 18000;
+        note = 'Turnkey landscape design, soil prep, and installation project.';
+      } else if (service === 'irrigation') {
+        baseMin = 2400;
+        baseMax = 5200;
+        note = 'Zoned smart irrigation installation & system calibration.';
+      } else if (service === 'trees') {
+        baseMin = 1500;
+        baseMax = 3800;
+        note = 'Full canopy pruning, deadwood removal, and deep root aeration.';
+      } else if (service === 'stormwater') {
+        baseMin = 3500;
+        baseMax = 7800;
+        note = 'Engineered swales, retention pond clearing & drainage compliance.';
+      }
+
+      // Size Multiplier
+      let multiplier = 1;
+      if (size === 'small') multiplier = 0.7;
+      if (size === 'medium') multiplier = 1.0;
+      if (size === 'large') multiplier = 2.1;
+      if (size === 'campus') multiplier = 3.8;
+
+      // Urgency Multiplier
+      if (frequency === 'urgent') multiplier *= 1.25;
+
+      const minVal = Math.round((baseMin * multiplier) / 50) * 50;
+      const maxVal = Math.round((baseMax * multiplier) / 50) * 50;
+
+      document.getElementById('estimateDisplay').innerText = '$' + minVal.toLocaleString() + ' - $' + maxVal.toLocaleString();
+      document.getElementById('estimateDetail').innerText = note;
+    }
+
+    // 7-Day Live Countdown Timer
+    const storageKey = 'acer_demo_expire_time';
+    let expireTime = localStorage.getItem(storageKey);
+    if (!expireTime) {
+      expireTime = new Date().getTime() + (7 * 24 * 60 * 60 * 1000);
+      localStorage.setItem(storageKey, expireTime);
+    }
+
+    function updateTimer() {
+      const now = new Date().getTime();
+      const distance = expireTime - now;
+      
+      if (distance < 0) {
+        document.getElementById('countdownTimer').innerText = 'EXPIRED';
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      document.getElementById('countdownTimer').innerText = 
+        days + 'd ' + (hours < 10 ? '0' : '') + hours + 'h ' + 
+        (minutes < 10 ? '0' : '') + minutes + 'm ' + 
+        (seconds < 10 ? '0' : '') + seconds + 's';
+    }
+    setInterval(updateTimer, 1000);
+    updateTimer();
+
+    // Modal Functions
+    function openPricingModal() {
+      document.getElementById('pricingModal').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closePricingModal() {
+      document.getElementById('pricingModal').classList.remove('active');
+      document.body.style.overflow = 'auto';
+    }
+
+    window.addEventListener('click', function(e) {
+      const modal = document.getElementById('pricingModal');
+      if (e.target === modal) {
+        closePricingModal();
+      }
+    });
+  </script>
+</body>
+</html>
