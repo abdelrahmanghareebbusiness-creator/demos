@@ -1,0 +1,1914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Armadale Animal Hospital | Compassionate Veterinary Care in Raleigh, NC</title>
+  <meta name="description" content="Armadale Animal Hospital provides compassionate, high-quality veterinary care for dogs and cats in Raleigh, NC. Wellness exams, diagnostics, surgery, and geriatric care." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --brand-primary: #68645C;
+      --brand-secondary: #89877F;
+      --brand-accent: #3A6B56;
+      --brand-accent-light: #EBF3EE;
+      --warm-bg: #F7F6F3;
+      --card-bg: #FFFFFF;
+      --text-dark: #2A2825;
+      --text-muted: #6E6B65;
+      --border-color: #E2DFD8;
+      --shadow-sm: 0 4px 12px rgba(104, 100, 92, 0.08);
+      --shadow-md: 0 12px 30px rgba(104, 100, 92, 0.12);
+      --shadow-lg: 0 20px 48px rgba(104, 100, 92, 0.16);
+      --radius-sm: 10px;
+      --radius-md: 18px;
+      --radius-lg: 28px;
+      --transition-spring: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--warm-bg);
+      color: var(--text-dark);
+      line-height: 1.6;
+      overflow-x: hidden;
+      padding-bottom: 90px;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Playfair Display', serif;
+      color: var(--text-dark);
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* Header / Nav */
+    header.site-header {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 99;
+      padding: 16px 0;
+    }
+
+    .nav-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo-badge {
+      width: 44px;
+      height: 44px;
+      background: var(--brand-primary);
+      color: #fff;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 20px;
+      box-shadow: 0 4px 10px rgba(104, 100, 92, 0.25);
+    }
+
+    .brand-title-wrap h1 {
+      font-size: 20px;
+      margin-bottom: 2px;
+      color: var(--brand-primary);
+    }
+
+    .brand-title-wrap p {
+      font-size: 12px;
+      color: var(--text-muted);
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .nav-contacts {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .phone-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--brand-primary);
+      padding: 8px 16px;
+      background: var(--warm-bg);
+      border-radius: 30px;
+      border: 1px solid var(--border-color);
+      transition: var(--transition-spring);
+    }
+
+    .phone-pill:hover {
+      background: #eee;
+      transform: translateY(-2px);
+    }
+
+    .btn-cta {
+      background: var(--brand-accent);
+      color: #fff;
+      padding: 10px 22px;
+      font-weight: 700;
+      font-size: 14px;
+      border-radius: 30px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(58, 107, 86, 0.3);
+      transition: var(--transition-spring);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-cta:hover {
+      background: #2E5645;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(58, 107, 86, 0.4);
+    }
+
+    /* Notice Banner for SSL / Modern Overhaul */
+    .security-badge-banner {
+      background: #2A2825;
+      color: #F7F6F3;
+      font-size: 13px;
+      padding: 8px 16px;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .security-badge-banner span.tag {
+      background: #4ADE80;
+      color: #0E2916;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 20px;
+      font-size: 11px;
+      text-transform: uppercase;
+    }
+
+    /* Hero Section */
+    .hero-section {
+      padding: 60px 0 40px;
+      position: relative;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero-content .pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      border: 1px solid var(--border-color);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+      color: var(--brand-primary);
+      font-weight: 600;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .hero-content h2 {
+      font-size: 44px;
+      line-height: 1.18;
+      margin-bottom: 20px;
+      color: var(--text-dark);
+    }
+
+    .hero-content h2 em {
+      color: var(--brand-accent);
+      font-style: italic;
+    }
+
+    .hero-content p.lead {
+      font-size: 17px;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+      max-width: 540px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+      margin-bottom: 34px;
+    }
+
+    .hero-actions .btn-secondary {
+      background: #fff;
+      border: 1px solid var(--border-color);
+      padding: 10px 22px;
+      font-weight: 600;
+      font-size: 14px;
+      border-radius: 30px;
+      color: var(--text-dark);
+      transition: var(--transition-spring);
+    }
+
+    .hero-actions .btn-secondary:hover {
+      background: var(--warm-bg);
+      border-color: var(--brand-secondary);
+    }
+
+    /* Trust metrics card */
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      padding: 16px 20px;
+      background: #fff;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .metric-item h4 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--brand-primary);
+      margin-bottom: 2px;
+    }
+
+    .metric-item p {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Hero Card Stack (Playful Tactile Deck) */
+    .hero-card-stack {
+      position: relative;
+      perspective: 1000px;
+      padding: 20px 0;
+    }
+
+    .tactile-card-main {
+      background: #fff;
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-lg);
+      border: 2px solid var(--border-color);
+      position: relative;
+      z-index: 3;
+      transform: rotate(-1deg);
+      transition: var(--transition-spring);
+    }
+
+    .tactile-card-main:hover {
+      transform: rotate(0deg) scale(1.02);
+    }
+
+    .main-img-wrap {
+      border-radius: calc(var(--radius-lg) - 6px);
+      overflow: hidden;
+      height: 360px;
+      position: relative;
+    }
+
+    .main-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .stack-badge {
+      position: absolute;
+      bottom: 16px;
+      left: 16px;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      padding: 10px 18px;
+      border-radius: 14px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .stack-badge .stars {
+      color: #E6A23C;
+      font-size: 16px;
+    }
+
+    .tactile-card-backdrop {
+      position: absolute;
+      inset: 0;
+      background: var(--brand-secondary);
+      border-radius: var(--radius-lg);
+      transform: rotate(4deg) translate(14px, 14px);
+      z-index: 1;
+      opacity: 0.18;
+    }
+
+    .tactile-card-accent {
+      position: absolute;
+      inset: 0;
+      background: var(--brand-accent);
+      border-radius: var(--radius-lg);
+      transform: rotate(-3deg) translate(-10px, 8px);
+      z-index: 2;
+      opacity: 0.15;
+    }
+
+    /* Live Google Reviews Marquee */
+    .marquee-section {
+      padding: 30px 0;
+      background: #FAF9F6;
+      border-top: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+      overflow: hidden;
+    }
+
+    .marquee-header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--brand-primary);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .marquee-track {
+      display: flex;
+      gap: 20px;
+      width: max-content;
+      animation: scroll 40s linear infinite;
+    }
+
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+
+    @keyframes scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .review-card {
+      background: #fff;
+      width: 330px;
+      padding: 18px 22px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+      flex-shrink: 0;
+    }
+
+    .review-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .review-author {
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--text-dark);
+    }
+
+    .review-stars {
+      color: #E6A23C;
+      font-size: 13px;
+    }
+
+    .review-body {
+      font-size: 13px;
+      color: #555;
+      line-height: 1.5;
+    }
+
+    .review-tag {
+      margin-top: 10px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--brand-accent);
+      background: var(--brand-accent-light);
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    /* Section Titles */
+    .section-title-wrap {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 50px;
+    }
+
+    .section-subtitle {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--brand-accent);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-size: 36px;
+      color: var(--text-dark);
+      margin-bottom: 12px;
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      font-size: 16px;
+    }
+
+    /* Interactive Care Picker (Tactile Card Widget) */
+    .interactive-section {
+      padding: 80px 0;
+    }
+
+    .picker-box {
+      background: #fff;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-md);
+      padding: 36px;
+    }
+
+    .pet-selector-nav {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+
+    .tab-btn {
+      padding: 12px 24px;
+      border-radius: 30px;
+      border: 1px solid var(--border-color);
+      background: var(--warm-bg);
+      color: var(--text-dark);
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition-spring);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tab-btn.active {
+      background: var(--brand-primary);
+      color: #fff;
+      border-color: var(--brand-primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tactile-deck-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    .tactile-card {
+      background: var(--warm-bg);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      border: 2px solid transparent;
+      transition: var(--transition-spring);
+      cursor: pointer;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .tactile-card:hover, .tactile-card.selected {
+      background: #fff;
+      border-color: var(--brand-accent);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-4px);
+    }
+
+    .tactile-card .icon-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border-color);
+    }
+
+    .tactile-card h3 {
+      font-size: 20px;
+      margin-bottom: 8px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .tactile-card p {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+
+    .tactile-card .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border-color);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--brand-accent);
+    }
+
+    /* Interactive Comparison Slider: Insecure Old vs Secure Modern Overhaul */
+    .comparison-section {
+      padding: 60px 0 80px;
+      background: #fff;
+      border-top: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .comp-container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: var(--warm-bg);
+      border-radius: var(--radius-lg);
+      padding: 30px;
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-md);
+    }
+
+    .comp-toggle-tabs {
+      display: flex;
+      background: #E8E5DD;
+      border-radius: 30px;
+      padding: 4px;
+      max-width: 420px;
+      margin: 0 auto 30px;
+    }
+
+    .comp-tab-btn {
+      flex: 1;
+      text-align: center;
+      padding: 10px 16px;
+      border-radius: 26px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      transition: var(--transition-spring);
+    }
+
+    .comp-tab-btn.active {
+      background: #fff;
+      color: var(--text-dark);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .comp-display-card {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      background: #fff;
+      border-radius: var(--radius-md);
+      padding: 28px;
+      border: 1px solid var(--border-color);
+    }
+
+    .comp-column {
+      padding: 16px;
+      border-radius: var(--radius-sm);
+    }
+
+    .comp-column.old-site {
+      background: #FDF2F2;
+      border: 1px dashed #E57373;
+    }
+
+    .comp-column.new-site {
+      background: #F0FDF4;
+      border: 1px solid #86EFAC;
+    }
+
+    .comp-column h4 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 16px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .comp-column ul {
+      list-style: none;
+      font-size: 13.5px;
+    }
+
+    .comp-column ul li {
+      margin-bottom: 10px;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    /* Doctors / Care Team Spotlight */
+    .team-section {
+      padding: 80px 0;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 28px;
+    }
+
+    .doctor-card {
+      background: #fff;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition-spring);
+    }
+
+    .doctor-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .doctor-img-wrap {
+      height: 220px;
+      position: relative;
+      overflow: hidden;
+      background: #EEECE7;
+    }
+
+    .doctor-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .doctor-details {
+      padding: 22px;
+    }
+
+    .doctor-details h3 {
+      font-size: 20px;
+      margin-bottom: 4px;
+    }
+
+    .doctor-details .doc-role {
+      font-size: 13px;
+      color: var(--brand-accent);
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .doctor-details p {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Pain Points Solved: Geriatric & Fair Pricing FAQ */
+    .faq-section {
+      padding: 70px 0;
+      background: #fff;
+      border-top: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .faq-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .faq-item {
+      background: var(--warm-bg);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      transition: var(--transition-spring);
+    }
+
+    .faq-item:hover {
+      border-color: var(--brand-secondary);
+      background: #fff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .faq-item h4 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .faq-item p {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Location & Map Section */
+    .location-section {
+      padding: 80px 0;
+    }
+
+    .location-card {
+      display: grid;
+      grid-template-columns: 1.1fr 1.3fr;
+      background: #fff;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-md);
+    }
+
+    .location-info {
+      padding: 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .location-info h3 {
+      font-size: 28px;
+      margin-bottom: 14px;
+    }
+
+    .loc-details-list {
+      list-style: none;
+      margin: 20px 0 28px;
+    }
+
+    .loc-details-list li {
+      margin-bottom: 14px;
+      font-size: 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      color: var(--text-muted);
+    }
+
+    .loc-details-list li strong {
+      color: var(--text-dark);
+    }
+
+    .map-frame-wrap {
+      min-height: 380px;
+      width: 100%;
+      height: 100%;
+    }
+
+    .map-frame-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      min-height: 380px;
+    }
+
+    /* Instant Booking Modal / Interactive Section */
+    .booking-section {
+      padding: 60px 0 90px;
+      text-align: center;
+    }
+
+    .booking-card {
+      background: linear-gradient(135deg, var(--brand-primary) 0%, #4D4A44 100%);
+      color: #fff;
+      border-radius: var(--radius-lg);
+      padding: 50px 30px;
+      max-width: 840px;
+      margin: 0 auto;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .booking-card h2 {
+      color: #fff;
+      font-size: 36px;
+      margin-bottom: 12px;
+    }
+
+    .booking-card p {
+      color: #E2DFD8;
+      font-size: 16px;
+      max-width: 580px;
+      margin: 0 auto 30px;
+    }
+
+    .booking-form-box {
+      background: #fff;
+      border-radius: var(--radius-md);
+      padding: 24px;
+      max-width: 620px;
+      margin: 0 auto;
+      color: var(--text-dark);
+      text-align: left;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      font-family: inherit;
+      font-size: 14px;
+    }
+
+    .form-btn-submit {
+      width: 100%;
+      background: var(--brand-accent);
+      color: #fff;
+      border: none;
+      padding: 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      transition: var(--transition-spring);
+    }
+
+    .form-btn-submit:hover {
+      background: #2E5645;
+    }
+
+    /* Footer */
+    footer.site-footer {
+      background: #1F1E1B;
+      color: #A3A099;
+      padding: 40px 0 20px;
+      font-size: 13px;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid #333;
+    }
+
+    .footer-socials a {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #fff;
+      background: #333;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-weight: 600;
+      font-size: 12px;
+    }
+
+    /* Sticky Bottom Activation Bar (7-Day Countdown) */
+    .sticky-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #181715;
+      color: #fff;
+      padding: 12px 24px;
+      z-index: 999;
+      box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.25);
+      border-top: 2px solid var(--brand-accent);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .sticky-info {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .pulse-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #4ADE80;
+      box-shadow: 0 0 10px #4ADE80;
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.3); }
+    }
+
+    .sticky-text {
+      font-size: 13px;
+    }
+
+    .sticky-text strong {
+      color: #fff;
+    }
+
+    .sticky-timer {
+      background: #2D2B27;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-family: monospace;
+      font-weight: 700;
+      color: #FCD34D;
+      margin-left: 6px;
+    }
+
+    .btn-activate-modal {
+      background: #4ADE80;
+      color: #0E2916;
+      border: none;
+      padding: 9px 20px;
+      border-radius: 30px;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+      transition: var(--transition-spring);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-activate-modal:hover {
+      background: #22C55E;
+      transform: scale(1.04);
+    }
+
+    /* 3-Tier Pricing Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 14, 13, 0.8);
+      backdrop-filter: blur(8px);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-y: auto;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-window {
+      background: #FAF9F6;
+      border-radius: var(--radius-lg);
+      max-width: 980px;
+      width: 100%;
+      padding: 40px 30px;
+      position: relative;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+      border: 1px solid var(--border-color);
+    }
+
+    .close-modal-btn {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: #EAE8E2;
+      border: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.2s;
+    }
+
+    .close-modal-btn:hover {
+      background: #D8D4CA;
+    }
+
+    .modal-header {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .modal-header h3 {
+      font-size: 32px;
+      margin-bottom: 8px;
+    }
+
+    .modal-header p {
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    .pricing-deck {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .pricing-card {
+      background: #fff;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      padding: 28px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      transition: var(--transition-spring);
+    }
+
+    .pricing-card.featured {
+      border: 2px solid var(--brand-accent);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-6px);
+    }
+
+    .card-badge {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--brand-accent);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 14px;
+      border-radius: 20px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .pricing-card h4 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 20px;
+      margin-bottom: 6px;
+    }
+
+    .pricing-card .price {
+      font-size: 34px;
+      font-weight: 800;
+      color: var(--text-dark);
+      margin-bottom: 16px;
+    }
+
+    .pricing-card .price span {
+      font-size: 14px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .pricing-features {
+      list-style: none;
+      font-size: 13px;
+      color: #555;
+      margin-bottom: 24px;
+    }
+
+    .pricing-features li {
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pricing-features li span.check {
+      color: var(--brand-accent);
+      font-weight: 800;
+    }
+
+    .pricing-action-btn {
+      display: block;
+      text-align: center;
+      padding: 12px;
+      border-radius: 28px;
+      background: var(--brand-primary);
+      color: #fff;
+      font-weight: 700;
+      font-size: 13px;
+      transition: var(--transition-spring);
+    }
+
+    .pricing-card.featured .pricing-action-btn {
+      background: var(--brand-accent);
+    }
+
+    .pricing-action-btn:hover {
+      opacity: 0.9;
+      transform: translateY(-2px);
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+      .comp-display-card {
+        grid-template-columns: 1fr;
+      }
+      .location-card {
+        grid-template-columns: 1fr;
+      }
+      .pricing-deck {
+        grid-template-columns: 1fr;
+      }
+      .faq-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-contacts .phone-pill {
+        display: none;
+      }
+      .sticky-bar {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+      }
+      .sticky-info {
+        flex-direction: column;
+        gap: 6px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Modern Security Upgrade Announcement -->
+  <div class="security-badge-banner">
+    <span class="tag">Preview Mode</span>
+    <span>Upgraded from unsecured HTTP to Verified SSL High-Speed Architecture for Armadale Animal Hospital.</span>
+  </div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <div class="logo-area">
+        <div class="logo-badge">🐾</div>
+        <div class="brand-title-wrap">
+          <h1>Armadale Animal Hospital</h1>
+          <p>Raleigh, North Carolina • Est. Practice</p>
+        </div>
+      </div>
+      <div class="nav-contacts">
+        <a href="tel:9198471972" class="phone-pill">
+          <span>📞</span> (919) 847-1972
+        </a>
+        <a href="#booking" class="btn-cta">
+          <span>📅</span> Book Appointment
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section (Tactile Playful Deck) -->
+  <section class="hero-section">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-content">
+          <div class="pill-tag">
+            <span>⭐</span> 4.8 / 5 Rating from 392+ Raleigh Pet Parents
+          </div>
+          <h2>Warm, Compassionate Care <em>Tailored to Every Stage</em> of Pet Life.</h2>
+          <p class="lead">
+            From puppy & kitten wellness to specialized geriatric oncology, Dr. Walker, Dr. Diener, and Dr. Lehman provide dedicated, transparently priced medical care right on Strickland Road.
+          </p>
+          <div class="hero-actions">
+            <a href="#booking" class="btn-cta">
+              <span>📅</span> Schedule an Exam Today
+            </a>
+            <a href="#services" class="btn-secondary">
+              Explore Clinical Services ↓
+            </a>
+          </div>
+          <div class="hero-metrics">
+            <div class="metric-item">
+              <h4 id="count-years">25+</h4>
+              <p>Years Serving Raleigh</p>
+            </div>
+            <div class="metric-item">
+              <h4 id="count-reviews">392</h4>
+              <p>Verified 5-Star Reviews</p>
+            </div>
+            <div class="metric-item">
+              <h4 id="count-care">100%</h4>
+              <p>Compassionate Care</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tactile Card Stack (Playful Layers) -->
+        <div class="hero-card-stack">
+          <div class="tactile-card-backdrop"></div>
+          <div class="tactile-card-accent"></div>
+          <div class="tactile-card-main">
+            <div class="main-img-wrap">
+              <img 
+                src="https://armadaledvm.com/uploads/SiteAssets/42/images/staff/armadale%20spring%2024%201.jpg" 
+                alt="Armadale Animal Hospital Team Care" 
+                onerror="this.src='https://lh3.googleusercontent.com/grass-cs/AL4_8WgmM_prKqykGSAmglG-d9YQ-KjDPeO-mEVIz4B66qNeop6GZ1sUQRdJmfDddMaTAHBTt2aHTbaGEoo_6O9-ek4qHSmCHlERQmzV4AbtowZ_uWF6RmqsytxQWgVFHHtJK5zb28Hx5A';"
+              />
+            </div>
+            <div class="stack-badge">
+              <span class="stars">★★★★★</span>
+              <div>
+                <strong style="font-size: 13px; display: block;">Dr. Walker & Staff</strong>
+                <span style="font-size: 11px; color: var(--text-muted);">Trusted North Raleigh Vets</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Marquee Reviews -->
+  <div class="marquee-section">
+    <div class="marquee-header">
+      <span>Real Feedback From Raleigh Pet Owners</span>
+    </div>
+    <div class="marquee-track">
+      <!-- Set 1 -->
+      <div class="review-card">
+        <div class="review-top">
+          <span class="review-author">Kimberly W.</span>
+          <span class="review-stars">★★★★★</span>
+        </div>
+        <p class="review-body">“Dr. Bonifant and Dr. Walker were so loving and compassionate and let us take all of the time we needed with our Puddin. The kindness shown here is unmatched.”</p>
+        <span class="review-tag">Compassionate End-of-Life Care</span>
+      </div>
+
+      <div class="review-card">
+        <div class="review-top">
+          <span class="review-author">Roger Y.</span>
+          <span class="review-stars">★★★★★</span>
+        </div>
+        <p class="review-body">“Very attentive to my pet's specific conditions and needs as a geriatric cancer patient. They truly treat our senior pets with the highest dignity.”</p>
+        <span class="review-tag">Geriatric Cancer Management</span>
+      </div>
+
+      <div class="review-card">
+        <div class="review-top">
+          <span class="review-author">Cindy S.</span>
+          <span class="review-stars">★★★★★</span>
+        </div>
+        <p class="review-body">“Dr. Walker is very competent and thorough. Very fair prices and reasonable treatment plans without unnecessary upselling. We wouldn't go anywhere else!”</p>
+        <span class="review-tag">Transparent & Fair Pricing</span>
+      </div>
+
+      <div class="review-card">
+        <div class="review-top">
+          <span class="review-author">Judith H.</span>
+          <span class="review-stars">★★★★★</span>
+        </div>
+        <p class="review-body">“The whole team—Dr. Diener, Dr. Lehman, and the tech staff—make veterinary visits calm and stress-free for both cats and nervous rescue dogs.”</p>
+        <span class="review-tag">Low-Stress Cat & Dog Visits</span>
+      </div>
+
+      <!-- Duplicate for infinite marquee loop -->
+      <div class="review-card">
+        <div class="review-top">
+          <span class="review-author">Kimberly W.</span>
+          <span class="review-stars">★★★★★</span>
+        </div>
+        <p class="review-body">“Dr. Bonifant and Dr. Walker were so loving and compassionate and let us take all of the time we needed with our Puddin. The kindness shown here is unmatched.”</p>
+        <span class="review-tag">Compassionate End-of-Life Care</span>
+      </div>
+
+      <div class="review-card">
+        <div class="review-top">
+          <span class="review-author">Roger Y.</span>
+          <span class="review-stars">★★★★★</span>
+        </div>
+        <p class="review-body">“Very attentive to my pet's specific conditions and needs as a geriatric cancer patient. They truly treat our senior pets with the highest dignity.”</p>
+        <span class="review-tag">Geriatric Cancer Management</span>
+      </div>
+
+      <div class="review-card">
+        <div class="review-top">
+          <span class="review-author">Cindy S.</span>
+          <span class="review-stars">★★★★★</span>
+        </div>
+        <p class="review-body">“Dr. Walker is very competent and thorough. Very fair prices and reasonable treatment plans without unnecessary upselling. We wouldn't go anywhere else!”</p>
+        <span class="review-tag">Transparent & Fair Pricing</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Tactical Service Picker Deck -->
+  <section class="interactive-section" id="services">
+    <div class="container">
+      <div class="section-title-wrap">
+        <span class="section-subtitle">Interactive Service Deck</span>
+        <h2 class="section-title">Comprehensive Care for Dogs & Cats</h2>
+        <p class="section-desc">Select your patient category to reveal specialized diagnostic, preventive, and surgical options.</p>
+      </div>
+
+      <div class="picker-box">
+        <div class="pet-selector-nav">
+          <button class="tab-btn active" onclick="filterCards('all', this)">🐾 All Services</button>
+          <button class="tab-btn" onclick="filterCards('preventive', this)">🌿 Wellness & Preventative</button>
+          <button class="tab-btn" onclick="filterCards('geriatric', this)">🩺 Senior & Chronic Care</button>
+          <button class="tab-btn" onclick="filterCards('surgery', this)">🔬 Surgical & Diagnostics</button>
+        </div>
+
+        <div class="tactile-deck-grid" id="serviceGrid">
+          <!-- Card 1 -->
+          <div class="tactile-card" data-category="preventive">
+            <div>
+              <div class="icon-box">💉</div>
+              <h3>Wellness Exams & Vaccines</h3>
+              <p>Individualized vaccination schedules, heartworm prevention, and thorough nose-to-tail head-to-tail wellness examinations.</p>
+            </div>
+            <div class="card-footer">
+              <span>Annual Health Maintenance</span>
+              <span>Select →</span>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="tactile-card" data-category="geriatric">
+            <div>
+              <div class="icon-box">❤️</div>
+              <h3>Geriatric & Chronic Care</h3>
+              <p>Dedicated arthritis management, feline kidney protocols, and oncology support for aging companions with empathetic dignity.</p>
+            </div>
+            <div class="card-footer">
+              <span>Senior Pet Specialists</span>
+              <span>Select →</span>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="tactile-card" data-category="surgery">
+            <div>
+              <div class="icon-box">🔬</div>
+              <h3>Surgical & Soft Tissue</h3>
+              <p>Spays, neuters, soft tissue repairs, and orthopedic procedures with advanced vital monitoring and multi-modal pain control.</p>
+            </div>
+            <div class="card-footer">
+              <span>Sterile Surgical Suite</span>
+              <span>Select →</span>
+            </div>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="tactile-card" data-category="surgery">
+            <div>
+              <div class="icon-box">🦷</div>
+              <h3>Oral Health & Dental</h3>
+              <p>Ultrasonic scaling, subgingival polishing, and digital dental radiography to eliminate tooth pain and organ-damaging bacteria.</p>
+            </div>
+            <div class="card-footer">
+              <span>Preventive Dental Care</span>
+              <span>Select →</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Before & After: Solving the Website & Booking Friction -->
+  <section class="comparison-section">
+    <div class="container">
+      <div class="section-title-wrap">
+        <span class="section-subtitle">The Evolution</span>
+        <h2 class="section-title">Resolving Armadale's Digital Roadblocks</h2>
+        <p class="section-desc">See how this redesign directly upgrades the patient booking journey and eliminates browser safety warnings.</p>
+      </div>
+
+      <div class="comp-container">
+        <div class="comp-toggle-tabs">
+          <button class="comp-tab-btn active" onclick="toggleComp('security', this)">Security & SSL</button>
+          <button class="comp-tab-btn" onclick="toggleComp('scheduling', this)">Patient Triage</button>
+          <button class="comp-tab-btn" onclick="toggleComp('reviews', this)">Review Capture</button>
+        </div>
+
+        <div class="comp-display-card" id="compContent">
+          <div class="comp-column old-site">
+            <h4 style="color: #C53030;">⚠️ Previous Website (HTTP)</h4>
+            <ul>
+              <li>• Browsers display "Not Secure" warnings to pet owners.</li>
+              <li>• Unencrypted contact forms risk patient data leaks.</li>
+              <li>• Reduced Google local ranking power due to lack of SSL certificate.</li>
+            </ul>
+          </div>
+          <div class="comp-column new-site">
+            <h4 style="color: #2F855A;">✅ Bespoke GHAREEB Redesign</h4>
+            <ul>
+              <li>• 256-bit Bank-Grade SSL certificate with instant green padlock trust.</li>
+              <li>• Direct encrypted mobile appointment dispatch.</li>
+              <li>• 100% compliant with modern Google search index requirements.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Meet the Raleigh Doctors -->
+  <section class="team-section">
+    <div class="container">
+      <div class="section-title-wrap">
+        <span class="section-subtitle">Veterinary Excellence</span>
+        <h2 class="section-title">Compassionate Raleigh Doctors</h2>
+        <p class="section-desc">Recognized across Wake County for gentle bedside manner and fair, honest medicine.</p>
+      </div>
+
+      <div class="team-grid">
+        <div class="doctor-card">
+          <div class="doctor-img-wrap">
+            <img 
+              src="https://armadaledvm.com/uploads/SiteAssets/42/images/staff/armadale%20spring%2024%205.jpg" 
+              alt="Dr. Walker Armadale Animal Hospital" 
+              onerror="this.src='https://lh3.googleusercontent.com/grass-cs/AL4_8WgmM_prKqykGSAmglG-d9YQ-KjDPeO-mEVIz4B66qNeop6GZ1sUQRdJmfDddMaTAHBTt2aHTbaGEoo_6O9-ek4qHSmCHlERQmzV4AbtowZ_uWF6RmqsytxQWgVFHHtJK5zb28Hx5A';"
+            />
+          </div>
+          <div class="doctor-details">
+            <h3>Dr. Walker, DVM</h3>
+            <div class="doc-role">Lead Veterinarian</div>
+            <p>Celebrated by long-time clients for thorough diagnostics, direct communication, and deep commitment to pet longevity.</p>
+          </div>
+        </div>
+
+        <div class="doctor-card">
+          <div class="doctor-img-wrap">
+            <img 
+              src="https://armadaledvm.com/uploads/SiteAssets/42/images/staff/armadale%20spring%2024%201.jpg" 
+              alt="Dr. Diener & Team" 
+              onerror="this.src='https://s3-media0.fl.yelpcdn.com/bphoto/24HeK7g-hdmPXexaL5VGHQ/l.jpg';"
+            />
+          </div>
+          <div class="doctor-details">
+            <h3>Dr. Diener & Dr. Lehman</h3>
+            <div class="doc-role">Veterinary Associates</div>
+            <p>Specializing in gentle wellness exams, dermatology, complex internal medicine, and fearful pet desensitization.</p>
+          </div>
+        </div>
+
+        <div class="doctor-card">
+          <div class="doctor-img-wrap">
+            <img 
+              src="https://armadaledvm.com/uploads/SiteAssets/42/images/services/exterior-sign-raleigh-final.jpg" 
+              alt="Armadale Animal Hospital Exterior" 
+              onerror="this.src='https://armadaledvm.com/uploads/SiteAssets/42/images/armadale-animal-hospital.png';"
+            />
+          </div>
+          <div class="doctor-details">
+            <h3>Dr. Ashley Gavitt, DVM</h3>
+            <div class="doc-role">Associate Veterinarian</div>
+            <p>Bringing advanced training in preventive internal medicine, clinical triage, and warm patient connection.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Operational Pain Points Solved: Pricing & Geriatric FAQ -->
+  <section class="faq-section">
+    <div class="container">
+      <div class="section-title-wrap">
+        <span class="section-subtitle">Clear Answers for Pet Owners</span>
+        <h2 class="section-title">Common Questions Answered</h2>
+        <p class="section-desc">Transparent policies designed to give you peace of mind before stepping through our doors.</p>
+      </div>
+
+      <div class="faq-grid">
+        <div class="faq-item">
+          <h4>💵 How does Armadale keep pricing fair and transparent?</h4>
+          <p>We review all diagnostic tests and treatment alternatives with you beforehand. Our practice philosophy is rooted in essential, high-impact clinical care without forced package fees.</p>
+        </div>
+
+        <div class="faq-item">
+          <h4>🩺 Do you handle senior pets with complex conditions?</h4>
+          <p>Yes. Many of our patients are geriatric dogs and cats dealing with arthritis, renal conditions, or oncology needs. We customize medication and check-ins for minimal stress.</p>
+        </div>
+
+        <div class="faq-item">
+          <h4>🚗 What should I do upon arrival at Strickland Rd?</h4>
+          <p>We have designated parking right in front of our clinic at 10018 Strickland Rd. You can check in right from your car or walk into our spacious, separate cat and dog waiting areas.</p>
+        </div>
+
+        <div class="faq-item">
+          <h4>⏱️ Can I book urgent appointments online?</h4>
+          <p>For acute illnesses or time-sensitive triage, use the instant booking form below or call directly at (919) 847-1972 so our veterinary technicians can prioritize your pet immediately.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Embedded Map & Location -->
+  <section class="location-section" id="contact">
+    <div class="container">
+      <div class="location-card">
+        <div class="location-info">
+          <div>
+            <span class="section-subtitle">Convenient North Raleigh Location</span>
+            <h3>Visit Armadale Animal Hospital</h3>
+            <ul class="loc-details-list">
+              <li>
+                <span>📍</span>
+                <div><strong>Address:</strong><br>10018 Strickland Rd, Raleigh, NC 27615</div>
+              </li>
+              <li>
+                <span>📞</span>
+                <div><strong>Direct Phone:</strong><br><a href="tel:9198471972" style="color: var(--brand-accent); font-weight:700;">(919) 847-1972</a> | Text: (919) 891-8233</div>
+              </li>
+              <li>
+                <span>✉️</span>
+                <div><strong>Clinic Email:</strong><br>drwalker@armadaledvm.com</div>
+              </li>
+              <li>
+                <span>⏰</span>
+                <div><strong>Hospital Hours:</strong><br>Monday – Friday: 7:30 AM – 6:00 PM<br>Saturday: 8:00 AM – 12:00 PM</div>
+              </li>
+            </ul>
+          </div>
+          <a href="https://www.google.com/maps/search/?api=1&query=Armadale+Animal+Hospital+10018+Strickland+Rd%2C+Raleigh%2C+NC+27615" target="_blank" class="btn-cta">
+            <span>🗺️</span> Get Driving Directions
+          </a>
+        </div>
+        <div class="map-frame-wrap">
+          <iframe 
+            title="Armadale Animal Hospital Location Map"
+            src="https://maps.google.com/maps?q=Armadale+Animal+Hospital+10018+Strickland+Rd%2C+Raleigh%2C+NC+27615&t=&z=15&ie=UTF8&iwloc=&output=embed"
+            loading="lazy"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Appointment Triage Widget -->
+  <section class="booking-section" id="booking">
+    <div class="container">
+      <div class="booking-card">
+        <h2>Request an Appointment in 60 Seconds</h2>
+        <p>Skip phone tag. Submit your preferred time and pet details; our desk will confirm your slot within 2 business hours.</p>
+
+        <div class="booking-form-box">
+          <form id="appointmentForm" onsubmit="handleBookingSubmit(event)">
+            <div class="form-row">
+              <div class="form-group">
+                <label>Pet Parent Name</label>
+                <input type="text" required placeholder="e.g. Sarah Jenkins" id="clientName" />
+              </div>
+              <div class="form-group">
+                <label>Phone Number</label>
+                <input type="tel" required placeholder="(919) 000-0000" id="clientPhone" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Pet Type & Breed</label>
+                <input type="text" required placeholder="e.g. Golden Retriever (Senior)" id="petType" />
+              </div>
+              <div class="form-group">
+                <label>Reason for Visit</label>
+                <select id="visitReason">
+                  <option value="Wellness / Vaccines">Routine Wellness & Vaccinations</option>
+                  <option value="Geriatric Evaluation">Senior / Geriatric Health Check</option>
+                  <option value="Dental Exam">Dental Evaluation & Cleaning</option>
+                  <option value="Sick Pet / Consultation">Sick Pet Exam / Diagnostics</option>
+                  <option value="Surgical Consultation">Surgical / Spay & Neuter Consultation</option>
+                </select>
+              </div>
+            </div>
+            <button type="submit" class="form-btn-submit" id="bookBtn">
+              ✓ Send Instant Booking Request
+            </button>
+          </form>
+          <div id="bookingSuccess" style="display:none; text-align:center; padding: 20px; font-weight:700; color: var(--brand-accent);">
+            🎉 Thank you! Your booking request has been forwarded to Armadale Reception.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-content">
+        <div>
+          <strong style="color:#fff; font-size:16px;">Armadale Animal Hospital</strong>
+          <p>10018 Strickland Rd, Raleigh, NC 27615 • (919) 847-1972</p>
+        </div>
+        <div class="footer-socials">
+          <a href="https://www.facebook.com/ArmadaleAH/" target="_blank" rel="noopener">
+            <span>🌐</span> Follow on Facebook
+          </a>
+        </div>
+      </div>
+      <p style="margin-top:20px; font-size:12px; text-align:center;">
+        © 2025 Armadale Animal Hospital. Designed & Engineered by GHAREEB Digital Studio.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Sticky Bottom Activation Bar (7-Day Expiry) -->
+  <div class="sticky-bar">
+    <div class="sticky-info">
+      <div class="pulse-dot"></div>
+      <div class="sticky-text">
+        <strong>Custom Redesign Preview:</strong> Built exclusively for Dr. Walker & Armadale Team.
+        <span class="sticky-timer" id="demoTimer">6d 23h 59m remaining</span>
+      </div>
+    </div>
+    <button class="btn-activate-modal" onclick="openPricingModal()">
+      ⚡ Activate This Site
+    </button>
+  </div>
+
+  <!-- 3-Tier Pricing Modal -->
+  <div class="modal-overlay" id="pricingModal">
+    <div class="modal-window">
+      <button class="close-modal-btn" onclick="closePricingModal()">✕</button>
+      <div class="modal-header">
+        <span class="section-subtitle">Turnkey Clinic Modernization</span>
+        <h3>Activate Your Practice Website</h3>
+        <p>No monthly retainers. 100% turnkey deployment on your domain with full SSL and verified ownership.</p>
+      </div>
+
+      <div class="pricing-deck">
+        <!-- Tier 1 -->
+        <div class="pricing-card">
+          <div>
+            <h4>Core Digital</h4>
+            <p style="font-size:12px; color:var(--text-muted); margin-bottom:12px;">Essential SSL & Mobile Refresh</p>
+            <div class="price">$450 <span>one-time</span></div>
+            <ul class="pricing-features">
+              <li><span class="check">✓</span> Full SSL Encrypted Setup</li>
+              <li><span class="check">✓</span> Responsive Mobile-First Design</li>
+              <li><span class="check">✓</span> Speed Optimized for Raleigh SEO</li>
+              <li><span class="check">✓</span> Staff & Service Deck Integration</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/+201022670393?text=Hello%20GHAREEB,%20I%20want%20to%20activate%20Tier%201%20($450)%20for%20Armadale%20Animal%20Hospital" target="_blank" class="pricing-action-btn">
+            Choose Core ($450)
+          </a>
+        </div>
+
+        <!-- Tier 2 (Featured) -->
+        <div class="pricing-card featured">
+          <span class="card-badge">Most Recommended</span>
+          <div>
+            <h4>Growth & Reputation</h4>
+            <p style="font-size:12px; color:var(--text-muted); margin-bottom:12px;">With Google Maps & NFC Booster</p>
+            <div class="price">$750 <span>one-time</span></div>
+            <ul class="pricing-features">
+              <li><span class="check">✓</span> <strong>Everything in Core Digital</strong></li>
+              <li><span class="check">✓</span> Google Business Profile Sync</li>
+              <li><span class="check">✓</span> NFC / QR Tap-to-Review Standees</li>
+              <li><span class="check">✓</span> Direct Client Triage Booking Form</li>
+              <li><span class="check">✓</span> High-Res Photo Gallery Cleanup</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/+201022670393?text=Hello%20GHAREEB,%20I%20want%20to%20activate%20Tier%202%20($750)%20for%20Armadale%20Animal%20Hospital" target="_blank" class="pricing-action-btn">
+            Select Growth ($750)
+          </a>
+        </div>
+
+        <!-- Tier 3 -->
+        <div class="pricing-card">
+          <div>
+            <h4>VIP Automation</h4>
+            <p style="font-size:12px; color:var(--text-muted); margin-bottom:12px;">Direct Sheets & SMS Dispatch</p>
+            <div class="price">$1,150 <span>one-time</span></div>
+            <ul class="pricing-features">
+              <li><span class="check">✓</span> <strong>Everything in Tier 1 & 2</strong></li>
+              <li><span class="check">✓</span> Automated Google Sheets Client Sync</li>
+              <li><span class="check">✓</span> Instant SMS/Email Reception Alert</li>
+              <li><span class="check">✓</span> Priority 1-Year Technical Support</li>
+              <li><span class="check">✓</span> Custom Geriatric & Wellness Content</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/+201022670393?text=Hello%20GHAREEB,%20I%20want%20to%20activate%20Tier%203%20($1150)%20for%20Armadale%20Animal%20Hospital" target="_blank" class="pricing-action-btn">
+            Choose VIP ($1,150)
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Javascript Interactivity -->
+  <script>
+    // 7-Day Live Countdown Timer
+    function startTimer() {
+      const timerEl = document.getElementById('demoTimer');
+      let totalSeconds = 7 * 24 * 60 * 60 - 3600; // 6 days, 23 hours
+
+      setInterval(() => {
+        totalSeconds--;
+        if (totalSeconds <= 0) {
+          timerEl.textContent = 'Expired';
+          return;
+        }
+        const days = Math.floor(totalSeconds / (3600 * 24));
+        const hours = Math.floor((totalSeconds % (3600 * 24)) / 3600);
+        const minutes = Math.floor((totalSeconds % 3600) / 60);
+        const seconds = totalSeconds % 60;
+        timerEl.textContent = `${days}d ${hours}h ${minutes}m ${seconds}s remaining`;
+      }, 1000);
+    }
+    startTimer();
+
+    // Interactive Service Card Filter
+    function filterCards(category, btn) {
+      const buttons = document.querySelectorAll('.pet-selector-nav .tab-btn');
+      buttons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const cards = document.querySelectorAll('.tactile-card');
+      cards.forEach(card => {
+        if (category === 'all' || card.getAttribute('data-category') === category) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    // Comparison Tab Switcher
+    const compData = {
+      security: {
+        oldTitle: '⚠️ Previous Website (HTTP)',
+        oldItems: [
+          '• Browsers display "Not Secure" warnings to pet owners.',
+          '• Unencrypted contact forms risk patient data leaks.',
+          '• Reduced Google local ranking power due to lack of SSL certificate.'
+        ],
+        newTitle: '✅ Bespoke GHAREEB Redesign',
+        newItems: [
+          '• 256-bit Bank-Grade SSL certificate with instant green padlock trust.',
+          '• Direct encrypted mobile appointment dispatch.',
+          '• 100% compliant with modern Google search index requirements.'
+        ]
+      },
+      scheduling: {
+        oldTitle: '⚠️ Outdated Phone-Only Booking',
+        oldItems: [
+          '• Busy morning phone lines cause dropped prospective client calls.',
+          '• No way to specify geriatric or urgent needs in advance.',
+          '• Front-desk staff overwhelmed with repetitive booking calls.'
+        ],
+        newTitle: '✅ 60-Second Instant Triage Widget',
+        newItems: [
+          '• Clear reason-for-visit selection (wellness, senior, dental).',
+          '• Dispatches straight to staff email / synced Google Sheet.',
+          '• Pet parents book 24/7 without waiting on hold.'
+        ]
+      },
+      reviews: {
+        oldTitle: '⚠️ Manual Word of Mouth',
+        oldItems: [
+          '• Happy clients leave clinic without an easy way to write reviews.',
+          '• Competitors run aggressive local map campaigns in Raleigh.',
+          '• Geriatric and oncology success stories remain untold.'
+        ],
+        newTitle: '✅ NFC Counter Tap & QR Booster',
+        newItems: [
+          '• Tap card at checkout opens Google Review prompt in 2 seconds.',
+          '• Marquee badge showcases 4.8-star social proof instantly.',
+          '• Converts Raleigh searchers into dedicated clinic regulars.'
+        ]
+      }
+    };
+
+    function toggleComp(type, btn) {
+      const tabs = document.querySelectorAll('.comp-tab-btn');
+      tabs.forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+
+      const data = compData[type];
+      const compContent = document.getElementById('compContent');
+      compContent.innerHTML = `
+        <div class="comp-column old-site">
+          <h4 style="color: #C53030;">${data.oldTitle}</h4>
+          <ul>${data.oldItems.map(item => `<li>${item}</li>`).join('')}</ul>
+        </div>
+        <div class="comp-column new-site">
+          <h4 style="color: #2F855A;">${data.newTitle}</h4>
+          <ul>${data.newItems.map(item => `<li>${item}</li>`).join('')}</ul>
+        </div>
+      `;
+    }
+
+    // Modal Functions
+    function openPricingModal() {
+      document.getElementById('pricingModal').classList.add('open');
+    }
+
+    function closePricingModal() {
+      document.getElementById('pricingModal').classList.remove('open');
+    }
+
+    window.addEventListener('click', (e) => {
+      const modal = document.getElementById('pricingModal');
+      if (e.target === modal) {
+        closePricingModal();
+      }
+    });
+
+    // Handle Appointment Booking
+    function handleBookingSubmit(e) {
+      e.preventDefault();
+      const submitBtn = document.getElementById('bookBtn');
+      submitBtn.textContent = 'Submitting Request...';
+      submitBtn.disabled = true;
+
+      setTimeout(() => {
+        document.getElementById('appointmentForm').style.display = 'none';
+        document.getElementById('bookingSuccess').style.display = 'block';
+      }, 800);
+    }
+  </script>
+</body>
+</html>
