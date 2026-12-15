@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tre Medspa | Tampa Medical Aesthetics & Master Injector</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --brand-primary: #A69A87;
+      --brand-secondary: #B1A99C;
+      --brand-dark: #0A0A0B;
+      --surface-hud: rgba(18, 18, 22, 0.72);
+      --surface-card: rgba(28, 27, 32, 0.65);
+      --border-glow: rgba(166, 154, 135, 0.35);
+      --border-accent: rgba(177, 169, 156, 0.2);
+      --text-main: #F4F2EE;
+      --text-muted: #A3A19E;
+      --neon-glow: 0 0 25px rgba(166, 154, 135, 0.28);
+      --radius-sm: 8px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --transition-elastic: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--brand-dark);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Ambient spatial background orbs */
+    .spatial-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.18;
+      animation: floatOrb 18s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      width: 550px;
+      height: 550px;
+      background: var(--brand-primary);
+      top: -100px;
+      left: -150px;
+    }
+
+    .orb-2 {
+      width: 600px;
+      height: 600px;
+      background: #736959;
+      bottom: -150px;
+      right: -100px;
+      animation-delay: -6s;
+    }
+
+    .orb-3 {
+      width: 400px;
+      height: 400px;
+      background: #c5b8a5;
+      top: 45%;
+      left: 55%;
+      animation-delay: -11s;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(60px, 40px) scale(1.12); }
+      100% { transform: translate(-40px, 70px) scale(0.95); }
+    }
+
+    /* Grid lines aesthetic overlay */
+    .hud-grid {
+      position: fixed;
+      inset: 0;
+      background-image: linear-gradient(to right, rgba(166, 154, 135, 0.03) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(166, 154, 135, 0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    /* Typography */
+    h1, h2, h3, .font-serif {
+      font-family: 'Playfair Display', serif;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Navigation */
+    .nav-container {
+      position: fixed;
+      top: 1.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 90%;
+      max-width: 1200px;
+      z-index: 100;
+    }
+
+    .nav-bar {
+      background: var(--surface-hud);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border-glow);
+      border-radius: 999px;
+      padding: 0.8rem 1.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), var(--neon-glow);
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .brand-logo .dot {
+      width: 8px;
+      height: 8px;
+      background-color: var(--brand-primary);
+      border-radius: 50%;
+      box-shadow: 0 0 10px var(--brand-primary);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-main);
+    }
+
+    .btn-hud {
+      background: linear-gradient(135deg, var(--brand-primary), #8E8270);
+      color: #0A0A0B;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 0.65rem 1.4rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(166, 154, 135, 0.35);
+      transition: var(--transition-elastic);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-hud:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 8px 25px rgba(166, 154, 135, 0.6);
+    }
+
+    .btn-hud-outline {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-main);
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 0.65rem 1.4rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-glow);
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      transition: var(--transition-elastic);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-hud-outline:hover {
+      background: rgba(166, 154, 135, 0.15);
+      border-color: var(--brand-primary);
+      transform: translateY(-2px);
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 8rem 5% 4rem;
+      max-width: 1300px;
+      margin: 0 auto;
+      gap: 4rem;
+    }
+
+    .hero-content {
+      flex: 1.2;
+    }
+
+    .badge-hud {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(166, 154, 135, 0.12);
+      border: 1px solid var(--border-glow);
+      border-radius: 999px;
+      padding: 0.4rem 1rem;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--brand-secondary);
+      margin-bottom: 1.5rem;
+    }
+
+    .badge-hud .pulse {
+      width: 7px;
+      height: 7px;
+      background: #4ade80;
+      border-radius: 50%;
+      box-shadow: 0 0 8px #4ade80;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 5vw, 4.2rem);
+      line-height: 1.15;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(135deg, #FFF, var(--brand-secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      max-width: 540px;
+      margin-bottom: 2rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+      margin-bottom: 3rem;
+    }
+
+    .trust-strip {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border-accent);
+    }
+
+    .trust-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .trust-item .score {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .trust-item .stars {
+      color: #f59e0b;
+      font-size: 0.9rem;
+    }
+
+    .trust-item .label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .hero-visual {
+      flex: 1;
+      position: relative;
+    }
+
+    .hud-card-stack {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4/5;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    .hud-main-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-glow);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7), var(--neon-glow);
+      display: block;
+    }
+
+    .floating-hud-widget {
+      position: absolute;
+      background: var(--surface-hud);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--border-glow);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.2rem;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+    }
+
+    .widget-top-right {
+      top: -20px;
+      right: -20px;
+      max-width: 220px;
+      animation: floatWidget 6s ease-in-out infinite alternate;
+    }
+
+    .widget-bottom-left {
+      bottom: -20px;
+      left: -20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      animation: floatWidget 7s ease-in-out 1s infinite alternate-reverse;
+    }
+
+    @keyframes floatWidget {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-10px); }
+    }
+
+    /* Marquee Reviews */
+    .marquee-section {
+      padding: 2rem 0;
+      background: rgba(166, 154, 135, 0.04);
+      border-top: 1px solid var(--border-accent);
+      border-bottom: 1px solid var(--border-accent);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: scrollMarquee 30s linear infinite;
+    }
+
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+
+    .review-pill {
+      background: var(--surface-card);
+      border: 1px solid var(--border-accent);
+      padding: 0.8rem 1.6rem;
+      border-radius: 999px;
+      margin: 0 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      white-space: nowrap;
+      font-size: 0.85rem;
+    }
+
+    .review-pill .user {
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .review-pill .rating {
+      color: #f59e0b;
+    }
+
+    @keyframes scrollMarquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Section Common */
+    section {
+      padding: 6rem 5%;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 650px;
+      margin: 0 auto 3.5rem;
+    }
+
+    .section-header .sub-badge {
+      font-size: 0.8rem;
+      color: var(--brand-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .section-header h2 {
+      font-size: clamp(2rem, 3.5vw, 2.8rem);
+      margin-bottom: 1rem;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+    }
+
+    /* Interactive Feature: Before & After HUD Slider */
+    .comparison-container {
+      position: relative;
+      max-width: 850px;
+      margin: 0 auto;
+      aspect-ratio: 16/9;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border-glow);
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.7);
+      user-select: none;
+    }
+
+    .comparison-img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .before-img {
+      clip-path: polygon(0 0, 50% 0, 50% 100%, 0 100%);
+    }
+
+    .slider-handle {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 4px;
+      background: var(--brand-primary);
+      transform: translateX(-50%);
+      cursor: ew-resize;
+      box-shadow: 0 0 15px var(--brand-primary);
+    }
+
+    .slider-btn {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 44px;
+      height: 44px;
+      background: #0A0A0B;
+      border: 2px solid var(--brand-primary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      box-shadow: 0 0 15px rgba(166, 154, 135, 0.5);
+    }
+
+    .badge-tag {
+      position: absolute;
+      bottom: 20px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(8px);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      z-index: 5;
+      border: 1px solid var(--border-accent);
+    }
+
+    .tag-before { left: 20px; }
+    .tag-after { right: 20px; }
+
+    /* Service Cards HUD */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+    }
+
+    .service-card {
+      background: var(--surface-card);
+      border: 1px solid var(--border-accent);
+      border-radius: var(--radius-md);
+      padding: 2.2rem;
+      position: relative;
+      overflow: hidden;
+      transition: var(--transition-elastic);
+      backdrop-filter: blur(12px);
+    }
+
+    .service-card:hover {
+      border-color: var(--brand-primary);
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), var(--neon-glow);
+    }
+
+    .service-card .icon-box {
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      background: rgba(166, 154, 135, 0.15);
+      border: 1px solid var(--border-glow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      color: var(--brand-secondary);
+      margin-bottom: 1.5rem;
+    }
+
+    .service-card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .service-card p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .service-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--brand-secondary);
+      font-weight: 600;
+    }
+
+    /* Pricing Calculator & Financing Pain-Point Solution */
+    .calculator-box {
+      background: var(--surface-hud);
+      border: 1px solid var(--border-glow);
+      border-radius: var(--radius-lg);
+      padding: 3rem 2.5rem;
+      box-shadow: 0 20px 45px rgba(0,0,0,0.6);
+    }
+
+    .calc-flex {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .calc-slider-group {
+      margin-bottom: 1.8rem;
+    }
+
+    .calc-slider-group label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.95rem;
+      margin-bottom: 0.6rem;
+      color: #fff;
+    }
+
+    .range-input {
+      width: 100%;
+      accent-color: var(--brand-primary);
+      height: 6px;
+      border-radius: 4px;
+      background: #2A2930;
+      cursor: pointer;
+    }
+
+    .calc-output {
+      background: rgba(10, 10, 11, 0.7);
+      border: 1px solid var(--border-accent);
+      border-radius: var(--radius-md);
+      padding: 2.2rem;
+      text-align: center;
+    }
+
+    .calc-output .monthly-val {
+      font-size: 3.2rem;
+      font-weight: 800;
+      color: var(--brand-primary);
+      line-height: 1;
+      margin: 0.8rem 0;
+    }
+
+    .calc-output .terms-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Instant Appointment Booking Form HUD */
+    .booking-section {
+      background: linear-gradient(180deg, transparent, rgba(166, 154, 135, 0.06), transparent);
+    }
+
+    .booking-card {
+      background: var(--surface-hud);
+      backdrop-filter: blur(25px);
+      border: 1px solid var(--border-glow);
+      border-radius: var(--radius-lg);
+      padding: 3rem;
+      max-width: 880px;
+      margin: 0 auto;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.7), var(--neon-glow);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .form-group.full {
+      grid-column: span 2;
+    }
+
+    .form-group label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--brand-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .form-input, .form-select {
+      background: rgba(10, 10, 12, 0.8);
+      border: 1px solid var(--border-accent);
+      padding: 0.9rem 1.2rem;
+      border-radius: var(--radius-sm);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.3s ease;
+    }
+
+    .form-input:focus, .form-select:focus {
+      border-color: var(--brand-primary);
+      box-shadow: 0 0 10px rgba(166, 154, 135, 0.3);
+    }
+
+    /* Location & Map Section */
+    .location-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 2.5rem;
+      background: var(--surface-card);
+      border: 1px solid var(--border-accent);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .location-info {
+      padding: 3rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .map-frame {
+      width: 100%;
+      min-height: 400px;
+      border: none;
+      filter: grayscale(0.2) contrast(1.1);
+    }
+
+    /* Footer */
+    footer {
+      padding: 5rem 5% 7rem;
+      border-top: 1px solid var(--border-accent);
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 1.2rem;
+      margin: 1.5rem 0;
+    }
+
+    .social-links a {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid var(--border-accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-main);
+      transition: var(--transition-elastic);
+    }
+
+    .social-links a:hover {
+      background: var(--brand-primary);
+      color: #0A0A0B;
+      transform: translateY(-3px);
+    }
+
+    /* Sticky Bottom Activation Bar */
+    .sticky-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(12, 12, 14, 0.94);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border-glow);
+      z-index: 999;
+      padding: 0.8rem 5%;
+      box-shadow: 0 -5px 25px rgba(0, 0, 0, 0.6);
+    }
+
+    .sticky-bar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .sticky-info {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+    }
+
+    .timer-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(239, 68, 68, 0.15);
+      color: #ef4444;
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+
+    .sticky-text {
+      font-size: 0.9rem;
+    }
+
+    .sticky-text strong {
+      color: #fff;
+    }
+
+    /* Modal Styles */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(12px);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+      opacity: 1;
+    }
+
+    .pricing-modal {
+      background: #111114;
+      border: 1px solid var(--border-glow);
+      border-radius: var(--radius-lg);
+      max-width: 1020px;
+      width: 100%;
+      padding: 2.8rem;
+      position: relative;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8), var(--neon-glow);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.5rem;
+      cursor: pointer;
+      transition: color 0.2s ease;
+    }
+
+    .modal-close:hover {
+      color: #fff;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.8rem;
+      margin-top: 2rem;
+    }
+
+    .price-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-accent);
+      border-radius: var(--radius-md);
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition-elastic);
+    }
+
+    .price-card.featured {
+      border-color: var(--brand-primary);
+      background: rgba(166, 154, 135, 0.08);
+      position: relative;
+      transform: scale(1.03);
+      box-shadow: 0 10px 30px rgba(166, 154, 135, 0.2);
+    }
+
+    .featured-ribbon {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--brand-primary);
+      color: #0A0A0B;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 4px 14px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .price-val {
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: #fff;
+      margin: 1rem 0;
+    }
+
+    .price-features {
+      list-style: none;
+      margin-bottom: 2rem;
+      flex-grow: 1;
+    }
+
+    .price-features li {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 0.7rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .price-features li i {
+      color: var(--brand-primary);
+      font-size: 0.8rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+      .hero {
+        flex-direction: column;
+        padding-top: 7rem;
+        text-align: center;
+      }
+      .hero-content { align-items: center; }
+      .hero-actions { justify-content: center; }
+      .trust-strip { justify-content: center; }
+      .calc-flex { grid-template-columns: 1fr; }
+      .location-wrapper { grid-template-columns: 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+      .form-group.full { grid-column: span 1; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="spatial-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <div class="hud-grid"></div>
+
+  <!-- Navigation -->
+  <div class="nav-container">
+    <nav class="nav-bar">
+      <div class="brand-logo">
+        <div class="dot"></div>
+        <span>TRE MEDSPA</span>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#services">Aesthetic Services</a></li>
+        <li><a href="#results">Clinical Results</a></li>
+        <li><a href="#financing">Financing Calculator</a></li>
+        <li><a href="#contact">Visit Tampa Clinic</a></li>
+      </ul>
+      <a href="#book" class="btn-hud"><i class="fa-regular fa-calendar-check"></i> Book Consultation</a>
+    </nav>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="badge-hud">
+        <div class="pulse"></div>
+        Dr. B. Ngoc Pham, MD • Allergan Master Injector
+      </div>
+      <h1>Natural Precision. <span>Uncompromising Safety.</span></h1>
+      <p>
+        Elevate your natural contours with Tampa's premier cosmetic clinic. Specialized in Botox®, dermal cheek fillers, laser skin rejuvenation, and bespoke facial sculpting designed by medical physicians.
+      </p>
+      <div class="hero-actions">
+        <a href="#book" class="btn-hud"><i class="fa-solid fa-sparkles"></i> Reserve VIP Assessment</a>
+        <a href="#financing" class="btn-hud-outline"><i class="fa-solid fa-calculator"></i> Calculate 12-Mo Payment</a>
+      </div>
+      <div class="trust-strip">
+        <div class="trust-item">
+          <div class="score">4.8 <span class="stars">★★★★★</span></div>
+          <div class="label">279+ Verified Google Reviews</div>
+        </div>
+        <div class="trust-item" style="border-left: 1px solid var(--border-accent); padding-left: 1.5rem;">
+          <div class="score"><i class="fa-solid fa-shield-halved" style="font-size: 1.1rem; color: var(--brand-primary);"></i> 100% Doctor</div>
+          <div class="label">Physician-Led Injectables Only</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hud-card-stack">
+        <img src="https://lh3.googleusercontent.com/grass-cs/AABkmLcgQyxE0ZvwZgkqy_3XLjjAq6JBYcWmXxu0B-yjqdWAZYkgN4DSSGNuP-PtK10GFKS5r5YgBNrMh58Smx5Ck0pVGfgMhM1LGIcf0BuyEGGj49nN3SC1Yw8m_Z_SfhqRkChGP7MEDw" alt="Tre Medspa Clinic" class="hud-main-img" onerror="this.src='https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=80';">
+        <div class="floating-hud-widget widget-top-right">
+          <div style="font-size: 0.75rem; text-transform: uppercase; color: var(--brand-secondary);">Featured Special</div>
+          <div style="font-weight: 700; font-size: 0.95rem; margin-top: 2px;">Image Skincare 0.3% Liquid Retinol 10% OFF</div>
+        </div>
+        <div class="floating-hud-widget widget-bottom-left">
+          <i class="fa-solid fa-award" style="font-size: 1.6rem; color: var(--brand-primary);"></i>
+          <div>
+            <div style="font-weight: 700; font-size: 0.95rem;">Allergan Top Provider</div>
+            <div style="font-size: 0.75rem; color: var(--text-muted);">Cheek & Lip Masterclass</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Google Reviews Marquee -->
+  <div class="marquee-section">
+    <div class="marquee-track">
+      <div class="review-pill"><span class="user">Josee Lanzi</span> <span class="rating">★★★★★</span> "Very friendly and professional!"</div>
+      <div class="review-pill"><span class="user">Patricia Quaranta</span> <span class="rating">★★★★★</span> "Great service & very professional. Dr. Pham suggested exactly what I needed."</div>
+      <div class="review-pill"><span class="user">Zaida Tampa Client</span> <span class="rating">★★★★★</span> "Cheek filler was incredible. She has a great eye for facial enhancement!"</div>
+      <div class="review-pill"><span class="user">Hyde Park Regular</span> <span class="rating">★★★★★</span> "Best aesthetic clinic in Tampa Bay hands down."</div>
+      <!-- Duplicate for seamless scroll -->
+      <div class="review-pill"><span class="user">Josee Lanzi</span> <span class="rating">★★★★★</span> "Very friendly and professional!"</div>
+      <div class="review-pill"><span class="user">Patricia Quaranta</span> <span class="rating">★★★★★</span> "Great service & very professional. Dr. Pham suggested exactly what I needed."</div>
+      <div class="review-pill"><span class="user">Zaida Tampa Client</span> <span class="rating">★★★★★</span> "Cheek filler was incredible. She has a great eye for facial enhancement!"</div>
+      <div class="review-pill"><span class="user">Hyde Park Regular</span> <span class="rating">★★★★★</span> "Best aesthetic clinic in Tampa Bay hands down."</div>
+    </div>
+  </div>
+
+  <!-- Interactive Before/After Clinical Feature -->
+  <section id="results">
+    <div class="section-header">
+      <span class="sub-badge">Clinical Precision</span>
+      <h2>Interactive Facial Rejuvenation Slider</h2>
+      <p>Drag the slider horizontally to evaluate subtle, natural aesthetic results under Allergan Master Injector protocols.</p>
+    </div>
+    <div class="comparison-container" id="comparisonBox">
+      <img src="https://s3-media0.fl.yelpcdn.com/bphoto/e-dwGb7ZE6TCFMBU6btc1g/348s.jpg" alt="After Treatment" class="comparison-img after-img" onerror="this.src='https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1200&q=80';">
+      <img src="https://s3-media0.fl.yelpcdn.com/bphoto/qeedbEw0eEr2ICEfrh5IPg/348s.jpg" alt="Before Treatment" class="comparison-img before-img" id="beforeImage" onerror="this.src='https://images.unsplash.com/photo-1512290900672-1f55b9322055?auto=format&fit=crop&w=1200&q=80';">
+      <div class="slider-handle" id="sliderBar">
+        <div class="slider-btn"><i class="fa-solid fa-arrows-left-right"></i></div>
+      </div>
+      <span class="badge-tag tag-before">Before</span>
+      <span class="badge-tag tag-after">After</span>
+    </div>
+  </section>
+
+  <!-- Services Grid -->
+  <section id="services">
+    <div class="section-header">
+      <span class="sub-badge">Signature Protocols</span>
+      <h2>Tampa's Dedicated Aesthetic Solutions</h2>
+      <p>Targeted medical cosmetic procedures customized to your unique anatomical balance.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="icon-box"><i class="fa-solid fa-syringe"></i></div>
+        <h3>Botox® & Dysport®</h3>
+        <p>Smooth crow's feet, frown lines, and forehead furrows while preserving micro-expressions and facial dynamism.</p>
+        <div class="service-meta">
+          <span>Session: 20-30 Mins</span>
+          <span>From $12 / Unit</span>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="icon-box"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+        <h3>Cheek & Lip Volumization</h3>
+        <p>Juvéderm® and Restylane® contouring tailored by Dr. Pham to restore midface volume and create natural lip symmetry.</p>
+        <div class="service-meta">
+          <span>Session: 45 Mins</span>
+          <span>Financing Available</span>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="icon-box"><i class="fa-solid fa-gem"></i></div>
+        <h3>Medical Grade Skincare</h3>
+        <p>Image Skincare 0.3% pure liquid retinol programs, clinical peels, and dermaplaning designed to reverse photodamage.</p>
+        <div class="service-meta">
+          <span>Custom Regimen</span>
+          <span>10% Monthly Savings</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Financing Calculator (Direct Pain Point Solution) -->
+  <section id="financing">
+    <div class="section-header">
+      <span class="sub-badge">Flexible Care</span>
+      <h2>Transparent Financing Estimator</h2>
+      <p>No unexpected costs. Plan your bespoke treatment protocol with low monthly 12-month payment options.</p>
+    </div>
+    <div class="calculator-box">
+      <div class="calc-flex">
+        <div>
+          <div class="calc-slider-group">
+            <label><span>Estimated Treatment Total</span> <strong id="treatmentDisplay">$1,200</strong></label>
+            <input type="range" min="300" max="5000" step="100" value="1200" class="range-input" id="treatmentRange">
+          </div>
+          <div class="calc-slider-group">
+            <label><span>Financing Term</span> <strong id="termDisplay">12 Months</strong></label>
+            <input type="range" min="6" max="24" step="6" value="12" class="range-input" id="termRange">
+          </div>
+          <p style="font-size: 0.85rem; color: var(--text-muted);">
+            <i class="fa-solid fa-circle-check" style="color: #4ade80;"></i> Instant soft credit check with 0% promotional APR available for qualifying applicants.
+          </p>
+        </div>
+        <div class="calc-output">
+          <span style="text-transform: uppercase; font-size: 0.8rem; color: var(--brand-secondary); letter-spacing: 0.1em;">Estimated Monthly Investment</span>
+          <div class="monthly-val" id="monthlyPayment">$100</div>
+          <div class="terms-note">Based on <span id="termCount">12</span> monthly installments. Rates and qualification verified at appointment.</div>
+          <a href="#book" class="btn-hud" style="margin-top: 1.5rem; width: 100%; justify-content: center;">Lock In Payment Terms</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking Widget HUD (Direct Lead Pipeline) -->
+  <section id="book" class="booking-section">
+    <div class="section-header">
+      <span class="sub-badge">Priority Access</span>
+      <h2>Instant Tampa Consultation Request</h2>
+      <p>Select your desired date and procedure. Our aesthetic coordinator will confirm your appointment within 2 business hours.</p>
+    </div>
+    <div class="booking-card">
+      <form id="appointmentForm" onsubmit="event.preventDefault(); alert('Thank you! Dr. Pham\'s team at Tre Medspa has received your request and will contact you shortly.'); this.reset();">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Full Legal Name</label>
+            <input type="text" class="form-input" placeholder="Jane Doe" required>
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" class="form-input" placeholder="(813) 000-0000" required>
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" class="form-input" placeholder="jane@example.com" required>
+          </div>
+          <div class="form-group">
+            <label>Primary Area of Interest</label>
+            <select class="form-select" required>
+              <option value="">Select Treatment</option>
+              <option value="Botox">Botox® / Dysport® Neuromodulators</option>
+              <option value="Dermal Fillers">Cheek / Lip Dermal Fillers</option>
+              <option value="Skincare">Clinical Skincare / Retinol Consultation</option>
+              <option value="Full Assessment">Complete Facial Harmonization Assessment</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label>Preferred Visit Date & Special Requests</label>
+            <input type="text" class="form-input" placeholder="e.g. Next Tuesday afternoon, interested in financing options">
+          </div>
+          <div class="form-group full" style="margin-top: 1rem;">
+            <button type="submit" class="btn-hud" style="width: 100%; justify-content: center; padding: 1rem;">
+              <i class="fa-solid fa-lock"></i> Confirm Secure Consultation Request
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Location & Directions Section -->
+  <section id="contact">
+    <div class="section-header">
+      <span class="sub-badge">Clinic Coordinates</span>
+      <h2>Visit Our Countryway Boulevard Clinic</h2>
+      <p>Conveniently located in Westchase / Tampa, Florida with private patient parking.</p>
+    </div>
+    <div class="location-wrapper">
+      <div class="location-info">
+        <h3 style="margin-bottom: 1rem;">Tre Medspa</h3>
+        <p style="color: var(--text-muted); margin-bottom: 1.5rem;">
+          <i class="fa-solid fa-location-dot" style="color: var(--brand-primary); margin-right: 8px;"></i>
+          11013 Countryway Blvd, Tampa, FL 33626
+        </p>
+        <p style="color: var(--text-muted); margin-bottom: 1.5rem;">
+          <i class="fa-solid fa-phone" style="color: var(--brand-primary); margin-right: 8px;"></i>
+          (813) 749-0918
+        </p>
+        <p style="color: var(--text-muted); margin-bottom: 2rem;">
+          <i class="fa-solid fa-clock" style="color: var(--brand-primary); margin-right: 8px;"></i>
+          Monday - Friday: 9:00 AM - 5:00 PM<br>
+          Saturday: By Exclusive Appointment
+        </p>
+        <a href="https://www.google.com/maps/search/?api=1&query=Tre+Medspa+11013+Countryway+Blvd%2C+Tampa%2C+FL+33626" target="_blank" class="btn-hud" style="align-self: flex-start;">
+          <i class="fa-solid fa-diamond-turn-right"></i> Get Live Directions
+        </a>
+      </div>
+      <div>
+        <iframe class="map-frame" src="https://maps.google.com/maps?q=Tre+Medspa+11013+Countryway+Blvd%2C+Tampa%2C+FL+33626&t=&z=15&ie=UTF8&iwloc=&output=embed" allowfullscreen="" loading="lazy"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="brand-logo" style="justify-content: center; margin-bottom: 1rem;">
+      <div class="dot"></div>
+      <span>TRE MEDSPA • TAMPA</span>
+    </div>
+    <p>© 2026 Tre Medspa. Supervised by Dr. B. Ngoc Pham, MD. All rights reserved.</p>
+    <div class="social-links">
+      <a href="https://www.facebook.com/TreMedspa/" target="_blank" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+      <a href="https://www.instagram.com/tremedspa_tampa/" target="_blank" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+    </div>
+  </footer>
+
+  <!-- Sticky Bottom Activation Bar -->
+  <div class="sticky-bar">
+    <div class="sticky-bar-inner">
+      <div class="sticky-info">
+        <div class="timer-badge">
+          <i class="fa-regular fa-clock"></i> PROTOTYPE EXPIRES IN: <span id="countdownTimer">7d 00h 00m</span>
+        </div>
+        <div class="sticky-text">
+          <strong>Tre Medspa Upgrade Concept</strong> — Solve CAPTCHA drops & launch verified instant booking.
+        </div>
+      </div>
+      <button class="btn-hud" onclick="openPricingModal()">
+        <i class="fa-solid fa-bolt"></i> Claim & Activate Platform
+      </button>
+    </div>
+  </div>
+
+  <!-- 3-Tier Pricing Modal -->
+  <div class="modal-overlay" id="pricingModal">
+    <div class="pricing-modal">
+      <button class="modal-close" onclick="closePricingModal()"><i class="fa-solid fa-xmark"></i></button>
+      <div style="text-align: center; max-width: 600px; margin: 0 auto;">
+        <span class="badge-hud">GHAREEB Studio Production</span>
+        <h2 style="margin: 0.5rem 0 0.8rem;">Deploy Tre Medspa Online</h2>
+        <p style="color: var(--text-muted); font-size: 0.95rem;">
+          Eliminate the insecure HTTP error and turn local Google Maps searchers into confirmed high-value injectables appointments.
+        </p>
+      </div>
+      <div class="pricing-grid">
+        <!-- Tier 1 -->
+        <div class="price-card">
+          <h3>Tier 1: Core SSL Fix</h3>
+          <p style="color: var(--text-muted); font-size: 0.82rem; margin-top: 4px;">Essential security overhaul</p>
+          <div class="price-val">$450</div>
+          <ul class="price-features">
+            <li><i class="fa-solid fa-check"></i> SSL Certificate & Modern HTTPS Setup</li>
+            <li><i class="fa-solid fa-check"></i> Mobile-Optimized Spatial HUD Website</li>
+            <li><i class="fa-solid fa-check"></i> Services Catalog & Price Calculator</li>
+            <li><i class="fa-solid fa-check"></i> Domain & DNS Re-pointing Assistance</li>
+          </ul>
+          <a href="https://wa.me/+201022670393?text=Hello%20GHAREEB,%20I%20want%20to%20activate%20Tier%201%20for%20Tre%20Medspa" target="_blank" class="btn-hud-outline" style="justify-content: center;">Activate Tier 1</a>
+        </div>
+        <!-- Tier 2 -->
+        <div class="price-card featured">
+          <div class="featured-ribbon">Most Popular</div>
+          <h3>Tier 2: Growth Engine</h3>
+          <p style="color: var(--text-muted); font-size: 0.82rem; margin-top: 4px;">Full conversion & Maps dominance</p>
+          <div class="price-val">$750</div>
+          <ul class="price-features">
+            <li><i class="fa-solid fa-check"></i> Everything in Tier 1</li>
+            <li><i class="fa-solid fa-check"></i> Google Maps Profile Optimization</li>
+            <li><i class="fa-solid fa-check"></i> Interactive Before/After Clinical Slider</li>
+            <li><i class="fa-solid fa-check"></i> High-Conversion NFC/QR Review Stand</li>
+            <li><i class="fa-solid fa-check"></i> Instant SMS/Email Patient Alerts</li>
+          </ul>
+          <a href="https://wa.me/+201022670393?text=Hello%20GHAREEB,%20I%20want%20to%20activate%20Tier%202%20(+Google%20Maps%20%26%20QR)%20for%20Tre%20Medspa" target="_blank" class="btn-hud" style="justify-content: center;">Activate Tier 2</a>
+        </div>
+        <!-- Tier 3 -->
+        <div class="price-card">
+          <h3>Tier 3: VIP Clinic Suite</h3>
+          <p style="color: var(--text-muted); font-size: 0.82rem; margin-top: 4px;">Automated clinic workflow CRM</p>
+          <div class="price-val">$1,150</div>
+          <ul class="price-features">
+            <li><i class="fa-solid fa-check"></i> Everything in Tier 2</li>
+            <li><i class="fa-solid fa-check"></i> Real-time Google Sheets Booking CRM</li>
+            <li><i class="fa-solid fa-check"></i> Automated Patient Intake Follow-ups</li>
+            <li><i class="fa-solid fa-check"></i> Retinol & Cosmetic Retargeting Funnel</li>
+            <li><i class="fa-solid fa-check"></i> 12 Months High-Speed VIP Hosting</li>
+          </ul>
+          <a href="https://wa.me/+201022670393?text=Hello%20GHAREEB,%20I%20want%20to%20activate%20Tier%203%20(VIP%20+%20Sheets)%20for%20Tre%20Medspa" target="_blank" class="btn-hud-outline" style="justify-content: center;">Activate Tier 3</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Interactive Before & After Slider Logic
+    const container = document.getElementById('comparisonBox');
+    const beforeImg = document.getElementById('beforeImage');
+    const sliderBar = document.getElementById('sliderBar');
+    let isDragging = false;
+
+    const updateSlider = (x) => {
+      const rect = container.getBoundingClientRect();
+      let position = ((x - rect.left) / rect.width) * 100;
+      if (position < 0) position = 0;
+      if (position > 100) position = 100;
+
+      beforeImg.style.clipPath = `polygon(0 0, ${position}% 0, ${position}% 100%, 0 100%)`;
+      sliderBar.style.left = `${position}%`;
+    };
+
+    container.addEventListener('mousedown', () => isDragging = true);
+    window.addEventListener('mouseup', () => isDragging = false);
+    window.addEventListener('mousemove', (e) => {
+      if (!isDragging) return;
+      updateSlider(e.clientX);
+    });
+
+    container.addEventListener('touchstart', () => isDragging = true);
+    window.addEventListener('touchend', () => isDragging = false);
+    window.addEventListener('touchmove', (e) => {
+      if (!isDragging) return;
+      updateSlider(e.touches[0].clientX);
+    });
+
+    // Financing Calculator Logic
+    const treatmentRange = document.getElementById('treatmentRange');
+    const termRange = document.getElementById('termRange');
+    const treatmentDisplay = document.getElementById('treatmentDisplay');
+    const termDisplay = document.getElementById('termDisplay');
+    const monthlyPayment = document.getElementById('monthlyPayment');
+    const termCount = document.getElementById('termCount');
+
+    const calculateFinancing = () => {
+      const total = parseFloat(treatmentRange.value);
+      const terms = parseInt(termRange.value);
+      treatmentDisplay.textContent = `$${total.toLocaleString()}`;
+      termDisplay.textContent = `${terms} Months`;
+      termCount.textContent = terms;
+
+      const monthly = Math.round(total / terms);
+      monthlyPayment.textContent = `$${monthly}`;
+    };
+
+    treatmentRange.addEventListener('input', calculateFinancing);
+    termRange.addEventListener('input', calculateFinancing);
+
+    // 7-Day Countdown Timer
+    const targetTime = new Date().getTime() + (7 * 24 * 60 * 60 * 1000);
+    const countdownTimerEl = document.getElementById('countdownTimer');
+
+    setInterval(() => {
+      const now = new Date().getTime();
+      const difference = targetTime - now;
+
+      if (difference <= 0) {
+        countdownTimerEl.textContent = "EXPIRED";
+        return;
+      }
+
+      const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+
+      countdownTimerEl.textContent = `${days}d ${hours.toString().padStart(2, '0')}h ${minutes.toString().padStart(2, '0')}m ${seconds.toString().padStart(2, '0')}s`;
+    }, 1000);
+
+    // Modal Handlers
+    const modal = document.getElementById('pricingModal');
+    function openPricingModal() {
+      modal.classList.add('active');
+    }
+    function closePricingModal() {
+      modal.classList.remove('active');
+    }
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closePricingModal();
+    });
+  </script>
+</body>
+</html>
