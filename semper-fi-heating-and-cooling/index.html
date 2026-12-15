@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport=" content="width=device-width, initial-scale=1.0">
+  <title>Semper Fi Heating & Cooling | Scottsdale, AZ</title>
+  <meta name="description" content="Veteran-owned, elite heating, cooling & plumbing services in Scottsdale & Phoenix AZ. 20% military & first responder discount. Guaranteed response, transparent pricing.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #806A63;
+      --primary-dark: #433633;
+      --primary-light: #A8958E;
+      --cream-bg: #F7F5F2;
+      --card-bg: #FFFFFF;
+      --accent: #D45B3A;
+      --accent-soft: #FDF3E7;
+      --text-dark: #221C1A;
+      --text-muted: #6B5E59;
+      --border-warm: #E6DFDA;
+      --shadow-tactile: 0 10px 30px -8px rgba(67, 54, 51, 0.12), 0 4px 12px -2px rgba(67, 54, 51, 0.06);
+      --shadow-hover: 0 20px 40px -10px rgba(67, 54, 51, 0.22), 0 8px 18px -4px rgba(67, 54, 51, 0.08);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-sm: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--cream-bg);
+      color: var(--text-dark);
+      line-height: 1.6;
+      overflow-x: hidden;
+      padding-bottom: 90px; /* Space for Sticky Bar */
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Space Grotesk', sans-serif;
+      color: var(--primary-dark);
+      line-height: 1.2;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* Announcement Bar */
+    .announcement-bar {
+      background: var(--primary-dark);
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 10px 16px;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .announcement-badge {
+      background: var(--accent);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    /* Header */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(247, 245, 242, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-warm);
+      padding: 18px 24px;
+    }
+    .nav-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      background: var(--primary-dark);
+      color: #FFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 1.2rem;
+      box-shadow: 0 4px 10px rgba(67, 54, 51, 0.25);
+    }
+    .brand-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: var(--primary-dark);
+      letter-spacing: -0.5px;
+    }
+    .brand-subtitle {
+      font-size: 0.72rem;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 700;
+      display: block;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .nav-link {
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--primary-dark);
+      transition: color 0.2s;
+    }
+    .nav-link:hover {
+      color: var(--accent);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 12px 24px;
+      border-radius: 12px;
+      transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary {
+      background: var(--primary-dark);
+      color: #FFF;
+      box-shadow: 0 6px 16px rgba(67, 54, 51, 0.2);
+    }
+    .btn-primary:hover {
+      background: #2D2321;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(67, 54, 51, 0.3);
+    }
+    .btn-accent {
+      background: var(--accent);
+      color: #FFF;
+      box-shadow: 0 6px 16px rgba(212, 91, 58, 0.3);
+    }
+    .btn-accent:hover {
+      background: #BC4B2D;
+      transform: translateY(-2px);
+    }
+
+    /* Hero Section */
+    .hero {
+      max-width: 1240px;
+      margin: 40px auto 70px;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .hero-content h1 {
+      font-size: 3.2rem;
+      margin-bottom: 20px;
+      letter-spacing: -1.5px;
+    }
+    .hero-content h1 span {
+      color: var(--accent);
+      border-bottom: 3px solid rgba(212, 91, 58, 0.3);
+    }
+    .hero-lead {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+      max-width: 580px;
+    }
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 34px;
+    }
+    .badge-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-warm);
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--primary-dark);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+    }
+    .badge-pill svg {
+      color: #F59E0B;
+    }
+
+    /* Tactile Hero Card Deck Visual */
+    .hero-visual-deck {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 480px;
+    }
+    .deck-card {
+      position: absolute;
+      width: 100%;
+      max-width: 440px;
+      background: #FFF;
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-tactile);
+      border: 1px solid var(--border-warm);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+    .deck-card.card-back {
+      transform: rotate(-4deg) translateY(20px);
+      background: #EFEBE7;
+      z-index: 1;
+    }
+    .deck-card.card-front {
+      transform: rotate(2deg);
+      z-index: 2;
+    }
+    .deck-card.card-front:hover {
+      transform: rotate(0deg) scale(1.02);
+      box-shadow: var(--shadow-hover);
+    }
+    .deck-img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+      margin-bottom: 16px;
+    }
+    .deck-tag {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    /* Marquee */
+    .reviews-marquee-section {
+      background: #FFF;
+      border-top: 1px solid var(--border-warm);
+      border-bottom: 1px solid var(--border-warm);
+      padding: 24px 0;
+      overflow: hidden;
+    }
+    .marquee-track {
+      display: flex;
+      gap: 24px;
+      animation: marquee 35s linear infinite;
+      width: max-content;
+    }
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+    .marquee-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 20px;
+      background: var(--cream-bg);
+      border-radius: 14px;
+      border: 1px solid var(--border-warm);
+      white-space: nowrap;
+    }
+    .marquee-stars {
+      color: #E67E22;
+      font-size: 0.9rem;
+    }
+    .marquee-text {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--primary-dark);
+    }
+    .marquee-author {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Interactive Instant Quote Calculator */
+    .calc-section {
+      max-width: 1100px;
+      margin: 80px auto;
+      padding: 0 24px;
+    }
+    .tactile-container {
+      background: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 48px;
+      box-shadow: var(--shadow-tactile);
+      border: 2px solid var(--border-warm);
+    }
+    .section-header {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+    .section-header h2 {
+      font-size: 2.4rem;
+      margin-bottom: 8px;
+    }
+    .section-header p {
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .calc-options h3 {
+      font-size: 1.1rem;
+      margin-bottom: 14px;
+      font-weight: 700;
+    }
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .chip {
+      padding: 10px 18px;
+      border-radius: 12px;
+      border: 2px solid var(--border-warm);
+      background: var(--cream-bg);
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.2s ease;
+      color: var(--primary-dark);
+    }
+    .chip.active {
+      background: var(--primary-dark);
+      color: #FFF;
+      border-color: var(--primary-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(67, 54, 51, 0.2);
+    }
+
+    .calc-result-box {
+      background: var(--accent-soft);
+      border: 2px dashed var(--accent);
+      border-radius: var(--radius-md);
+      padding: 36px;
+      text-align: center;
+    }
+    .calc-price {
+      font-size: 3.5rem;
+      font-weight: 800;
+      color: var(--accent);
+      font-family: 'Space Grotesk', sans-serif;
+      line-height: 1;
+      margin: 12px 0;
+    }
+    .calc-note {
+      font-size: 0.85rem;
+      color: var(--primary);
+      margin-bottom: 20px;
+    }
+
+    /* Problem-Solving Grid (Tactile Cards) */
+    .features-section {
+      max-width: 1240px;
+      margin: 80px auto;
+      padding: 0 24px;
+    }
+    .deck-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 28px;
+      margin-top: 40px;
+    }
+    .tactile-service-card {
+      background: #FFF;
+      border-radius: var(--radius-md);
+      padding: 32px;
+      border: 1px solid var(--border-warm);
+      box-shadow: var(--shadow-tactile);
+      transition: all 0.3s ease;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .tactile-service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--primary-light);
+    }
+    .card-icon {
+      width: 52px;
+      height: 52px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 14px;
+      font-size: 1.5rem;
+      margin-bottom: 20px;
+    }
+    .tactile-service-card h3 {
+      font-size: 1.35rem;
+      margin-bottom: 12px;
+    }
+    .tactile-service-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+    }
+    .card-meta {
+      border-top: 1px solid var(--border-warm);
+      padding-top: 14px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Map & Info Section */
+    .location-section {
+      max-width: 1240px;
+      margin: 80px auto;
+      padding: 0 24px;
+    }
+    .map-card-wrapper {
+      background: #FFF;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-tactile);
+      border: 1px solid var(--border-warm);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .map-info {
+      padding: 48px;
+    }
+    .map-info h3 {
+      font-size: 1.8rem;
+      margin-bottom: 16px;
+    }
+    .contact-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 20px;
+      font-size: 0.95rem;
+    }
+    .contact-row svg {
+      color: var(--accent);
+      margin-top: 4px;
+      flex-shrink: 0;
+    }
+    .map-frame-box {
+      min-height: 400px;
+      position: relative;
+    }
+    .map-frame-box iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    /* Sticky Bottom Bar */
+    .sticky-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(43, 35, 33, 0.95);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid rgba(255,255,255,0.12);
+      padding: 12px 24px;
+      z-index: 999;
+      color: #FFF;
+    }
+    .sticky-content {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .sticky-timer-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.9rem;
+    }
+    .pulse-dot {
+      width: 10px;
+      height: 10px;
+      background: #10B981;
+      border-radius: 50%;
+      animation: pulse 1.6s infinite;
+    }
+    @keyframes pulse {
+      0% { transform: scale(0.9); opacity: 0.7; }
+      50% { transform: scale(1.3); opacity: 1; }
+      100% { transform: scale(0.9); opacity: 0.7; }
+    }
+    .countdown-val {
+      font-family: 'Space Grotesk', monospace;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.15);
+      padding: 3px 8px;
+      border-radius: 6px;
+      letter-spacing: 1px;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(8px);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-overlay.open {
+      display: flex;
+    }
+    .modal-body {
+      background: var(--cream-bg);
+      max-width: 900px;
+      width: 100%;
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      position: relative;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+      border: 1px solid var(--border-warm);
+    }
+    .modal-close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: #FFF;
+      border: 1px solid var(--border-warm);
+      border-radius: 50%;
+      width: 36px;
+      height: 36px;
+      cursor: pointer;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+      margin-top: 28px;
+    }
+    .pricing-card {
+      background: #FFF;
+      border-radius: var(--radius-md);
+      padding: 24px;
+      border: 2px solid var(--border-warm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+    .pricing-card.featured {
+      border-color: var(--accent);
+      box-shadow: 0 10px 24px rgba(212, 91, 58, 0.15);
+    }
+    .tier-badge {
+      position: absolute;
+      top: -12px;
+      right: 20px;
+      background: var(--accent);
+      color: #FFF;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .pricing-price {
+      font-size: 2.2rem;
+      font-weight: 800;
+      font-family: 'Space Grotesk', sans-serif;
+      margin: 12px 0;
+      color: var(--primary-dark);
+    }
+    .pricing-features {
+      list-style: none;
+      margin-bottom: 24px;
+      font-size: 0.88rem;
+    }
+    .pricing-features li {
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .hero-badges {
+        justify-content: center;
+      }
+      .hero-visual-deck {
+        min-height: 380px;
+      }
+      .calc-grid {
+        grid-template-columns: 1fr;
+      }
+      .map-card-wrapper {
+        grid-template-columns: 1fr;
+      }
+      .hero-content h1 {
+        font-size: 2.4rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Announcement -->
+  <div class="announcement-bar">
+    <span class="announcement-badge">Honoring Service</span>
+    <span>Exclusive 20% Discount for Veterans, First Responders & Families in Scottsdale & Greater Phoenix</span>
+  </div>
+
+  <!-- Header Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="brand-logo">
+        <div class="brand-mark">SF</div>
+        <div>
+          <div class="brand-title">Semper Fi</div>
+          <span class="brand-subtitle">Heating, Cooling & Plumbing</span>
+        </div>
+      </div>
+      <div class="nav-actions">
+        <a href="#calculator" class="nav-link">Instant Estimate</a>
+        <a href="#services" class="nav-link">Services</a>
+        <a href="#contact" class="btn btn-primary">Dispatch a Tech</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-badges">
+        <div class="badge-pill">
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+          4.8 / 5 Rating (92+ Scottsdale Reviews)
+        </div>
+        <div class="badge-pill">24/7 Rapid Emergency Response</div>
+      </div>
+      <h1>Scottsdale’s Elite HVAC, Built on <span>Veteran Integrity</span></h1>
+      <p class="hero-lead">Arizona heat doesn't wait, and neither do we. Rapid diagnostics, guaranteed credit approvals for major replacements, and zero surprise billing for Scottsdale homeowners.</p>
+      <div style="display: flex; gap: 14px; flex-wrap: wrap;">
+        <a href="#calculator" class="btn btn-accent">Estimate Your Job in 60 Sec</a>
+        <a href="#contact" class="btn btn-primary">Book Guaranteed Dispatch</a>
+      </div>
+    </div>
+    
+    <!-- Visual Tactile Deck -->
+    <div class="hero-visual-deck">
+      <div class="deck-card card-back">
+        <img src="https://www.semperfiheatingcooling.com/phoenix/wp-content/uploads/sites/4/2026/11/scottsdale-az-5054.webp" alt="Scottsdale AZ Service Area" class="deck-img" onerror="this.style.display='none'">
+        <span class="deck-tag">Scottsdale Verified</span>
+        <p style="font-size: 0.9rem; font-weight: 600;">Licensed Technicians on standby 24/7 across 85260 & Phoenix Valley.</p>
+      </div>
+      <div class="deck-card card-front">
+        <img src="https://www.semperfiheatingcooling.com/phoenix/wp-content/uploads/sites/4/2026/07/tuck_testimonials.webp" alt="Semper Fi Service Van & Tech" class="deck-img" onerror="this.style.display='none'">
+        <span class="deck-tag">Veteran First Standard</span>
+        <h4 style="font-size: 1.15rem; margin-bottom: 6px;">Always Faithful, Always On Time</h4>
+        <p style="font-size: 0.88rem; color: var(--text-muted);">Equipped with top-tier diagnostics to fix what others fail to troubleshoot.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Google Reviews Marquee -->
+  <section class="reviews-marquee-section">
+    <div class="marquee-track">
+      <div class="marquee-item">
+        <span class="marquee-stars">★★★★★</span>
+        <span class="marquee-text">"Our credit was rejected elsewhere; Semper Fi found financing immediately!"</span>
+        <span class="marquee-author">— Verified Client</span>
+      </div>
+      <div class="marquee-item">
+        <span class="marquee-stars">★★★★★</span>
+        <span class="marquee-text">"Arrived during a 115° Scottsdale heatwave within 90 minutes."</span>
+        <span class="marquee-author">— Mark S., Scottsdale</span>
+      </div>
+      <div class="marquee-item">
+        <span class="marquee-stars">★★★★★</span>
+        <span class="marquee-text">"20% Military discount was applied transparently right on the invoice."</span>
+        <span class="marquee-author">— David R., USMC Vet</span>
+      </div>
+      <div class="marquee-item">
+        <span class="marquee-stars">★★★★★</span>
+        <span class="marquee-text">"Professional plumbing & AC tune-up. Straight shooters."</span>
+        <span class="marquee-author">— Sarah T.</span>
+      </div>
+      <!-- Duplicated for infinite loop -->
+      <div class="marquee-item">
+        <span class="marquee-stars">★★★★★</span>
+        <span class="marquee-text">"Our credit was rejected elsewhere; Semper Fi found financing immediately!"</span>
+        <span class="marquee-author">— Verified Client</span>
+      </div>
+      <div class="marquee-item">
+        <span class="marquee-stars">★★★★★</span>
+        <span class="marquee-text">"Arrived during a 115° Scottsdale heatwave within 90 minutes."</span>
+        <span class="marquee-author">— Mark S., Scottsdale</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Feature: Instant Quote Calculator -->
+  <section id="calculator" class="calc-section">
+    <div class="tactile-container">
+      <div class="section-header">
+        <h2>Scottsdale Instant Price Estimator</h2>
+        <p>No guesswork or hidden dispatch surcharges. Select your system needs for an honest, upfront estimate.</p>
+      </div>
+      <div class="calc-grid">
+        <div class="calc-options">
+          <h3>1. Service Required</h3>
+          <div class="chip-group" id="service-chips">
+            <div class="chip active" data-val="tuneup" data-base="89">Precision AC Tune-Up</div>
+            <div class="chip" data-val="repair" data-base="189">Emergency AC Repair</div>
+            <div class="chip" data-val="install" data-base="4800">Full AC Replacement</div>
+            <div class="chip" data-val="plumbing" data-base="149">Plumbing & Leak Fix</div>
+          </div>
+
+          <h3>2. Home Size / Ton Size</h3>
+          <div class="chip-group" id="size-chips">
+            <div class="chip active" data-multiplier="1">Up to 1,500 sq ft (2-3 Ton)</div>
+            <div class="chip" data-multiplier="1.3">1,500 - 2,800 sq ft (3.5-4 Ton)</div>
+            <div class="chip" data-multiplier="1.6">2,800+ sq ft (5 Ton Dual)</div>
+          </div>
+
+          <h3>3. Urgency</h3>
+          <div class="chip-group" id="urgency-chips">
+            <div class="chip active" data-add="0">Standard (Next Available)</div>
+            <div class="chip" data-add="49">Same-Day Priority</div>
+            <div class="chip" data-add="89">Immediate 24/7 Emergency</div>
+          </div>
+        </div>
+
+        <div class="calc-result-box">
+          <span style="text-transform: uppercase; font-size: 0.8rem; font-weight: 700; letter-spacing: 1px;">Estimated Total</span>
+          <div class="calc-price" id="price-display">$89</div>
+          <p class="calc-note">*Includes comprehensive diagnostic. 20% Military/First Responder discount can be claimed at dispatch.</p>
+          <a href="#contact" class="btn btn-accent" style="width: 100%;">Lock In This Estimate</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Solving Direct Operational Pain Points -->
+  <section id="services" class="features-section">
+    <div class="section-header">
+      <h2>Direct Solutions for Scottsdale Homeowners</h2>
+      <p>We engineered our process specifically around solving the common frustrations clients encounter in Arizona HVAC.</p>
+    </div>
+    <div class="deck-grid">
+      <div class="tactile-service-card">
+        <div>
+          <div class="card-icon">🛡️</div>
+          <h3>Guaranteed Credit Approvals</h3>
+          <p>Don't let rigid credit hold your home hostage in 110-degree weather. We partner with flexible underwriting providers to get financing approved even when other companies walk away.</p>
+        </div>
+        <div class="card-meta">
+          <span>No credit check options available</span>
+          <span>✓ Guaranteed</span>
+        </div>
+      </div>
+
+      <div class="tactile-service-card">
+        <div>
+          <div class="card-icon">⚡</div>
+          <h3>Rapid Scottsdale Emergency Dispatch</h3>
+          <p>In our desert climate, hours make all the difference. Our Scottsdale tech hubs maintain inventory on 91st St to guarantee rapid resolution without waiting for parts from across town.</p>
+        </div>
+        <div class="card-meta">
+          <span>Average response: under 2 hrs</span>
+          <span>✓ 24/7 Standby</span>
+        </div>
+      </div>
+
+      <div class="tactile-service-card">
+        <div>
+          <div class="card-icon">🎖️</div>
+          <h3>Veteran Honesty & Zero Unanswered Disputes</h3>
+          <p>Our founding standard is Semper Fidelis (Always Faithful). Upfront flat-rate quotes, photos of every damaged part before replacement, and a CEO review loop on every ticket.</p>
+        </div>
+        <div class="card-meta">
+          <span>20% off for all uniformed service</span>
+          <span>✓ Honor Code</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Location, Map & Contact -->
+  <section id="contact" class="location-section">
+    <div class="map-card-wrapper">
+      <div class="map-info">
+        <span class="deck-tag">Local Headquarters</span>
+        <h3>Visit or Call Semper Fi Scottsdale</h3>
+        <p style="color: var(--text-muted); margin-bottom: 24px;">Located centrally on North 91st St to serve Scottsdale, Paradise Valley, and the entire East Valley.</p>
+        
+        <div class="contact-row">
+          <svg width="20" height="20" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"></path></svg>
+          <div>
+            <strong>Scottsdale Address:</strong><br>
+            16674 N 91st St Ste 107, Scottsdale, AZ 85260
+          </div>
+        </div>
+
+        <div class="contact-row">
+          <svg width="20" height="20" fill="currentColor" viewBox="0 0 20 20"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 4V3z"></path></svg>
+          <div>
+            <strong>Phone:</strong><br>
+            (480) 616-3636 / 24-Hour Dispatch
+          </div>
+        </div>
+
+        <div class="contact-row">
+          <svg width="20" height="20" fill="currentColor" viewBox="0 0 20 20"><path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"></path><path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"></path></svg>
+          <div>
+            <strong>Direct Inquiries:</strong><br>
+            tthompson@semperfiheatingcooling.com
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 12px; margin-top: 28px;">
+          <a href="https://www.google.com/maps/search/?api=1&query=Semper+Fi+Heating+and+Cooling+16674+N+91st+St+Ste+107%2C+Scottsdale%2C+AZ+85260" target="_blank" rel="noopener" class="btn btn-primary">Get Directions</a>
+          <a href="https://www.instagram.com/semperfi_heatingandcooling/" target="_blank" rel="noopener" class="btn" style="border: 1px solid var(--border-warm); background: #FFF;">Instagram</a>
+        </div>
+      </div>
+
+      <div class="map-frame-box">
+        <iframe 
+          src="https://maps.google.com/maps?q=Semper+Fi+Heating+and+Cooling+16674+N+91st+St+Ste+107%2C+Scottsdale%2C+AZ+85260&t=&z=15&ie=UTF8&iwloc=&output=embed"
+          loading="lazy" 
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sticky Bottom Activation Bar -->
+  <div class="sticky-bar">
+    <div class="sticky-content">
+      <div class="sticky-timer-group">
+        <div class="pulse-dot"></div>
+        <span>Scottsdale Territory Preview Live:</span>
+        <span class="countdown-val" id="countdown">6d 23h 59m 50s</span>
+      </div>
+      <button class="btn btn-accent" style="padding: 8px 18px; font-size: 0.85rem;" onclick="openPricingModal()">
+        Activate This Site Now
+      </button>
+    </div>
+  </div>
+
+  <!-- 3-Tier Pricing Modal -->
+  <div class="modal-overlay" id="pricingModal">
+    <div class="modal-body">
+      <button class="modal-close" onclick="closePricingModal()">&times;</button>
+      <div style="text-align: center; margin-bottom: 24px;">
+        <h2>Claim & Deploy This Digital Asset</h2>
+        <p style="color: var(--text-muted); font-size: 0.92rem;">Replaces broken GBP landing links, restores lead flow, and automates estimate calculations.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <!-- Tier 1 -->
+        <div class="pricing-card">
+          <div>
+            <h3>Essential Relaunch</h3>
+            <p style="font-size: 0.82rem; color: var(--text-muted);">Instant repair of unreachable Scottsdale GBP link</p>
+            <div class="pricing-price">$450</div>
+            <ul class="pricing-features">
+              <li>✓ Full responsive custom single-page asset</li>
+              <li>✓ Interactive Quote Calculator</li>
+              <li>✓ Direct Phone / Email Click routing</li>
+              <li>✓ Fast hosting setup</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/+201022670393?text=Hello%20GHAREEB,%20I%20want%20to%20activate%20Tier%201%20($450)%20for%20Semper%20Fi%20Heating%20and%20Cooling" target="_blank" class="btn btn-primary" style="width: 100%;">Choose Tier 1</a>
+        </div>
+
+        <!-- Tier 2 -->
+        <div class="pricing-card featured">
+          <span class="tier-badge">Most Popular</span>
+          <div>
+            <h3>GBP Growth Engine</h3>
+            <p style="font-size: 0.82rem; color: var(--text-muted);">Optimized to dominate Scottsdale local search</p>
+            <div class="pricing-price">$750</div>
+            <ul class="pricing-features">
+              <li>✓ Everything in Tier 1</li>
+              <li>✓ Google Maps Optimization & Schema</li>
+              <li>✓ Custom Van & Tech QR Review Magnet</li>
+              <li>✓ Veteran Promo Landing Funnels</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/+201022670393?text=Hello%20GHAREEB,%20I%20want%20to%20activate%20Tier%202%20(+Google%20Maps%20%26%20QR)%20($750)%20for%20Semper%20Fi%20Heating%20and%20Cooling" target="_blank" class="btn btn-accent" style="width: 100%;">Choose Tier 2</a>
+        </div>
+
+        <!-- Tier 3 -->
+        <div class="pricing-card">
+          <div>
+            <h3>VIP Lead Dispatch</h3>
+            <p style="font-size: 0.82rem; color: var(--text-muted);">Full operations pipeline & CRM connectivity</p>
+            <div class="pricing-price">$1,150</div>
+            <ul class="pricing-features">
+              <li>✓ Everything in Tier 2</li>
+              <li>✓ Live Google Sheets Auto-Lead Sync</li>
+              <li>✓ Instant SMS Tech Dispatch ping</li>
+              <li>✓ Priority 12-month engineering updates</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/+201022670393?text=Hello%20GHAREEB,%20I%20want%20to%20activate%20Tier%203%20(VIP%20+%20Sheets)%20($1,150)%20for%20Semper%20Fi%20Heating%20and%20Cooling" target="_blank" class="btn btn-primary" style="width: 100%;">Choose Tier 3</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Script -->
+  <script>
+    // Live Calculator Logic
+    function updateEstimate() {
+      const activeService = document.querySelector('#service-chips .chip.active');
+      const activeSize = document.querySelector('#size-chips .chip.active');
+      const activeUrgency = document.querySelector('#urgency-chips .chip.active');
+
+      const basePrice = parseFloat(activeService.dataset.base);
+      const multiplier = parseFloat(activeSize.dataset.multiplier);
+      const urgencyAdd = parseFloat(activeUrgency.dataset.add);
+
+      let total = Math.round((basePrice * multiplier) + urgencyAdd);
+      document.getElementById('price-display').innerText = '$' + total.toLocaleString();
+    }
+
+    document.querySelectorAll('.chip-group').forEach(group => {
+      group.addEventListener('click', (e) => {
+        const chip = e.target.closest('.chip');
+        if (!chip) return;
+        group.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        updateEstimate();
+      });
+    });
+
+    // 7-Day Live Countdown
+    let countdownDate = new Date().getTime() + (7 * 24 * 60 * 60 * 1000);
+    setInterval(() => {
+      const now = new Date().getTime();
+      const distance = countdownDate - now;
+      
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      document.getElementById('countdown').innerText = `${days}d ${hours}h ${minutes}m ${seconds}s`;
+    }, 1000);
+
+    // Modal Handling
+    function openPricingModal() {
+      document.getElementById('pricingModal').classList.add('open');
+    }
+    function closePricingModal() {
+      document.getElementById('pricingModal').classList.remove('open');
+    }
+    window.onclick = function(event) {
+      const modal = document.getElementById('pricingModal');
+      if (event.target === modal) {
+        closePricingModal();
+      }
+    };
+  </script>
+</body>
+</html>
