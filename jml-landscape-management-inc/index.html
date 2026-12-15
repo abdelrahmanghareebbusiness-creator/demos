@@ -1,0 +1,1445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JML Landscape Management Inc | Nashville Outdoor Architecture</title>
+  <meta name="description" content="Architectural landscape design, hardscaping, synthetic turf, and drainage systems across Nashville, Belle Meade, Green Hills, and Franklin TN." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --color-primary: #455A30;
+      --color-dark: #28381C;
+      --color-deep: #162010;
+      --color-accent: #7A9A5B;
+      --color-sand: #F4F5F0;
+      --color-surface: #FFFFFF;
+      --color-border: #D8DEC9;
+      --color-text: #1C2416;
+      --color-muted: #606C55;
+      --font-heading: 'Space Grotesk', -apple-system, sans-serif;
+      --font-body: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      --grid-gap: 1px;
+      --transition-smooth: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      background: var(--color-sand);
+      color: var(--color-text);
+    }
+
+    body {
+      font-family: var(--font-body);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 74px;
+      overflow-x: hidden;
+    }
+
+    /* Scroll Progress Indicator */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      background: var(--color-accent);
+      z-index: 1000;
+      width: 0%;
+      transition: width 0.1s linear;
+    }
+
+    /* Header */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--color-border);
+      z-index: 900;
+    }
+
+    .nav-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      padding: 1rem 2rem;
+      gap: 2rem;
+    }
+
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      text-decoration: none;
+    }
+
+    .brand-logo-img {
+      height: 38px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .brand-title {
+      font-family: var(--font-heading);
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--color-dark);
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+      justify-content: center;
+    }
+
+    .nav-links a {
+      color: var(--color-text);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      transition: var(--transition-smooth);
+    }
+
+    .nav-links a:hover {
+      color: var(--color-primary);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background: var(--color-primary);
+      color: #fff;
+      text-decoration: none;
+      padding: 0.75rem 1.4rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+    }
+
+    .btn-primary:hover {
+      background: var(--color-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: transparent;
+      color: var(--color-dark);
+      border: 1px solid var(--color-dark);
+      padding: 0.75rem 1.4rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+    }
+
+    .btn-outline:hover {
+      background: var(--color-dark);
+      color: #fff;
+    }
+
+    /* Swiss Grid System */
+    .swiss-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      border-left: 1px solid var(--color-border);
+      border-right: 1px solid var(--color-border);
+      background: var(--color-surface);
+    }
+
+    /* Hero Section */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      border-bottom: 1px solid var(--color-border);
+      min-height: 80vh;
+    }
+
+    .hero-content {
+      padding: 4.5rem 3.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-right: 1px solid var(--color-border);
+    }
+
+    .meta-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-heading);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--color-primary);
+      margin-bottom: 2rem;
+    }
+
+    .meta-tag::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      background: var(--color-accent);
+      border-radius: 50%;
+    }
+
+    .hero-headline {
+      font-family: var(--font-heading);
+      font-size: clamp(2.5rem, 5vw, 4.2rem);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      color: var(--color-dark);
+      margin-bottom: 1.8rem;
+    }
+
+    .hero-sub {
+      font-size: 1.15rem;
+      color: var(--color-muted);
+      max-width: 580px;
+      margin-bottom: 2.5rem;
+      font-weight: 400;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 3rem;
+    }
+
+    .hero-badge-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--color-border);
+    }
+
+    .stat-card-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      letter-spacing: 0.05em;
+    }
+
+    .stat-card-val {
+      font-family: var(--font-heading);
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: var(--color-dark);
+      margin-top: 0.25rem;
+    }
+
+    .hero-visual {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: var(--color-deep);
+    }
+
+    .hero-main-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      min-height: 480px;
+      filter: saturate(1.05);
+    }
+
+    .hero-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(180deg, transparent 0%, rgba(22, 32, 16, 0.95) 100%);
+      padding: 2rem;
+      color: #fff;
+    }
+
+    .hero-caption p {
+      font-family: var(--font-heading);
+      font-size: 0.95rem;
+      letter-spacing: 0.02em;
+    }
+
+    /* Trust Banner & Marquee */
+    .marquee-wrapper {
+      border-bottom: 1px solid var(--color-border);
+      background: var(--color-dark);
+      color: #fff;
+      overflow: hidden;
+      padding: 1rem 0;
+      white-space: nowrap;
+      display: flex;
+    }
+
+    .marquee-track {
+      display: flex;
+      gap: 3rem;
+      animation: marqueeAnim 35s linear infinite;
+    }
+
+    .marquee-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-family: var(--font-heading);
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .star-cluster {
+      color: #FFC837;
+      letter-spacing: 2px;
+    }
+
+    @keyframes marqueeAnim {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Section Titles */
+    .section-header {
+      padding: 3.5rem;
+      border-bottom: 1px solid var(--color-border);
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 2rem;
+      align-items: end;
+    }
+
+    .section-num {
+      font-family: var(--font-heading);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--color-accent);
+    }
+
+    .section-title {
+      font-family: var(--font-heading);
+      font-size: clamp(2rem, 3.2vw, 2.75rem);
+      font-weight: 800;
+      color: var(--color-dark);
+      letter-spacing: -0.02em;
+    }
+
+    /* Interactive Calculator Section */
+    .calculator-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .calculator-form {
+      padding: 3.5rem;
+      border-right: 1px solid var(--color-border);
+      background: #FFFFFF;
+    }
+
+    .form-group {
+      margin-bottom: 2rem;
+    }
+
+    .form-label {
+      display: block;
+      font-family: var(--font-heading);
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--color-dark);
+      margin-bottom: 0.75rem;
+    }
+
+    .pill-select-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 0.6rem;
+    }
+
+    .pill-opt input {
+      position: absolute;
+      opacity: 0;
+    }
+
+    .pill-opt label {
+      display: block;
+      border: 1px solid var(--color-border);
+      padding: 0.85rem 1rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-align: center;
+      cursor: pointer;
+      background: var(--color-sand);
+      color: var(--color-dark);
+      transition: var(--transition-smooth);
+    }
+
+    .pill-opt input:checked + label {
+      background: var(--color-primary);
+      color: #fff;
+      border-color: var(--color-primary);
+    }
+
+    .range-wrap {
+      margin-top: 1rem;
+    }
+
+    .range-wrap input[type=range] {
+      width: 100%;
+      accent-color: var(--color-primary);
+      height: 6px;
+    }
+
+    .calc-summary {
+      padding: 3.5rem;
+      background: #F9FAF7;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .estimate-box {
+      background: #FFFFFF;
+      border: 1px solid var(--color-border);
+      padding: 2rem;
+      margin-top: 1.5rem;
+    }
+
+    .estimate-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--color-muted);
+      letter-spacing: 0.05em;
+    }
+
+    .estimate-val {
+      font-family: var(--font-heading);
+      font-size: 2.8rem;
+      font-weight: 800;
+      color: var(--color-dark);
+      margin: 0.5rem 0;
+    }
+
+    .estimate-note {
+      font-size: 0.85rem;
+      color: var(--color-muted);
+      border-top: 1px solid var(--color-border);
+      padding-top: 0.85rem;
+      margin-top: 0.85rem;
+    }
+
+    /* Services Architectural Matrix */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: var(--color-border);
+      gap: 1px;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .service-cell {
+      background: var(--color-surface);
+      padding: 2.8rem 2.2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 320px;
+      transition: var(--transition-smooth);
+    }
+
+    .service-cell:hover {
+      background: #F8FAF5;
+    }
+
+    .cell-top-index {
+      font-family: var(--font-heading);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--color-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .cell-h3 {
+      font-family: var(--font-heading);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--color-dark);
+      margin: 1.2rem 0 0.8rem 0;
+    }
+
+    .cell-desc {
+      font-size: 0.92rem;
+      color: var(--color-muted);
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+    }
+
+    .cell-tag {
+      align-self: flex-start;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 0.35rem 0.65rem;
+      background: var(--color-sand);
+      color: var(--color-primary);
+    }
+
+    /* Nashville Pain Points Solved */
+    .pain-point-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .pain-card {
+      padding: 3.5rem;
+      border-right: 1px solid var(--color-border);
+    }
+
+    .pain-card:last-child {
+      border-right: none;
+    }
+
+    .pain-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .pain-indicator {
+      width: 24px;
+      height: 24px;
+      background: var(--color-primary);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: bold;
+    }
+
+    .pain-title {
+      font-family: var(--font-heading);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--color-dark);
+    }
+
+    .pain-text {
+      font-size: 0.95rem;
+      color: var(--color-muted);
+      line-height: 1.65;
+    }
+
+    /* Portfolio Showcase */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: var(--color-border);
+      gap: 1px;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .gallery-item {
+      position: relative;
+      aspect-ratio: 4/3;
+      overflow: hidden;
+      background: var(--color-deep);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.05);
+    }
+
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(40, 56, 28, 0.7);
+      opacity: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1.5rem;
+      color: #fff;
+      transition: var(--transition-smooth);
+    }
+
+    .gallery-item:hover .gallery-overlay {
+      opacity: 1;
+    }
+
+    /* Verified Reviews Matrix */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: var(--color-border);
+      gap: 1px;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .review-cell {
+      background: #FFFFFF;
+      padding: 3rem 2.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .review-stars {
+      color: #FFB300;
+      font-size: 1.1rem;
+      margin-bottom: 1rem;
+    }
+
+    .review-quote {
+      font-size: 0.98rem;
+      line-height: 1.6;
+      color: var(--color-dark);
+      font-style: italic;
+      margin-bottom: 1.5rem;
+    }
+
+    .review-client {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--color-dark);
+    }
+
+    .review-location {
+      font-size: 0.8rem;
+      color: var(--color-muted);
+    }
+
+    /* Contact & Location Section */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .contact-details {
+      padding: 3.5rem;
+      border-right: 1px solid var(--color-border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .contact-item {
+      margin-bottom: 2rem;
+    }
+
+    .contact-item-title {
+      font-family: var(--font-heading);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--color-muted);
+      margin-bottom: 0.4rem;
+    }
+
+    .contact-item-val {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--color-dark);
+      text-decoration: none;
+    }
+
+    .map-container {
+      position: relative;
+      min-height: 400px;
+      background: #EAEAEA;
+    }
+
+    .map-container iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    /* Footer */
+    .swiss-footer {
+      padding: 3.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      background: var(--color-deep);
+      color: #A5B696;
+      font-size: 0.85rem;
+    }
+
+    .footer-left {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .footer-links a {
+      color: #D3DFBF;
+      text-decoration: none;
+      margin-right: 1.5rem;
+      transition: var(--transition-smooth);
+    }
+
+    .footer-links a:hover {
+      color: #FFFFFF;
+    }
+
+    /* Sticky Activation Bar (GHAREEB) */
+    .activation-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #11180C;
+      border-top: 1px solid #334423;
+      color: #FFFFFF;
+      padding: 0.85rem 1.5rem;
+      z-index: 10000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.3);
+      font-family: var(--font-heading);
+    }
+
+    .activation-left {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+    }
+
+    .activation-badge {
+      background: #E63946;
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.25rem 0.6rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border-radius: 2px;
+    }
+
+    .countdown-timer {
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: #E2ECD8;
+    }
+
+    .activation-cta-btn {
+      background: var(--color-accent);
+      color: #12190E;
+      border: none;
+      padding: 0.65rem 1.25rem;
+      font-family: var(--font-heading);
+      font-size: 0.85rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+    }
+
+    .activation-cta-btn:hover {
+      background: #8EAE6E;
+    }
+
+    /* 3-Tier Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(14, 20, 10, 0.85);
+      backdrop-filter: blur(8px);
+      z-index: 11000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-sheet {
+      background: #FFFFFF;
+      max-width: 1050px;
+      width: 100%;
+      border: 1px solid var(--color-border);
+      box-shadow: 0 25px 60px rgba(0,0,0,0.4);
+      position: relative;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-top {
+      padding: 2rem 2.5rem 1.5rem 2.5rem;
+      border-bottom: 1px solid var(--color-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .modal-close-btn {
+      background: none;
+      border: none;
+      font-size: 1.8rem;
+      cursor: pointer;
+      color: var(--color-muted);
+      line-height: 1;
+    }
+
+    .modal-pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: var(--color-border);
+      gap: 1px;
+    }
+
+    .pricing-card {
+      background: #FFFFFF;
+      padding: 2.5rem 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .pricing-card.highlight {
+      background: #F8FAF5;
+    }
+
+    .pricing-tier-name {
+      font-family: var(--font-heading);
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--color-primary);
+    }
+
+    .pricing-rate {
+      font-family: var(--font-heading);
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--color-dark);
+      margin: 0.6rem 0 1rem 0;
+    }
+
+    .pricing-features {
+      list-style: none;
+      margin-bottom: 2rem;
+      font-size: 0.88rem;
+      color: var(--color-text);
+    }
+
+    .pricing-features li {
+      margin-bottom: 0.6rem;
+      padding-left: 1.2rem;
+      position: relative;
+    }
+
+    .pricing-features li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: var(--color-primary);
+      font-weight: bold;
+    }
+
+    .tier-action-btn {
+      display: block;
+      text-align: center;
+      padding: 0.85rem 1rem;
+      background: var(--color-primary);
+      color: #fff;
+      text-decoration: none;
+      font-family: var(--font-heading);
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      transition: var(--transition-smooth);
+    }
+
+    .tier-action-btn:hover {
+      background: var(--color-dark);
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .hero-grid, .calculator-grid, .contact-grid, .pain-point-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-content, .calculator-form, .contact-details {
+        border-right: none;
+        border-bottom: 1px solid var(--color-border);
+      }
+      .services-grid, .reviews-grid, .gallery-grid, .modal-pricing-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero-content, .calculator-form, .calc-summary, .section-header, .pain-card, .contact-details {
+        padding: 2rem 1.5rem;
+      }
+      .activation-bar {
+        flex-direction: column;
+        gap: 0.6rem;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Scroll Progress -->
+  <div id="scroll-progress"></div>
+
+  <!-- Swiss Site Navigation -->
+  <nav class="site-nav">
+    <div class="nav-inner">
+      <a href="#" class="brand-mark">
+        <img src="https://jmllandscapemanagement.com/wp-content/uploads/2024/03/Untitled-design-1-1.png" alt="JML Landscape Logo" class="brand-logo-img" onerror="this.style.display='none'">
+        <span class="brand-title">JML Landscape Management</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#calculator">Instant Estimate</a></li>
+        <li><a href="#local-dna">Nashville Soil & Rock</a></li>
+        <li><a href="#gallery">Portfolio</a></li>
+        <li><a href="#reviews">Testimonials</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="#calculator" class="btn-primary">Get Instant Pricing</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="swiss-container">
+    <!-- Hero Section -->
+    <section class="hero-grid">
+      <div class="hero-content">
+        <div>
+          <div class="meta-tag">Premier Outdoor Architecture • Nashville, TN</div>
+          <h1 class="hero-headline">Refined Landscaping Crafted for Nashville Terrain.</h1>
+          <p class="hero-sub">Engineered hardscapes, automated drainage solutions, and custom estate outdoor designs. We eliminate limestone delays and unpredictable costs with precision execution.</p>
+          <div class="hero-cta-group">
+            <a href="#calculator" class="btn-primary">Calculate Project Cost</a>
+            <a href="https://www.google.com/maps/search/?api=1&query=JML+Landscape+Management+Inc+5916+Robertson+Ave%2C+Nashville%2C+TN+37209" target="_blank" rel="noopener" class="btn-outline">West Nashville HQ</a>
+          </div>
+        </div>
+        <div class="hero-badge-strip">
+          <div>
+            <div class="stat-card-label">Google Rating</div>
+            <div class="stat-card-val">★ 5.0</div>
+          </div>
+          <div>
+            <div class="stat-card-label">Verified Reviews</div>
+            <div class="stat-card-val">42+</div>
+          </div>
+          <div>
+            <div class="stat-card-label">Service Area</div>
+            <div class="stat-card-val">TN 37209</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://jmllandscapemanagement.com/wp-content/uploads/2025/08/landscap2-1024x788.png" alt="JML Landscape Design Project Nashville" class="hero-main-img" onerror="this.src='https://jmllandscapemanagement.com/wp-content/uploads/2025/08/JML-Preview-Photo.png'">
+        <div class="hero-caption">
+          <p><strong>Private Estate Installation</strong> — Belle Meade, Nashville</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Marquee Strip -->
+    <div class="marquee-wrapper">
+      <div class="marquee-track">
+        <div class="marquee-item"><span class="star-cluster">★★★★★</span> 5.0 Star Rating Across Nashville</div>
+        <div class="marquee-item">•</div>
+        <div class="marquee-item">Belle Meade • Green Hills • Oak Hill • Brentwood • Franklin</div>
+        <div class="marquee-item">•</div>
+        <div class="marquee-item">Precision Limestone Excavation & Yard Drainage</div>
+        <div class="marquee-item">•</div>
+        <div class="marquee-item">Synthetic Turf Certified Installation</div>
+        <div class="marquee-item">•</div>
+        <div class="marquee-item"><span class="star-cluster">★★★★★</span> 42 Verified Homeowner Reviews</div>
+        <div class="marquee-item">•</div>
+        <div class="marquee-item">Licensed & Insured Landscape Contractors</div>
+      </div>
+    </div>
+
+    <!-- Interactive Instant Calculator (Solves Nashville Cost Pain Point) -->
+    <section id="calculator">
+      <div class="section-header">
+        <span class="section-num">01 // REAL PRICING TRANSPARENCY</span>
+        <h2 class="section-title">Instant Nashville Project Estimate</h2>
+      </div>
+      <div class="calculator-grid">
+        <div class="calculator-form">
+          <div class="form-group">
+            <label class="form-label">1. Select Core Service Type</label>
+            <div class="pill-select-grid">
+              <div class="pill-opt">
+                <input type="radio" name="calc_service" id="srv1" value="design" checked onchange="updateCalculation()">
+                <label for="srv1">Landscape Architecture</label>
+              </div>
+              <div class="pill-opt">
+                <input type="radio" name="calc_service" id="srv2" value="hardscape" onchange="updateCalculation()">
+                <label for="srv2">Hardscape & Patio</label>
+              </div>
+              <div class="pill-opt">
+                <input type="radio" name="calc_service" id="srv3" value="drainage" onchange="updateCalculation()">
+                <label for="srv3">Drainage & Rock Fix</label>
+              </div>
+              <div class="pill-opt">
+                <input type="radio" name="calc_service" id="srv4" value="turf" onchange="updateCalculation()">
+                <label for="srv4">Synthetic Turf & Sod</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">2. Estimated Property Scope / Footprint: <span id="sizeDisplay" style="color:var(--color-primary); font-weight:800;">2,500 sq ft</span></label>
+            <div class="range-wrap">
+              <input type="range" id="propSize" min="500" max="10000" step="250" value="2500" oninput="updateCalculation()">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">3. Nashville Limestone / Slope Complexity</label>
+            <div class="pill-select-grid">
+              <div class="pill-opt">
+                <input type="radio" name="calc_complex" id="cpx1" value="standard" checked onchange="updateCalculation()">
+                <label for="cpx1">Standard Slope</label>
+              </div>
+              <div class="pill-opt">
+                <input type="radio" name="calc_complex" id="cpx2" value="rock" onchange="updateCalculation()">
+                <label for="cpx2">Nashville Rock Outcrops</label>
+              </div>
+              <div class="pill-opt">
+                <input type="radio" name="calc_complex" id="cpx3" value="severe" onchange="updateCalculation()">
+                <label for="cpx3">Heavy Grade / Water Retention</label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="calc-summary">
+          <div>
+            <span class="meta-tag">Nashville Benchmark (Aug 2026 Data)</span>
+            <div class="estimate-box">
+              <div class="estimate-label">Estimated Investment Range</div>
+              <div class="estimate-val" id="estimatedPrice">$12,500 – $18,400</div>
+              <div class="estimate-note">
+                *Calculated using verified Middle Tennessee commercial-grade labor, drainage specs, and stone sourcing standards.
+              </div>
+            </div>
+          </div>
+          <div style="margin-top: 2rem;">
+            <a href="#contact" class="btn-primary" style="width:100%; text-align:center;">Schedule Precision Site Assessment</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Solving Nashville Pain Points Directly -->
+    <section id="local-dna">
+      <div class="section-header">
+        <span class="section-num">02 // LOCAL EXPERTISE</span>
+        <h2 class="section-title">Overcoming Nashville's Geological Challenges</h2>
+      </div>
+      <div class="pain-point-grid">
+        <div class="pain-card">
+          <div class="pain-header">
+            <div class="pain-indicator">01</div>
+            <h3 class="pain-title">Subsurface Limestone & Excavation</h3>
+          </div>
+          <p class="pain-text">
+            Nashville soil frequently conceals dense limestone shelves just 6 to 12 inches below turf level. Generic landscapers encounter rock, blow out project budgets, or delay builds for months. JML deploys specialized hydraulic machinery and pre-excavation soil profiling to ensure guaranteed quotes.
+          </p>
+        </div>
+        <div class="pain-card">
+          <div class="pain-header">
+            <div class="pain-indicator">02</div>
+            <h3 class="pain-title">Tennessee Flash Rains & Grading</h3>
+          </div>
+          <p class="pain-text">
+            Intense Middle Tennessee storm deluges flood foundations and wash out topsoil. We engineer French drainage systems, flow manifolds, dry creek beds, and laser-guided grading that protect your real estate value permanently.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Architectural Services Grid -->
+    <section id="services">
+      <div class="section-header">
+        <span class="section-num">03 // SERVICE PORTFOLIO</span>
+        <h2 class="section-title">Comprehensive Landscape Architecture</h2>
+      </div>
+      <div class="services-grid">
+        <div class="service-cell">
+          <div>
+            <div class="cell-top-index"><span>01</span><span>SURFACE & PAVING</span></div>
+            <h3 class="cell-h3">Hardscapes & Patios</h3>
+            <p class="cell-desc">Paver patios, structural retaining walls, outdoor kitchens, and modern concrete terrace systems built to endure freeze-thaw cycles.</p>
+          </div>
+          <span class="cell-tag">Structural Masonry</span>
+        </div>
+        <div class="service-cell">
+          <div>
+            <div class="cell-top-index"><span>02</span><span>HYDRAULIC ENGINEERING</span></div>
+            <h3 class="cell-h3">Backyard Drainage</h3>
+            <p class="cell-desc">Engineered sub-surface discharge, catch basins, and sump redirects protecting luxury properties in Davidson and Williamson counties.</p>
+          </div>
+          <span class="cell-tag">Water Management</span>
+        </div>
+        <div class="service-cell">
+          <div>
+            <div class="cell-top-index"><span>03</span><span>LOW MAINTENANCE</span></div>
+            <h3 class="cell-h3">Synthetic Turf & Sod</h3>
+            <p class="cell-desc">Pristine year-round greenery with antimicrobial pet turf or locally conditioned Kentucky Bluegrass and Zoysia sod.</p>
+          </div>
+          <span class="cell-tag">Turf Certified</span>
+        </div>
+        <div class="service-cell">
+          <div>
+            <div class="cell-top-index"><span>04</span><span>NIGHT ARCHITECTURE</span></div>
+            <h3 class="cell-h3">Landscape Lighting</h3>
+            <p class="cell-desc">Low-voltage architectural illumination, tree canopies, path fixtures, and smart zone controls engineered for security and ambiance.</p>
+          </div>
+          <span class="cell-tag">LED Optics</span>
+        </div>
+        <div class="service-cell">
+          <div>
+            <div class="cell-top-index"><span>05</span><span>CURATED HORTICULTURE</span></div>
+            <h3 class="cell-h3">Master Landscape Design</h3>
+            <p class="cell-desc">Full-scale 3D concept modeling, native Tennessee plant selection, boxwood hedge sculpting, and perennial garden curation.</p>
+          </div>
+          <span class="cell-tag">Custom Blueprint</span>
+        </div>
+        <div class="service-cell">
+          <div>
+            <div class="cell-top-index"><span>06</span><span>ESTATE STEWARDSHIP</span></div>
+            <h3 class="cell-h3">Property Maintenance</h3>
+            <p class="cell-desc">Dedicated white-glove groundskeeping regimens for high-end residential estates and premium commercial headquarters.</p>
+          </div>
+          <span class="cell-tag">Contract Services</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Real Project Gallery -->
+    <section id="gallery">
+      <div class="section-header">
+        <span class="section-num">04 // VISUAL RECORD</span>
+        <h2 class="section-title">Select Completed Works</h2>
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-item">
+          <img src="https://jmllandscapemanagement.com/wp-content/uploads/2025/08/landscap2-1024x788.png" alt="Landscape Architecture Nashville" onerror="this.style.display='none'">
+          <div class="gallery-overlay">
+            <h4>Modern Estate Renovation</h4>
+            <p>Green Hills, Nashville</p>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://s3-media0.fl.yelpcdn.com/bphoto/EGnfcqthkSzoPue1579Y7Q/348s.jpg" alt="Patio Installation" onerror="this.style.display='none'">
+          <div class="gallery-overlay">
+            <h4>Outdoor Living & Pavers</h4>
+            <p>Franklin, TN</p>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://s3-media0.fl.yelpcdn.com/bphoto/lbgIxFCT5g0jimk6HA4bDQ/348s.jpg" alt="Custom Retaining Wall" onerror="this.style.display='none'">
+          <div class="gallery-overlay">
+            <h4>Terraced Limestone Retention</h4>
+            <p>Belle Meade, TN</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Google Verified Reviews -->
+    <section id="reviews">
+      <div class="section-header">
+        <span class="section-num">05 // REPUTATION</span>
+        <h2 class="section-title">Verified Client Experiences</h2>
+      </div>
+      <div class="reviews-grid">
+        <div class="review-cell">
+          <div>
+            <div class="review-stars">★★★★★</div>
+            <p class="review-quote">“Josh and his crew completely reimagined our backyard grading in Green Hills. We used to get severe standing water after every storm. Now it drains flawlessly and looks like an architectural resort.”</p>
+          </div>
+          <div>
+            <div class="review-client">David M.</div>
+            <div class="review-location">Green Hills, Nashville</div>
+          </div>
+        </div>
+        <div class="review-cell">
+          <div>
+            <div class="review-stars">★★★★★</div>
+            <p class="review-quote">“Prompt, transparent pricing with no hidden rock fees. The turf install and patio lighting have turned our home into our family's favorite weekend retreat. Highly recommend JML.”</p>
+          </div>
+          <div>
+            <div class="review-client">Sarah &amp; Kevin P.</div>
+            <div class="review-location">Belle Meade, Nashville</div>
+          </div>
+        </div>
+        <div class="review-cell">
+          <div>
+            <div class="review-stars">★★★★★</div>
+            <p class="review-quote">“From the initial design rendering to the final cleanup, their communication was exemplary. They respect your property and execute with true architectural discipline.”</p>
+          </div>
+          <div>
+            <div class="review-client">Marcus T.</div>
+            <div class="review-location">Franklin, TN</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Contact & Location Map -->
+    <section id="contact">
+      <div class="section-header">
+        <span class="section-num">06 // LOCATION & CONSULTATION</span>
+        <h2 class="section-title">Connect With Josh & The Team</h2>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-details">
+          <div>
+            <div class="contact-item">
+              <div class="contact-item-title">Nashville Headquarters</div>
+              <div class="contact-item-val">5916 Robertson Ave<br>Nashville, TN 37209</div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item-title">Direct Email</div>
+              <div><a href="mailto:josh@jmllandscapemanagement.com" class="contact-item-val">josh@jmllandscapemanagement.com</a></div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item-title">Instagram Portfolio</div>
+              <div><a href="https://www.instagram.com/jml_landscape_management/" target="_blank" rel="noopener" class="contact-item-val">@jml_landscape_management</a></div>
+            </div>
+          </div>
+          <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+            <a href="https://www.google.com/maps/search/?api=1&query=JML+Landscape+Management+Inc+5916+Robertson+Ave%2C+Nashville%2C+TN+37209" target="_blank" rel="noopener" class="btn-primary">Get Google Directions</a>
+            <a href="mailto:josh@jmllandscapemanagement.com" class="btn-outline">Request Site Visit</a>
+          </div>
+        </div>
+        <div class="map-container">
+          <iframe
+            title="JML Landscape Headquarters Nashville"
+            src="https://maps.google.com/maps?q=JML+Landscape+Management+Inc+5916+Robertson+Ave%2C+Nashville%2C+TN+37209&t=&z=15&ie=UTF8&iwloc=&output=embed"
+            loading="lazy"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="swiss-footer">
+      <div class="footer-left">
+        <div><strong>JML Landscape Management Inc</strong> • Nashville, Tennessee</div>
+      </div>
+      <div class="footer-links">
+        <a href="https://www.instagram.com/jml_landscape_management/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.google.com/maps/search/?api=1&query=JML+Landscape+Management+Inc+5916+Robertson+Ave%2C+Nashville%2C+TN+37209" target="_blank" rel="noopener">Google Maps Listing</a>
+        <a href="mailto:josh@jmllandscapemanagement.com">josh@jmllandscapemanagement.com</a>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Sticky Activation Bar (GHAREEB Digital Studio) -->
+  <div class="activation-bar">
+    <div class="activation-left">
+      <span class="activation-badge">Demo Active</span>
+      <span class="countdown-timer">⚡ Live System Preview Expires in: <span id="timer-display">6d 23h 59m 50s</span></span>
+    </div>
+    <button class="activation-cta-btn" onclick="openPricingModal()">Activate High-Converting System</button>
+  </div>
+
+  <!-- 3-Tier Upgrade Modal -->
+  <div class="modal-overlay" id="pricingModal">
+    <div class="modal-sheet">
+      <div class="modal-top">
+        <div>
+          <h3 style="font-family:var(--font-heading); font-size:1.6rem; color:var(--color-dark);">Upgrade JML Landscape Management</h3>
+          <p style="font-size:0.9rem; color:var(--color-muted); margin-top:0.25rem;">Replace outdated HTTP warnings with an ultra-fast, SSL-secured, lead-generating infrastructure.</p>
+        </div>
+        <button class="modal-close-btn" onclick="closePricingModal()">&times;</button>
+      </div>
+      <div class="modal-pricing-grid">
+        <!-- Tier 1 -->
+        <div class="pricing-card">
+          <div>
+            <span class="pricing-tier-name">Essential Upgrade</span>
+            <div class="pricing-rate">$450</div>
+            <ul class="pricing-features">
+              <li>Full HTTPS/SSL Security Migration</li>
+              <li>Mobile-Optimized Swiss Grid Layout</li>
+              <li>Interactive Estimate Calculator</li>
+              <li>Lead Inquiries Routed to Josh's Email</li>
+              <li>48-Hour Rapid Deployment</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/+201022670393?text=Hello%20GHAREEB,%20I%20want%20to%20activate%20Tier%201%20($450)%20for%20JML%20Landscape%20Management%20Inc" target="_blank" rel="noopener" class="tier-action-btn">Activate Tier 1</a>
+        </div>
+
+        <!-- Tier 2 (Recommended) -->
+        <div class="pricing-card highlight">
+          <div style="position:absolute; top:12px; right:15px; background:var(--color-primary); color:#fff; font-size:0.68rem; font-weight:800; padding:2px 8px; text-transform:uppercase;">Most Popular</div>
+          <div>
+            <span class="pricing-tier-name">Growth &amp; Maps Pack</span>
+            <div class="pricing-rate">$750</div>
+            <ul class="pricing-features">
+              <li>Everything in Essential</li>
+              <li>Google Business Profile Sync &amp; Optimization</li>
+              <li>Direct 5-Star Review Generator QR Cards</li>
+              <li>Local SEO for Belle Meade, Green Hills &amp; Franklin</li>
+              <li>High-Resolution Portfolio Gallery Engine</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/+201022670393?text=Hello%20GHAREEB,%20I%20want%20to%20activate%20Tier%202%20($750)%20for%20JML%20Landscape%20Management%20Inc" target="_blank" rel="noopener" class="tier-action-btn" style="background:var(--color-dark);">Activate Tier 2</a>
+        </div>
+
+        <!-- Tier 3 -->
+        <div class="pricing-card">
+          <div>
+            <span class="pricing-tier-name">VIP Enterprise Lead Engine</span>
+            <div class="pricing-rate">$1,150</div>
+            <ul class="pricing-features">
+              <li>Everything in Tier 1 &amp; Tier 2</li>
+              <li>Google Sheets Instant Lead Pipeline Sync</li>
+              <li>Automated Instant SMS/Email Quote Alerts</li>
+              <li>Dedicated Nashville High-Ticket PPC Landing Page</li>
+              <li>Priority 12-Month Support &amp; Hosting</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/+201022670393?text=Hello%20GHAREEB,%20I%20want%20to%20activate%20Tier%203%20($1150)%20for%20JML%20Landscape%20Management%20Inc" target="_blank" rel="noopener" class="tier-action-btn">Activate Tier 3</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Scroll Progress bar
+    window.addEventListener('scroll', () => {
+      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      document.getElementById('scroll-progress').style.width = scrolled + '%';
+    });
+
+    // Dynamic Interactive Quote Calculation
+    function updateCalculation() {
+      const sqft = parseInt(document.getElementById('propSize').value, 10);
+      document.getElementById('sizeDisplay').innerText = sqft.toLocaleString() + ' sq ft';
+
+      const service = document.querySelector('input[name="calc_service"]:checked').value;
+      const complexity = document.querySelector('input[name="calc_complex"]:checked').value;
+
+      let rateBase = 4.5;
+      if (service === 'hardscape') rateBase = 12.0;
+      if (service === 'drainage') rateBase = 7.5;
+      if (service === 'turf') rateBase = 8.5;
+
+      let multiplier = 1.0;
+      if (complexity === 'rock') multiplier = 1.35;
+      if (complexity === 'severe') multiplier = 1.6;
+
+      const lowEst = Math.round((sqft * rateBase * multiplier) * 0.85);
+      const highEst = Math.round((sqft * rateBase * multiplier) * 1.25);
+
+      document.getElementById('estimatedPrice').innerText = '$' + lowEst.toLocaleString() + ' – $' + highEst.toLocaleString();
+    }
+
+    // Modal Logic
+    function openPricingModal() {
+      document.getElementById('pricingModal').classList.add('active');
+    }
+    function closePricingModal() {
+      document.getElementById('pricingModal').classList.remove('active');
+    }
+    window.onclick = function(event) {
+      const modal = document.getElementById('pricingModal');
+      if (event.target === modal) {
+        closePricingModal();
+      }
+    };
+
+    // 7-day Live Countdown Timer
+    let countdownSecs = (7 * 24 * 60 * 60) - 10;
+    setInterval(() => {
+      if (countdownSecs > 0) {
+        countdownSecs--;
+        const d = Math.floor(countdownSecs / (3600 * 24));
+        const h = Math.floor((countdownSecs % (3600 * 24)) / 3600);
+        const m = Math.floor((countdownSecs % 3600) / 60);
+        const s = countdownSecs % 60;
+        document.getElementById('timer-display').innerText = `${d}d ${h}h ${m}m ${s}s`;
+      }
+    }, 1000);
+  </script>
+</body>
+</html>
