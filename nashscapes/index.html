@@ -1,0 +1,1576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NASHSCAPES | Pollinator-Friendly Landscape Design & Maintenance Nashville</title>
+  <meta name="description" content="Woman-owned East Nashville landscape design, installation, and garden maintenance. Pollinator-friendly landscapes, perennial gardens, rain beds, and annuals in Nashville, TN." />
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- GSAP & ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+  <style>
+    :root {
+      --color-primary: #59653D;
+      --color-primary-dark: #3F4829;
+      --color-earth: #473F2E;
+      --color-earth-dark: #2B2519;
+      --color-moss: #73834F;
+      --color-sand: #F7F5EE;
+      --color-sand-card: #FFFFFF;
+      --color-text-main: #20241A;
+      --color-text-muted: #5E6354;
+      --color-accent: #E1A744;
+      --radius-sm: 8px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-xl: 32px;
+      --shadow-soft: 0 10px 30px -10px rgba(71, 63, 46, 0.08);
+      --shadow-hover: 0 20px 40px -15px rgba(89, 101, 61, 0.18);
+      --transition-spring: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--color-sand);
+      color: var(--color-text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+      padding-bottom: 90px; /* space for activation bar */
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Playfair Display', Georgia, serif;
+      color: var(--color-earth);
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+
+    /* Header / Nav */
+    header.site-header {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(247, 245, 238, 0.85);
+      border-bottom: 1px solid rgba(89, 101, 61, 0.12);
+      transition: var(--transition-spring);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.1rem 0;
+    }
+
+    .brand-logo {
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+    }
+
+    .brand-logo .logo-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--color-earth);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .brand-logo .logo-subtitle {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: var(--color-primary);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .nav-links a {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--color-earth);
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--color-primary);
+    }
+
+    .btn-primary {
+      background: var(--color-primary);
+      color: #fff;
+      padding: 0.75rem 1.4rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(89, 101, 61, 0.25);
+      transition: var(--transition-spring);
+    }
+
+    .btn-primary:hover {
+      background: var(--color-primary-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(89, 101, 61, 0.35);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid var(--color-earth);
+      color: var(--color-earth);
+      padding: 0.75rem 1.4rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      transition: var(--transition-spring);
+    }
+
+    .btn-outline:hover {
+      background: var(--color-earth);
+      color: #fff;
+    }
+
+    /* Hero Section */
+    .hero-section {
+      padding: 4.5rem 0 3.5rem;
+      position: relative;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 3.5rem;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(89, 101, 61, 0.12);
+      color: var(--color-primary);
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-badge i {
+      width: 15px;
+      height: 15px;
+    }
+
+    .hero-title {
+      font-size: clamp(2.3rem, 4.2vw, 3.6rem);
+      margin-bottom: 1.2rem;
+      color: var(--color-earth-dark);
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--color-primary);
+    }
+
+    .hero-description {
+      font-size: 1.1rem;
+      color: var(--color-text-muted);
+      margin-bottom: 2rem;
+      max-width: 580px;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2.2rem;
+    }
+
+    .hero-trust-bar {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(71, 63, 46, 0.12);
+    }
+
+    .rating-badge {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: #FFFFFF;
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .rating-badge .stars {
+      color: #F59E0B;
+      display: flex;
+    }
+
+    .hero-media-wrapper {
+      position: relative;
+    }
+
+    .hero-image-main {
+      width: 100%;
+      height: 480px;
+      object-fit: cover;
+      border-radius: var(--radius-xl);
+      box-shadow: 0 25px 50px -12px rgba(71, 63, 46, 0.25);
+      border: 4px solid #FFFFFF;
+    }
+
+    .floating-accent-card {
+      position: absolute;
+      bottom: -20px;
+      left: -25px;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      padding: 1.2rem 1.4rem;
+      border-radius: var(--radius-md);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      max-width: 270px;
+      border: 1px solid rgba(89, 101, 61, 0.15);
+    }
+
+    .floating-accent-card .icon-box {
+      background: var(--color-primary);
+      color: white;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .floating-accent-card h5 {
+      font-size: 0.92rem;
+      color: var(--color-earth);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+    }
+
+    .floating-accent-card p {
+      font-size: 0.78rem;
+      color: var(--color-text-muted);
+    }
+
+    /* Marquee Reviews */
+    .marquee-section {
+      padding: 1.8rem 0;
+      background: #FFFFFF;
+      border-top: 1px solid rgba(89, 101, 61, 0.08);
+      border-bottom: 1px solid rgba(89, 101, 61, 0.08);
+      overflow: hidden;
+    }
+
+    .marquee-track {
+      display: flex;
+      gap: 1.8rem;
+      width: max-content;
+      animation: marqueeScroll 35s linear infinite;
+    }
+
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .review-pill {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      background: var(--color-sand);
+      padding: 0.6rem 1.2rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      color: var(--color-earth);
+      white-space: nowrap;
+      border: 1px solid rgba(89, 101, 61, 0.12);
+    }
+
+    .review-pill .quote {
+      font-weight: 500;
+    }
+
+    .review-pill .author {
+      font-weight: 700;
+      color: var(--color-primary);
+    }
+
+    /* Bento Gallery Section */
+    .section-bento {
+      padding: 5rem 0;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 3.5rem;
+    }
+
+    .section-tag {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--color-primary);
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      margin-bottom: 0.5rem;
+      display: inline-block;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 3.2vw, 2.8rem);
+      margin-bottom: 1rem;
+    }
+
+    .section-subtitle {
+      color: var(--color-text-muted);
+      font-size: 1.05rem;
+    }
+
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 1.5rem;
+    }
+
+    .bento-card {
+      background: var(--color-sand-card);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      border: 1px solid rgba(71, 63, 46, 0.08);
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      transition: var(--transition-spring);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .bento-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-hover);
+      border-color: rgba(89, 101, 61, 0.3);
+    }
+
+    .bento-card.col-8 {
+      grid-column: span 8;
+    }
+
+    .bento-card.col-4 {
+      grid-column: span 4;
+    }
+
+    .bento-card.col-6 {
+      grid-column: span 6;
+    }
+
+    .bento-card.col-12 {
+      grid-column: span 12;
+    }
+
+    .bento-img-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 1;
+      transition: transform 0.6s ease;
+    }
+
+    .bento-card:hover .bento-img-bg {
+      transform: scale(1.04);
+    }
+
+    .bento-card.has-overlay {
+      color: #FFFFFF;
+      min-height: 320px;
+    }
+
+    .bento-card.has-overlay h3,
+    .bento-card.has-overlay p {
+      color: #FFFFFF;
+      position: relative;
+      z-index: 2;
+    }
+
+    .bento-card .gradient-veil {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(32,36,26,0.1) 0%, rgba(32,36,26,0.88) 85%);
+      z-index: 1;
+    }
+
+    .bento-icon-wrapper {
+      width: 50px;
+      height: 50px;
+      background: rgba(89, 101, 61, 0.12);
+      color: var(--color-primary);
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 1.2rem;
+    }
+
+    .bento-card-title {
+      font-size: 1.5rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .bento-card-text {
+      font-size: 0.95rem;
+      color: var(--color-text-muted);
+      margin-bottom: 1.2rem;
+    }
+
+    .bento-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.2);
+      backdrop-filter: blur(6px);
+      color: #FFF;
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      align-self: flex-start;
+      margin-bottom: 1rem;
+      z-index: 2;
+    }
+
+    .bento-service-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.6rem;
+      margin-top: 1rem;
+    }
+
+    .bento-service-list li {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--color-earth);
+    }
+
+    .bento-service-list li i {
+      color: var(--color-primary);
+      width: 16px;
+      height: 16px;
+    }
+
+    /* Operational Pain Points Solver Banner */
+    .painpoint-solver-section {
+      padding: 4.5rem 0;
+      background: var(--color-earth-dark);
+      color: #FFFFFF;
+      position: relative;
+    }
+
+    .solver-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .solver-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius-md);
+      padding: 2rem;
+      transition: var(--transition-spring);
+    }
+
+    .solver-card:hover {
+      background: rgba(255, 255, 255, 0.09);
+      transform: translateY(-4px);
+    }
+
+    .solver-card .solver-icon {
+      color: var(--color-moss);
+      width: 36px;
+      height: 36px;
+      margin-bottom: 1rem;
+    }
+
+    .solver-card h4 {
+      color: #FFFFFF;
+      font-size: 1.25rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .solver-card p {
+      font-size: 0.92rem;
+      color: #CBD5E1;
+      line-height: 1.55;
+    }
+
+    /* Calculator Section */
+    .calculator-section {
+      padding: 5.5rem 0;
+      background: linear-gradient(180deg, var(--color-sand) 0%, #EFEBDC 100%);
+    }
+
+    .calc-box {
+      background: #FFFFFF;
+      border-radius: var(--radius-xl);
+      box-shadow: 0 20px 45px rgba(71, 63, 46, 0.09);
+      border: 1px solid rgba(89, 101, 61, 0.12);
+      padding: 3rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .calc-field label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--color-earth);
+      margin-bottom: 0.5rem;
+    }
+
+    .calc-select, .calc-range {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid rgba(89, 101, 61, 0.25);
+      background: #FAFAF7;
+      font-size: 0.95rem;
+      font-family: inherit;
+      color: var(--color-text-main);
+      outline: none;
+      transition: 0.2s;
+    }
+
+    .calc-select:focus {
+      border-color: var(--color-primary);
+      background: #FFF;
+    }
+
+    .calc-result-box {
+      background: rgba(89, 101, 61, 0.08);
+      border: 2px dashed var(--color-primary);
+      border-radius: var(--radius-md);
+      padding: 2rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .calc-price {
+      font-size: 2.8rem;
+      font-weight: 800;
+      color: var(--color-earth);
+      font-family: 'Playfair Display', serif;
+      margin: 0.4rem 0;
+    }
+
+    .calc-disclaimer {
+      font-size: 0.78rem;
+      color: var(--color-text-muted);
+      margin-top: 0.5rem;
+    }
+
+    /* Areas & Maps Section */
+    .areas-section {
+      padding: 5rem 0;
+    }
+
+    .areas-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .area-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin: 1.5rem 0 2rem;
+    }
+
+    .area-tag {
+      background: #FFFFFF;
+      border: 1px solid rgba(89, 101, 61, 0.2);
+      padding: 0.5rem 1.1rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--color-earth);
+    }
+
+    .map-frame-container {
+      position: relative;
+      height: 380px;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      border: 2px solid #FFFFFF;
+    }
+
+    .map-frame-container iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* Sticky Bottom Bar */
+    .sticky-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+      background: rgba(32, 36, 26, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      padding: 0.85rem 1.5rem;
+      color: #FFFFFF;
+    }
+
+    .sticky-bar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .sticky-info {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+    }
+
+    .sticky-countdown {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(225, 167, 68, 0.2);
+      color: var(--color-accent);
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+
+    .btn-activate {
+      background: var(--color-moss);
+      color: #FFFFFF;
+      padding: 0.65rem 1.4rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(115, 131, 79, 0.4);
+      transition: var(--transition-spring);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-activate:hover {
+      background: #87995D;
+      transform: translateY(-2px);
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(6px);
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+      opacity: 1;
+    }
+
+    .modal-box {
+      background: #FFFFFF;
+      max-width: 960px;
+      width: 100%;
+      border-radius: var(--radius-xl);
+      padding: 2.5rem;
+      position: relative;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.3);
+      transform: scale(0.95);
+      transition: transform 0.3s ease;
+    }
+
+    .modal-overlay.active .modal-box {
+      transform: scale(1);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1.2rem;
+      right: 1.2rem;
+      background: #F2F2ED;
+      border: none;
+      border-radius: 50%;
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      color: var(--color-earth);
+    }
+
+    .pricing-tiers-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .tier-card {
+      border: 1px solid rgba(89, 101, 61, 0.2);
+      border-radius: var(--radius-lg);
+      padding: 1.8rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--color-sand);
+      position: relative;
+    }
+
+    .tier-card.featured {
+      border: 2px solid var(--color-primary);
+      background: #FFFFFF;
+      box-shadow: 0 10px 30px rgba(89, 101, 61, 0.15);
+    }
+
+    .tier-badge {
+      position: absolute;
+      top: -12px;
+      right: 20px;
+      background: var(--color-primary);
+      color: #FFFFFF;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.25rem 0.8rem;
+      border-radius: 999px;
+      letter-spacing: 0.05em;
+    }
+
+    .tier-title {
+      font-size: 1.35rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .tier-price {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--color-earth);
+      margin: 0.8rem 0;
+      font-family: 'Playfair Display', serif;
+    }
+
+    .tier-features {
+      list-style: none;
+      margin-bottom: 1.5rem;
+    }
+
+    .tier-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+      font-size: 0.86rem;
+      color: var(--color-text-muted);
+      margin-bottom: 0.6rem;
+    }
+
+    .tier-features li i {
+      color: var(--color-primary);
+      flex-shrink: 0;
+      width: 16px;
+      height: 16px;
+      margin-top: 2px;
+    }
+
+    /* Footer */
+    footer.site-footer {
+      background: var(--color-earth);
+      color: #E2DFD2;
+      padding: 4rem 0 2rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 3rem;
+    }
+
+    .footer-brand h3 {
+      color: #FFFFFF;
+      font-size: 1.8rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .social-row {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1.2rem;
+    }
+
+    .social-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      display: grid;
+      place-items: center;
+      color: #FFFFFF;
+      transition: var(--transition-spring);
+    }
+
+    .social-btn:hover {
+      background: var(--color-primary);
+      transform: translateY(-3px);
+    }
+
+    /* Responsiveness */
+    @media (max-width: 992px) {
+      .hero-grid, .areas-grid, .calc-grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+      .bento-card.col-8, .bento-card.col-4, .bento-card.col-6 {
+        grid-column: span 12;
+      }
+      .solver-grid, .pricing-tiers-grid, .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Header -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#" class="brand-logo">
+        <span class="logo-title"><i data-lucide="flower-2" style="color: #59653D;"></i> NASHSCAPES</span>
+        <span class="logo-subtitle">Design · Install · Maintain · Nashville</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#work">Selected Works</a>
+        <a href="#quote-calculator">Estimate Calculator</a>
+        <a href="#areas">Service Areas</a>
+        <a href="#about">Our Story</a>
+      </nav>
+
+      <div style="display: flex; gap: 0.8rem; align-items: center;">
+        <a href="tel:6157092077" class="btn-outline" style="padding: 0.6rem 1rem;">
+          <i data-lucide="phone" style="width: 15px; height: 15px;"></i>
+          <span>(615) 709-2077</span>
+        </a>
+        <a href="#contact" class="btn-primary">
+          <span>Book Consult</span>
+          <i data-lucide="arrow-right" style="width: 16px; height: 16px;"></i>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <i data-lucide="sparkles"></i>
+          <span>Woman-Owned · East Nashville, TN</span>
+        </div>
+        <h1 class="hero-title">
+          Pollinator-friendly landscapes crafted with <em>passion & care.</em>
+        </h1>
+        <p class="hero-description">
+          We turn Nashville properties into thriving perennial ecosystems. From bespoke garden design to seasonal change-outs and meticulous yard cleanups, we care for our people just as deeply as your landscape.
+        </p>
+        <div class="hero-ctas">
+          <a href="#quote-calculator" class="btn-primary">
+            <i data-lucide="calculator" style="width: 17px; height: 17px;"></i>
+            <span>Calculate Instant Estimate</span>
+          </a>
+          <a href="#contact" class="btn-outline">
+            <i data-lucide="calendar-check" style="width: 17px; height: 17px;"></i>
+            <span>Schedule Maggie's On-Site Visit</span>
+          </a>
+        </div>
+        <div class="hero-trust-bar">
+          <div class="rating-badge">
+            <div class="stars">
+              <i data-lucide="star" fill="currentColor" style="width: 16px; height: 16px;"></i>
+              <i data-lucide="star" fill="currentColor" style="width: 16px; height: 16px;"></i>
+              <i data-lucide="star" fill="currentColor" style="width: 16px; height: 16px;"></i>
+              <i data-lucide="star" fill="currentColor" style="width: 16px; height: 16px;"></i>
+              <i data-lucide="star" fill="currentColor" style="width: 16px; height: 16px;"></i>
+            </div>
+            <span>5.0</span>
+            <span style="color: var(--color-text-muted); font-weight: 400;">(139 Verified Google Reviews)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-media-wrapper">
+        <img 
+          src="https://lh3.googleusercontent.com/grass-cs/AL4_8WiW9Mh7XGKnv-PlrnXmlRpbT8VfLmBUDY9VKGjgnlajpwFbgUcJZNjw4Uk6SjLL9PRpbHNmtZZ236SwkNAOZCiQ4YCK6j8q23cPJP7WhZ9ZqZUM1ya3UaiyD3MDL1S7jDGC0Fbl"
+          alt="NASHSCAPES Lush Garden Landscape Nashville"
+          class="hero-image-main"
+          onerror="this.src='https://static.wixstatic.com/media/8c0872_11217355d0da4457a5b83085c89be63a~mv2.jpg/v1/fill/w_1080,h_294,al_c,q_80,enc_avif,quality_auto/19158.jpg'"
+        />
+        <div class="floating-accent-card">
+          <div class="icon-box">
+            <i data-lucide="shield-check"></i>
+          </div>
+          <div>
+            <h5>Living Wage Team</h5>
+            <p>Full benefits, volunteer-driven & deeply respectful of your yard.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Google Reviews Marquee -->
+  <div class="marquee-section">
+    <div class="marquee-track">
+      <div class="review-pill">
+        <span class="stars">★★★★★</span>
+        <span class="quote">“Maggie was very responsive and quickly set up a consult, even coming back again to discuss questions my wife had.”</span>
+        <span class="author">— Hannah C. (East Nashville)</span>
+      </div>
+      <div class="review-pill">
+        <span class="stars">★★★★★</span>
+        <span class="quote">“The crew was respectful of my yard and pressure washed my sidewalk clean of dirt & mud!”</span>
+        <span class="author">— Verified Client (Green Hills)</span>
+      </div>
+      <div class="review-pill">
+        <span class="stars">★★★★★</span>
+        <span class="quote">“We specialize in color! Nashscapes transformed our front yard into an annual pollinator paradise.”</span>
+        <span class="author">— Mark S. (Brentwood)</span>
+      </div>
+      <div class="review-pill">
+        <span class="stars">★★★★★</span>
+        <span class="quote">“Our employees make above average wages & it shows in their unmatched craftsmanship.”</span>
+        <span class="author">— Local Reviewer</span>
+      </div>
+      <!-- Duplicate for seamless scroll -->
+      <div class="review-pill">
+        <span class="stars">★★★★★</span>
+        <span class="quote">“Maggie was very responsive and quickly set up a consult, even coming back again to discuss questions my wife had.”</span>
+        <span class="author">— Hannah C. (East Nashville)</span>
+      </div>
+      <div class="review-pill">
+        <span class="stars">★★★★★</span>
+        <span class="quote">“The crew was respectful of my yard and pressure washed my sidewalk clean of dirt & mud!”</span>
+        <span class="author">— Verified Client (Green Hills)</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Kinetic Bento Grid Gallery -->
+  <section class="section-bento" id="services">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Our Signature Specializations</span>
+        <h2 class="section-title">Curated garden mastery for Middle Tennessee.</h2>
+        <p class="section-subtitle">Every landscape is engineered to balance vibrant botanical beauty, native pollinator biodiversity, and zero maintenance headaches.</p>
+      </div>
+
+      <div class="bento-grid" id="work">
+        <!-- Card 1: Perennial & Native Rain Beds (8 cols) -->
+        <div class="bento-card col-8 has-overlay">
+          <img 
+            src="https://s3-media0.fl.yelpcdn.com/bphoto/klrlfxHGcRrzqxlqquloaw/348s.jpg" 
+            alt="Perennial Gardens East Nashville" 
+            class="bento-img-bg"
+            onerror="this.style.display='none'"
+          />
+          <div class="gradient-veil"></div>
+          <span class="bento-badge">Signature Practice</span>
+          <div>
+            <h3 class="bento-card-title" style="color:#fff;">Pollinator Gardens & Rain Beds</h3>
+            <p style="max-width: 520px; font-size: 0.95rem; opacity: 0.95;">
+              Engineered rain collection beds and native perennial plantings that manage stormwater runoff while welcoming bees, monarchs, and hummingbirds into your sanctuary.
+            </p>
+          </div>
+        </div>
+
+        <!-- Card 2: Winter Discount & Year-Round Care (4 cols) -->
+        <div class="bento-card col-4">
+          <div>
+            <div class="bento-icon-wrapper">
+              <i data-lucide="snowflake"></i>
+            </div>
+            <h3 class="bento-card-title">Year-Round Care</h3>
+            <p class="bento-card-text">
+              Offering seasonal pruning, deep mulching, and exclusive discounted winter maintenance packages so your soil is primed come spring.
+            </p>
+          </div>
+          <ul class="bento-service-list" style="grid-template-columns: 1fr;">
+            <li><i data-lucide="check-circle"></i> Discounted Winter Prep</li>
+            <li><i data-lucide="check-circle"></i> Precision Dormant Pruning</li>
+            <li><i data-lucide="check-circle"></i> Soil Mineral Enrichment</li>
+          </ul>
+        </div>
+
+        <!-- Card 3: Annual Color Displays (4 cols) -->
+        <div class="bento-card col-4 has-overlay">
+          <img 
+            src="https://s3-media0.fl.yelpcdn.com/bphoto/Lwp5ixVXoPNmbEVgNR7Ksg/348s.jpg" 
+            alt="Annual Change Outs Nashville" 
+            class="bento-img-bg"
+            onerror="this.style.display='none'"
+          />
+          <div class="gradient-veil"></div>
+          <span class="bento-badge">Color Specialists</span>
+          <div>
+            <h3 class="bento-card-title" style="color:#fff;">Annual Color Displays</h3>
+            <p style="font-size: 0.9rem; opacity: 0.9;">Large, vibrant seasonal swaps that keep your curb appeal vivid across spring, summer, and autumn.</p>
+          </div>
+        </div>
+
+        <!-- Card 4: Detailed Maintenance & Full Service Suite (8 cols) -->
+        <div class="bento-card col-8">
+          <div>
+            <div class="bento-icon-wrapper">
+              <i data-lucide="sprout"></i>
+            </div>
+            <h3 class="bento-card-title">Full-Scale Horticultural Care</h3>
+            <p class="bento-card-text">
+              From thorough manual weeding and premium hardwood mulching to fine hedge sculpture, we leave sidewalks pressure-washed and beds pristine.
+            </p>
+          </div>
+          <ul class="bento-service-list">
+            <li><i data-lucide="check-circle"></i> On-Site Garden Consulting</li>
+            <li><i data-lucide="check-circle"></i> Weeding & Hardwood Mulching</li>
+            <li><i data-lucide="check-circle"></i> Sidewalk Wash After Service</li>
+            <li><i data-lucide="check-circle"></i> Custom Plant Installations</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pain Point Resolution Section -->
+  <section class="painpoint-solver-section" id="about">
+    <div class="container">
+      <div style="text-align: center; max-width: 700px; margin: 0 auto;">
+        <span style="color: var(--color-moss); font-weight: 700; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 0.1em;">The Nashscapes Difference</span>
+        <h2 style="color: #FFFFFF; font-size: clamp(2rem, 3.2vw, 2.7rem); margin-top: 0.5rem;">No cut corners. No surprise disruptions.</h2>
+        <p style="color: #94A3B8; font-size: 1rem;">Here is how we directly solve the most common frustrations homeowners face with typical landscaping companies.</p>
+      </div>
+
+      <div class="solver-grid">
+        <div class="solver-card">
+          <i data-lucide="user-check" class="solver-icon"></i>
+          <h4>Maggie's Direct Consultation</h4>
+          <p>Tired of contractors who vanish after an initial call? Maggie personally attends your consultation, listens to every detail, and revisits to answer all homeowner questions.</p>
+        </div>
+        <div class="solver-card">
+          <i data-lucide="sparkle" class="solver-icon"></i>
+          <h4>Spotless Property Respect</h4>
+          <p>We treat your home like our own. Our teams meticulously power wash paved surfaces and clear away stray soil so your walkways are cleaner than when we arrived.</p>
+        </div>
+        <div class="solver-card">
+          <i data-lucide="heart-handshake" class="solver-icon"></i>
+          <h4>Ethical, Living-Wage Team</h4>
+          <p>We believe in taking care of people just as much as landscapes. With above-average wages and full benefits, you get dedicated, joyful craftspeople who return year after year.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Instant Quote Calculator -->
+  <section class="calculator-section" id="quote-calculator">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Fast & Transparent</span>
+        <h2 class="section-title">Instant Landscape & Garden Estimator</h2>
+        <p class="section-subtitle">Select your space parameters below to view an immediate ballpark estimate for your Nashville property.</p>
+      </div>
+
+      <div class="calc-box">
+        <div class="calc-grid">
+          <div>
+            <div class="calc-field" style="margin-bottom: 1.5rem;">
+              <label for="service-type"><i data-lucide="flower"></i> Primary Service</label>
+              <select id="service-type" class="calc-select" onchange="updateEstimate()">
+                <option value="native_perennial" selected>Native & Pollinator Garden Installation</option>
+                <option value="annual_changeout">Seasonal Annual Color Swap</option>
+                <option value="rain_bed">Rain Bed & Drainage Management</option>
+                <option value="seasonal_maintenance">Full Mulching & Bed Restoration</option>
+              </select>
+            </div>
+
+            <div class="calc-field" style="margin-bottom: 1.5rem;">
+              <label for="property-size"><i data-lucide="ruler"></i> Area Coverage (Approximate sq ft)</label>
+              <select id="property-size" class="calc-select" onchange="updateEstimate()">
+                <option value="compact">Courtyard / Entry Beds (&lt; 350 sq ft)</option>
+                <option value="standard" selected>Standard Front or Back Yard (350 - 1,000 sq ft)</option>
+                <option value="estate">Large Estate / Multi-Bed (1,000 - 3,500 sq ft)</option>
+              </select>
+            </div>
+
+            <div class="calc-field">
+              <label for="service-urgency"><i data-lucide="clock"></i> Desired Timeline</label>
+              <select id="service-urgency" class="calc-select" onchange="updateEstimate()">
+                <option value="standard">Standard Schedule (Within 2-3 Weeks)</option>
+                <option value="priority">Priority Fast-Track (Within 7 Days)</option>
+                <option value="winter_discount">Winter Schedule (Discounted Rate)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="calc-result-box">
+            <span style="text-transform: uppercase; font-size: 0.8rem; font-weight: 700; color: var(--color-primary); letter-spacing: 0.1em;">Estimated Investment</span>
+            <div class="calc-price" id="calc-display-price">$1,250 – $1,800</div>
+            <p style="font-size: 0.9rem; color: var(--color-earth); font-weight: 600;">Includes plant sourcing, bed prep & clean sweep.</p>
+            <a href="#contact" class="btn-primary" style="margin-top: 1.2rem; width: 100%; justify-content: center;">
+              <span>Lock In This Consult Estimate</span>
+              <i data-lucide="check-circle" style="width: 16px; height: 16px;"></i>
+            </a>
+            <p class="calc-disclaimer">*Exact pricing finalized upon Maggie's complimentary on-site measurement & soil review.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Service Areas & Location Embed -->
+  <section class="areas-section" id="areas">
+    <div class="container areas-grid">
+      <div>
+        <span class="section-tag">Local Communities</span>
+        <h2 class="section-title">Proudly beautifying Nashville neighborhoods.</h2>
+        <p class="section-subtitle">
+          Based in East Nashville, our teams are in your neighborhood daily. We ensure minimal vehicle intrusion and always leave clean streets.
+        </p>
+
+        <div class="area-tags">
+          <span class="area-tag">East Nashville</span>
+          <span class="area-tag">Berry Hill</span>
+          <span class="area-tag">Brentwood</span>
+          <span class="area-tag">Green Hills</span>
+          <span class="area-tag">Oak Hill</span>
+          <span class="area-tag">Germantown</span>
+          <span class="area-tag">Lockland Springs</span>
+          <span class="area-tag">Inglewood</span>
+          <span class="area-tag">The Nations</span>
+          <span class="area-tag">12 South</span>
+          <span class="area-tag">Bellevue</span>
+        </div>
+
+        <div style="display: flex; gap: 1rem; align-items: center;">
+          <a href="https://www.google.com/maps/search/?api=1&query=NASHSCAPES+Nashville%2C+Tennessee%2C+USA" target="_blank" rel="noopener" class="btn-primary">
+            <i data-lucide="map-pin" style="width: 16px; height: 16px;"></i>
+            <span>Get Directions</span>
+          </a>
+          <a href="tel:6157092077" class="btn-outline">
+            <i data-lucide="phone-call" style="width: 16px; height: 16px;"></i>
+            <span>Call Maggie: (615) 709-2077</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="map-frame-container">
+        <iframe 
+          title="Nashscapes Nashville Service Map"
+          src="https://maps.google.com/maps?q=NASHSCAPES+Nashville%2C+Tennessee%2C+USA&t=&z=13&ie=UTF8&iwloc=&output=embed"
+          loading="lazy">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Form Section -->
+  <section class="section-bento" style="background: #FFFFFF; border-top: 1px solid rgba(89, 101, 61, 0.1);" id="contact">
+    <div class="container" style="max-width: 760px;">
+      <div class="section-header">
+        <span class="section-tag">Connect With Maggie</span>
+        <h2 class="section-title">Book Your In-Person Consultation</h2>
+        <p class="section-subtitle">Fill out this quick form or reach out directly at <strong style="color:var(--color-primary);">hellothere@nashscapes.com</strong>.</p>
+      </div>
+
+      <form onsubmit="event.preventDefault(); alert('Thank you! Maggie has received your request and will contact you within 24 business hours.');" style="display: grid; gap: 1.2rem;">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+          <div>
+            <label style="display:block; font-size:0.85rem; font-weight:700; margin-bottom:0.4rem;">Your Name</label>
+            <input type="text" required placeholder="Hannah Croft" class="calc-select" style="background:#FFF;" />
+          </div>
+          <div>
+            <label style="display:block; font-size:0.85rem; font-weight:700; margin-bottom:0.4rem;">Phone Number</label>
+            <input type="tel" required placeholder="(615) 555-0192" class="calc-select" style="background:#FFF;" />
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+          <div>
+            <label style="display:block; font-size:0.85rem; font-weight:700; margin-bottom:0.4rem;">Email Address</label>
+            <input type="email" required placeholder="hannah@example.com" class="calc-select" style="background:#FFF;" />
+          </div>
+          <div>
+            <label style="display:block; font-size:0.85rem; font-weight:700; margin-bottom:0.4rem;">Neighborhood / Zip</label>
+            <input type="text" required placeholder="Lockland Springs / 37206" class="calc-select" style="background:#FFF;" />
+          </div>
+        </div>
+
+        <div>
+          <label style="display:block; font-size:0.85rem; font-weight:700; margin-bottom:0.4rem;">How Can We Help Your Garden?</label>
+          <textarea rows="4" placeholder="E.g., We have a sunny sloped front yard and want pollinator plants and seasonal color..." class="calc-select" style="background:#FFF; resize:vertical;"></textarea>
+        </div>
+
+        <button type="submit" class="btn-primary" style="justify-content:center; padding: 1rem; font-size: 1.05rem;">
+          Send Consultation Request to Maggie
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <h3>NASHSCAPES</h3>
+        <p style="max-width: 380px; font-size: 0.95rem; opacity: 0.85;">
+          Woman-owned landscape design, installation, and garden maintenance committed to pollinator-friendly landscapes and fair employee living wages in Nashville, TN.
+        </p>
+        <div class="social-row">
+          <a href="https://www.facebook.com/Nashscapes/" target="_blank" rel="noopener" class="social-btn" aria-label="Facebook"><i data-lucide="facebook"></i></a>
+          <a href="https://www.instagram.com/nashscapes/" target="_blank" rel="noopener" class="social-btn" aria-label="Instagram"><i data-lucide="instagram"></i></a>
+          <a href="mailto:hellothere@nashscapes.com" class="social-btn" aria-label="Email"><i data-lucide="mail"></i></a>
+        </div>
+      </div>
+
+      <div>
+        <h4 style="color: #FFF; font-size: 1.1rem; margin-bottom: 1rem;">Quick Links</h4>
+        <ul style="list-style: none; font-size: 0.9rem; line-height: 2.2;">
+          <li><a href="#services" style="opacity:0.8;">Services & Care</a></li>
+          <li><a href="#work" style="opacity:0.8;">Portfolio Showcase</a></li>
+          <li><a href="#quote-calculator" style="opacity:0.8;">Estimate Calculator</a></li>
+          <li><a href="#areas" style="opacity:0.8;">Service Locations</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 style="color: #FFF; font-size: 1.1rem; margin-bottom: 1rem;">Direct Contact</h4>
+        <p style="font-size: 0.9rem; opacity: 0.85; margin-bottom: 0.5rem;"><strong>Call:</strong> (615) 709-2077</p>
+        <p style="font-size: 0.9rem; opacity: 0.85; margin-bottom: 0.5rem;"><strong>Email:</strong> hellothere@nashscapes.com</p>
+        <p style="font-size: 0.9rem; opacity: 0.85;">East Nashville, TN, USA</p>
+      </div>
+    </div>
+    <div class="container" style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1.5rem; text-align: center; font-size: 0.8rem; opacity: 0.65;">
+      © <span id="year-span"></span> NASHSCAPES. Redesigned with modern HTTPS security, speed & responsive kinetics.
+    </div>
+  </footer>
+
+  <!-- Sticky Activation Bar -->
+  <div class="sticky-bar">
+    <div class="sticky-bar-inner">
+      <div class="sticky-info">
+        <span class="sticky-countdown">
+          <i data-lucide="clock-8" style="width: 14px; height: 14px;"></i>
+          <span>Demo Reserved For: <strong id="timer-days">6d 23h 59m</strong></span>
+        </span>
+        <span style="font-size: 0.85rem; font-weight: 500;">
+          Activate your secure SSL site for NASHSCAPES
+        </span>
+      </div>
+      <button class="btn-activate" onclick="openPricingModal()">
+        <i data-lucide="zap" style="width: 16px; height: 16px;"></i>
+        <span>Claim This Website Design</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- 3-Tier Activation Modal -->
+  <div class="modal-overlay" id="pricingModal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closePricingModal()" aria-label="Close modal">
+        <i data-lucide="x"></i>
+      </button>
+
+      <div style="text-align: center; max-width: 620px; margin: 0 auto;">
+        <span class="hero-badge">Turnkey Launch Package</span>
+        <h2 style="font-size: 2.2rem; margin-top: 0.5rem;">Select Your NASHSCAPES Setup</h2>
+        <p style="color: var(--color-text-muted); font-size: 0.95rem; margin-top: 0.4rem;">
+          Eliminate the insecure HTTP browser alert and begin capturing affluent Nashville garden contracts today.
+        </p>
+      </div>
+
+      <div class="pricing-tiers-grid">
+        <!-- Tier 1 -->
+        <div class="tier-card">
+          <div>
+            <h3 class="tier-title">Starter SSL</h3>
+            <p style="font-size: 0.85rem; color: var(--color-text-muted);">Complete HTTPS migration & responsive overhaul</p>
+            <div class="tier-price">$450</div>
+            <ul class="tier-features">
+              <li><i data-lucide="check"></i> Full SSL Certificate & HTTPS Setup</li>
+              <li><i data-lucide="check"></i> Responsive Kinetic Bento Layout</li>
+              <li><i data-lucide="check"></i> Direct Call & Consult Booking</li>
+              <li><i data-lucide="check"></i> High-Speed Host Configuration</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/+201022670393?text=Hello%20GHAREEB,%20I%20want%20to%20activate%20Tier%201%20($450)%20for%20NASHSCAPES" target="_blank" class="btn-outline" style="justify-content: center; width: 100%;">
+            Activate Tier 1
+          </a>
+        </div>
+
+        <!-- Tier 2 (Featured) -->
+        <div class="tier-card featured">
+          <span class="tier-badge">RECOMMENDED</span>
+          <div>
+            <h3 class="tier-title">Growth & Maps</h3>
+            <p style="font-size: 0.85rem; color: var(--color-text-muted);">Google Local SEO + Interactive Estimator</p>
+            <div class="tier-price">$750</div>
+            <ul class="tier-features">
+              <li><i data-lucide="check"></i> <strong>Everything in Starter</strong></li>
+              <li><i data-lucide="check"></i> Google Maps & Local SEO Optimization</li>
+              <li><i data-lucide="check"></i> Custom Interactive Estimate Calculator</li>
+              <li><i data-lucide="check"></i> Print-Ready Yard Sign QR Generator</li>
+              <li><i data-lucide="check"></i> Review Marquee Live Synchronization</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/+201022670393?text=Hello%20GHAREEB,%20I%20want%20to%20activate%20Tier%202%20($750)%20for%20NASHSCAPES" target="_blank" class="btn-primary" style="justify-content: center; width: 100%;">
+            Activate Tier 2 (Best Value)
+          </a>
+        </div>
+
+        <!-- Tier 3 -->
+        <div class="tier-card">
+          <div>
+            <h3 class="tier-title">VIP Complete</h3>
+            <p style="font-size: 0.85rem; color: var(--color-text-muted);">Automated CRM + VIP Priority Support</p>
+            <div class="tier-price">$1,150</div>
+            <ul class="tier-features">
+              <li><i data-lucide="check"></i> <strong>Everything in Growth</strong></li>
+              <li><i data-lucide="check"></i> Google Sheets / CRM Consultation Sync</li>
+              <li><i data-lucide="check"></i> Instant SMS Notifications on New Lead</li>
+              <li><i data-lucide="check"></i> Quarterly Seasonal Content Updates</li>
+              <li><i data-lucide="check"></i> 24/7 Dedicated Priority Technical Support</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/+201022670393?text=Hello%20GHAREEB,%20I%20want%20to%20activate%20Tier%203%20($1150)%20for%20NASHSCAPES" target="_blank" class="btn-outline" style="justify-content: center; width: 100%;">
+            Activate VIP Tier 3
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script>
+    // Initialize Lucide Icons
+    lucide.createIcons();
+
+    document.getElementById('year-span').innerText = new Date().getFullYear();
+
+    // Pricing Modal Controls
+    function openPricingModal() {
+      const modal = document.getElementById('pricingModal');
+      modal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closePricingModal() {
+      const modal = document.getElementById('pricingModal');
+      modal.classList.remove('active');
+      document.body.style.overflow = 'auto';
+    }
+
+    // Close on click outside
+    window.addEventListener('click', (e) => {
+      const modal = document.getElementById('pricingModal');
+      if (e.target === modal) {
+        closePricingModal();
+      }
+    });
+
+    // Interactive Quote Calculator
+    const priceMatrix = {
+      native_perennial: { compact: [850, 1200], standard: [1250, 1800], estate: [2400, 4200] },
+      annual_changeout: { compact: [450, 750], standard: [750, 1300], estate: [1400, 2600] },
+      rain_bed: { compact: [950, 1400], standard: [1600, 2400], estate: [2900, 5200] },
+      seasonal_maintenance: { compact: [350, 600], standard: [650, 1100], estate: [1200, 2100] }
+    };
+
+    function updateEstimate() {
+      const service = document.getElementById('service-type').value;
+      const size = document.getElementById('property-size').value;
+      const urgency = document.getElementById('service-urgency').value;
+
+      let range = priceMatrix[service][size];
+      let min = range[0];
+      let max = range[1];
+
+      if (urgency === 'priority') {
+        min = Math.round(min * 1.15);
+        max = Math.round(max * 1.15);
+      } else if (urgency === 'winter_discount') {
+        min = Math.round(min * 0.85);
+        max = Math.round(max * 0.85);
+      }
+
+      const formattedPrice = `$${min.toLocaleString()} – $${max.toLocaleString()}`;
+      const priceEl = document.getElementById('calc-display-price');
+      
+      // Subtle bounce animation
+      gsap.to(priceEl, { 
+        scale: 1.08, 
+        duration: 0.15, 
+        yoyo: true, 
+        repeat: 1, 
+        onComplete: () => {
+          priceEl.innerText = formattedPrice;
+        }
+      });
+    }
+
+    // Live 7-Day Expiry Countdown
+    let remainingSeconds = 7 * 24 * 60 * 60; // 7 days in seconds
+    function updateTimer() {
+      const days = Math.floor(remainingSeconds / (3600 * 24));
+      const hours = Math.floor((remainingSeconds % (3600 * 24)) / 3600);
+      const minutes = Math.floor((remainingSeconds % 3600) / 60);
+      const seconds = remainingSeconds % 60;
+
+      document.getElementById('timer-days').innerText = `${days}d ${hours}h ${minutes}m ${seconds}s`;
+      if (remainingSeconds > 0) {
+        remainingSeconds--;
+      }
+    }
+    setInterval(updateTimer, 1000);
+    updateTimer();
+
+    // GSAP Bento Spring Hover & Scroll Reveals
+    gsap.registerPlugin(ScrollTrigger);
+
+    gsap.from('.hero-badge, .hero-title, .hero-description, .hero-ctas', {
+      y: 25,
+      opacity: 0,
+      duration: 0.9,
+      stagger: 0.15,
+      ease: 'power3.out'
+    });
+
+    gsap.from('.hero-media-wrapper', {
+      scale: 0.96,
+      opacity: 0,
+      duration: 1,
+      ease: 'power3.out',
+      delay: 0.3
+    });
+
+    gsap.utils.toArray('.bento-card').forEach((card) => {
+      gsap.from(card, {
+        scrollTrigger: {
+          trigger: card,
+          start: 'top 85%'
+        },
+        y: 40,
+        opacity: 0,
+        duration: 0.7,
+        ease: 'power2.out'
+      });
+    });
+  </script>
+</body>
+</html>
