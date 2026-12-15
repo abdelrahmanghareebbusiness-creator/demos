@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sweet's Auto Detailing | Dallas, TX – Ceramic Coating, PPF & Detailing</title>
+  <meta name="description" content="Dallas premier auto detailing studio. Ceramic coating, paint protection film (PPF), interior restoration & paint correction. Book your appointment today." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --color-primary: #6D6561;
+      --color-secondary: #B1A79C;
+      --color-dark: #121110;
+      --color-card-bg: #1c1a19;
+      --color-light: #F7F5F3;
+      --color-accent: #c4b5a5;
+      --font-serif: 'Cinzel', serif;
+      --font-sans: 'Plus Jakarta Sans', sans-serif;
+      --transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--color-dark);
+      color: var(--color-light);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      overflow-x: hidden;
+      padding-bottom: 70px;
+    }
+
+    /* Header / Nav */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+      background: rgba(18, 17, 16, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(177, 167, 156, 0.15);
+      transition: var(--transition);
+    }
+    .nav-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 1.1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: var(--color-light);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .logo span {
+      color: var(--color-secondary);
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+      align-items: center;
+    }
+    .nav-links a {
+      color: #dfdbd8;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      transition: var(--transition);
+    }
+    .nav-links a:hover {
+      color: var(--color-secondary);
+    }
+    .btn-nav {
+      background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+      color: #fff !important;
+      padding: 0.65rem 1.4rem;
+      border-radius: 4px;
+      font-weight: 600 !important;
+      box-shadow: 0 4px 15px rgba(109, 101, 97, 0.3);
+    }
+    .btn-nav:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(177, 167, 156, 0.4);
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 7rem 1.5rem 4rem;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 60% 40%, rgba(109, 101, 97, 0.25) 0%, rgba(18, 17, 16, 0.95) 80%), url('https://images.squarespace-cdn.com/content/v1/5f8dca58774e5675bf5754c0/ee3050f7-cac8-450c-b795-53741d33a49d/Paint+Protection+Film+Shop.jpg') center/cover no-repeat;
+      opacity: 0.35;
+      filter: saturate(0.85);
+      z-index: 1;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 960px;
+      text-align: center;
+    }
+    .badge-rating {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: rgba(177, 167, 156, 0.12);
+      border: 1px solid rgba(177, 167, 156, 0.3);
+      padding: 0.4rem 1rem;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--color-secondary);
+      margin-bottom: 1.5rem;
+      backdrop-filter: blur(8px);
+    }
+    .badge-rating span.stars {
+      color: #f7b731;
+      letter-spacing: 2px;
+    }
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.4rem, 5.5vw, 4.4rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: 0.5px;
+      margin-bottom: 1.4rem;
+      text-transform: uppercase;
+      color: #fff;
+    }
+    .hero h1 em {
+      font-style: normal;
+      color: var(--color-secondary);
+      background: linear-gradient(135deg, #fff 0%, var(--color-secondary) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      font-size: 1.15rem;
+      color: #bfb9b4;
+      max-width: 720px;
+      margin: 0 auto 2.4rem;
+      font-weight: 300;
+    }
+    .hero-ctas {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 0.95rem 2.2rem;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      transition: var(--transition);
+      font-size: 0.95rem;
+      letter-spacing: 0.5px;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(109, 101, 97, 0.4);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid rgba(177, 167, 156, 0.4);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+      padding: 0.95rem 2rem;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      transition: var(--transition);
+      font-size: 0.95rem;
+    }
+    .btn-outline:hover {
+      border-color: #fff;
+      background: rgba(255, 255, 255, 0.05);
+      transform: translateY(-3px);
+    }
+
+    /* Marquee Reviews */
+    .marquee-section {
+      background: #171514;
+      padding: 1.2rem 0;
+      border-top: 1px solid rgba(177, 167, 156, 0.15);
+      border-bottom: 1px solid rgba(177, 167, 156, 0.15);
+      overflow: hidden;
+      white-space: nowrap;
+      position: relative;
+    }
+    .marquee-track {
+      display: inline-flex;
+      animation: scroll 32s linear infinite;
+      gap: 3rem;
+    }
+    .marquee-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: #dfdbd8;
+      font-size: 0.92rem;
+    }
+    .marquee-item strong {
+      color: #fff;
+    }
+    .marquee-stars {
+      color: #f7b731;
+      font-size: 0.85rem;
+    }
+    @keyframes scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Section Titles */
+    .section {
+      padding: 6rem 1.5rem;
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+    .section-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 3.8rem;
+    }
+    .section-tag {
+      text-transform: uppercase;
+      color: var(--color-secondary);
+      font-size: 0.78rem;
+      letter-spacing: 2px;
+      font-weight: 700;
+      display: block;
+      margin-bottom: 0.6rem;
+    }
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 3.5vw, 2.7rem);
+      color: #fff;
+      line-height: 1.25;
+      margin-bottom: 1rem;
+    }
+    .section-desc {
+      color: #a8a09a;
+      font-size: 1rem;
+    }
+
+    /* Comparison Slider */
+    .comparison-container {
+      position: relative;
+      width: 100%;
+      max-width: 900px;
+      height: 480px;
+      margin: 0 auto;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid rgba(177, 167, 156, 0.2);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
+    }
+    .comparison-image {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center;
+    }
+    .img-before {
+      background-image: url('https://lh3.googleusercontent.com/grass-cs/AABkmLdlA1E3No0lQS8e549Y9Qj6T7c14VlgO0oRhafp-zBdEWgxiVGPyH50-1uG-U4zbMiHJfBnxnm2MW-VmYprCeXRNlyDC3m5E6aP9GyyhJk3CP0QAAzbcjTzUGSiosY0wMLzlUKPtg');
+      filter: brightness(0.7) contrast(0.9);
+    }
+    .img-after {
+      background-image: url('https://images.squarespace-cdn.com/content/v1/5f8dca58774e5675bf5754c0/f775220c-ff1f-48f9-a35e-55b568bc6455/207D7A7B-B05A-44F6-BC4A-903BEE0B96D3.jpeg');
+      width: 50%;
+      border-right: 2px solid #fff;
+    }
+    .slider-handle {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 4px;
+      background: #fff;
+      cursor: ew-resize;
+      transform: translateX(-50%);
+      z-index: 10;
+    }
+    .slider-btn {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 44px;
+      height: 44px;
+      background: var(--color-primary);
+      border: 2px solid #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 14px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    }
+    .tag-label {
+      position: absolute;
+      bottom: 20px;
+      padding: 0.35rem 0.9rem;
+      background: rgba(0,0,0,0.75);
+      backdrop-filter: blur(4px);
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #fff;
+      z-index: 5;
+    }
+    .label-before { right: 20px; }
+    .label-after { left: 20px; }
+
+    /* Services Grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.8rem;
+    }
+    .service-card {
+      background: var(--color-card-bg);
+      border: 1px solid rgba(177, 167, 156, 0.15);
+      border-radius: 6px;
+      padding: 2.2rem 1.8rem;
+      transition: var(--transition);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .service-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--color-secondary);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+    }
+    .service-icon {
+      font-size: 2rem;
+      margin-bottom: 1.2rem;
+      color: var(--color-secondary);
+    }
+    .service-card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      color: #fff;
+      margin-bottom: 0.8rem;
+    }
+    .service-card p {
+      color: #a8a09a;
+      font-size: 0.93rem;
+      margin-bottom: 1.5rem;
+      flex-grow: 1;
+    }
+    .service-price {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--color-secondary);
+      border-top: 1px solid rgba(177, 167, 156, 0.1);
+      padding-top: 1.1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Real Photo Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.2rem;
+    }
+    .gallery-item {
+      position: relative;
+      height: 280px;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid rgba(177, 167, 156, 0.15);
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .gallery-item:hover img {
+      transform: scale(1.06);
+    }
+
+    /* Interactive Calculator / Appointment Flow */
+    .booking-wrapper {
+      background: #171514;
+      border: 1px solid rgba(177, 167, 156, 0.2);
+      border-radius: 8px;
+      padding: 3rem 2.5rem;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 600;
+      color: var(--color-secondary);
+      margin-bottom: 0.6rem;
+    }
+    .form-control {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      background: #23201e;
+      border: 1px solid rgba(177, 167, 156, 0.25);
+      border-radius: 4px;
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.95rem;
+      transition: var(--transition);
+    }
+    .form-control:focus {
+      outline: none;
+      border-color: var(--color-secondary);
+      box-shadow: 0 0 0 2px rgba(177, 167, 156, 0.2);
+    }
+    .booking-estimate {
+      background: #201e1d;
+      border-left: 3px solid var(--color-secondary);
+      padding: 1.2rem 1.5rem;
+      border-radius: 0 4px 4px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .estimate-title {
+      font-size: 0.9rem;
+      color: #a8a09a;
+    }
+    .estimate-amount {
+      font-family: var(--font-serif);
+      font-size: 1.8rem;
+      color: #fff;
+      font-weight: 700;
+    }
+
+    /* Map & Location */
+    .location-card {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border: 1px solid rgba(177, 167, 156, 0.2);
+      background: var(--color-card-bg);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .location-info {
+      padding: 3rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .info-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .info-icon {
+      font-size: 1.3rem;
+      color: var(--color-secondary);
+      margin-top: 2px;
+    }
+    .info-text h4 {
+      font-size: 1rem;
+      color: #fff;
+      margin-bottom: 0.25rem;
+    }
+    .info-text p, .info-text a {
+      color: #a8a09a;
+      font-size: 0.92rem;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+    .info-text a:hover {
+      color: var(--color-secondary);
+    }
+    .map-frame {
+      width: 100%;
+      min-height: 380px;
+      border: none;
+      filter: invert(90%) hue-rotate(180deg) contrast(85%);
+    }
+
+    /* Sticky Bottom Activation Bar */
+    .activation-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(18, 17, 16, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid rgba(177, 167, 156, 0.3);
+      padding: 0.85rem 1.5rem;
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 -5px 25px rgba(0,0,0,0.6);
+    }
+    .act-left {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+    }
+    .act-badge {
+      background: rgba(177, 167, 156, 0.15);
+      color: var(--color-secondary);
+      padding: 0.25rem 0.75rem;
+      border-radius: 3px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .timer {
+      font-family: monospace;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #f7b731;
+      letter-spacing: 1px;
+    }
+    .btn-activate {
+      background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border: none;
+      padding: 0.65rem 1.4rem;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .btn-activate:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 18px rgba(177, 167, 156, 0.4);
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(8px);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: var(--transition);
+    }
+    .modal-overlay.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+    .modal-card {
+      background: #171514;
+      border: 1px solid rgba(177, 167, 156, 0.25);
+      border-radius: 8px;
+      max-width: 900px;
+      width: 100%;
+      padding: 2.5rem;
+      position: relative;
+      transform: translateY(20px);
+      transition: var(--transition);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal-overlay.active .modal-card {
+      transform: translateY(0);
+    }
+    .modal-close {
+      position: absolute;
+      top: 1.2rem;
+      right: 1.4rem;
+      background: transparent;
+      border: none;
+      font-size: 1.5rem;
+      color: #a8a09a;
+      cursor: pointer;
+    }
+    .tier-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+    .tier-box {
+      background: #201e1d;
+      border: 1px solid rgba(177, 167, 156, 0.2);
+      border-radius: 6px;
+      padding: 2rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .tier-box.popular {
+      border-color: var(--color-secondary);
+      box-shadow: 0 0 25px rgba(177, 167, 156, 0.15);
+      position: relative;
+    }
+    .popular-tag {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--color-secondary);
+      color: #121110;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 0.2rem 0.6rem;
+      border-radius: 3px;
+      text-transform: uppercase;
+    }
+    .tier-box h4 {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      color: #fff;
+      margin-bottom: 0.5rem;
+    }
+    .tier-price {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--color-secondary);
+      margin-bottom: 1.2rem;
+    }
+    .tier-features {
+      list-style: none;
+      margin-bottom: 1.8rem;
+      font-size: 0.88rem;
+      color: #c7c1bb;
+    }
+    .tier-features li {
+      margin-bottom: 0.6rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .tier-features li::before {
+      content: "✓";
+      color: var(--color-secondary);
+      font-weight: bold;
+    }
+    .tier-btn {
+      display: block;
+      text-align: center;
+      background: rgba(177, 167, 156, 0.15);
+      border: 1px solid var(--color-secondary);
+      color: #fff;
+      text-decoration: none;
+      padding: 0.75rem 1rem;
+      border-radius: 4px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      transition: var(--transition);
+    }
+    .tier-btn:hover {
+      background: var(--color-secondary);
+      color: #121110;
+    }
+
+    /* Footer */
+    footer {
+      background: #0d0c0c;
+      border-top: 1px solid rgba(177, 167, 156, 0.1);
+      padding: 3.5rem 1.5rem 2rem;
+      text-align: center;
+    }
+    .footer-content {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+    }
+    .social-links {
+      display: flex;
+      gap: 1.2rem;
+    }
+    .social-links a {
+      color: #a8a09a;
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: var(--transition);
+    }
+    .social-links a:hover {
+      color: var(--color-secondary);
+    }
+
+    /* Responsive */
+    @media (max-width: 868px) {
+      .gallery-grid { grid-template-columns: 1fr; }
+      .location-card { grid-template-columns: 1fr; }
+      .comparison-container { height: 350px; }
+      .nav-links { display: none; }
+      .activation-bar { flex-direction: column; gap: 0.6rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="#" class="logo">SWEET'S <span>AUTO DETAILING</span></a>
+      <ul class="nav-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#results">Before & After</a></li>
+        <li><a href="#booking">Online Booking</a></li>
+        <li><a href="#location">Studio</a></li>
+        <li><a href="https://wa.me/12147096567?text=Hello%20Sweet%27s%20Auto%20Detailing%2C%20I%27d%20like%20to%20inquire." target="_blank" class="btn-nav">Book Consultation</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <div class="badge-rating">
+        <span class="stars">★★★★★</span>
+        <span>4.9 / 5.0 (152 Verified Dallas Reviews)</span>
+      </div>
+      <h1>Master-Crafted <em>Detailing & Protection</em> in Dallas</h1>
+      <p>Elevating Dallas vehicles with state-of-the-art ceramic coatings, bespoke paint protection film (PPF), and deep restorative interior care at Northaven Road.</p>
+      <div class="hero-ctas">
+        <a href="#booking" class="btn-primary">Reserve Service Instant</a>
+        <a href="tel:+12147096567" class="btn-outline">Call (214) 709-6567</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Google Reviews Live Marquee -->
+  <section class="marquee-section">
+    <div class="marquee-track">
+      <div class="marquee-item"><span class="marquee-stars">★★★★★</span> <strong>Kaylah B:</strong> "Sweet’s Auto Detailing is amazing! Juan was so easy to book with and prompt."</div>
+      <div class="marquee-item"><span class="marquee-stars">★★★★★</span> <strong>Marcus R:</strong> "Best ceramic coating in Dallas. My BMW finish looks like liquid glass."</div>
+      <div class="marquee-item"><span class="marquee-stars">★★★★★</span> <strong>Elena S:</strong> "Incredible smoke odor and pet hair removal. Feels like day one off the lot!"</div>
+      <div class="marquee-item"><span class="marquee-stars">★★★★★</span> <strong>David T:</strong> "Flawless PPF installation. Fair pricing and exceptional craftsmanship."</div>
+      <div class="marquee-item"><span class="marquee-stars">★★★★★</span> <strong>Kaylah B:</strong> "Sweet’s Auto Detailing is amazing! Juan was so easy to book with and prompt."</div>
+      <div class="marquee-item"><span class="marquee-stars">★★★★★</span> <strong>Marcus R:</strong> "Best ceramic coating in Dallas. My BMW finish looks like liquid glass."</div>
+    </div>
+  </section>
+
+  <!-- Interactive Before / After Section -->
+  <section class="section" id="results">
+    <div class="section-header">
+      <span class="section-tag">Transformative Precision</span>
+      <h2 class="section-title">The Sweet’s Standard of Correction</h2>
+      <p class="section-desc">Slide horizontally to inspect our multi-stage swirl removal and mirror-finish paint correction results.</p>
+    </div>
+
+    <div class="comparison-container" id="comparisonBox">
+      <div class="comparison-image img-before"></div>
+      <div class="comparison-image img-after" id="afterImage"></div>
+      <span class="tag-label label-after">After Detailing</span>
+      <span class="tag-label label-before">Swirled & Oxidized</span>
+      <div class="slider-handle" id="sliderHandle">
+        <div class="slider-btn">↔</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Signature Services Grid -->
+  <section class="section" id="services">
+    <div class="section-header">
+      <span class="section-tag">Our Services</span>
+      <h2 class="section-title">Studio Treatments & Protection</h2>
+      <p class="section-desc">Engineered for Dallas luxury drivers, daily commuters, and vehicle enthusiasts.</p>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card">
+        <div>
+          <div class="service-icon">🛡️</div>
+          <h3>Paint Protection Film (PPF)</h3>
+          <p>Self-healing, optically clear film protecting against Texas rock chips, road gravel, bug acid, and UV damage.</p>
+        </div>
+        <div class="service-price"><span>Front Bumper & Full Wraps</span> <span>Inquire</span></div>
+      </div>
+
+      <div class="service-card">
+        <div>
+          <div class="service-icon">✨</div>
+          <h3>Ceramic Coating</h3>
+          <p>Long-term hydrophobic shielding providing unbelievable high-gloss depth, self-cleaning ability, and weather protection.</p>
+        </div>
+        <div class="service-price"><span>Multi-Year Warranties</span> <span>From $450</span></div>
+      </div>
+
+      <div class="service-card">
+        <div>
+          <div class="service-icon">🧼</div>
+          <h3>Full Interior Restoration</h3>
+          <p>Deep extraction, steam sterilization, odor removal, and conditioning for high-grade leather, vinyl, and fabrics.</p>
+        </div>
+        <div class="service-price"><span>Showroom Standard</span> <span>From $175</span></div>
+      </div>
+
+      <div class="service-card">
+        <div>
+          <div class="service-icon">💎</div>
+          <h3>Multi-Stage Paint Correction</h3>
+          <p>Precision machine compounding and polishing to permanently eliminate swirls, micro-scratches, and oxidation.</p>
+        </div>
+        <div class="service-price"><span>Mirror Finish</span> <span>From $295</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery Section -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-tag">Recent Studio Deliveries</span>
+      <h2 class="section-title">Craftsmanship on Display</h2>
+      <p class="section-desc">Real unedited snapshots from our Dallas Northaven Road studio.</p>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item">
+        <img src="https://images.squarespace-cdn.com/content/v1/5f8dca58774e5675bf5754c0/ee3050f7-cac8-450c-b795-53741d33a49d/Paint+Protection+Film+Shop.jpg" alt="PPF Sweet's Auto Detailing" onerror="this.style.display='none'">
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.squarespace-cdn.com/content/v1/5f8dca58774e5675bf5754c0/f775220c-ff1f-48f9-a35e-55b568bc6455/207D7A7B-B05A-44F6-BC4A-903BEE0B96D3.jpeg" alt="Auto Detailing Dallas" onerror="this.style.display='none'">
+      </div>
+      <div class="gallery-item">
+        <img src="https://lh3.googleusercontent.com/grass-cs/AABkmLdlA1E3No0lQS8e549Y9Qj6T7c14VlgO0oRhafp-zBdEWgxiVGPyH50-1uG-U4zbMiHJfBnxnm2MW-VmYprCeXRNlyDC3m5E6aP9GyyhJk3CP0QAAzbcjTzUGSiosY0wMLzlUKPtg" alt="Interior Detailing" onerror="this.style.display='none'">
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Booking Estimator -->
+  <section class="section" id="booking">
+    <div class="section-header">
+      <span class="section-tag">Direct Scheduling</span>
+      <h2 class="section-title">Instant Service Calculator & Booking</h2>
+      <p class="section-desc">Solve scheduling delays instantly. Select your vehicle requirements to receive instant pricing and book via WhatsApp.</p>
+    </div>
+
+    <div class="booking-wrapper">
+      <form id="bookingForm" onsubmit="event.preventDefault(); submitBooking();">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="vehicleType">Vehicle Size</label>
+            <select id="vehicleType" class="form-control" onchange="calculateEstimate()">
+              <option value="coupe">Coupe / Sedan</option>
+              <option value="mid-suv" selected>Mid-Size SUV / Crossover</option>
+              <option value="truck">Full-Size Truck / 3-Row SUV</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="servicePlan">Package Selection</label>
+            <select id="servicePlan" class="form-control" onchange="calculateEstimate()">
+              <option value="interior">Full Interior Cleaning ($175+)</option>
+              <option value="exterior">Premium Exterior Polish & Wax ($190+)</option>
+              <option value="complete" selected>Signature Full Detail ($320+)</option>
+              <option value="ceramic">Ceramic Coating & Paint Correction ($650+)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="customerName">Your Name</label>
+            <input type="text" id="customerName" class="form-control" placeholder="e.g. John Miller" required>
+          </div>
+
+          <div class="form-group">
+            <label for="prefDate">Preferred Date</label>
+            <input type="date" id="prefDate" class="form-control" required>
+          </div>
+        </div>
+
+        <div class="booking-estimate">
+          <div>
+            <div class="estimate-title">Estimated Studio Investment:</div>
+            <div class="estimate-amount" id="estimateDisplay">$350</div>
+          </div>
+          <button type="submit" class="btn-primary">Confirm & Book on WhatsApp →</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Studio Location & Map -->
+  <section class="section" id="location">
+    <div class="location-card">
+      <div class="location-info">
+        <span class="section-tag">Dallas Headquarters</span>
+        <h3 style="font-family: var(--font-serif); font-size: 1.8rem; margin-bottom: 1.2rem; color: #fff;">Visit Our Studio</h3>
+        
+        <div class="info-item">
+          <div class="info-icon">📍</div>
+          <div class="info-text">
+            <h4>Address</h4>
+            <p>2750 Northaven Rd #105, Dallas, TX 75229</p>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <div class="info-icon">📞</div>
+          <div class="info-text">
+            <h4>Phone</h4>
+            <a href="tel:+12147096567">(214) 709-6567</a>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <div class="info-icon">⏰</div>
+          <div class="info-text">
+            <h4>Hours</h4>
+            <p>Mon - Sat: 8:30 AM – 4:00 PM (By Appointment)</p>
+          </div>
+        </div>
+
+        <a href="https://www.google.com/maps/search/?api=1&query=Sweet%27s+Auto+Detailing+2750+Northaven+Rd+%23105%2C+Dallas%2C+TX+75229" target="_blank" class="btn-outline" style="margin-top: 1rem; align-self: flex-start;">Get Directions ↗</a>
+      </div>
+
+      <div>
+        <iframe class="map-frame" src="https://maps.google.com/maps?q=Sweet%27s+Auto+Detailing+2750+Northaven+Rd+%23105%2C+Dallas%2C+TX+75229&t=&z=15&ie=UTF8&iwloc=&output=embed" allowfullscreen="" loading="lazy"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sticky Bottom Activation Bar -->
+  <div class="activation-bar">
+    <div class="act-left">
+      <span class="act-badge">Design Concept Demo</span>
+      <span>Interactive Demo Expires: <strong class="timer" id="timerDisplay">06d 23h 59m 59s</strong></span>
+    </div>
+    <button class="btn-activate" onclick="openActivationModal()">Activate Full Platform</button>
+  </div>
+
+  <!-- 3-Tier Activation Modal -->
+  <div class="modal-overlay" id="activationModal" onclick="closeOnBackdrop(event)">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeActivationModal()">&times;</button>
+      <span class="section-tag">Platform Deployment</span>
+      <h3 style="font-family: var(--font-serif); font-size: 1.8rem; color: #fff;">Select Sweet's Detailing Growth Tier</h3>
+      <p style="color: #a8a09a; font-size: 0.95rem; margin-top: 0.5rem;">Transition from your outdated insecure HTTP website to an SSL-secured, high-converting digital storefront designed to fill your bays.</p>
+
+      <div class="tier-grid">
+        <!-- Tier 1 -->
+        <div class="tier-box">
+          <div>
+            <h4>Tier 1: Essential</h4>
+            <div class="tier-price">$450</div>
+            <ul class="tier-features">
+              <li>HTTPS / SSL Secure Setup</li>
+              <li>Mobile-Optimized Single Page</li>
+              <li>Interactive Before/After Slider</li>
+              <li>Direct WhatsApp Integration</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/+201022670393?text=Hello%20GHAREEB,%20I%20want%20to%20activate%20Tier%201%20for%20Sweet's%20Auto%20Detailing" target="_blank" class="tier-btn">Select Tier 1</a>
+        </div>
+
+        <!-- Tier 2 -->
+        <div class="tier-box popular">
+          <span class="popular-tag">Most Popular</span>
+          <div>
+            <h4>Tier 2: Growth</h4>
+            <div class="tier-price">$750</div>
+            <ul class="tier-features">
+              <li>Everything in Essential</li>
+              <li>Google Maps Optimization</li>
+              <li>Review NFC/QR Tap Card for Shop</li>
+              <li>Interactive Instant Booking Calc</li>
+              <li>Speed & Local SEO Tuning</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/+201022670393?text=Hello%20GHAREEB,%20I%20want%20to%20activate%20Tier%202%20for%20Sweet's%20Auto%20Detailing" target="_blank" class="tier-btn" style="background: var(--color-secondary); color: #121110;">Select Tier 2</a>
+        </div>
+
+        <!-- Tier 3 -->
+        <div class="tier-box">
+          <div>
+            <h4>Tier 3: Studio VIP</h4>
+            <div class="tier-price">$1,150</div>
+            <ul class="tier-features">
+              <li>Everything in Growth</li>
+              <li>Automated Google Sheets Booking CRM</li>
+              <li>SMS Appointment Reminders Setup</li>
+              <li>Ongoing Priority Support (1 Year)</li>
+              <li>High-Res Photo Gallery Upgrades</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/+201022670393?text=Hello%20GHAREEB,%20I%20want%20to%20activate%20Tier%203%20for%20Sweet's%20Auto%20Detailing" target="_blank" class="tier-btn">Select Tier 3</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="logo">SWEET'S <span>AUTO DETAILING</span></div>
+      <p style="color: #7d7570; font-size: 0.88rem;">2750 Northaven Rd #105, Dallas, TX 75229 | Call: (214) 709-6567</p>
+      <div class="social-links">
+        <a href="https://www.instagram.com/sweetsautodetailing/" target="_blank">Instagram</a>
+        <a href="https://www.facebook.com/sweetsautodetailng/" target="_blank">Facebook</a>
+        <a href="https://www.google.com/maps/search/?api=1&query=Sweet%27s+Auto+Detailing+2750+Northaven+Rd+%23105%2C+Dallas%2C+TX+75229" target="_blank">Google Maps</a>
+      </div>
+      <p style="color: #55504c; font-size: 0.78rem;">Designed & Engineered by GHAREEB Digital Studio &bull; Concept Demo</p>
+    </div>
+  </footer>
+
+  <script>
+    // 1. Comparison Slider Logic
+    const container = document.getElementById('comparisonBox');
+    const afterImg = document.getElementById('afterImage');
+    const handle = document.getElementById('sliderHandle');
+    let isDown = false;
+
+    function updateSlider(xPos) {
+      const rect = container.getBoundingClientRect();
+      let x = xPos - rect.left;
+      if (x < 0) x = 0;
+      if (x > rect.width) x = rect.width;
+      const percent = (x / rect.width) * 100;
+      afterImg.style.width = percent + '%';
+      handle.style.left = percent + '%';
+    }
+
+    container.addEventListener('mousedown', () => isDown = true);
+    window.addEventListener('mouseup', () => isDown = false);
+    container.addEventListener('mousemove', (e) => {
+      if (!isDown) return;
+      updateSlider(e.clientX);
+    });
+
+    // Touch support
+    container.addEventListener('touchstart', () => isDown = true);
+    window.addEventListener('touchend', () => isDown = false);
+    container.addEventListener('touchmove', (e) => {
+      if (!isDown) return;
+      updateSlider(e.touches[0].clientX);
+    });
+
+    // 2. Booking Calculator Logic
+    function calculateEstimate() {
+      const size = document.getElementById('vehicleType').value;
+      const plan = document.getElementById('servicePlan').value;
+      let base = 320;
+
+      if (plan === 'interior') base = 175;
+      else if (plan === 'exterior') base = 190;
+      else if (plan === 'complete') base = 320;
+      else if (plan === 'ceramic') base = 650;
+
+      let multiplier = 1.0;
+      if (size === 'mid-suv') multiplier = 1.15;
+      if (size === 'truck') multiplier = 1.3;
+
+      const total = Math.round(base * multiplier);
+      document.getElementById('estimateDisplay').innerText = '$' + total;
+    }
+
+    function submitBooking() {
+      const name = document.getElementById('customerName').value;
+      const size = document.getElementById('vehicleType').selectedOptions[0].text;
+      const plan = document.getElementById('servicePlan').selectedOptions[0].text;
+      const date = document.getElementById('prefDate').value || 'Flexible';
+      const est = document.getElementById('estimateDisplay').innerText;
+
+      const msg = encodeURIComponent(`Hello Sweet's Auto Detailing, my name is ${name}. I'd like to book a detailing appointment:\n- Vehicle: ${size}\n- Package: ${plan}\n- Preferred Date: ${date}\n- Online Estimate: ${est}`);
+      window.open(`https://wa.me/12147096567?text=${msg}`, '_blank');
+    }
+
+    // 3. Countdown Timer (7 Days)
+    const countdownKey = 'sweets_demo_expiry_time';
+    let expiry = localStorage.getItem(countdownKey);
+    if (!expiry) {
+      expiry = new Date().getTime() + (7 * 24 * 60 * 60 * 1000);
+      localStorage.setItem(countdownKey, expiry);
+    }
+
+    function tick() {
+      const now = new Date().getTime();
+      const diff = expiry - now;
+      if (diff <= 0) {
+        document.getElementById('timerDisplay').innerText = 'EXPIRED';
+        return;
+      }
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const s = Math.floor((diff % (1000 * 60)) / 1000);
+      document.getElementById('timerDisplay').innerText = 
+        `${String(d).padStart(2,'0')}d ${String(h).padStart(2,'0')}h ${String(m).padStart(2,'0')}m ${String(s).padStart(2,'0')}s`;
+    }
+    setInterval(tick, 1000);
+    tick();
+
+    // 4. Modal Triggers
+    const modal = document.getElementById('activationModal');
+    function openActivationModal() {
+      modal.classList.add('active');
+    }
+    function closeActivationModal() {
+      modal.classList.remove('active');
+    }
+    function closeOnBackdrop(e) {
+      if (e.target === modal) closeActivationModal();
+    }
+  </script>
+</body>
+</html>
