@@ -1,0 +1,1322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weather Bee AC & Heating LLC | Scottsdale & Phoenix Premier HVAC</title>
+  <meta name="description" content="Fast, honest, budget-friendly HVAC repair, installation and maintenance across Scottsdale and Phoenix, AZ. Licensed AZ ROC #364779. Free 2nd opinions." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-base: #121312;
+      --bg-surface: #1e1f1d;
+      --brand-primary: #5D5C59;
+      --brand-dark: #363735;
+      --brand-gold: #f59e0b;
+      --brand-amber: #fbbf24;
+      --brand-glow: rgba(245, 158, 11, 0.28);
+      --brand-cyan: #38bdf8;
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --border-hud: rgba(245, 158, 11, 0.32);
+      --border-glass: rgba(255, 255, 255, 0.08);
+      --glass-panel: rgba(30, 31, 29, 0.72);
+      --glass-specular: linear-gradient(135deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.02) 100%);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      line-height: 1.6;
+      padding-bottom: 90px;
+      position: relative;
+    }
+
+    h1, h2, h3, h4, .hud-title {
+      font-family: 'Space Grotesk', sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    /* Ambient Glow & Spatial Grid */
+    .spatial-grid {
+      position: fixed;
+      inset: 0;
+      background-image: 
+        linear-gradient(rgba(245, 158, 11, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(245, 158, 11, 0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .glow-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(120px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.35;
+    }
+
+    .glow-orb-1 {
+      top: -100px;
+      right: -100px;
+      width: 500px;
+      height: 500px;
+      background: var(--brand-gold);
+    }
+
+    .glow-orb-2 {
+      bottom: 20%;
+      left: -150px;
+      width: 450px;
+      height: 450px;
+      background: #363735;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1240px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Header / Nav */
+    .hud-nav {
+      position: sticky;
+      top: 16px;
+      z-index: 100;
+      margin: 16px auto;
+      width: 92%;
+      max-width: 1240px;
+    }
+
+    .nav-panel {
+      background: rgba(30, 31, 29, 0.85);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border-glass);
+      border-radius: 18px;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+    }
+
+    .brand-id {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .logo-symbol {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: #000;
+      border: 1px solid var(--border-hud);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+
+    .logo-symbol img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .brand-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.2;
+    }
+
+    .brand-title span {
+      color: var(--brand-amber);
+      font-weight: 400;
+      font-size: 0.85rem;
+      display: block;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .license-pill {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid var(--border-hud);
+      color: var(--brand-amber);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    @media (min-width: 768px) {
+      .license-pill { display: flex; }
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 22px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #000;
+      box-shadow: 0 4px 18px var(--brand-glow);
+      font-weight: 700;
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(245, 158, 11, 0.45);
+    }
+
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.05);
+      color: #fff;
+      border: 1px solid var(--border-glass);
+    }
+
+    .btn-glass:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    /* Hero Section */
+    .hero-section {
+      padding: 60px 0 40px;
+      position: relative;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    @media (min-width: 992px) {
+      .hero-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+      }
+    }
+
+    .hero-hud-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      background: rgba(93, 92, 89, 0.3);
+      border: 1px solid var(--border-hud);
+      border-radius: 30px;
+      font-size: 0.82rem;
+      color: var(--brand-amber);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 18px;
+    }
+
+    .hero-hud-badge .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--brand-amber);
+      box-shadow: 0 0 8px var(--brand-amber);
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+    }
+
+    .hero-heading {
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      line-height: 1.1;
+      font-weight: 800;
+      margin-bottom: 20px;
+    }
+
+    .hero-heading span.gradient-bee {
+      background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 50%, #fff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-subtext {
+      font-size: 1.12rem;
+      color: var(--text-muted);
+      margin-bottom: 30px;
+      max-width: 580px;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 36px;
+    }
+
+    .trust-stat-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      padding: 18px;
+      background: var(--glass-panel);
+      border: 1px solid var(--border-glass);
+      border-radius: 16px;
+      backdrop-filter: blur(12px);
+    }
+
+    .stat-item h4 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1;
+    }
+
+    .stat-item p {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Hero Visual Card */
+    .hud-hero-card {
+      position: relative;
+      background: var(--glass-panel);
+      border: 1px solid var(--border-hud);
+      border-radius: 24px;
+      padding: 16px;
+      overflow: hidden;
+      backdrop-filter: blur(20px);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6);
+    }
+
+    .hud-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px 14px;
+      border-bottom: 1px solid var(--border-glass);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.8rem;
+      color: var(--brand-amber);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .hud-image-box {
+      position: relative;
+      width: 100%;
+      height: 340px;
+      border-radius: 16px;
+      overflow: hidden;
+      margin-top: 12px;
+      background: #191a18;
+    }
+
+    .hud-image-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hud-floating-alert {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      right: 20px;
+      background: rgba(18, 19, 18, 0.92);
+      border: 1px solid var(--border-hud);
+      padding: 14px 18px;
+      border-radius: 14px;
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .hud-floating-alert svg {
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      color: var(--brand-amber);
+    }
+
+    /* Marquee Reviews Strip */
+    .marquee-container {
+      margin: 45px 0 30px;
+      overflow: hidden;
+      position: relative;
+      padding: 14px 0;
+      border-top: 1px solid var(--border-glass);
+      border-bottom: 1px solid var(--border-glass);
+      background: rgba(30, 31, 29, 0.35);
+    }
+
+    .marquee-container::before, .marquee-container::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 80px;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .marquee-container::before {
+      left: 0;
+      background: linear-gradient(90deg, var(--bg-base), transparent);
+    }
+
+    .marquee-container::after {
+      right: 0;
+      background: linear-gradient(-90deg, var(--bg-base), transparent);
+    }
+
+    .marquee-track {
+      display: flex;
+      gap: 20px;
+      width: max-content;
+      animation: scroll 32s linear infinite;
+    }
+
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+
+    @keyframes scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .review-chip {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-glass);
+      border-radius: 14px;
+      padding: 12px 18px;
+      min-width: 310px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .review-chip .review-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+    }
+
+    .stars {
+      color: #f59e0b;
+    }
+
+    .review-text {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* Solved Pain Points HUD */
+    .pain-points-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      margin: 40px 0;
+    }
+
+    .pain-card {
+      background: var(--glass-panel);
+      border: 1px solid var(--border-glass);
+      border-radius: 18px;
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .pain-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-hud);
+    }
+
+    .pain-card-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      background: rgba(245, 158, 11, 0.12);
+      border-radius: 6px;
+      color: var(--brand-amber);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .pain-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+
+    .pain-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* Quote Calculator */
+    .calculator-section {
+      padding: 60px 0;
+    }
+
+    .calculator-hud {
+      background: linear-gradient(145deg, #1f201d, #141513);
+      border: 1px solid var(--border-hud);
+      border-radius: 24px;
+      padding: 32px 28px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+    }
+
+    .calc-header {
+      text-align: center;
+      max-width: 650px;
+      margin: 0 auto 30px;
+    }
+
+    .calc-header h2 {
+      font-size: 2.2rem;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 768px) {
+      .calc-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .calc-field label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .calc-select {
+      width: 100%;
+      background: #0f100e;
+      border: 1px solid var(--border-glass);
+      border-radius: 12px;
+      padding: 12px 14px;
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .calc-select:focus {
+      border-color: var(--brand-amber);
+    }
+
+    .calc-result-box {
+      margin-top: 30px;
+      padding: 24px;
+      background: rgba(245, 158, 11, 0.05);
+      border: 1px dashed var(--border-hud);
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    @media (min-width: 600px) {
+      .calc-result-box {
+        flex-direction: row;
+      }
+    }
+
+    .price-display {
+      text-align: left;
+    }
+
+    .price-display .price-tag {
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: var(--brand-amber);
+      font-family: 'Space Grotesk', sans-serif;
+      line-height: 1;
+    }
+
+    .price-display span {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Real Work Showcase Gallery */
+    .gallery-section {
+      padding: 40px 0 60px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      margin-top: 24px;
+    }
+
+    .gallery-card {
+      position: relative;
+      height: 240px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border-glass);
+      background: #181917;
+    }
+
+    .gallery-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .gallery-card:hover img {
+      transform: scale(1.06);
+    }
+
+    .gallery-caption {
+      position: absolute;
+      bottom: 0;
+      inset-inline: 0;
+      padding: 12px 14px;
+      background: linear-gradient(transparent, rgba(0,0,0,0.85));
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    /* Map & Info Section */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      margin: 40px 0 60px;
+    }
+
+    @media (min-width: 900px) {
+      .contact-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .map-frame-box {
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--border-hud);
+      height: 380px;
+      background: #181917;
+    }
+
+    .map-frame-box iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .hud-contact-details {
+      background: var(--glass-panel);
+      border: 1px solid var(--border-glass);
+      border-radius: 20px;
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .contact-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: rgba(245, 158, 11, 0.12);
+      display: grid;
+      place-items: center;
+      color: var(--brand-amber);
+      flex-shrink: 0;
+    }
+
+    .social-links-row {
+      display: flex;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .social-btn {
+      padding: 8px 16px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-glass);
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.85rem;
+      transition: background 0.2s;
+    }
+
+    .social-btn:hover {
+      background: rgba(245, 158, 11, 0.15);
+      border-color: var(--brand-amber);
+    }
+
+    /* Sticky Bottom Activation Bar */
+    .sticky-hud-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 999;
+      background: rgba(18, 19, 18, 0.94);
+      backdrop-filter: blur(20px);
+      border-top: 1px solid var(--border-hud);
+      padding: 12px 18px;
+      box-shadow: 0 -8px 25px rgba(0,0,0,0.7);
+    }
+
+    .sticky-bar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .countdown-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.85rem;
+    }
+
+    .timer-digits {
+      font-family: 'Space Grotesk', monospace;
+      font-weight: 700;
+      color: var(--brand-amber);
+      background: #000;
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border-glass);
+    }
+
+    /* Modal Styles */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.82);
+      backdrop-filter: blur(10px);
+      display: none;
+      place-items: center;
+      z-index: 1000;
+      padding: 16px;
+    }
+
+    .modal-overlay.active {
+      display: grid;
+    }
+
+    .modal-container {
+      background: #191a18;
+      border: 1px solid var(--border-hud);
+      border-radius: 24px;
+      max-width: 980px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 30px;
+      position: relative;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.8);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border-glass);
+      color: #fff;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      font-size: 1.2rem;
+    }
+
+    .modal-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      margin-top: 24px;
+    }
+
+    @media (min-width: 820px) {
+      .modal-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .pricing-card {
+      background: rgba(30, 31, 29, 0.7);
+      border: 1px solid var(--border-glass);
+      border-radius: 18px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .pricing-card.featured {
+      border-color: var(--brand-amber);
+      background: rgba(245, 158, 11, 0.04);
+      box-shadow: 0 10px 30px rgba(245, 158, 11, 0.15);
+    }
+
+    .featured-badge {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--brand-amber);
+      color: #000;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 20px;
+      text-transform: uppercase;
+    }
+
+    .pricing-card h4 {
+      font-size: 1.2rem;
+      margin-bottom: 6px;
+    }
+
+    .pricing-price {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #fff;
+      font-family: 'Space Grotesk', sans-serif;
+      margin: 10px 0;
+    }
+
+    .pricing-list {
+      list-style: none;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .pricing-list li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pricing-list li svg {
+      color: var(--brand-amber);
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="spatial-grid"></div>
+  <div class="glow-orb glow-orb-1"></div>
+  <div class="glow-orb glow-orb-2"></div>
+
+  <!-- Navigation HUD -->
+  <header class="hud-nav">
+    <div class="nav-panel">
+      <a href="#" class="brand-id">
+        <div class="logo-symbol">
+          <img src="https://www.weatherbeeac.com/assets/uploads/db6cf789-e4b3-4de6-9342-f1527869a2bc/73bb3c28-9dde-490b-8d78-b5b7f5ab565a.jpg?w=768" alt="Weather Bee AC Logo" onerror="this.style.display='none'" />
+        </div>
+        <div class="brand-title">
+          Weather Bee AC
+          <span>AZ ROC #364779 • CR-39</span>
+        </div>
+      </a>
+
+      <div class="nav-actions">
+        <div class="license-pill">
+          <span>★ 5.0 Rating (70 Reviews)</span>
+        </div>
+        <a href="tel:+16239801111" class="btn btn-glass">Call (623) 980-1111</a>
+        <a href="https://wa.me/16239801111?text=Hello%20Weather%20Bee%20AC%20and%20Heating%20LLC%2C%20I%27d%20like%20to%20inquire." target="_blank" class="btn btn-gold">Get Quote</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Hero -->
+  <section class="hero-section">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-hud-badge">
+            <div class="pulse-dot"></div>
+            <span>Scottsdale & Phoenix Emergency Dispatch</span>
+          </div>
+          <h1 class="hero-heading">
+            Don't Worry.<br />
+            <span class="gradient-bee">Bee Happy 🐝</span> Hive Got Your Back.
+          </h1>
+          <p class="hero-subtext">
+            Honest, high-efficiency, budget-friendly HVAC repair and commercial installations. We service all major makes and models with upfront pricing and zero surprise markups.
+          </p>
+          <div class="hero-cta-group">
+            <a href="#calculator" class="btn btn-gold">Calculate Repair Cost</a>
+            <a href="tel:+16239801111" class="btn btn-glass">Emergency 24/7 Hotline</a>
+          </div>
+
+          <div class="trust-stat-strip">
+            <div class="stat-item">
+              <h4>5.0 ★</h4>
+              <p>70 Google Reviews</p>
+            </div>
+            <div class="stat-item">
+              <h4>FREE</h4>
+              <p>2nd Opinions</p>
+            </div>
+            <div class="stat-item">
+              <h4>#364779</h4>
+              <p>ROC Licensed & CR-39</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- HUD Card -->
+        <div class="hud-hero-card">
+          <div class="hud-card-header">
+            <span>SYSTEM STATUS: OPERATIONAL</span>
+            <span>PHX LAT 33.4942° N</span>
+          </div>
+          <div class="hud-image-box">
+            <img src="https://www.weatherbeeac.com/assets/uploads/db6cf789-e4b3-4de6-9342-f1527869a2bc/16f2dc0a-bc37-4b0c-82a7-93db87958005.jpg?w=768" alt="Commercial HVAC Installation" onerror="this.style.display='none'" />
+            <div class="hud-floating-alert">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+              <div>
+                <strong style="color:#fff; font-size:0.9rem;">Free Diagnostic Second Opinions</strong>
+                <p style="font-size:0.75rem; color:var(--text-muted); margin:0;">Got an overpriced quote? We verify it for free before you spend thousands.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Google Reviews Marquee -->
+  <div class="marquee-container">
+    <div class="marquee-track">
+      <div class="review-chip">
+        <div class="review-meta"><strong>D. Ramirez (Scottsdale)</strong><span class="stars">★★★★★</span></div>
+        <p class="review-text">"Weather Bee diagnosed our rooftop AC unit when two other companies told us we needed a $12k complete replacement. Saved us thousands!"</p>
+      </div>
+      <div class="review-chip">
+        <div class="review-meta"><strong>Michael S. (Phoenix)</strong><span class="stars">★★★★★</span></div>
+        <p class="review-text">"Honest, punctual, and genuine Christian work ethic. Showed up within 45 minutes on a Sunday afternoon when temps hit 112 degrees."</p>
+      </div>
+      <div class="review-chip">
+        <div class="review-meta"><strong>Karen L. (Paradise Valley)</strong><span class="stars">★★★★★</span></div>
+        <p class="review-text">"AZ ROC License verified, clean workspace, and upfront pricing. The hive really had our back! Best HVAC crew in Arizona."</p>
+      </div>
+      <div class="review-chip">
+        <div class="review-meta"><strong>Robert T. (Glendale)</strong><span class="stars">★★★★★</span></div>
+        <p class="review-text">"Free second opinion was true to their word. Found a blown capacitor in 10 minutes instead of a shot compressor. Highly recommend Weather Bee."</p>
+      </div>
+      <!-- Duplicated for continuous marquee loop -->
+      <div class="review-chip">
+        <div class="review-meta"><strong>D. Ramirez (Scottsdale)</strong><span class="stars">★★★★★</span></div>
+        <p class="review-text">"Weather Bee diagnosed our rooftop AC unit when two other companies told us we needed a $12k complete replacement. Saved us thousands!"</p>
+      </div>
+      <div class="review-chip">
+        <div class="review-meta"><strong>Michael S. (Phoenix)</strong><span class="stars">★★★★★</span></div>
+        <p class="review-text">"Honest, punctual, and genuine Christian work ethic. Showed up within 45 minutes on a Sunday afternoon when temps hit 112 degrees."</p>
+      </div>
+      <div class="review-chip">
+        <div class="review-meta"><strong>Karen L. (Paradise Valley)</strong><span class="stars">★★★★★</span></div>
+        <p class="review-text">"AZ ROC License verified, clean workspace, and upfront pricing. The hive really had our back! Best HVAC crew in Arizona."</p>
+      </div>
+      <div class="review-chip">
+        <div class="review-meta"><strong>Robert T. (Glendale)</strong><span class="stars">★★★★★</span></div>
+        <p class="review-text">"Free second opinion was true to their word. Found a blown capacitor in 10 minutes instead of a shot compressor. Highly recommend Weather Bee."</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Problem Solving Section -->
+  <section class="container">
+    <div style="text-align: center; max-width: 650px; margin: 40px auto 20px;">
+      <h2 style="font-size: 2.1rem; color: #fff;">Engineered for Desert Heat Stress</h2>
+      <p style="color: var(--text-muted); font-size: 0.95rem;">We directly eliminate the 3 biggest pain points Arizona property owners face when hiring an HVAC contractor.</p>
+    </div>
+
+    <div class="pain-points-grid">
+      <div class="pain-card">
+        <div class="pain-card-badge">Zero Scare Tactics</div>
+        <h3>No False Replacements</h3>
+        <p>Big corporate contractors push complete unit swaps for minor issues. We prioritize targeted component rebuilds and offer 100% Free Second Opinions.</p>
+      </div>
+
+      <div class="pain-card">
+        <div class="pain-card-badge">Rapid Response</div>
+        <h3>Priority Emergency Dispatch</h3>
+        <p>When outdoor air hits triple digits, waiting 48 hours is dangerous. Our technicians are stationed locally throughout Scottsdale & Phoenix for rapid arrival.</p>
+      </div>
+
+      <div class="pain-card">
+        <div class="pain-card-badge">Certified & Bonded</div>
+        <h3>AZ ROC #364779 & CR-39</h3>
+        <p>Full commercial and residential dual-license compliance. High-grade workmanship backed by manufacturer warranties on all major brands installed.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Instant Quote Calculator -->
+  <section class="calculator-section" id="calculator">
+    <div class="container">
+      <div class="calculator-hud">
+        <div class="calc-header">
+          <span style="color: var(--brand-amber); font-weight:700; font-size:0.8rem; text-transform:uppercase;">HUD System Tool</span>
+          <h2>Interactive Instant HVAC Estimate</h2>
+          <p style="color: var(--text-muted); font-size: 0.95rem;">Select your system specs below for an instant ballpark repair or replacement estimate.</p>
+        </div>
+
+        <div class="calc-grid">
+          <div class="calc-field">
+            <label for="calc-service">Service Type</label>
+            <select id="calc-service" class="calc-select" onchange="updateCalculator()">
+              <option value="diagnostic">Emergency Diagnostic / Tune-up</option>
+              <option value="minor-repair">Minor Component Repair (Capacitor/Relay)</option>
+              <option value="major-repair">Major Repair (Motor, Coil, Freon Leak)</option>
+              <option value="replacement">Complete Unit Replacement</option>
+            </select>
+          </div>
+
+          <div class="calc-field">
+            <label for="calc-property">Property Size / Type</label>
+            <select id="calc-property" class="calc-select" onchange="updateCalculator()">
+              <option value="1">Residential (Under 1,800 sq ft)</option>
+              <option value="1.2">Residential (1,800 - 3,200 sq ft)</option>
+              <option value="1.5">Estate / Multi-Zone Residential</option>
+              <option value="1.8">Commercial Rooftop Package Unit</option>
+            </select>
+          </div>
+
+          <div class="calc-field">
+            <label for="calc-urgency">Timeline Required</label>
+            <select id="calc-urgency" class="calc-select" onchange="updateCalculator()">
+              <option value="1">Standard Scheduling (Next 24-48 hrs)</option>
+              <option value="1.25">Same-Day Priority Response</option>
+              <option value="1.4">Immediate 24/7 Emergency Dispatch</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="calc-result-box">
+          <div class="price-display">
+            <div class="price-tag" id="calc-price-output">$89 - $149</div>
+            <span id="calc-summary-text">Estimated baseline investment • Includes comprehensive system diagnostic</span>
+          </div>
+          <a id="calc-whatsapp-btn" href="https://wa.me/16239801111?text=Hello%20Weather%20Bee%20AC%2C%20I%20used%20your%20calculator%20for%20Emergency%20Diagnostic%20and%20would%20like%20to%20book." target="_blank" class="btn btn-gold">
+            Lock In This Estimate via WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Real Field Work Gallery -->
+  <section class="gallery-section">
+    <div class="container">
+      <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:16px;">
+        <div>
+          <h2 style="font-size: 2rem;">Documented Field Results</h2>
+          <p style="color: var(--text-muted); font-size: 0.95rem;">Verified commercial & residential rooftop installations across Maricopa County.</p>
+        </div>
+        <a href="tel:+16239801111" class="btn btn-glass">Request Project Quote</a>
+      </div>
+
+      <div class="gallery-grid">
+        <div class="gallery-card">
+          <img src="https://www.weatherbeeac.com/assets/uploads/db6cf789-e4b3-4de6-9342-f1527869a2bc/72f55495-fda4-4db8-8abb-67b5b1814fab.jpg?w=768" alt="Commercial Rooftop Unit" onerror="this.style.display='none'" />
+          <div class="gallery-caption">Commercial Rooftop Package Overhaul</div>
+        </div>
+        <div class="gallery-card">
+          <img src="https://www.weatherbeeac.com/assets/uploads/db6cf789-e4b3-4de6-9342-f1527869a2bc/8d936741-634e-4380-ae23-e6636c2df0f8.jpg?w=1200" alt="Precision HVAC Work" onerror="this.style.display='none'" />
+          <div class="gallery-caption">Precision Coil & Duct Integration</div>
+        </div>
+        <div class="gallery-card">
+          <img src="https://www.weatherbeeac.com/assets/uploads/db6cf789-e4b3-4de6-9342-f1527869a2bc/45131aa0-ee07-462b-b8f7-8f98148e73db.jpg?w=768" alt="HVAC Air Filter Replacement" onerror="this.style.display='none'" />
+          <div class="gallery-caption">Air Quality & High-Capacity Filtration</div>
+        </div>
+        <div class="gallery-card">
+          <img src="https://www.weatherbeeac.com/assets/uploads/db6cf789-e4b3-4de6-9342-f1527869a2bc/63147b15-8225-47d6-8ff6-2b8dabe951f7.jpg?w=768" alt="System Diagnostic" onerror="this.style.display='none'" />
+          <div class="gallery-caption">Multi-Point Performance Diagnostics</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact & Embedded Map Section -->
+  <section class="container">
+    <div class="contact-grid">
+      <div class="hud-contact-details">
+        <div>
+          <span class="pain-card-badge">Headquarters</span>
+          <h3 style="font-size: 1.8rem; margin: 10px 0 20px;">Serving Scottsdale, Phoenix & Valleywide</h3>
+          
+          <div class="contact-row">
+            <div class="contact-icon">
+              <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+            </div>
+            <div>
+              <strong style="color:#fff;">Physical Service Hub</strong>
+              <p style="font-size:0.88rem; color:var(--text-muted);">Scottsdale, Arizona, USA</p>
+              <a href="https://www.google.com/maps/search/?api=1&query=Weather+Bee+AC+and+Heating+LLC+Scottsdale%2C+Arizona%2C+USA" target="_blank" style="color:var(--brand-amber); font-size:0.85rem; text-decoration:none; font-weight:600;">Get Google Directions →</a>
+            </div>
+          </div>
+
+          <div class="contact-row">
+            <div class="contact-icon">
+              <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+            </div>
+            <div>
+              <strong style="color:#fff;">Direct Dispatch Phone</strong>
+              <p style="font-size:0.88rem; color:var(--text-muted);">+1 (623) 980-1111</p>
+            </div>
+          </div>
+
+          <div class="contact-row">
+            <div class="contact-icon">
+              <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+            </div>
+            <div>
+              <strong style="color:#fff;">Email Dispatch</strong>
+              <p style="font-size:0.88rem; color:var(--text-muted);">weatherbeeac@gmail.com</p>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 6px;">Official Social Channels</p>
+          <div class="social-links-row">
+            <a href="https://www.instagram.com/weatherbee.ac/" target="_blank" class="social-btn">Instagram</a>
+            <a href="https://www.facebook.com/weatherbeeac/" target="_blank" class="social-btn">Facebook</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="map-frame-box">
+        <iframe 
+          src="https://maps.google.com/maps?q=Weather+Bee+AC+and+Heating+LLC+Scottsdale%2C+Arizona%2C+USA&t=&z=15&ie=UTF8&iwloc=&output=embed"
+          loading="lazy" 
+          title="Weather Bee AC and Heating LLC Map Location">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sticky Activation HUD Bar -->
+  <div class="sticky-hud-bar">
+    <div class="sticky-bar-inner">
+      <div class="countdown-box">
+        <div class="pulse-dot" style="width:8px; height:8px; border-radius:50%; background:#22c55e;"></div>
+        <span>GHAREEB Digital Studio Prototype Active:</span>
+        <div class="timer-digits" id="sticky-countdown">06d 23h 59m 59s</div>
+      </div>
+      <div style="display:flex; gap:10px;">
+        <button class="btn btn-gold" onclick="openPricingModal()">Activate Site Live</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3-Tier Pricing Modal -->
+  <div class="modal-overlay" id="pricing-modal">
+    <div class="modal-container">
+      <button class="modal-close" onclick="closePricingModal()">&times;</button>
+      <div style="text-align: center; max-width: 600px; margin: 0 auto;">
+        <span style="color: var(--brand-amber); font-size: 0.8rem; font-weight: 700; text-transform: uppercase;">GHAREEB Studio Production Tiers</span>
+        <h2 style="font-size: 2.2rem; color: #fff; margin-top: 6px;">Deploy This Engine For Weather Bee AC</h2>
+        <p style="color: var(--text-muted); font-size: 0.9rem;">Complete turnkey handover. Secure SSL, blazing fast server deployment, and high-conversion client acquisition setup.</p>
+      </div>
+
+      <div class="modal-grid">
+        <!-- Tier 1 -->
+        <div class="pricing-card">
+          <div>
+            <h4>Tier 1: Core SSL Launch</h4>
+            <p style="font-size:0.8rem; color:var(--text-muted);">Fixes insecure HTTP warnings & provides modern mobile performance.</p>
+            <div class="pricing-price">$450</div>
+            <ul class="pricing-list">
+              <li><svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg> Complete SSL & Secure Domain Setup</li>
+              <li><svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg> Mobile Responsive HUD Layout</li>
+              <li><svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg> Instant WhatsApp & Phone Click-to-Call</li>
+              <li><svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg> Ultra-Fast Static Hosting Handover</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/+201022670393?text=Hello%20GHAREEB%2C%20I%20want%20to%20activate%20Tier%201%20for%20Weather%20Bee%20AC%20and%20Heating%20LLC" target="_blank" class="btn btn-glass" style="width:100%;">Select Tier 1 ($450)</a>
+        </div>
+
+        <!-- Tier 2 -->
+        <div class="pricing-card featured">
+          <div class="featured-badge">Recommended</div>
+          <div>
+            <h4>Tier 2: Google Maps & QR Pack</h4>
+            <p style="font-size:0.8rem; color:var(--text-muted);">Optimized to dominate Scottsdale local searches & van decals.</p>
+            <div class="pricing-price">$750</div>
+            <ul class="pricing-list">
+              <li><svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg> Everything in Tier 1</li>
+              <li><svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg> Google Maps Profile Schema & Optimization</li>
+              <li><svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg> Custom Service Van Review QR Codes</li>
+              <li><svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg> Interactive Instant Quote Calculator</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/+201022670393?text=Hello%20GHAREEB%2C%20I%20want%20to%20activate%20Tier%202%20for%20Weather%20Bee%20AC%20and%20Heating%20LLC" target="_blank" class="btn btn-gold" style="width:100%;">Select Tier 2 ($750)</a>
+        </div>
+
+        <!-- Tier 3 -->
+        <div class="pricing-card">
+          <div>
+            <h4>Tier 3: VIP Lead Engine + Sheets</h4>
+            <p style="font-size:0.8rem; color:var(--text-muted);">Automated CRM pipeline synced instantly to your dispatch team.</p>
+            <div class="pricing-price">$1,150</div>
+            <ul class="pricing-list">
+              <li><svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg> Everything in Tier 2</li>
+              <li><svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg> Direct Google Sheets Auto-Lead Sync</li>
+              <li><svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg> Instant SMS / WhatsApp Lead Alerts</li>
+              <li><svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg> 1 Year Priority Maintenance & Hosting</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/+201022670393?text=Hello%20GHAREEB%2C%20I%20want%20to%20activate%20Tier%203%20for%20Weather%20Bee%20AC%20and%20Heating%20LLC" target="_blank" class="btn btn-glass" style="width:100%;">Select Tier 3 ($1,150)</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Countdown Timer (7 Days from now)
+    const targetDate = new Date();
+    targetDate.setDate(targetDate.getDate() + 7);
+
+    function updateTimer() {
+      const now = new Date();
+      const diff = targetDate - now;
+      if (diff <= 0) {
+        document.getElementById('sticky-countdown').innerText = '00d 00h 00m 00s';
+        return;
+      }
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24); 
+      const minutes = Math.floor((diff / 1000 / 60) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+      document.getElementById('sticky-countdown').innerText = 
+        `${String(days).padStart(2,'0')}d ${String(hours).padStart(2,'0')}h ${String(minutes).padStart(2,'0')}m ${String(seconds).padStart(2,'0')}s`;
+    }
+    setInterval(updateTimer, 1000);
+    updateTimer();
+
+    // Modal toggle
+    function openPricingModal() {
+      document.getElementById('pricing-modal').classList.add('active');
+    }
+    function closePricingModal() {
+      document.getElementById('pricing-modal').classList.remove('active');
+    }
+    window.addEventListener('click', (e) => {
+      const modal = document.getElementById('pricing-modal');
+      if (e.target === modal) {
+        closePricingModal();
+      }
+    });
+
+    // Interactive Quote Calculator
+    const serviceData = {
+      'diagnostic': { baseMin: 79, baseMax: 129, desc: 'Includes full multi-point diagnostic & electrical test' },
+      'minor-repair': { baseMin: 180, baseMax: 350, desc: 'Capacitor, contactor, or hard start kit repair' },
+      'major-repair': { baseMin: 650, baseMax: 1400, desc: 'Fan motor, blower, coil flush or refrigerant leak fix' },
+      'replacement': { baseMin: 5800, baseMax: 11500, desc: 'High-efficiency unit install + full duct inspection' }
+    };
+
+    function updateCalculator() {
+      const service = document.getElementById('calc-service').value;
+      const propMult = parseFloat(document.getElementById('calc-property').value);
+      const urgMult = parseFloat(document.getElementById('calc-urgency').value);
+
+      const item = serviceData[service];
+      const min = Math.round(item.baseMin * propMult * urgMult);
+      const max = Math.round(item.baseMax * propMult * urgMult);
+
+      const priceString = `$${min.toLocaleString()} - $${max.toLocaleString()}`;
+      document.getElementById('calc-price-output').innerText = priceString;
+      document.getElementById('calc-summary-text').innerText = `${item.desc} • Upfront transparent estimate`;
+
+      const serviceText = document.getElementById('calc-service').options[document.getElementById('calc-service').selectedIndex].text;
+      const link = `https://wa.me/16239801111?text=Hello%20Weather%20Bee%20AC%2C%20I%20used%20your%20calculator%20for%20${encodeURIComponent(serviceText)}%20(Est%20${encodeURIComponent(priceString)})%20and%20would%20like%20to%20book.`;
+      document.getElementById('calc-whatsapp-btn').href = link;
+    }
+  </script>
+</body>
+</html>
