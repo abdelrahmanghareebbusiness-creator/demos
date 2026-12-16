@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://unpkg.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https: data: blob:; frame-src https://maps.google.com https://www.google.com;">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Mobile Car Valeting Manchester - Home Car Valeting. Professional mobile car detailing in Manchester. 5.0★ from 67 reviews. Book via WhatsApp.">
+  <title>Mobile Car Valeting Manchester - Home Car Valeting</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root {
+      --brand-dark: #5D6167;
+      --brand-mid: #767B80;
+      --brand-light: #E8E9EA;
+      --white: #FFFFFF;
+      --black: #1A1A1A;
+      --accent: #F5A623;
+      --accent-hover: #E0941A;
+      --radius: 0;
+      --border: 3px solid var(--black);
+      --shadow: 8px 8px 0 var(--black);
+      --shadow-hover: 12px 12px 0 var(--accent);
+      --transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--white);
+      color: var(--black);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4 { font-family: 'Playfair Display', serif; font-weight: 700; line-height: 1.1; }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; height: auto; display: block; }
+    .container { width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 12px;
+      padding: 16px 32px;
+      background: var(--black);
+      color: var(--white);
+      border: var(--border);
+      border-radius: var(--radius);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: var(--transition);
+      box-shadow: var(--shadow);
+    }
+    .btn:hover { transform: translate(-4px, -4px); box-shadow: var(--shadow-hover); }
+    .btn:active { transform: translate(2px, 2px); box-shadow: 4px 4px 0 var(--black); }
+    .btn--accent { background: var(--accent); color: var(--black); box-shadow: 8px 8px 0 var(--accent); }
+    .btn--accent:hover { box-shadow: 12px 12px 0 var(--black); }
+    .btn--outline { background: transparent; color: var(--black); }
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 14px;
+      background: var(--black);
+      color: var(--white);
+      border: var(--border);
+      border-radius: var(--radius);
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+    .badge--accent { background: var(--accent); color: var(--black); }
+    .card {
+      background: var(--white);
+      border: var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      overflow: hidden;
+    }
+    .card:hover { transform: translate(-4px, -4px); box-shadow: var(--shadow-hover); }
+    /* Header */
+    header { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; background: rgba(255,255,255,0.95); backdrop-filter: blur(8px); border-bottom: var(--border); }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+    .logo { display: flex; align-items: center; gap: 10px; font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.25rem; color: var(--black); }
+    .logo-icon { width: 40px; height: 40px; background: var(--black); border: var(--border); display: flex; align-items: center; justify-content: center; color: var(--white); }
+    .nav-links { display: none; gap: 32px; list-style: none; }
+    .nav-links a { font-weight: 500; font-size: 0.9375rem; transition: var(--transition); position: relative; }
+    .nav-links a::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: var(--black); transition: var(--transition); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-cta { display: none; }
+    .mobile-menu-btn { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; background: var(--white); border: var(--border); cursor: pointer; }
+    @media (min-width: 768px) { .nav-links, .nav-cta { display: flex; } .mobile-menu-btn { display: none; } }
+    /* Hero */
+    .hero { min-height: 100vh; display: flex; align-items: center; padding: 120px 0 80px; position: relative; overflow: hidden; }
+    .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 80% 50% at 50% 0%, var(--brand-light) 0%, transparent 70%), radial-gradient(ellipse 60% 40% at 100% 100%, var(--accent) 0%, transparent 60%), var(--white); z-index: -1; }
+    .hero-grid { display: grid; gap: 40px; }
+    @media (min-width: 1024px) { .hero-grid { grid-template-columns: 1fr 1fr; align-items: center; } }
+    .hero-content { position: relative; }
+    .hero-tag { display: inline-block; margin-bottom: 24px; }
+    .hero h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); letter-spacing: -0.02em; margin-bottom: 24px; }
+    .hero p { font-size: 1.125rem; color: var(--brand-mid); max-width: 540px; margin-bottom: 32px; }
+    .hero-stats { display: flex; flex-wrap: wrap; gap: 24px; margin-bottom: 32px; }
+    .stat { display: flex; flex-direction: column; }
+    .stat-value { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 2.5rem; color: var(--black); }
+    .stat-label { font-size: 0.875rem; color: var(--brand-mid); font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; }
+    .hero-cta-group { display: flex; flex-wrap: wrap; gap: 16px; }
+    .hero-visual { position: relative; }
+    .hero-image-wrapper { position: relative; border: var(--border); box-shadow: var(--shadow); overflow: hidden; }
+    .hero-image-wrapper::before { content: ''; position: absolute; inset: -20px; background: linear-gradient(135deg, var(--accent) 0%, var(--brand-dark) 100%); z-index: -1; opacity: 0.15; }
+    .hero-image-wrapper img { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+    .floating-badge { position: absolute; bottom: 24px; right: 24px; background: var(--white); border: var(--border); padding: 16px 20px; box-shadow: var(--shadow); animation: float 3s ease-in-out infinite; }
+    @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+    .floating-badge .badge-value { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: var(--accent); }
+    .floating-badge .badge-text { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--brand-mid); }
+    /* Marquee */
+    .marquee { overflow: hidden; white-space: nowrap; background: var(--black); color: var(--white); padding: 16px 0; border-top: var(--border); border-bottom: var(--border); }
+    .marquee-content { display: inline-flex; animation: marquee 20s linear infinite; }
+    .marquee-item { display: inline-flex; align-items: center; gap: 12px; padding: 0 40px; font-weight: 500; }
+    .marquee-item i { color: var(--accent); }
+    @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+    /* Before/After Slider */
+    .before-after { padding: 100px 0; }
+    .section-header { text-align: center; margin-bottom: 60px; }
+    .section-tag { display: inline-block; margin-bottom: 16px; }
+    .section-header h2 { font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 16px; }
+    .section-header p { font-size: 1.125rem; color: var(--brand-mid); max-width: 600px; margin: 0 auto; }
+    .slider-container { position: relative; max-width: 900px; margin: 0 auto; border: var(--border); box-shadow: var(--shadow); overflow: hidden; }
+    .slider-before { position: absolute; top: 0; left: 0; width: 50%; height: 100%; overflow: hidden; z-index: 2; }
+    .slider-before img { width: 200%; height: 100%; object-fit: cover; }
+    .slider-after { width: 100%; height: 100%; }
+    .slider-after img { width: 100%; height: 100%; object-fit: cover; }
+    .slider-handle { position: absolute; top: 0; left: 50%; width: 4px; height: 100%; background: var(--white); z-index: 3; pointer-events: none; }
+    .slider-handle::before, .slider-handle::after { content: ''; position: absolute; left: 50%; transform: translateX(-50%); width: 40px; height: 40px; border: 3px solid var(--white); border-radius: 50%; background: var(--black); display: flex; align-items: center; justify-content: center; color: var(--white); }
+    .slider-handle::before { top: calc(50% - 60px); }
+    .slider-handle::after { bottom: calc(50% - 60px); }
+    .slider-input { position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; z-index: 4; }
+    .slider-labels { display: flex; justify-content: space-between; padding: 16px 24px; background: var(--black); color: var(--white); font-weight: 600; }
+    /* Services / Pain Points */
+    .services { padding: 100px 0; background: var(--brand-light); }
+    .services-grid { display: grid; gap: 24px; }
+    @media (min-width: 640px) { .services-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .services-grid { grid-template-columns: repeat(4, 1fr); } }
+    .service-card { padding: 32px; text-align: center; }
+    .service-icon { width: 64px; height: 64px; margin: 0 auto 20px; background: var(--black); border: var(--border); display: flex; align-items: center; justify-content: center; color: var(--white); }
+    .service-card h3 { font-size: 1.25rem; margin-bottom: 12px; }
+    .service-card p { font-size: 0.9375rem; color: var(--brand-mid); }
+    /* Gallery */
+    .gallery { padding: 100px 0; }
+    .swiper { overflow: hidden; }
+    .swiper-slide { height: auto; }
+    .gallery-card { border: var(--border); box-shadow: var(--shadow); overflow: hidden; transition: var(--transition); }
+    .gallery-card:hover { transform: translate(-4px, -4px); box-shadow: var(--shadow-hover); }
+    .gallery-card img { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+    .gallery-card-content { padding: 20px; }
+    .gallery-card h3 { font-size: 1.125rem; margin-bottom: 8px; }
+    .gallery-card p { font-size: 0.875rem; color: var(--brand-mid); }
+    .swiper-pagination-bullet { background: var(--black); opacity: 0.3; }
+    .swiper-pagination-bullet-active { opacity: 1; background: var(--black); }
+    .swiper-button-next, .swiper-button-prev { color: var(--black); }
+    .swiper-button-next::after, .swiper-button-prev::after { font-size: 1.5rem; font-weight: 700; }
+    /* Reviews */
+    .reviews { padding: 100px 0; background: var(--black); color: var(--white); }
+    .reviews .section-header h2 { color: var(--white); }
+    .reviews .section-header p { color: rgba(255,255,255,0.7); }
+    .rating-badge { display: inline-flex; align-items: center; gap: 12px; padding: 16px 24px; background: var(--white); color: var(--black); border: var(--border); margin-bottom: 40px; }
+    .rating-stars { display: flex; gap: 4px; }
+    .rating-stars i { color: var(--accent); }
+    .rating-value { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; }
+    .rating-count { font-size: 1rem; font-weight: 500; color: var(--brand-mid); }
+    .reviews-marquee { overflow: hidden; white-space: nowrap; }
+    .reviews-marquee-content { display: inline-flex; animation: marquee 30s linear infinite; }
+    .review-card { min-width: 380px; max-width: 380px; margin: 0 20px; padding: 24px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: var(--radius); }
+    .review-stars { display: flex; gap: 4px; margin-bottom: 12px; }
+    .review-stars i { color: var(--accent); }
+    .review-text { font-size: 1rem; line-height: 1.7; margin-bottom: 16px; color: rgba(255,255,255,0.9); }
+    .review-author { display: flex; align-items: center; gap: 12px; }
+    .review-avatar { width: 44px; height: 44px; background: var(--accent); border: 2px solid var(--white); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--black); }
+    .review-name { font-weight: 600; }
+    .review-date { font-size: 0.8125rem; color: rgba(255,255,255,0.5); }
+    /* Map & Contact */
+    .contact { padding: 100px 0; }
+    .contact-grid { display: grid; gap: 40px; }
+    @media (min-width: 1024px) { .contact-grid { grid-template-columns: 1fr 1fr; } }
+    .map-wrapper { border: var(--border); box-shadow: var(--shadow); overflow: hidden; }
+    .map-wrapper iframe { width: 100%; height: 450px; border: none; }
+    .contact-info { display: flex; flex-direction: column; gap: 24px; }
+    .contact-card { padding: 32px; }
+    .contact-card h3 { font-size: 1.5rem; margin-bottom: 24px; }
+    .contact-item { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 20px; }
+    .contact-icon { width: 48px; height: 48px; background: var(--black); border: var(--border); display: flex; align-items: center; justify-content: center; color: var(--white); flex-shrink: 0; }
+    .contact-details h4 { font-size: 1rem; margin-bottom: 4px; }
+    .contact-details p { color: var(--brand-mid); }
+    .contact-details a:hover { color: var(--accent); }
+    .social-links { display: flex; gap: 12px; margin-top: 8px; }
+    .social-link { width: 48px; height: 48px; background: var(--white); border: var(--border); display: flex; align-items: center; justify-content: center; color: var(--black); transition: var(--transition); }
+    .social-link:hover { background: var(--accent); border-color: var(--accent); transform: translateY(-4px); box-shadow: var(--shadow); }
+    .qr-section { text-align: center; padding-top: 24px; border-top: 1px solid var(--brand-light); }
+    .qr-section h4 { font-size: 1rem; margin-bottom: 16px; color: var(--brand-mid); }
+    .qr-code { display: inline-block; border: var(--border); padding: 12px; background: var(--white); box-shadow: var(--shadow); }
+    /* Footer */
+    footer { background: var(--black); color: var(--white); padding: 60px 0 24px; }
+    .footer-grid { display: grid; gap: 40px; margin-bottom: 40px; }
+    @media (min-width: 768px) { .footer-grid { grid-template-columns: 2fr repeat(3, 1fr); } }
+    .footer-brand .logo { color: var(--white); margin-bottom: 16px; }
+    .footer-brand p { color: rgba(255,255,255,0.6); font-size: 0.9375rem; max-width: 300px; }
+    .footer-col h4 { font-size: 1rem; font-weight: 600; margin-bottom: 20px; color: var(--accent); }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .footer-links a { color: rgba(255,255,255,0.7); transition: var(--transition); }
+    .footer-links a:hover { color: var(--accent); }
+    .footer-bottom { padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.1); display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; color: rgba(255,255,255,0.5); font-size: 0.875rem; }
+    @media (min-width: 640px) { .footer-bottom { flex-direction: row; justify-content: space-between; } }
+    /* Sticky Bottom Bar */
+    .sticky-bar { position: fixed; bottom: 0; left: 0; right: 0; z-index: 1000; background: var(--white); border-top: var(--border); box-shadow: 0 -8px 32px rgba(0,0,0,0.1); padding: 16px 24px; transform: translateY(100%); transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+    .sticky-bar.visible { transform: translateY(0); }
+    .sticky-bar-content { max-width: 1280px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+    .countdown { display: flex; align-items: center; gap: 16px; }
+    .countdown-label { font-weight: 600; font-size: 0.9375rem; }
+    .countdown-timer { display: flex; gap: 8px; }
+    .countdown-unit { display: flex; flex-direction: column; align-items: center; min-width: 48px; padding: 8px 12px; background: var(--black); color: var(--white); border: var(--border); }
+    .countdown-value { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; line-height: 1; }
+    .countdown-label-small { font-size: 0.625rem; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.7; }
+    .sticky-cta { display: flex; align-items: center; gap: 12px; }
+    /* Modal */
+    .modal-overlay { position: fixed; inset: 0; z-index: 2000; background: rgba(0,0,0,0.8); backdrop-filter: blur(4px); opacity: 0; visibility: hidden; transition: var(--transition); }
+    .modal-overlay.active { opacity: 1; visibility: visible; }
+    .modal { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0.9); z-index: 2001; width: 100%; max-width: 720px; max-height: 90vh; overflow-y: auto; background: var(--white); border: var(--border); box-shadow: 20px 20px 0 var(--accent); opacity: 0; visibility: hidden; transition: var(--transition); }
+    .modal-overlay.active .modal { opacity: 1; visibility: visible; transform: translate(-50%, -50%) scale(1); }
+    .modal-header { display: flex; align-items: center; justify-content: space-between; padding: 24px 32px; border-bottom: var(--border); background: var(--black); color: var(--white); }
+    .modal-header h3 { font-size: 1.5rem; }
+    .modal-close { width: 44px; height: 44px; background: transparent; border: var(--border); color: var(--white); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: var(--transition); }
+    .modal-close:hover { background: var(--accent); border-color: var(--accent); color: var(--black); }
+    .modal-body { padding: 32px; }
+    .pricing-tiers { display: grid; gap: 24px; }
+    @media (min-width: 768px) { .pricing-tiers { grid-template-columns: repeat(3, 1fr); } }
+    .tier-card { position: relative; padding: 32px; border: var(--border); text-align: center; transition: var(--transition); }
+    .tier-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+    .tier-card.popular { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent); }
+    .tier-badge { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); padding: 4px 16px; background: var(--accent); color: var(--black); font-weight: 700; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; border: var(--border); }
+    .tier-name { font-size: 1.125rem; font-weight: 600; margin-bottom: 8px; }
+    .tier-price { font-family: 'Playfair Display', serif; font-size: 3rem; font-weight: 700; color: var(--black); margin-bottom: 4px; }
+    .tier-period { font-size: 0.875rem; color: var(--brand-mid); margin-bottom: 24px; }
+    .tier-features { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px; text-align: left; }
+    .tier-features li { display: flex; align-items: center; gap: 10px; font-size: 0.9375rem; }
+    .tier-features i { color: var(--accent); flex-shrink: 0; }
+    .tier-btn { width: 100%; justify-content: center; }
+    /* Booking Widget */
+    .booking-widget { position: fixed; bottom: 100px; right: 24px; z-index: 900; }
+    .booking-btn { width: 64px; height: 64px; background: var(--accent); border: var(--border); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--black); box-shadow: var(--shadow); cursor: pointer; transition: var(--transition); animation: pulse 2s infinite; }
+    .booking-btn:hover { transform: scale(1.1); box-shadow: var(--shadow-hover); }
+    @keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(245,166,35,0.4); } 50% { box-shadow: 0 0 0 16px rgba(245,166,35,0); } }
+    .booking-tooltip { position: absolute; bottom: 80px; right: 0; background: var(--black); color: var(--white); padding: 8px 16px; border: var(--border); border-radius: var(--radius); font-size: 0.875rem; font-weight: 500; white-space: nowrap; opacity: 0; visibility: hidden; transform: translateY(8px); transition: var(--transition); }
+    .booking-widget:hover .booking-tooltip { opacity: 1; visibility: visible; transform: translateY(0); }
+    /* Reduced Motion */
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; } }
+    /* Focus Visible */
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--brand-light); }
+    ::-webkit-scrollbar-thumb { background: var(--brand-mid); border: 2px solid var(--brand-light); }
+    ::-webkit-scrollbar-thumb:hover { background: var(--brand-dark); }
+  </style>
+</head>
+<body>
+  <!-- JSON-LD Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Mobile Car Valeting Manchester - Home Car Valeting",
+    "description": "Professional mobile car valeting and detailing services in Manchester. 5.0★ from 67 reviews.",
+    "url": "https://abdelrahmanghareebbusiness-creator.github.io/demos/mobile-car-valeting-manchester-home/",
+    "telephone": "+447523077383",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "60 Mornington Cres",
+      "addressLocality": "Fallowfield",
+      "addressRegion": "Manchester",
+      "postalCode": "M14 6DD",
+      "addressCountry": "GB"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 53.4408,
+      "longitude": -2.2159
+    },
+    "openingHoursSpecification": [
+      {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"], "opens": "08:00", "closes": "18:00"}
+    ],
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "5.0",
+      "reviewCount": "67"
+    },
+    "priceRange": "££"
+  }
+  </script>
+
+  <!-- Header -->
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo" aria-label="Mobile Car Valeting Manchester - Home">
+        <div class="logo-icon" aria-hidden="true"><i data-lucide="car" style="width:24px;height:24px"></i></div>
+        <span>Mobile Car Valeting Manchester</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="#services">Services</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <a href="https://wa.me/447523077383?text=Hello%20Mobile%20Car%20Valeting%20Manchester%20-%20Home%20Car%20Valeting%2C%20I%27d%20like%20to%20book/inquire" class="btn nav-cta" target="_blank" rel="noopener noreferrer"><i data-lucide="message-circle" style="width:18px;height:18px"></i> Book Now</a>
+      </nav>
+      <button class="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false"><i data-lucide="menu" style="width:24px;height:24px"></i></button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero-grid">
+      <div class="hero-content" data-aos="fade-up">
+        <span class="hero-tag badge--accent">Fully Mobile • Manchester & Surrounding Areas</span>
+        <h1 id="hero-title">Professional Mobile Car Valeting at Your Doorstep</h1>
+        <p>Manchester's trusted mobile detailing experts. We bring premium car care to your home or workplace. 6+ years experience, 5.0★ rating, fully insured.</p>
+        <div class="hero-stats" role="list" aria-label="Key statistics">
+          <div class="stat" role="listitem"><span class="stat-value">67</span><span class="stat-label">5-Star Reviews</span></div>
+          <div class="stat" role="listitem"><span class="stat-value">6+</span><span class="stat-label">Years Experience</span></div>
+          <div class="stat" role="listitem"><span class="stat-value">100%</span><span class="stat-label">Mobile Service</span></div>
+          <div class="stat" role="listitem"><span class="stat-value">24/7</span><span class="stat-label">Booking Available</span></div>
+        </div>
+        <div class="hero-cta-group">
+          <a href="https://wa.me/447523077383?text=Hello%20Mobile%20Car%20Valeting%20Manchester%20-%20Home%20Car%20Valeting%2C%20I%27d%20like%20to%20book/inquire" class="btn btn--accent" target="_blank" rel="noopener noreferrer"><i data-lucide="message-circle" style="width:18px;height:18px"></i> Book via WhatsApp</a>
+          <a href="#services" class="btn btn--outline"><i data-lucide="list" style="width:18px;height:18px"></i> View Services</a>
+        </div>
+      </div>
+      <div class="hero-visual" data-aos="fade-left" data-aos-delay="200">
+        <div class="hero-image-wrapper">
+          <img src="https://lh3.googleusercontent.com/grass-cs/AL4_8Wi3bml4QNv5scPs5tE7lCDyaG9yuCDYzQ4OVIuk72FtsEoruGYc6br9R6AJjQyaGUAO2EEZM1PwrlE5S3i1TtGihGFFCUECwk3qhXDAmtFvcdE2GAo1c4mI_TJKTVHSq5f6PWrG" alt="Mobile valeting unit in Manchester" loading="eager" onerror="this.style.display='none'">
+        </div>
+        <div class="floating-badge">
+          <div class="badge-value">5.0★</div>
+          <div class="badge-text">Google Rating</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Marquee Stats -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-content">
+      <div class="marquee-item"><i data-lucide="check-circle" style="width:18px;height:18px"></i> Fully Mobile - We Come to You</div>
+      <div class="marquee-item"><i data-lucide="check-circle" style="width:18px;height:18px"></i> Own Water & Power Supply</div>
+      <div class="marquee-item"><i data-lucide="check-circle" style="width:18px;height:18px"></i> Eco-Friendly Products</div>
+      <div class="marquee-item"><i data-lucide="check-circle" style="width:18px;height:18px"></i> Fully Insured & Trained</div>
+      <div class="marquee-item"><i data-lucide="check-circle" style="width:18px;height:18px"></i> Evening & Weekend Appointments</div>
+      <div class="marquee-item"><i data-lucide="check-circle" style="width:18px;height:18px"></i> Winter Unit Available</div>
+      <div class="marquee-item"><i data-lucide="check-circle" style="width:18px;height:18px"></i> Fully Mobile - We Come to You</div>
+      <div class="marquee-item"><i data-lucide="check-circle" style="width:18px;height:18px"></i> Own Water & Power Supply</div>
+      <div class="marquee-item"><i data-lucide="check-circle" style="width:18px;height:18px"></i> Eco-Friendly Products</div>
+      <div class="marquee-item"><i data-lucide="check-circle" style="width:18px;height:18px"></i> Fully Insured & Trained</div>
+      <div class="marquee-item"><i data-lucide="check-circle" style="width:18px;height:18px"></i> Evening & Weekend Appointments</div>
+      <div class="marquee-item"><i data-lucide="check-circle" style="width:18px;height:18px"></i> Winter Unit Available</div>
+    </div>
+  </div>
+
+  <!-- Before/After Slider -->
+  <section class="before-after" id="services" aria-labelledby="before-after-title">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-tag badge--accent">See the Difference</span>
+        <h2 id="before-after-title">Before & After Transformations</h2>
+        <p>Drag the slider to reveal the stunning results of our professional valeting. Every vehicle deserves this level of care.</p>
+      </div>
+      <div class="slider-container" data-aos="zoom-in" data-aos-delay="200">
+        <div class="slider-before" aria-label="Before valeting">
+          <img src="https://hjcdetailing.com/wp-content/uploads/2024/02/van.jpg" alt="Dirty van before valeting" onerror="this.style.display='none'">
+        </div>
+        <div class="slider-after">
+          <img src="https://hjcdetailing.com/wp-content/uploads/2024/02/Snapinsta.app_411467354_18017268718969768_6391459901533173819_n_1080.jpg" alt="Clean van after valeting" onerror="this.style.display='none'">
+        </div>
+        <div class="slider-handle" aria-hidden="true"></div>
+        <input type="range" class="slider-input" min="0" max="100" value="50" aria-label="Compare before and after">
+        <div class="slider-labels">
+          <span>Before</span>
+          <span>After</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services / Pain Points Solutions -->
+  <section class="services" aria-labelledby="services-title">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-tag badge">Our Solutions</span>
+        <h2 id="services-title">Services That Solve Your Problems</h2>
+        <p>We understand the pain points of car care. Our services are designed to eliminate hassle and deliver perfection.</p>
+      </div>
+      <div class="services-grid">
+        <article class="card service-card" data-aos="fade-up" data-aos-delay="100">
+          <div class="service-icon"><i data-lucide="home" style="width:28px;height:28px"></i></div>
+          <h3>Fully Mobile Service</h3>
+          <p>We come to your home or workplace. No waiting rooms, no disruption to your day.</p>
+        </article>
+        <article class="card service-card" data-aos="fade-up" data-aos-delay="200">
+          <div class="service-icon"><i data-lucide="droplets" style="width:28px;height:28px"></i></div>
+          <h3>Self-Contained Unit</h3>
+          <p>Own water & power supply. Winter-ready with our heated unit partnership.</p>
+        </article>
+        <article class="card service-card" data-aos="fade-up" data-aos-delay="300">
+          <div class="service-icon"><i data-lucide="shield-check" style="width:28px;height:28px"></i></div>
+          <h3>Fully Insured</h3>
+          <p>Complete peace of mind. Professional liability coverage on every job.</p>
+        </article>
+        <article class="card service-card" data-aos="fade-up" data-aos-delay="400">
+          <div class="service-icon"><i data-lucide="clock" style="width:28px;height:28px"></i></div>
+          <h3>Flexible Scheduling</h3>
+          <p>Evenings, weekends, and short notice. Book via WhatsApp in seconds.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section class="gallery" id="gallery" aria-labelledby="gallery-title">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-tag badge">Recent Work</span>
+        <h2 id="gallery-title">Our Latest Transformations</h2>
+        <p>Real vehicles, real results. Swipe through our portfolio of Manchester valeting projects.</p>
+      </div>
+      <div class="swiper" data-aos="fade-up" data-aos-delay="200">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide"><article class="card gallery-card"><img src="https://lh3.googleusercontent.com/grass-cs/AL4_8Wi3bml4QNv5scPs5tE7lCDyaG9yuCDYzQ4OVIuk72FtsEoruGYc6br9R6AJjQyaGUAO2EEZM1PwrlE5S3i1TtGihGFFCUECwk3qhXDAmtFvcdE2GAo1c4mI_TJKTVHSq5f6PWrG" alt="Mobile valeting setup" loading="lazy" onerror="this.style.display='none'"><div class="gallery-card-content"><h3>Mobile Unit Setup</h3><p>Fully equipped for any location</p></div></article></div>
+          <div class="swiper-slide"><article class="card gallery-card"><img src="https://cuttingedgedetails.co.uk/wp-content/uploads/2025/11/Untitled-design-scaled-e1762784036292-1200x1188.webp" alt="Interior detailing" loading="lazy" onerror="this.style.display='none'"><div class="gallery-card-content"><h3>Interior Deep Clean</h3><p>Every surface restored</p></div></article></div>
+          <div class="swiper-slide"><article class="card gallery-card"><img src="https://hjcdetailing.com/wp-content/uploads/2024/02/van.jpg" alt="Exterior wash" loading="lazy" onerror="this.style.display='none'"><div class="gallery-card-content"><h3>Exterior Wash & Wax</h3><p>Showroom shine guaranteed</p></div></article></div>
+          <div class="swiper-slide"><article class="card gallery-card"><img src="https://hjcdetailing.com/wp-content/uploads/2024/02/Snapinsta.app_411467354_18017268718969768_6391459901533173819_n_1080.jpg" alt="Paint correction" loading="lazy" onerror="this.style.display='none'"><div class="gallery-card-content"><h3>Paint Correction</h3><p>Swirls & scratches removed</p></div></article></div>
+          <div class="swiper-slide"><article class="card gallery-card"><img src="https://www.m14valeters.co.uk/client/m14-home-unit-hero.jpg" alt="Valeting unit" loading="lazy" onerror="this.style.display='none'"><div class="gallery-card-content"><h3>Winter Unit</h3><p>All-weather capability</p></div></article></div>
+          <div class="swiper-slide"><article class="card gallery-card"><img src="https://lookaside.fbsbx.com/lookaside/crawler/media/?media_id=100027716426366" alt="Team at work" loading="lazy" onerror="this.style.display='none'"><div class="gallery-card-content"><h3>Professional Team</h3><p>Trained & experienced detailers</p></div></article></div>
+        </div>
+        <div class="swiper-pagination"></div>
+        <div class="swiper-button-next"></div>
+        <div class="swiper-button-prev"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section class="reviews" id="reviews" aria-labelledby="reviews-title">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-tag badge--accent">Trusted by Manchester</span>
+        <h2 id="reviews-title">What Our Clients Say</h2>
+        <p>67 five-star reviews and counting. Real feedback from real customers.</p>
+      </div>
+      <div class="rating-badge" data-aos="zoom-in" data-aos-delay="200">
+        <div class="rating-stars" aria-label="5 out of 5 stars">
+          <i data-lucide="star" style="width:24px;height:24px"></i>
+          <i data-lucide="star" style="width:24px;height:24px"></i>
+          <i data-lucide="star" style="width:24px;height:24px"></i>
+          <i data-lucide="star" style="width:24px;height:24px"></i>
+          <i data-lucide="star" style="width:24px;height:24px"></i>
+        </div>
+        <span class="rating-value">5.0</span>
+        <span class="rating-count">from 67 Google reviews</span>
+      </div>
+      <div class="reviews-marquee" data-aos="fade-up" data-aos-delay="300">
+        <div class="reviews-marquee-content" id="reviews-marquee"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Map & Contact -->
+  <section class="contact" id="contact" aria-labelledby="contact-title">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-tag badge">Get In Touch</span>
+        <h2 id="contact-title">Find Us & Book Today</h2>
+        <p>Based in Fallowfield, serving all of Manchester. Get directions or message us directly.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="map-wrapper" data-aos="fade-right">
+          <iframe
+            src="https://maps.google.com/maps?q=Mobile+Car+Valeting+Manchester+-+Home+Car+Valeting+60+Mornington+Cres%2C+Fallowfield%2C+Manchester+M14+6DD%2C+United+Kingdom&t=&z=15&ie=UTF8&iwloc=&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Mobile Car Valeting Manchester location"
+            aria-label="Google Map showing Mobile Car Valeting Manchester location">
+          </iframe>
+        </div>
+        <div class="contact-info" data-aos="fade-left">
+          <div class="card contact-card">
+            <h3>Contact Details</h3>
+            <div class="contact-item">
+              <div class="contact-icon"><i data-lucide="map-pin" style="width:24px;height:24px"></i></div>
+              <div class="contact-details">
+                <h4>Address</h4>
+                <p>60 Mornington Cres, Fallowfield, Manchester M14 6DD</p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon"><i data-lucide="phone" style="width:24px;height:24px"></i></div>
+              <div class="contact-details">
+                <h4>Phone</h4>
+                <p><a href="tel:+447523077383">+44 7523 077383</a></p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon"><i data-lucide="message-circle" style="width:24px;height:24px"></i></div>
+              <div class="contact-details">
+                <h4>WhatsApp</h4>
+                <p><a href="https://wa.me/447523077383?text=Hello%20Mobile%20Car%20Valeting%20Manchester%20-%20Home%20Car%20Valeting%2C%20I%27d%20like%20to%20book/inquire" target="_blank" rel="noopener noreferrer">Message us directly</a></p>
+              </div>
+            </div>
+            <div class="social-links" role="list" aria-label="Social media links">
+              <a href="https://www.facebook.com/fb-answers/mobile-car-valeting-services-in-farnborough/" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i data-lucide="facebook" style="width:20px;height:20px"></i></a>
+              <a href="https://wa.me/447523077383?text=Hello%20Mobile%20Car%20Valeting%20Manchester%20-%20Home%20Car%20Valeting%2C%20I%27d%20like%20to%20book/inquire" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i data-lucide="message-circle" style="width:20px;height:20px"></i></a>
+              <a href="https://www.google.com/maps/search/?api=1&query=Mobile+Car+Valeting+Manchester+-+Home+Car+Valeting+60+Mornington+Cres%2C+Fallowfield%2C+Manchester+M14+6DD%2C+United+Kingdom" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="Google Maps"><i data-lucide="navigation" style="width:20px;height:20px"></i></a>
+            </div>
+            <div class="qr-section">
+              <h4>Scan to Book Instantly</h4>
+              <img class="qr-code" src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=https%3A//abdelrahmanghareebbusiness-creator.github.io/demos/mobile-car-valeting-manchester-home/" alt="QR Code linking to Mobile Car Valeting Manchester website" loading="lazy">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="logo"><div class="logo-icon" aria-hidden="true"><i data-lucide="car" style="width:24px;height:24px"></i></div><span>Mobile Car Valeting Manchester</span></a>
+          <p>Professional mobile car valeting & detailing across Manchester. 6+ years experience, 5.0★ rated, fully insured.</p>
+        </div>
+        <nav class="footer-col" aria-label="Quick links">
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="#services">Services</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#reviews">Reviews</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="Services">
+          <h4>Services</h4>
+          <ul class="footer-links">
+            <li><a href="#">Exterior Wash & Wax</a></li>
+            <li><a href="#">Interior Deep Clean</a></li>
+            <li><a href="#">Paint Correction</a></li>
+            <li><a href="#">Ceramic Coating</a></li>
+          </ul>
+        </nav>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul class="footer-links">
+            <li><a href="tel:+447523077383">+44 7523 077383</a></li>
+            <li><a href="https://wa.me/447523077383?text=Hello%20Mobile%20Car%20Valeting%20Manchester%20-%20Home%20Car%20Valeting%2C%20I%27d%20like%20to%20book/inquire" target="_blank" rel="noopener noreferrer">WhatsApp Booking</a></li>
+            <li><a href="https://www.google.com/maps/search/?api=1&query=Mobile+Car+Valeting+Manchester+-+Home+Car+Valeting+60+Mornington+Cres%2C+Fallowfield%2C+Manchester+M14+6DD%2C+United+Kingdom" target="_blank" rel="noopener noreferrer">Get Directions</a></li>
+            <li>60 Mornington Cres, M14 6DD</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 Mobile Car Valeting Manchester. All rights reserved.</p>
+        <p>Built by <a href="https://ghareeb.com" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:600">GHAREEB Digital Studio</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Sticky Bottom Bar -->
+  <div class="sticky-bar" id="sticky-bar" role="region" aria-label="Limited time offer">
+    <div class="sticky-bar-content">
+      <div class="countdown">
+        <span class="countdown-label">Offer ends in:</span>
+        <div class="countdown-timer" aria-live="polite">
+          <div class="countdown-unit"><span class="countdown-value" id="cd-days">07</span><span class="countdown-label-small">Days</span></div>
+          <div class="countdown-unit"><span class="countdown-value" id="cd-hours">00</span><span class="countdown-label-small">Hrs</span></div>
+          <div class="countdown-unit"><span class="countdown-value" id="cd-minutes">00</span><span class="countdown-label-small">Min</span></div>
+          <div class="countdown-unit"><span class="countdown-value" id="cd-seconds">00</span><span class="countdown-label-small">Sec</span></div>
+        </div>
+      </div>
+      <button class="btn btn--accent sticky-cta" id="open-modal"><i data-lucide="tag" style="width:18px;height:18px"></i> Activate My Site</button>
+    </div>
+  </div>
+
+  <!-- Pricing Modal -->
+  <div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modal-title">Choose Your Website Tier</h3>
+        <button class="modal-close" id="close-modal" aria-label="Close modal"><i data-lucide="x" style="width:24px;height:24px"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="pricing-tiers">
+          <article class="card tier-card">
+            <span class="tier-badge">Starter</span>
+            <h4 class="tier-name">Tier 1</h4>
+            <div class="tier-price">$450</div>
+            <div class="tier-period">One-time payment</div>
+            <ul class="tier-features">
+              <li><i data-lucide="check" style="width:18px;height:18px"></i> Neo-Brutalist Design</li>
+              <li><i data-lucide="check" style="width:18px;height:18px"></i> Mobile-First Responsive</li>
+              <li><i data-lucide="check" style="width:18px;height:18px"></i> WhatsApp Booking Integration</li>
+              <li><i data-lucide="check" style="width:18px;height:18px"></i> Before/After Slider</li>
+              <li><i data-lucide="check" style="width:18px;height:18px"></i> Gallery & Reviews</li>
+              <li><i data-lucide="check" style="width:18px;height:18px"></i> SEO Optimized</li>
+            </ul>
+            <a href="https://wa.me/+201022670393?text=Hello%20GHAREEB,%20I%20want%20to%20activate%20Tier%201%20for%20Mobile%20Car%20Valeting%20Manchester%20-%20Home%20Car%20Valeting" class="btn tier-btn" target="_blank" rel="noopener noreferrer">Activate Tier 1</a>
+          </article>
+          <article class="card tier-card popular">
+            <span class="tier-badge">Most Popular</span>
+            <h4 class="tier-name">Tier 2</h4>
+            <div class="tier-price">$750</div>
+            <div class="tier-period">One-time payment</div>
+            <ul class="tier-features">
+              <li><i data-lucide="check" style="width:18px;height:18px"></i> Everything in Tier 1</li>
+              <li><i data-lucide="check" style="width:18px;height:18px"></i> Google Maps Embed</li>
+              <li><i data-lucide="check" style="width:18px;height:18px"></i> QR Code Generator</li>
+              <li><i data-lucide="check" style="width:18px;height:18px"></i> LocalBusiness Schema</li>
+              <li><i data-lucide="check" style="width:18px;height:18px"></i> Open Graph Tags</li>
+              <li><i data-lucide="check" style="width:18px;height:18px"></i> Analytics Ready</li>
+            </ul>
+            <a href="https://wa.me/+201022670393?text=Hello%20GHAREEB,%20I%20want%20to%20activate%20Tier%202%20for%20Mobile%20Car%20Valeting%20Manchester%20-%20Home%20Car%20Valeting" class="btn btn--accent tier-btn" target="_blank" rel="noopener noreferrer">Activate Tier 2</a>
+          </article>
+          <article class="card tier-card">
+            <span class="tier-badge">VIP</span>
+            <h4 class="tier-name">Tier 3</h4>
+            <div class="tier-price">$1,150</div>
+            <div class="tier-period">One-time payment</div>
+            <ul class="tier-features">
+              <li><i data-lucide="check" style="width:18px;height:18px"></i> Everything in Tier 2</li>
+              <li><i data-lucide="check" style="width:18px;height:18px"></i> Google Sheets CRM Sync</li>
+              <li><i data-lucide="check" style="width:18px;height:18px"></i> Automated Review Requests</li>
+              <li><i data-lucide="check" style="width:18px;height:18px"></i> Priority Support</li>
+              <li><i data-lucide="check" style="width:18px;height:18px"></i> Quarterly Updates</li>
+              <li><i data-lucide="check" style="width:18px;height:18px"></i> Custom Domain Setup</li>
+            </ul>
+            <a href="https://wa.me/+201022670393?text=Hello%20GHAREEB,%20I%20want%20to%20activate%20Tier%203%20for%20Mobile%20Car%20Valeting%20Manchester%20-%20Home%20Car%20Valeting" class="btn tier-btn" target="_blank" rel="noopener noreferrer">Activate Tier 3</a>
+          </article>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Booking Widget -->
+  <div class="booking-widget" aria-label="Quick booking">
+    <a href="https://wa.me/447523077383?text=Hello%20Mobile%20Car%20Valeting%20Manchester%20-%20Home%20Car%20Valeting%2C%20I%27d%20like%20to%20book/inquire" class="booking-btn" target="_blank" rel="noopener noreferrer" aria-label="Book via WhatsApp"><i data-lucide="message-circle" style="width:28px;height:28px"></i></a>
+    <span class="booking-tooltip">Book Now on WhatsApp</span>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script>
+    // Initialize libraries
+    document.addEventListener('DOMContentLoaded', function() {
+      lucide.createIcons();
+      AOS.init({ duration: 800, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', once: true, offset: 50 });
+      
+      // Swiper
+      const swiper = new Swiper('.swiper', {
+        slidesPerView: 1,
+        spaceBetween: 24,
+        loop: true,
+        pagination: { el: '.swiper-pagination', clickable: true },
+        navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' },
+        breakpoints: { 640: { slidesPerView: 2 }, 1024: { slidesPerView: 3 } }
+      });
+
+      // Before/After Slider
+      const sliderInput = document.querySelector('.slider-input');
+      const sliderBefore = document.querySelector('.slider-before');
+      const sliderHandle = document.querySelector('.slider-handle');
+      if (sliderInput && sliderBefore && sliderHandle) {
+        sliderInput.addEventListener('input', function() {
+          const value = this.value;
+          sliderBefore.style.width = value + '%';
+          sliderHandle.style.left = value + '%';
+        });
+        // Touch support
+        const container = document.querySelector('.slider-container');
+        container.addEventListener('touchmove', function(e) {
+          const rect = container.getBoundingClientRect();
+          const x = e.touches[0].clientX - rect.left;
+          const percent = Math.max(0, Math.min(100, (x / rect.width) * 100));
+          sliderInput.value = percent;
+          sliderBefore.style.width = percent + '%';
+          sliderHandle.style.left = percent + '%';
+        }, { passive: true });
+      }
+
+      // Reviews Marquee
+      const reviews = [
+        { text: 'Fantastic job done, highly recommend!', author: 'Sarah M.', date: '2 weeks ago' },
+        { text: 'Absolutely brilliant, professional cleaning and will use again.', author: 'James T.', date: '1 month ago' },
+        { text: 'Samir was great. One of the neighbours was rude despite it being within legal hours and Samir was great about it.', author: 'Emma L.', date: '3 weeks ago' },
+        { text: 'Incredible service from M14 Valeters. Handled the midnight booking with no issues.', author: 'David R.', date: '2 months ago' },
+        { text: 'Best mobile valeting in Manchester. Car looks brand new!', author: 'Lisa K.', date: '1 week ago' }
+      ];
+      const marquee = document.getElementById('reviews-marquee');
+      if (marquee) {
+        reviews.forEach(r => {
+          const card = document.createElement('div');
+          card.className = 'review-card';
+          card.innerHTML = `
+            <div class="review-stars" aria-label="5 out of 5 stars">
+              <i data-lucide="star" style="width:16px;height:16px"></i>
+              <i data-lucide="star" style="width:16px;height:16px"></i>
+              <i data-lucide="star" style="width:16px;height:16px"></i>
+              <i data-lucide="star" style="width:16px;height:16px"></i>
+              <i data-lucide="star" style="width:16px;height:16px"></i>
+            </div>
+            <p class="review-text">${r.text}</p>
+            <div class="review-author">
+              <div class="review-avatar">${r.author.charAt(0)}</div>
+              <div>
+                <div class="review-name">${r.author}</div>
+                <div class="review-date">${r.date}</div>
+              </div>
+            </div>
+          `;
+          marquee.appendChild(card);
+        });
+        // Duplicate for seamless loop
+        marquee.innerHTML += marquee.innerHTML;
+        lucide.createIcons();
+      }
+
+      // Countdown Timer (7 days from now)
+      const targetDate = new Date();
+      targetDate.setDate(targetDate.getDate() + 7);
+      function updateCountdown() {
+        const now = new Date();
+        const diff = targetDate - now;
+        if (diff <= 0) { document.getElementById('sticky-bar').classList.remove('visible'); return; }
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+        document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+        document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+        document.getElementById('cd-minutes').textContent = String(minutes).padStart(2, '0');
+        document.getElementById('cd-seconds').textContent = String(seconds).padStart(2, '0');
+      }
+      setInterval(updateCountdown, 1000);
+      updateCountdown();
+
+      // Sticky Bar Visibility
+      let lastScroll = 0;
+      window.addEventListener('scroll', function() {
+        const currentScroll = window.pageYOffset;
+        const bar = document.getElementById('sticky-bar');
+        if (currentScroll > 600) { bar.classList.add('visible'); }
+        else { bar.classList.remove('visible'); }
+        lastScroll = currentScroll;
+      }, { passive: true });
+
+      // Modal
+      const modalOverlay = document.getElementById('modal-overlay');
+      const openModal = document.getElementById('open-modal');
+      const closeModal = document.getElementById('close-modal');
+      function open() { modalOverlay.classList.add('active'); document.body.style.overflow = 'hidden'; }
+      function close() { modalOverlay.classList.remove('active'); document.body.style.overflow = ''; }
+      openModal.addEventListener('click', open);
+      closeModal.addEventListener('click', close);
+      modalOverlay.addEventListener('click', function(e) { if (e.target === modalOverlay) close(); });
+      document.addEventListener('keydown', function(e) { if (e.key === 'Escape' && modalOverlay.classList.contains('active')) close(); });
+
+      // Mobile Menu Toggle
+      const menuBtn = document.querySelector('.mobile-menu-btn');
+      const navLinks = document.querySelector('.nav-links');
+      if (menuBtn && navLinks) {
+        menuBtn.addEventListener('click', function() {
+          const expanded = this.getAttribute('aria-expanded') === 'true';
+          this.setAttribute('aria-expanded', !expanded);
+          navLinks.style.display = expanded ? 'none' : 'flex';
+          navLinks.style.position = 'absolute';
+          navLinks.style.top = '72px';
+          navLinks.style.left = '0';
+          navLinks.style.right = '0';
+          navLinks.style.background = 'var(--white)';
+          navLinks.style.flexDirection = 'column';
+          navLinks.style.padding = '24px';
+          navLinks.style.borderBottom = 'var(--border)';
+          navLinks.style.gap = '16px';
+        });
+      }
+    });
+  </script>
+</body>
+</html>
