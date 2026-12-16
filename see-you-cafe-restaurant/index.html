@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang='en' dir='ltr'>
+<head>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://unpkg.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https: data: blob:; frame-src https://maps.google.com https://www.google.com;">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+
+<meta charset='UTF-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1.0'>
+<title>See You Cafe & Restaurant | كافيه ومطعم سي يو</title>
+<meta property='og:title' content='See You Cafe & Restaurant | كافيه ومطعم سي يو'>
+<meta property='og:description' content='إطلالة على البحر، أجواء فاخرة، وأطيب المأكولات في الكورنيش، الإسكندرية.'>
+<meta property='og:type' content='website'>
+<link rel='preconnect' href='https://fonts.googleapis.com'>
+<link rel='preconnect' href='https://fonts.gstatic.com' crossorigin>
+<link href='https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap' rel='stylesheet'>
+<link rel='stylesheet' href='https://unpkg.com/aos@2.3.1/dist/aos.css'>
+<link rel='stylesheet' href='https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css'>
+<style>
+:root { --primary: #84B8D3; --secondary: #D4D1A1; --bg: #ffffff; --text: #0f172a; --muted: #64748b; --hairline: #e2e8f0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+[dir='rtl'] body { font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif; }
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+.container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+.hairline { border-top: 1px solid var(--hairline); }
+.section { padding: 5rem 0; }
+.section-title { font-size: clamp(1.75rem, 4vw, 3rem); font-weight: 800; text-align: center; margin-bottom: 3rem; position: relative; display: inline-block; left: 50%; transform: translateX(-50%); }
+.section-title::after { content: ''; position: absolute; bottom: -0.75rem; left: 50%; transform: translateX(-50%); width: 3rem; height: 1px; background: var(--primary); }
+.hero { position: relative; min-height: 90vh; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.hero-bg { position: absolute; inset: 0; z-index: 0; background: radial-gradient(circle at 20% 30%, rgba(132,184,211,0.35), transparent 50%), radial-gradient(circle at 80% 70%, rgba(212,209,161,0.35), transparent 50%); }
+.hero::after { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(255,255,255,0.6) 0%, rgba(255,255,255,0) 40%, rgba(255,255,255,0) 60%, rgba(255,255,255,0.4) 100%); pointer-events: none; }
+.hero-content { position: relative; z-index: 2; text-align: center; max-width: 900px; padding: 0 1.5rem; }
+.hero h1 { font-size: clamp(2.5rem, 6vw, 5rem); font-weight: 800; line-height: 1.1; margin-bottom: 1.5rem; letter-spacing: -0.02em; }
+.hero p { font-size: clamp(1rem, 2vw, 1.25rem); color: var(--muted); margin-bottom: 2rem; }
+.hero-img { position: relative; z-index: 2; margin-top: 3rem; }
+.hero-img .frame { position: relative; padding: 0.25rem; background: #fff; border: 1px solid var(--hairline); box-shadow: 0 20px 40px -10px rgba(0,0,0,0.1); }
+.hero-img img { width: 100%; max-width: 520px; border-radius: 0.5rem; object-fit: cover; }
+.btn { display: inline-flex; align-items: center; justify-content: center; padding: 0.9rem 1.75rem; border-radius: 0.5rem; font-weight: 600; font-size: 1rem; transition: transform 0.2s ease, background 0.2s ease; border: none; cursor: pointer; }
+.btn-primary { background: var(--primary); color: #022c3a; }
+.btn-primary:hover { transform: translateY(-2px); }
+.btn-outline { background: transparent; border: 1px solid var(--hairline); color: var(--text); margin-left: 0.75rem; }
+.btn-outline:hover { background: #f8fafc; }
+.btn-whatsapp { background: #25d366; color: #fff; }
+.lang-toggle { position: fixed; top: 1.5rem; right: 1.5rem; z-index: 1000; display: flex; gap: 0.5rem; border: 1px solid var(--hairline); background: rgba(255,255,255,0.9); padding: 0.35rem; border-radius: 2rem; backdrop-filter: blur(10px); }
+[dir='rtl'] .lang-toggle { left: 1.5rem; right: auto; }
+.lang-btn { padding: 0.4rem 0.8rem; font-size: 0.85rem; border-radius: 1.5rem; border: none; background: transparent; cursor: pointer; font-weight: 600; color: var(--muted); }
+.lang-btn.active { background: var(--primary); color: #fff; }
+header { position: fixed; top: 0; width: 100%; z-index: 900; border-bottom: 1px solid var(--hairline); background: rgba(255,255,255,0.8); backdrop-filter: blur(12px); }
+header .container { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+.logo { font-family: 'Cairo', serif; font-weight: 800; font-size: 1.5rem; color: var(--primary); letter-spacing: -0.03em; }
+.nav-links { display: none; gap: 2rem; align-items: center; }
+@media (min-width: 900px) { .nav-links { display: flex; } }
+.nav-links a { font-size: 0.9rem; font-weight: 600; color: var(--muted); }
+.nav-links a:hover { color: var(--primary); }
+.reviews-band { background: #f1f5f9; border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); padding: 1rem 0; overflow: hidden; }
+.marquee { display: flex; gap: 3rem; white-space: nowrap; animation: marquee 25s linear infinite; }
+.marquee span { font-size: 0.85rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+[dir='rtl'] .marquee { animation: marquee-rtl 25s linear infinite; }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes marquee-rtl { from { transform: translateX(0); } to { transform: translateX(50%); } }
+.rating-badge { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem; background: #fff; border: 1px solid var(--hairline); border-radius: 2rem; font-size: 0.9rem; font-weight: 700; margin: 1rem auto 0; display: block; max-width: fit-content; }
+.gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; }
+.gallery-item { position: relative; border-radius: 0.75rem; overflow: hidden; border: 1px solid var(--hairline); aspect-ratio: 4/5; }
+.gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+.gallery-item:hover img { transform: scale(1.05); }
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+@media (max-width: 900px) { .contact-grid { grid-template-columns: 1fr; } }
+.map-wrap { border-radius: 1rem; overflow: hidden; border: 1px solid var(--hairline); aspect-ratio: 16/9; }
+.info-card { background: #f8fafc; border: 1px solid var(--hairline); padding: 2rem; border-radius: 1rem; }
+.info-item { display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1.5rem; }
+.info-item i { color: var(--primary); flex-shrink: 0; margin-top: 0.15rem; }
+.info-item h4 { font-size: 0.9rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.25rem; color: var(--text); }
+.info-item p { font-size: 0.95rem; color: var(--muted); }
+.social-links { display: flex; gap: 1rem; margin-top: 1.5rem; }
+.social-links a { width: 44px; height: 44px; border: 1px solid var(--hairline); border-radius: 0.75rem; display: flex; align-items: center; justify-content: center; color: var(--muted); transition: 0.2s; }
+.social-links a:hover { border-color: var(--primary); color: var(--primary); }
+.menu-tabs { display: flex; justify-content: center; gap: 1rem; margin-bottom: 3rem; flex-wrap: wrap; }
+.menu-tab { padding: 0.5rem 1.25rem; border: 1px solid var(--hairline); background: transparent; border-radius: 2rem; cursor: pointer; font-size: 0.9rem; font-weight: 600; color: var(--muted); transition: 0.2s; }
+.menu-tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+.menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.5rem; }
+.menu-card { border: 1px solid var(--hairline); border-radius: 1rem; padding: 1.25rem; display: flex; flex-direction: column; gap: 0.75rem; transition: transform 0.2s, border-color 0.2s; }
+.menu-card:hover { transform: translateY(-4px); border-color: var(--primary); }
+.menu-card h3 { font-size: 1.05rem; font-weight: 700; display: flex; justify-content: space-between; align-items: baseline; }
+.menu-card .price { font-family: 'Cairo', serif; font-weight: 800; color: var(--primary); }
+.menu-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.5; }
+.menu-card .add-btn { margin-top: auto; background: #f1f5f9; border: none; padding: 0.6rem; border-radius: 0.5rem; cursor: pointer; font-weight: 700; color: var(--text); transition: 0.2s; }
+.menu-card .add-btn:hover { background: var(--primary); color: #fff; }
+.cart-drawer { position: fixed; inset: 0 0 0 auto; width: 420px; background: #fff; border-left: 1px solid var(--hairline); z-index: 2000; transform: translateX(100%); transition: transform 0.35s ease; box-shadow: -20px 0 40px -10px rgba(0,0,0,0.15); }
+[dir='rtl'] .cart-drawer { right: auto; left: 0; transform: translateX(-100%); }
+.cart-drawer.open { transform: translateX(0); }
+.cart-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.4); z-index: 1999; opacity: 0; pointer-events: none; transition: opacity 0.35s ease; }
+.cart-overlay.open { opacity: 1; pointer-events: auto; }
+.cart-header { padding: 1.5rem; border-bottom: 1px solid var(--hairline); display: flex; justify-content: space-between; align-items: center; }
+.cart-items { padding: 1.5rem; overflow-y: auto; max-height: 60vh; display: flex; flex-direction: column; gap: 1rem; }
+.cart-item { display: flex; gap: 0.75rem; align-items: center; border-bottom: 1px solid var(--hairline); padding-bottom: 0.75rem; }
+.cart-item-info h4 { font-size: 0.95rem; font-weight: 700; }
+.cart-item-info p { font-size: 0.85rem; color: var(--muted); }
+.cart-item-qty { display: flex; align-items: center; gap: 0.5rem; font-weight: 700; }
+.cart-item-qty button { width: 24px; height: 24px; border: 1px solid var(--hairline); background: #fff; border-radius: 0.25rem; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; }
+.cart-footer { padding: 1.5rem; border-top: 1px solid var(--hairline); background: #f8fafc; }
+.cart-total { display: flex; justify-content: space-between; font-size: 1.1rem; font-weight: 800; margin-bottom: 1rem; }
+.cart-empty { padding: 2rem; text-align: center; color: var(--muted); }
+.cart-close { background: none; border: none; font-size: 1.25rem; cursor: pointer; color: var(--muted); }
+.sticky-bar { position: fixed; bottom: 0; left: 0; width: 100%; background: #fff; border-top: 1px solid var(--hairline); padding: 0.75rem 1.5rem; display: flex; align-items: center; justify-content: space-between; z-index: 1000; box-shadow: 0 -10px 20px -5px rgba(0,0,0,0.05); }
+.sticky-left { display: flex; align-items: center; gap: 0.75rem; }
+.countdown { font-size: 0.85rem; font-weight: 800; color: var(--primary); background: rgba(132,184,211,0.1); padding: 0.25rem 0.75rem; border-radius: 2rem; border: 1px solid rgba(132,184,211,0.2); }
+.sticky-btn { background: var(--secondary); color: #333; padding: 0.6rem 1.25rem; border-radius: 0.5rem; font-weight: 800; font-size: 0.9rem; border: none; cursor: pointer; white-space: nowrap; }
+.modal { position: fixed; inset: 0; z-index: 3000; display: none; align-items: center; justify-content: center; padding: 1.5rem; background: rgba(0,0,0,0.5); backdrop-filter: blur(6px); }
+.modal.open { display: flex; }
+.modal-content { background: #fff; border-radius: 1rem; width: 100%; max-width: 520px; max-height: 90vh; overflow-y: auto; box-shadow: 0 30px 60px -20px rgba(0,0,0,0.4); }
+.modal-header { padding: 1.5rem 1.5rem 1rem; border-bottom: 1px solid var(--hairline); }
+.modal-header h2 { font-size: 1.5rem; font-weight: 800; margin-bottom: 0.25rem; }
+.modal-header p { font-size: 0.9rem; color: var(--muted); }
+.modal-body { padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem; }
+.tier { border: 1px solid var(--hairline); border-radius: 0.75rem; padding: 1.25rem; display: flex; flex-direction: column; gap: 0.75rem; transition: 0.2s; }
+.tier:hover { border-color: var(--primary); }
+.tier h3 { font-size: 1.1rem; font-weight: 800; }
+.tier .price { font-size: 1.75rem; font-weight: 800; color: var(--primary); }
+.tier ul { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; font-size: 0.85rem; color: var(--muted); }
+.tier ul li::before { content: '✔'; color: var(--primary); font-weight: 800; margin-right: 0.5rem; }
+.tier button { margin-top: auto; background: var(--primary); color: #022c3a; border: none; padding: 0.85rem; border-radius: 0.5rem; font-weight: 800; cursor: pointer; text-align: center; }
+.modal-close { position: absolute; top: 1rem; right: 1rem; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--muted); z-index: 1; }
+.qr-wrap { text-align: center; margin-top: 1rem; }
+.qr-wrap img { width: 120px; height: 120px; border: 1px solid var(--hairline); padding: 4px; background: #fff; border-radius: 0.5rem; }
+footer { border-top: 1px solid var(--hairline); padding: 3rem 0 2rem; text-align: center; color: var(--muted); font-size: 0.85rem; }
+.hide { display: none !important; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+</style>
+</head>
+<body lang='en' dir='ltr'>
+<script type='application/ld+json'>
+{
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  'name': 'See You Cafe & Restaurant',
+  'image': 'https://lh3.googleusercontent.com/grass-cs/AL4_8WjjB_to31InUttHirNfWNcNw2sqELLfV4et1EX8a2YAlgZEiN9J_dSoE6Z8j5wvQnYRymOJbUVgBDy2f_AGiMFuyArdYf1c5IGmByQnz9GKSNo9lu4JT13hdVuvbFf9hau5XcSApg',
+  'address': {
+    '@type': 'PostalAddress',
+    'streetAddress': 'فندق جولدن جويل، الكورنيش',
+    'addressLocality': 'Sidi Gaber',
+    'addressRegion': 'Alexandria Governorate',
+    'postalCode': '21523',
+    'addressCountry': 'EG'
+  },
+  'telephone': '+201284974740',
+  'priceRange': '$$',
+  'aggregateRating': {
+    '@type': 'AggregateRating',
+    'ratingValue': '4.1',
+    'reviewCount': '1281'
+  }
+}
+</script>
+<div class='lang-toggle'>
+  <button class='lang-btn active' data-lang='en'>EN</button>
+  <button class='lang-btn' data-lang='ar'>AR</button>
+</div>
+<header>
+  <div class='container'>
+    <div class='logo' id='logoText'>SEE YOU</div>
+    <nav class='nav-links' id='navLinks'>
+      <a href='#home' data-en='Home' data-ar='الرئيسية'>Home</a>
+      <a href='#menu' data-en='Menu' data-ar='القائمة'>Menu</a>
+      <a href='#gallery' data-en='Gallery' data-ar='المعرض'>Gallery</a>
+      <a href='#contact' data-en='Contact' data-ar='اتصل بنا'>Contact</a>
+    </nav>
+  </div>
+</header>
+<section class='hero' id='home' data-aos='fade-up'>
+  <div class='hero-bg'></div>
+  <div class='container hero-content'>
+    <span class='rating-badge' id='heroRating'>★ 4.1 (1,281 Reviews)</span>
+    <h1 id='heroTitleEN'>Where the Sea Meets Tranquility</h1>
+    <h1 id='heroTitleAR' class='hide' dir='rtl'>حيث يلتقي البحر بالهدوء</h1>
+    <p id='heroDescEN'>Elegant atmosphere, relaxing vibe, and classic design on Alexandria's Corniche.</p>
+    <p id='heroDescAR' class='hide' dir='rtl'>أجواء أنيقة، واسترخاء، وتصميم كلاسيكي على كورنيش الإسكندرية.</p>
+    <div style='display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;'>
+      <a href='https://wa.me/201284974740?text=Hello%20See%20You%20Cafe%20%26%20Restaurant%2C%20I%27d%20like%20to%20book/inquire.' class='btn btn-whatsapp' id='btnBookEN' data-en='Book a Table' data-ar='احجز طاولة'>Book a Table</a>
+      <a href='#menu' class='btn btn-outline' id='btnMenuEN' data-en='View Menu' data-ar='عرض القائمة'>View Menu</a>
+    </div>
+  </div>
+  <div class='hero-img' id='heroImg' data-aos='zoom-in' data-aos-delay='200'>
+    <div class='frame'>
+      <img src='https://lh3.googleusercontent.com/grass-cs/AL4_8WjjB_to31InUttHirNfWNcNw2sqELLfV4et1EX8a2YAlgZEiN9J_dSoE6Z8j5wvQnYRymOJbUVgBDy2f_AGiMFuyArdYf1c5IGmByQnz9GKSNo9lu4JT13hdVuvbFf9hau5XcSApg' alt='See You Cafe interior' onerror="this.style.display='none'">
+    </div>
+  </div>
+</section>
+<section class='reviews-band' aria-label='Reviews'>
+  <div class='marquee' id='reviewsMarquee'></div>
+</section>
+<section class='section hairline' id='menu'>
+  <h2 class='section-title' id='menuTitleEN'>Interactive Menu</h2>
+  <h2 class='section-title hide' id='menuTitleAR' dir='rtl'>القائمة التفاعلية</h2>
+  <div class='menu-tabs' role='tablist'>
+    <button class='menu-tab active' data-category='all' id='tabAllEN' data-en='All' data-ar='الكل'>All</button>
+    <button class='menu-tab' data-category='coffee' id='tabCoffeeEN' data-en='Coffee & Drinks' data-ar='قهوة ومشروبات'>Coffee & Drinks</button>
+    <button class='menu-tab' data-category='food' id='tabFoodEN' data-en='Food' data-ar='أطعمة'>Food</button>
+    <button class='menu-tab' data-category='desserts' id='tabDessertsEN' data-en='Desserts' data-ar='حلويات'>Desserts</button>
+  </div>
+  <div class='menu-grid' id='menuGrid'></div>
+</section>
+<section class='section hairline' id='gallery'>
+  <h2 class='section-title' id='galleryTitleEN'>Gallery</h2>
+  <h2 class='section-title hide' id='galleryTitleAR' dir='rtl'>المعرض</h2>
+  <div class='swiper gallery-swiper'>
+    <div class='swiper-wrapper'>
+      <div class='swiper-slide'><div class='gallery-item'><img src='https://lh3.googleusercontent.com/grass-cs/AL4_8WjjB_to31InUttHirNfWNcNw2sqELLfV4et1EX8a2YAlgZEiN9J_dSoE6Z8j5wvQnYRymOJbUVgBDy2f_AGiMFuyArdYf1c5IGmByQnz9GKSNo9lu4JT13hdVuvbFf9hau5XcSApg' alt='See You Cafe' onerror="this.style.display='none'"></div></div>
+      <div class='swiper-slide'><div class='gallery-item'><img src='https://lookaside.fbsbx.com/lookaside/crawler/media/?media_id=846343084675530' alt='See You Cafe' onerror="this.style.display='none'"></div></div>
+      <div class='swiper-slide'><div class='gallery-item'><img src='https://scenenow.com/Content/editor_api/images/165532987_318245989633290_8991326885810043332_n-c6d84238-64b2-4b07-a10f-63311dbc0d4a.jpg' alt='See You Cafe' onerror="this.style.display='none'"></div></div>
+      <div class='swiper-slide'><div class='gallery-item'><img src='https://i.ytimg.com/vi/jftMCubHxJI/maxresdefault.jpg' alt='See You Cafe' onerror="this.style.display='none'"></div></div>
+      <div class='swiper-slide'><div class='gallery-item'><img src='https://scenenow.com/Content/editor_api/images/166782973_272530781016491_1709180154114039398_n-ddc56f6b-0806-461e-83b3-56cc9f053b13.jpg' alt='See You Cafe' onerror="this.style.display='none'"></div></div>
+      <div class='swiper-slide'><div class='gallery-item'><img src='https://welp-prod.s3.amazonaws.com/media/businesss/10-03-2024/1710107296_t7tRObz.jpeg' alt='See You Cafe' onerror="this.style.display='none'"></div></div>
+    </div>
+    <div class='swiper-pagination'></div>
+  </div>
+</section>
+<section class='section hairline' id='contact'>
+  <div class='contact-grid'>
+    <div class='map-wrap'>
+      <iframe loading='lazy' src='https://maps.google.com/maps?q=See+You+Cafe+%26+Restaurant+%D9%81%D9%86%D8%AF%D9%82+%D8%AC%D9%88%D9%84%D8%AF%D9%86+%D8%AC%D9%88%D9%8A%D9%84%D8%8C+%D8%A7%D9%84%D9%83%D9%88%D8%B1%D9%86%D9%8A%D8%B4%2C+Sidi+Gaber%2C+Alexandria+Governorate+21523%2C+Egypt&t=&z=15&ie=UTF8&iwloc=&output=embed' style='border:0;' allowfullscreen='' loading='lazy' referrerpolicy='no-referrer-when-downgrade'></iframe>
+    </div>
+    <div class='info-card'>
+      <h3 id='visitUsEN'>Visit Us</h3>
+      <h3 id='visitUsAR' class='hide' dir='rtl'>زرنا</h3>
+      <div class='info-item'>
+        <i data-lucide='map-pin'></i>
+        <div>
+          <h4 id='addressLabelEN'>Address</h4>
+          <h4 id='addressLabelAR' class='hide' dir='rtl'>العنوان</h4>
+          <p id='addressText'>فندق جولدن جويل، الكورنيش, Sidi Gaber, Alexandria Governorate 21523, Egypt</p>
+        </div>
+      </div>
+      <div class='info-item'>
+        <i data-lucide='phone'></i>
+        <div>
+          <h4 id='phoneLabelEN'>Call</h4>
+          <h4 id='phoneLabelAR' class='hide' dir='rtl'>اتصل</h4>
+          <p><a href='tel:+201284974740'>+201284974740</a></p>
+        </div>
+      </div>
+      <div class='info-item'>
+        <i data-lucide='clock'></i>
+        <div>
+          <h4 id='hoursLabelEN'>Open 24/7</h4>
+          <h4 id='hoursLabelAR' class='hide' dir='rtl'>مفتوح على مدار الساعة</h4>
+          <p id='hoursText'>Monday – Sunday: Open around the clock</p>
+        </div>
+      </div>
+      <div class='social-links' id='socialLinks'></div>
+      <div class='qr-wrap'>
+        <img src='https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=https%3A//abdelrahmanghareebbusiness-creator.github.io/demos/see-you-cafe-restaurant/' alt='QR Code'>
+        <p style='margin-top:0.5rem;font-size:0.8rem;color:var(--muted);' id='qrTextEN'>Scan to visit</p>
+        <p style='margin-top:0.5rem;font-size:0.8rem;color:var(--muted);' id='qrTextAR' class='hide' dir='rtl'>اضغط للمسح للزيارة</p>
+      </div>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class='container'>
+    <p id='footerTextEN'>&copy; <span id='year'></span> See You Cafe & Restaurant. Designed & built by GHAREEB Digital Studio.</p>
+    <p id='footerTextAR' class='hide' dir='rtl'>&copy; <span id='year'></span> كافيه ومطعم سي يو. تصميم وبناء استوديو غریب الرقمي.</p>
+  </div>
+</footer>
+<div class='cart-overlay' id='cartOverlay'></div>
+<div class='cart-drawer' id='cartDrawer'>
+  <div class='cart-header'>
+    <h3 id='cartTitleEN'>Your Order</h3>
+    <h3 id='cartTitleAR' class='hide' dir='rtl'>طلبك</h3>
+    <button class='cart-close' id='cartClose'>&times;</button>
+  </div>
+  <div class='cart-items' id='cartItems'>
+    <div class='cart-empty' id='cartEmpty'>
+      <p id='cartEmptyEN'>Your cart is empty</p>
+      <p id='cartEmptyAR' class='hide' dir='rtl'>سلة التسوق فارغة</p>
+    </div>
+  </div>
+  <div class='cart-footer'>
+    <div class='cart-total'>
+      <span id='totalLabelEN'>Total</span>
+      <span id='totalLabelAR' class='hide' dir='rtl'>المجموع</span>
+      <span id='cartTotal'>EGP 0</span>
+    </div>
+    <a href='#' id='checkoutWhatsApp' class='btn btn-whatsapp' style='width:100%;justify-content:center;margin-top:1rem;'>
+      <span id='checkoutTextEN'>Order via WhatsApp</span>
+      <span id='checkoutTextAR' class='hide' dir='rtl'>اطلب عبر واتساب</span>
+    </a>
+  </div>
+</div>
+<div class='sticky-bar'>
+  <div class='sticky-left'>
+    <span class='countdown' id='countdown'>Opening in 7 days</span>
+  </div>
+  <button class='btn sticky-btn' id='openModal'>Activate Now</button>
+</div>
+<div class='modal' id='pricingModal'>
+  <button class='modal-close' id='closeModal'>&times;</button>
+  <div class='modal-content'>
+    <div class='modal-header'>
+      <h2 id='modalTitleEN'>Choose Your Activation Tier</h2>
+      <h2 id='modalTitleAR' class='hide' dir='rtl'>اختر مستوى التفعيل</h2>
+      <p id='modalSubEN'>Get your premium digital presence with GHAREEB.</p>
+      <p id='modalSubAR' class='hide' dir='rtl'>احصل على حضورك الرقمي المميز مع غریب.</p>
+    </div>
+    <div class='modal-body'>
+      <div class='tier'>
+        <h3 id='tier1NameEN'>Tier 1 — Digital Starter</h3>
+        <h3 id='tier1NameAR' class='hide' dir='rtl'>المستوى الأول — بادئ</h3>
+        <div class='price' id='tier1Price'>3,500 EGP</div>
+        <ul>
+          <li id='tier1F1EN'>Custom one-page website</li>
+          <li id='tier1F1AR' class='hide' dir='rtl'>موقع إلكتروني مخصص صفحة واحدة</li>
+          <li id='tier1F2EN'>Google Business SEO</li>
+          <li id='tier1F2AR' class='hide' dir='rtl'>تحسين محركات البحث جوجل</li>
+          <li id='tier1F3EN'>WhatsApp booking button</li>
+          <li id='tier1F3AR' class='hide' dir='rtl'>زر حجز عبر واتساب</li>
+        </ul>
+        <button class='btn' id='tier1BtnEN' data-en='Activate Tier 1' data-ar='تفعيل المستوى الأول'>Activate Tier 1</button>
+        <button class='btn' id='tier1BtnAR' class='hide' dir='rtl' data-en='Activate Tier 1' data-ar='تفعيل المستوى الأول'>تفعيل المستوى الأول</button>
+      </div>
+      <div class='tier'>
+        <h3 id='tier2NameEN'>Tier 2 — Maps & NFC</h3>
+        <h3 id='tier2NameAR' class='hide' dir='rtl'>المستوى الثاني — خرائط و NFC</h3>
+        <div class='price' id='tier2Price'>6,000 EGP</div>
+        <ul>
+          <li id='tier2F1EN'>Everything in Tier 1</li>
+          <li id='tier2F1AR' class='hide' dir='rtl'>كل شيء في المستوى الأول</li>
+          <li id='tier2F2EN'>Google Maps optimization</li>
+          <li id='tier2F2AR' class='hide' dir='rtl'>تحسين خرائط جوجل</li>
+          <li id='tier2F3EN'>NFC Table Stand</li>
+          <li id='tier2F3AR' class='hide' dir='rtl'>حامل NFC للطاولات</li>
+        </ul>
+        <button class='btn' id='tier2BtnEN' data-en='Activate Tier 2' data-ar='تفعيل المستوى الثاني'>Activate Tier 2</button>
+        <button class='btn' id='tier2BtnAR' class='hide' dir='rtl' data-en='Activate Tier 2' data-ar='تفعيل المستوى الثاني'>تفعيل المستوى الثاني</button>
+      </div>
+      <div class='tier'>
+        <h3 id='tier3NameEN'>Tier 3 — VIP + Sheets</h3>
+        <h3 id='tier3NameAR' class='hide' dir='rtl'>المستوى الثالث — في آي بي + أوراق</h3>
+        <div class='price' id='tier3Price'>9,500 EGP</div>
+        <ul>
+          <li id='tier3F1EN'>Everything in Tier 2</li>
+          <li id='tier3F1AR' class='hide' dir='rtl'>كل شيء في المستوى الثاني</li>
+          <li id='tier3F2EN'>VIP priority support</li>
+          <li id='tier3F2AR' class='hide' dir='rtl'>دعم أولوي في آي بي</li>
+          <li id='tier3F3EN'>Digital order sheets</li>
+          <li id='tier3F3AR' class='hide' dir='rtl'>أوراق طلبات رقمية</li>
+        </ul>
+        <button class='btn' id='tier3BtnEN' data-en='Activate Tier 3' data-ar='تفعيل المستوى الثالث'>Activate Tier 3</button>
+        <button class='btn' id='tier3BtnAR' class='hide' dir='rtl' data-en='Activate Tier 3' data-ar='تفعيل المستوى الثالث'>تفعيل المستوى الثالث</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script src='https://unpkg.com/lucide@latest'></script>
+<script src='https://unpkg.com/aos@2.3.1/dist/aos.js'></script>
+<script src='https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js'></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  lucide.createIcons();
+  AOS.init({ duration: 800, easing: 'ease-out-cubic', once: true });
+  const EN = 'en', AR = 'ar';
+  let lang = localStorage.getItem('see-you-lang') || EN;
+  setLang(lang, false);
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      const l = this.getAttribute('data-lang');
+      if (l !== lang) { lang = l; localStorage.setItem('see-you-lang', lang); setLang(lang, true); }
+    });
+  });
+  function setLang(l) {
+    document.documentElement.setAttribute('lang', l);
+    document.documentElement.setAttribute('dir', l === AR ? 'rtl' : 'ltr');
+    document.querySelectorAll('.lang-btn').forEach(b => {
+      b.classList.toggle('active', b.getAttribute('data-lang') === l);
+    });
+    document.querySelectorAll('[data-en],[data-ar]').forEach(el => {
+      el.textContent = l === AR ? (el.getAttribute('data-ar') || el.textContent) : (el.getAttribute('data-en') || el.textContent);
+    });
+    document.querySelectorAll('[id$=EN],[id$=AR]').forEach(el => {
+      const isEn = el.id.endsWith('EN');
+      const show = (l === EN && isEn) || (l === AR && !isEn);
+      if (show) el.classList.remove('hide'); else el.classList.add('hide');
+    });
+  }
+  const reviews = [
+    { en: 'Amazing sea view and quiet atmosphere', ar: 'إطلالة رائعة على البحر وأجواء هادئة' },
+    { en: 'Best coffee in Kafr Abdo', ar: 'أفضل قهوة في كفر عبده' },
+    { en: 'Perfect for family and friends', ar: 'مثالي للعائلة والأصدقاء' },
+    { en: '★ 4.1 from 1,281 reviews', ar: 'تقييم ٤.١ من ١٢٨١ مراجعة' }
+  ];
+  const marquee = document.getElementById('reviewsMarquee');
+  reviews.forEach(r => {
+    const span = document.createElement('span');
+    span.textContent = lang === AR ? r.ar : r.en;
+    marquee.appendChild(span);
+    const span2 = document.createElement('span');
+    span2.textContent = lang === AR ? r.ar : r.en;
+    marquee.appendChild(span2);
+  });
+  const target = Date.now() + 7 * 24 * 60 * 60 * 1000;
+  const elCount = document.getElementById('countdown');
+  function tick() {
+    const diff = target - Date.now();
+    const days = Math.floor(diff / 86400000);
+    elCount.textContent = lang === AR ? 'يفتح بعد ' + days + ' يوماً' : 'Opening in ' + days + ' days';
+  }
+  setInterval(tick, 1000); tick();
+  const menu = [
+    { nameEN: 'Spanish Latte', nameAR: 'لاتيه إسباني', descEN: 'Condensed milk espresso, served hot or iced', descAR: 'إسبرسو بحليب مكثف، ساخن أو بارد', price: '45 EGP', cat: 'coffee' },
+    { nameEN: 'V60 Pour Over', nameAR: 'في ست sixty', descEN: 'Specialty single-origin filter coffee', descAR: 'قهوة فلتر خاصة من أصل واحد', price: '60 EGP', cat: 'coffee' },
+    { nameEN: 'See You Burger', nameAR: 'برجر سي يو', descEN: 'Angus beef, cheddar, caramelized onions', descAR: 'لحم أنجوس، شيدر، بصل كراميل', price: '180 EGP', cat: 'food' },
+    { nameEN: 'Seafood Pasta', nameAR: 'باستا المأكولات البحرية', descEN: 'Linguine with shrimp and calamari', descAR: 'لينغيني مع جمبري وكالاماري', price: '220 EGP', cat: 'food' },
+    { nameEN: 'Basbousa', nameAR: 'بسبوسة', descEN: 'Semolina cake with syrup and nuts', descAR: 'كعكة سميد بالشربات والمكسرات', price: '55 EGP', cat: 'desserts' },
+    { nameEN: 'Umm Ali', nameAR: 'أم علي', descEN: 'Traditional Egyptian bread pudding', descAR: 'حلوى خبز مصرية تقليدية', price: '65 EGP', cat: 'desserts' }
+  ];
+  const grid = document.getElementById('menuGrid');
+  let cart = [];
+  function renderMenu(filter) {
+    grid.textContent = '';
+    menu.filter(m => filter === 'all' || m.cat === filter).forEach(m => {
+      const card = document.createElement('div');
+      card.className = 'menu-card';
+      const h3 = document.createElement('h3');
+      const name = document.createElement('span');
+      name.textContent = lang === AR ? m.nameAR : m.nameEN;
+      const price = document.createElement('span');
+      price.className = 'price';
+      price.textContent = m.price;
+      h3.appendChild(name); h3.appendChild(price);
+      const p = document.createElement('p');
+      p.textContent = lang === AR ? m.descAR : m.descEN;
+      const btn = document.createElement('button');
+      btn.className = 'add-btn';
+      btn.textContent = lang === AR ? 'أضف' : 'Add';
+      btn.addEventListener('click', () => { addToCart(m); });
+      card.appendChild(h3); card.appendChild(p); card.appendChild(btn);
+      grid.appendChild(card);
+    });
+  }
+  function addToCart(item) {
+    const existing = cart.find(c => c.id === item.nameEN);
+    if (existing) existing.qty++; else cart.push({ id: item.nameEN, nameEN: item.nameEN, nameAR: item.nameAR, price: item.price, qty: 1 });
+    updateCart();
+    document.getElementById('cartDrawer').classList.add('open');
+    document.getElementById('cartOverlay').classList.add('open');
+  }
+  function updateCart() {
+    const container = document.getElementById('cartItems');
+    const empty = document.getElementById('cartEmpty');
+    const totalEl = document.getElementById('cartTotal');
+    container.textContent = '';
+    if (cart.length === 0) { container.appendChild(empty); totalEl.textContent = 'EGP 0'; }
+    else {
+      let total = 0;
+      cart.forEach(c => {
+        total += parseFloat(c.price) * c.qty;
+        const row = document.createElement('div');
+        row.className = 'cart-item';
+        const info = document.createElement('div'); info.className = 'cart-item-info';
+        const h4 = document.createElement('h4'); h4.textContent = lang === AR ? c.nameAR : c.nameEN;
+        const pp = document.createElement('p'); pp.textContent = c.price;
+        info.appendChild(h4); info.appendChild(pp);
+        const qty = document.createElement('div'); qty.className = 'cart-item-qty';
+        const minus = document.createElement('button'); minus.textContent = '−';
+        minus.onclick = () => { c.qty--; if (c.qty <= 0) cart = cart.filter(x => x.id !== c.id); updateCart(); };
+        const num = document.createElement('span'); num.textContent = c.qty;
+        const plus = document.createElement('button'); plus.textContent = '+';
+        plus.onclick = () => { c.qty++; updateCart(); };
+        qty.appendChild(minus); qty.appendChild(num); qty.appendChild(plus);
+        row.appendChild(info); row.appendChild(qty);
+        container.appendChild(row);
+      });
+      totalEl.textContent = 'EGP ' + total.toFixed(0);
+    }
+  }
+  document.querySelectorAll('.menu-tab').forEach(t => {
+    t.addEventListener('click', function() {
+      document.querySelectorAll('.menu-tab').forEach(x => x.classList.remove('active'));
+      this.classList.add('active');
+      renderMenu(this.getAttribute('data-category'));
+    });
+  });
+  function closeCart() {
+    document.getElementById('cartDrawer').classList.remove('open');
+    document.getElementById('cartOverlay').classList.remove('open');
+  }
+  document.getElementById('cartClose').addEventListener('click', closeCart);
+  document.getElementById('cartOverlay').addEventListener('click', closeCart);
+  document.getElementById('checkoutWhatsApp').addEventListener('click', function(e) {
+    e.preventDefault();
+    if (cart.length === 0) return;
+    let msg = lang === AR ? 'أرغب في طلب الآتي من سي يو كافيه:%0A' : 'I would like to order from See You Cafe:%0A';
+    cart.forEach(c => { msg += '- ' + (lang === AR ? c.nameAR : c.nameEN) + ' x' + c.qty + ' (' + c.price + ' EGP)%0A'; });
+    msg += lang === AR ? '%0Aالمجموع: ' : '%0ATotal: ';
+    msg += 'EGP ' + cart.reduce((a, c) => a + parseFloat(c.price) * c.qty, 0).toFixed(0);
+    location.href = 'https://wa.me/201284974740?text=' + encodeURIComponent(msg);
+  });
+  renderMenu('all');
+  const modal = document.getElementById('pricingModal');
+  const openModal = document.getElementById('openModal');
+  const closeModal = document.getElementById('closeModal');
+  openModal.addEventListener('click', () => { modal.classList.add('open'); });
+  closeModal.addEventListener('click', () => { modal.classList.remove('open'); });
+  window.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
+  const socials = [
+    { href: 'https://www.instagram.com/seeyourestaurantandcafe/', icon: 'instagram' },
+    { href: 'https://www.facebook.com/Alexwps1/videos/%D9%83%D8%A7%D9%81%D9%8A%D9%87-%D9%88%D9%85%D8%B7%D8%B9%D9%85-%D8%B3%D9%8A-%D9%8A%D9%88-see-you-cafe-restaurant-%D9%8A%D9%82%D8%B9-%D9%81%D9%8A-%D8%B1%D9%88%D9%88%D9%81-%D9%81%D9%86%D8%AF%D9%82-%D8%AC%D9%88%D9%84%D8%AF%D9%86-%D8%AC%D9%88%D9%8A%D9%84-golden-jew/1518769359932734/', icon: 'facebook' }
+  ];
+  const wrap = document.getElementById('socialLinks');
+  socials.forEach(s => {
+    const a = document.createElement('a');
+    a.href = s.href; a.target = '_blank'; a.rel = 'noopener noreferrer';
+    const i = document.createElement('i'); i.setAttribute('data-lucide', s.icon);
+    a.appendChild(i); wrap.appendChild(a);
+  });
+  lucide.createIcons();
+  new Swiper('.gallery-swiper', {
+    loop: true,
+    pagination: { el: '.swiper-pagination', clickable: true },
+    breakpoints: { 640: { slidesPerView: 2 }, 1024: { slidesPerView: 3 } }
+  });
+  document.getElementById('year').textContent = new Date().getFullYear();
+});
+</script>
+</body>
+</html>
