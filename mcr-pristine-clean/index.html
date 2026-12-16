@@ -1,0 +1,1581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://unpkg.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https: data: blob:; frame-src https://maps.google.com https://www.google.com;">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>MCR Pristine Clean | Elite Mobile Car Detailing Manchester</title>
+  <meta name="description" content="Manchester's premier mobile car valeting & detailing specialist. 100% self-sufficient mobile units with on-board water and power. Showroom finishes from Didsbury to Wilmslow.">
+  
+  <!-- Open Graph Meta Tags -->
+  <meta property="og:title" content="MCR Pristine Clean | Manchester Luxury Mobile Detailing">
+  <meta property="og:description" content="Bespoke mobile car detailing and paint correction across Greater Manchester. Fully self-contained luxury car care.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://abdelrahmanghareebbusiness-creator.github.io/demos/mcr-pristine-clean/">
+  <meta property="og:image" content="https://lh3.googleusercontent.com/grass-cs/AL4_8WiITAWqPEhIRceaDt3jlZSEk9Gd9k5ESGbknuXDQtD5PIgb_wqcztj_DpGFS0AYDgNIEGnu5_7rlV5IiceUGs6qREywdqPD6aTLCoE4HIIutee-cNvS8nJFrjELb_yLmzG32Rqq">
+
+  <!-- LocalBusiness JSON-LD Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "AutoDetailing",
+    "name": "MCR Pristine clean",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WiITAWqPEhIRceaDt3jlZSEk9Gd9k5ESGbknuXDQtD5PIgb_wqcztj_DpGFS0AYDgNIEGnu5_7rlV5IiceUGs6qREywdqPD6aTLCoE4HIIutee-cNvS8nJFrjELb_yLmzG32Rqq",
+    "telephone": "+447466957203",
+    "email": "petredonca30@gmail.com",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "189 Mauldeth Rd",
+      "addressLocality": "Manchester",
+      "postalCode": "M19 1BA",
+      "addressCountry": "UK"
+    },
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "5.0",
+      "reviewCount": "58"
+    },
+    "priceRange": "£££",
+    "areaServed": ["Manchester", "Didsbury", "Fallowfield", "Salford", "Stockport", "Cheshire"]
+  }
+  </script>
+
+  <!-- Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- External CSS CDNs -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+
+  <style>
+    :root {
+      --color-charcoal: #1C1F21;
+      --color-deep-charcoal: #121416;
+      --color-taupe: #726D5F;
+      --color-sand: #BDB9AC;
+      --color-cream: #F8F7F4;
+      --color-white: #FFFFFF;
+      --color-gold: #D4AF37;
+      --font-serif: 'Playfair Display', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--color-deep-charcoal);
+      color: var(--color-cream);
+      font-family: var(--font-sans);
+    }
+
+    body {
+      overflow-x: hidden;
+      line-height: 1.6;
+      padding-bottom: 90px;
+    }
+
+    /* Editorial Typography */
+    h1, h2, h3, .serif-heading {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+    }
+
+    .editorial-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--color-sand);
+      display: inline-block;
+      margin-bottom: 1rem;
+      font-weight: 600;
+    }
+
+    /* Luxury Navigation */
+    .editorial-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+      background: rgba(28, 31, 33, 0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(114, 109, 95, 0.25);
+      transition: all 0.4s var(--ease-editorial);
+    }
+
+    .nav-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 1.25rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--color-cream);
+    }
+
+    .brand-mark span {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      letter-spacing: 0.05em;
+      font-weight: 600;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--color-sand);
+      text-decoration: none;
+      font-size: 0.88rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--color-cream);
+    }
+
+    .btn-luxury {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.9rem 2rem;
+      font-size: 0.82rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.35s ease;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background-color: var(--color-taupe);
+      color: var(--color-cream);
+      border: 1px solid var(--color-taupe);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--color-cream);
+      color: var(--color-charcoal);
+      border-color: var(--color-cream);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--color-cream);
+      border: 1px solid rgba(189, 185, 172, 0.4);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--color-cream);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    /* Parallax Hero Section */
+    .hero-editorial {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 8rem 2rem 5rem;
+      background: radial-gradient(circle at 80% 20%, rgba(114, 109, 95, 0.22) 0%, transparent 60%),
+                  radial-gradient(circle at 10% 80%, rgba(28, 31, 33, 0.9) 0%, #121416 100%);
+      overflow: hidden;
+    }
+
+    .hero-container {
+      max-width: 1320px;
+      margin: 0 auto;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .hero-text h1 {
+      font-size: clamp(2.8rem, 5.5vw, 4.8rem);
+      line-height: 1.05;
+      margin-bottom: 1.75rem;
+      color: var(--color-cream);
+    }
+
+    .hero-text h1 em {
+      font-style: italic;
+      color: var(--color-sand);
+      font-weight: 300;
+    }
+
+    .hero-copy {
+      font-size: 1.15rem;
+      line-height: 1.75;
+      color: var(--color-sand);
+      max-width: 540px;
+      margin-bottom: 2.5rem;
+      font-weight: 300;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(114, 109, 95, 0.3);
+    }
+
+    .stat-badge {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stat-badge .num {
+      font-family: var(--font-serif);
+      font-size: 2.2rem;
+      line-height: 1;
+      color: var(--color-cream);
+    }
+
+    .stat-badge .label {
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-sand);
+      margin-top: 0.35rem;
+    }
+
+    .hero-visual {
+      position: relative;
+    }
+
+    .hero-frame {
+      position: relative;
+      aspect-ratio: 4/5;
+      border-radius: 4px;
+      overflow: hidden;
+      border: 1px solid rgba(189, 185, 172, 0.25);
+      box-shadow: 0 25px 60px rgba(0,0,0,0.6);
+    }
+
+    .hero-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.92) contrast(1.08);
+      transition: transform 1.2s var(--ease-editorial);
+    }
+
+    .hero-frame:hover img {
+      transform: scale(1.04);
+    }
+
+    .hero-card-floating {
+      position: absolute;
+      bottom: -25px;
+      left: -35px;
+      background: rgba(28, 31, 33, 0.92);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(114, 109, 95, 0.4);
+      padding: 1.4rem 1.8rem;
+      border-radius: 2px;
+      max-width: 280px;
+    }
+
+    .hero-card-floating p {
+      font-size: 0.85rem;
+      color: var(--color-sand);
+    }
+
+    /* Reviews Live Ticker */
+    .ticker-bar {
+      background: var(--color-charcoal);
+      border-top: 1px solid rgba(114, 109, 95, 0.2);
+      border-bottom: 1px solid rgba(114, 109, 95, 0.2);
+      padding: 1.2rem 0;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .ticker-track {
+      display: flex;
+      width: calc(320px * 12);
+      animation: marqueeScroll 32s linear infinite;
+    }
+
+    .ticker-item {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      padding: 0 2rem;
+      font-size: 0.88rem;
+      letter-spacing: 0.04em;
+      color: var(--color-cream);
+      white-space: nowrap;
+    }
+
+    .ticker-stars {
+      color: var(--color-gold);
+      display: inline-flex;
+      gap: 2px;
+    }
+
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Section Framing */
+    .editorial-section {
+      padding: 7rem 2rem;
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto 4.5rem;
+    }
+
+    .section-head h2 {
+      font-size: clamp(2.2rem, 4vw, 3.2rem);
+      margin-bottom: 1rem;
+    }
+
+    .section-head p {
+      color: var(--color-sand);
+      font-size: 1.05rem;
+      font-weight: 300;
+    }
+
+    /* Interactive Before/After Comparison */
+    .comparison-container {
+      position: relative;
+      width: 100%;
+      max-width: 1020px;
+      height: 520px;
+      margin: 0 auto;
+      overflow: hidden;
+      border: 1px solid rgba(114, 109, 95, 0.3);
+      border-radius: 4px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    }
+
+    .comparison-layer {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .comparison-before {
+      background-image: url('https://mcrpristineclean.co.uk/lovable-uploads/62cd6c6b-0551-468a-8b08-ac50448e7523.png');
+      filter: grayscale(45%) contrast(1.1) brightness(0.85);
+    }
+
+    .comparison-after {
+      background-image: url('https://mcrpristineclean.co.uk/lovable-uploads/259b18ae-4561-49d9-9039-1cf8dc9f077b.png');
+      width: 50%;
+      border-right: 2px solid var(--color-sand);
+    }
+
+    .comparison-slider-handle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 44px;
+      height: 44px;
+      background: var(--color-taupe);
+      color: var(--color-cream);
+      border: 2px solid var(--color-cream);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: ew-resize;
+      box-shadow: 0 0 15px rgba(0,0,0,0.7);
+      pointer-events: none;
+    }
+
+    .comparison-range {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: ew-resize;
+      z-index: 5;
+    }
+
+    .comparison-tag {
+      position: absolute;
+      bottom: 20px;
+      padding: 0.4rem 1rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      background: rgba(18, 20, 22, 0.85);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: var(--color-cream);
+    }
+
+    .comparison-tag.tag-before { right: 20px; }
+    .comparison-tag.tag-after { left: 20px; }
+
+    /* Self-Sufficient Services Tab Switcher */
+    .services-editorial {
+      background: var(--color-charcoal);
+      border-top: 1px solid rgba(114, 109, 95, 0.2);
+      border-bottom: 1px solid rgba(114, 109, 95, 0.2);
+    }
+
+    .tab-nav {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-bottom: 3.5rem;
+      border-bottom: 1px solid rgba(114, 109, 95, 0.25);
+      padding-bottom: 1rem;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--color-sand);
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 0.75rem 1.5rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .tab-btn.active {
+      color: var(--color-cream);
+      font-weight: 600;
+    }
+
+    .tab-btn.active::after {
+      content: '';
+      position: absolute;
+      bottom: -1rem;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background-color: var(--color-taupe);
+    }
+
+    .tab-content-panel {
+      display: none;
+      grid-template-columns: 1fr 1fr;
+      gap: 3.5rem;
+      align-items: center;
+    }
+
+    .tab-content-panel.active {
+      display: grid;
+    }
+
+    .tab-panel-copy h3 {
+      font-size: 2.2rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .tab-panel-copy p {
+      color: var(--color-sand);
+      margin-bottom: 1.8rem;
+      font-size: 1.05rem;
+    }
+
+    .feature-checklist {
+      list-style: none;
+      margin-bottom: 2.5rem;
+    }
+
+    .feature-checklist li {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
+      color: var(--color-cream);
+      font-size: 0.95rem;
+    }
+
+    .feature-checklist i {
+      color: var(--color-taupe);
+      width: 18px;
+      height: 18px;
+    }
+
+    .tab-panel-media img {
+      width: 100%;
+      height: 380px;
+      object-fit: cover;
+      border-radius: 2px;
+      border: 1px solid rgba(114, 109, 95, 0.3);
+    }
+
+    /* Swiper Gallery Showcase */
+    .gallery-slider {
+      padding: 2rem 0;
+      overflow: visible;
+    }
+
+    .swiper-slide {
+      width: 380px;
+      transition: transform 0.4s ease;
+    }
+
+    .gallery-card {
+      position: relative;
+      height: 480px;
+      border-radius: 2px;
+      overflow: hidden;
+      border: 1px solid rgba(114, 109, 95, 0.25);
+      background: var(--color-deep-charcoal);
+    }
+
+    .gallery-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s var(--ease-editorial);
+    }
+
+    .gallery-card:hover img {
+      transform: scale(1.06);
+    }
+
+    .gallery-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      padding: 2rem 1.5rem 1.5rem;
+      background: linear-gradient(to top, rgba(18, 20, 22, 0.95) 0%, transparent 100%);
+    }
+
+    .gallery-caption h4 {
+      font-size: 1.15rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .gallery-caption span {
+      font-size: 0.78rem;
+      color: var(--color-sand);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    /* Booking & Self-Sufficient Features Grid */
+    .service-pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .pillar-box {
+      background: rgba(28, 31, 33, 0.6);
+      border: 1px solid rgba(114, 109, 95, 0.25);
+      padding: 2.8rem 2rem;
+      border-radius: 2px;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+
+    .pillar-box:hover {
+      border-color: var(--color-taupe);
+      transform: translateY(-4px);
+    }
+
+    .pillar-icon {
+      width: 48px;
+      height: 48px;
+      color: var(--color-sand);
+      margin-bottom: 1.5rem;
+    }
+
+    .pillar-box h3 {
+      font-size: 1.4rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .pillar-box p {
+      font-size: 0.92rem;
+      color: var(--color-sand);
+      line-height: 1.65;
+    }
+
+    /* Interactive Instant Booking Calculator / Widget */
+    .booking-engine {
+      background: linear-gradient(145deg, #1C1F21, #151719);
+      border: 1px solid rgba(114, 109, 95, 0.35);
+      border-radius: 4px;
+      padding: 3.5rem;
+      margin-top: 5rem;
+    }
+
+    .booking-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-sand);
+      margin-bottom: 0.6rem;
+    }
+
+    .form-control {
+      width: 100%;
+      background: rgba(18, 20, 22, 0.8);
+      border: 1px solid rgba(114, 109, 95, 0.35);
+      color: var(--color-cream);
+      padding: 0.95rem 1.25rem;
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      border-radius: 2px;
+      transition: border-color 0.3s;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--color-cream);
+    }
+
+    /* Location & Map Section */
+    .location-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3.5rem;
+      background: var(--color-charcoal);
+      border: 1px solid rgba(114, 109, 95, 0.25);
+      padding: 3rem;
+      border-radius: 4px;
+      align-items: center;
+    }
+
+    .map-frame {
+      position: relative;
+      height: 380px;
+      border-radius: 2px;
+      overflow: hidden;
+      border: 1px solid rgba(114, 109, 95, 0.3);
+    }
+
+    .map-frame iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      filter: invert(90%) hue-rotate(180deg) contrast(1.1);
+    }
+
+    .location-details h3 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .location-details p {
+      color: var(--color-sand);
+      margin-bottom: 1.5rem;
+    }
+
+    .qr-badge-block {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      margin-top: 2rem;
+      padding: 1.25rem;
+      background: rgba(18, 20, 22, 0.6);
+      border: 1px dashed rgba(114, 109, 95, 0.4);
+    }
+
+    .qr-badge-block img {
+      width: 80px;
+      height: 80px;
+      border-radius: 2px;
+      background: #FFF;
+      padding: 4px;
+    }
+
+    .qr-badge-text p {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--color-cream);
+      font-weight: 500;
+    }
+
+    .qr-badge-text span {
+      font-size: 0.74rem;
+      color: var(--color-sand);
+    }
+
+    /* Editorial Footer */
+    .editorial-footer {
+      padding: 4.5rem 2rem 2rem;
+      border-top: 1px solid rgba(114, 109, 95, 0.25);
+      background: #0f1011;
+    }
+
+    .footer-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 3.5rem;
+      margin-bottom: 3.5rem;
+    }
+
+    .footer-col h4 {
+      font-family: var(--font-serif);
+      font-size: 1.3rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .social-row {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1.25rem;
+    }
+
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border: 1px solid rgba(114, 109, 95, 0.35);
+      border-radius: 50%;
+      color: var(--color-cream);
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .social-btn:hover {
+      background: var(--color-taupe);
+      border-color: var(--color-taupe);
+    }
+
+    /* Sticky Bottom Activation Bar */
+    .sticky-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(18, 20, 22, 0.94);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid rgba(114, 109, 95, 0.4);
+      padding: 0.85rem 2rem;
+      z-index: 999;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .sticky-info {
+      display: flex;
+      align-items: center;
+      gap: 1.75rem;
+    }
+
+    .timer-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.84rem;
+      color: var(--color-sand);
+    }
+
+    .timer-digits {
+      font-family: monospace;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #E2B870;
+      background: rgba(0,0,0,0.4);
+      padding: 0.2rem 0.5rem;
+      border-radius: 2px;
+    }
+
+    /* Modal Styles */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.85);
+      backdrop-filter: blur(8px);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .pricing-modal {
+      background: var(--color-deep-charcoal);
+      border: 1px solid rgba(114, 109, 95, 0.45);
+      width: 100%;
+      max-width: 980px;
+      padding: 3rem 2.5rem;
+      border-radius: 4px;
+      position: relative;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      background: transparent;
+      border: none;
+      color: var(--color-sand);
+      cursor: pointer;
+      width: 32px;
+      height: 32px;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+
+    .pricing-card {
+      background: rgba(28, 31, 33, 0.7);
+      border: 1px solid rgba(114, 109, 95, 0.3);
+      padding: 2.2rem 1.75rem;
+      border-radius: 2px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.3s, border-color 0.3s;
+    }
+
+    .pricing-card.featured {
+      border-color: var(--color-taupe);
+      background: rgba(114, 109, 95, 0.12);
+      position: relative;
+    }
+
+    .pricing-card.featured::before {
+      content: 'RECOMMENDED';
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--color-taupe);
+      color: var(--color-cream);
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      padding: 0.2rem 0.8rem;
+      font-weight: 700;
+    }
+
+    .pricing-price {
+      font-family: var(--font-serif);
+      font-size: 2.4rem;
+      color: var(--color-cream);
+      margin: 1rem 0 1.5rem;
+    }
+
+    .pricing-features {
+      list-style: none;
+      font-size: 0.86rem;
+      color: var(--color-sand);
+      margin-bottom: 2rem;
+    }
+
+    .pricing-features li {
+      margin-bottom: 0.65rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 992px) {
+      .hero-container { grid-template-columns: 1fr; gap: 3rem; }
+      .hero-card-floating { left: 0; bottom: -15px; }
+      .tab-content-panel { grid-template-columns: 1fr; }
+      .service-pillars { grid-template-columns: 1fr; }
+      .booking-grid { grid-template-columns: 1fr; }
+      .location-wrapper { grid-template-columns: 1fr; }
+      .pricing-grid { grid-template-columns: 1fr; }
+      .footer-inner { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+
+    @media (max-width: 600px) {
+      .sticky-bar { flex-direction: column; gap: 0.75rem; text-align: center; }
+      .comparison-container { height: 350px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header class="editorial-header">
+    <div class="nav-inner">
+      <a href="#" class="brand-mark">
+        <i data-lucide="shield-check" style="color: var(--color-sand); width: 22px; height: 22px;"></i>
+        <span>MCR PRISTINE CLEAN</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#about">Philosophy</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#results">Visual Proof</a></li>
+        <li><a href="#booking">Reserve</a></li>
+      </ul>
+      <a href="https://wa.me/447466957203?text=Hello%20MCR%20Pristine%20clean%2C%20I%27d%20like%20to%20book/inquire." 
+         target="_blank" rel="noopener noreferrer" class="btn-luxury btn-primary">
+        <span>Book Detailing</span>
+        <i data-lucide="calendar" style="width: 14px; height: 14px;"></i>
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-editorial" id="about">
+    <div class="hero-container">
+      <div class="hero-text" data-aos="fade-right" data-aos-duration="1000">
+        <span class="editorial-label">Greater Manchester • Mobile Valeting &amp; Detailing</span>
+        <h1>Perfection in motion.<br><em>Showroom clarity at your doorstep.</em></h1>
+        <p class="hero-copy">
+          Fully self-contained luxury car detailing operating across Manchester, Didsbury, Salford &amp; Cheshire. Equipped with bespoke on-board soft-water systems and silent power—zero hookups needed at your residence or executive workplace.
+        </p>
+        <div style="display: flex; gap: 1.2rem; flex-wrap: wrap;">
+          <a href="https://wa.me/447466957203?text=Hello%20MCR%20Pristine%20clean%2C%20I%27d%20like%20to%20book/inquire." 
+             target="_blank" rel="noopener noreferrer" class="btn-luxury btn-primary">
+            <span>Reserve Appointment</span>
+            <i data-lucide="arrow-up-right" style="width: 14px; height: 14px;"></i>
+          </a>
+          <a href="#comparison" class="btn-luxury btn-outline">
+            <span>Inspect Workmanship</span>
+          </a>
+        </div>
+
+        <div class="hero-badges">
+          <div class="stat-badge">
+            <span class="num">5.0 ★</span>
+            <span class="label">58 Google Reviews</span>
+          </div>
+          <div class="stat-badge">
+            <span class="num">100%</span>
+            <span class="label">Self-Sufficient Mobile</span>
+          </div>
+          <div class="stat-badge">
+            <span class="num">£0</span>
+            <span class="label">Utility Draw From Client</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual" data-aos="fade-left" data-aos-duration="1200">
+        <div class="hero-frame">
+          <img src="https://lh3.googleusercontent.com/grass-cs/AL4_8WiITAWqPEhIRceaDt3jlZSEk9Gd9k5ESGbknuXDQtD5PIgb_wqcztj_DpGFS0AYDgNIEGnu5_7rlV5IiceUGs6qREywdqPD6aTLCoE4HIIutee-cNvS8nJFrjELb_yLmzG32Rqq" 
+               alt="MCR Pristine Clean Studio Detail" onerror="this.style.display='none'">
+        </div>
+        <div class="hero-card-floating">
+          <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+            <i data-lucide="sparkles" style="color: #D4AF37; width: 16px; height: 16px;"></i>
+            <strong style="font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase;">Ultra-Pure Detailing</strong>
+          </div>
+          <p>Ceramic coatings, stage-two swirl elimination &amp; bespoke interior sterilization.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Google Review Ticker -->
+  <div class="ticker-bar">
+    <div class="ticker-track">
+      <div class="ticker-item"><span class="ticker-stars">★★★★★</span> <strong>Edward Gosling:</strong> "Pristine cleaning have been doing our business offices cleaning &amp; residential detailing flawlessly."</div>
+      <div class="ticker-item"><span class="ticker-stars">★★★★★</span> <strong>Verified Client:</strong> "Self-contained water and power made detailing my Porsche outside our office completely hassle-free."</div>
+      <div class="ticker-item"><span class="ticker-stars">★★★★★</span> <strong>Manchester GM:</strong> "Flawless paint correction and ceramic finish. Best mobile valeter in Didsbury."</div>
+      <div class="ticker-item"><span class="ticker-stars">★★★★★</span> <strong>Verified Detail:</strong> "5.0 Stars across 58 reviews. The standard for luxury car detailing in Manchester."</div>
+      <div class="ticker-item"><span class="ticker-stars">★★★★★</span> <strong>Edward Gosling:</strong> "Pristine cleaning have been doing our business offices cleaning &amp; residential detailing flawlessly."</div>
+      <div class="ticker-item"><span class="ticker-stars">★★★★★</span> <strong>Verified Client:</strong> "Self-contained water and power made detailing my Porsche outside our office completely hassle-free."</div>
+      <div class="ticker-item"><span class="ticker-stars">★★★★★</span> <strong>Manchester GM:</strong> "Flawless paint correction and ceramic finish. Best mobile valeter in Didsbury."</div>
+      <div class="ticker-item"><span class="ticker-stars">★★★★★</span> <strong>Verified Detail:</strong> "5.0 Stars across 58 reviews. The standard for luxury car detailing in Manchester."</div>
+    </div>
+  </div>
+
+  <!-- Interactive Before & After Reveal -->
+  <section class="editorial-section" id="comparison">
+    <div class="section-head" data-aos="fade-up">
+      <span class="editorial-label">The Transformation Slider</span>
+      <h2>Precision you can inspect down to the micron.</h2>
+      <p>Drag the partition to reveal how our multi-stage de-contamination and gloss enhancement restores showroom paint depth.</p>
+    </div>
+
+    <div class="comparison-container" id="beforeAfterContainer" data-aos="zoom-in" data-aos-duration="1000">
+      <div class="comparison-layer comparison-before"></div>
+      <div class="comparison-layer comparison-after" id="comparisonAfterLayer"></div>
+      <div class="comparison-slider-handle" id="comparisonHandle">
+        <i data-lucide="chevrons-left-right" style="width: 20px; height: 20px;"></i>
+      </div>
+      <input type="range" min="0" max="100" value="50" class="comparison-range" id="sliderInput" aria-label="Before and after image comparison slider">
+      <div class="comparison-tag tag-after">Restored Pristine Coating</div>
+      <div class="comparison-tag tag-before">Oxidized / Road Grime</div>
+    </div>
+  </section>
+
+  <!-- Self-Sufficiency & Services Tab Switcher -->
+  <section class="editorial-section services-editorial" id="services">
+    <div class="section-head" data-aos="fade-up">
+      <span class="editorial-label">Tailored Valeting Tiers</span>
+      <h2>Architectural precision for daily drivers to exotic supercars.</h2>
+      <p>Independent mobile units configured with filtered water purification, steam extraction, and high-frequency polishers.</p>
+    </div>
+
+    <div class="tab-nav" data-aos="fade-up">
+      <button class="tab-btn active" onclick="switchServiceTab(event, 'signature-valet')">Signature Valet</button>
+      <button class="tab-btn" onclick="switchServiceTab(event, 'paint-correction')">Paint Correction</button>
+      <button class="tab-btn" onclick="switchServiceTab(event, 'interior-sanitise')">Executive Interior</button>
+    </div>
+
+    <div id="signature-valet" class="tab-content-panel active">
+      <div class="tab-panel-copy" data-aos="fade-right">
+        <span class="editorial-label">Tier 01 // Routine Excellence</span>
+        <h3>The Complete Exterior &amp; Cockpit Detail</h3>
+        <p>A meticulous 21-step procedure designed to safely neutralize road salts, iron filings, and grime without inflicting microscopic swirl marks.</p>
+        <ul class="feature-checklist">
+          <li><i data-lucide="check-circle-2"></i> High-lubricity pH-neutral citrus foam pre-wash</li>
+          <li><i data-lucide="check-circle-2"></i> Two-bucket microfiber contact wash with pure water rinse</li>
+          <li><i data-lucide="check-circle-2"></i> Deep wheel barrel de-ironizing &amp; satin tire conditioning</li>
+          <li><i data-lucide="check-circle-2"></i> Interior antibacterial steam cycle &amp; matte dashboard dress</li>
+        </ul>
+        <a href="https://wa.me/447466957203?text=Hello%20MCR%20Pristine%20clean%2C%20I%20want%20to%20book%20the%20Signature%20Valet" 
+           target="_blank" rel="noopener noreferrer" class="btn-luxury btn-primary">
+          <span>Request Signature Service</span>
+        </a>
+      </div>
+      <div class="tab-panel-media" data-aos="fade-left">
+        <img src="https://mcrpristineclean.co.uk/lovable-uploads/7c6409fc-5334-4580-affa-b6310528c656.png" 
+             alt="Signature Valeting Process" onerror="this.style.display='none'">
+      </div>
+    </div>
+
+    <div id="paint-correction" class="tab-content-panel">
+      <div class="tab-panel-copy">
+        <span class="editorial-label">Tier 02 // Mirror Restoration</span>
+        <h3>Multi-Stage Machine Polish &amp; Ceramic Shield</h3>
+        <p>Eliminate up to 90% of spider webbing, wash-induced scratches, and industrial fallout to reveal deep, crystalline mirror reflections.</p>
+        <ul class="feature-checklist">
+          <li><i data-lucide="check-circle-2"></i> Synthetic clay bar physical decontamination</li>
+          <li><i data-lucide="check-circle-2"></i> Digital paint thickness gauge depth mapping</li>
+          <li><i data-lucide="check-circle-2"></i> Dual-action compound &amp; ultra-fine jewelling step</li>
+          <li><i data-lucide="check-circle-2"></i> Hydrophobic graphene sealant protection</li>
+        </ul>
+        <a href="https://wa.me/447466957203?text=Hello%20MCR%20Pristine%20clean%2C%20I%20want%20to%20book%20Paint%20Correction" 
+           target="_blank" rel="noopener noreferrer" class="btn-luxury btn-primary">
+          <span>Schedule Paint Assessment</span>
+        </a>
+      </div>
+      <div class="tab-panel-media">
+        <img src="https://mcrpristineclean.co.uk/lovable-uploads/b9a4c665-6b71-4bf6-9c77-b4fceb69366a.png" 
+             alt="Paint Correction Machine Polishing" onerror="this.style.display='none'">
+      </div>
+    </div>
+
+    <div id="interior-sanitise" class="tab-content-panel">
+      <div class="tab-panel-copy">
+        <span class="editorial-label">Tier 03 // Deep Spa</span>
+        <h3>Full Leather Conditioning &amp; Upholstery Extraction</h3>
+        <p>Restoring leather suppleness, extracting embedded dirt from carpets, and eliminating organic odors with zero residual chemical scent.</p>
+        <ul class="feature-checklist">
+          <li><i data-lucide="check-circle-2"></i> Wet-extraction deep carpet shampoo</li>
+          <li><i data-lucide="check-circle-2"></i> OEM matte-finish leather deep pore cleansing</li>
+          <li><i data-lucide="check-circle-2"></i> Vent disinfections &amp; climate control antimicrobial treatment</li>
+          <li><i data-lucide="check-circle-2"></i> Crystal streak-free glass interior polishing</li>
+        </ul>
+        <a href="https://wa.me/447466957203?text=Hello%20MCR%20Pristine%20clean%2C%20I%20want%20to%20book%20Executive%20Interior%20Spa" 
+           target="_blank" rel="noopener noreferrer" class="btn-luxury btn-primary">
+          <span>Inquire Interior Spa</span>
+        </a>
+      </div>
+      <div class="tab-panel-media">
+        <img src="https://mcrpristineclean.co.uk/lovable-uploads/1708f147-80e2-4885-b6fb-f60d4e98fae5.png" 
+             alt="Interior Detailing Manchester" onerror="this.style.display='none'">
+      </div>
+    </div>
+  </section>
+
+  <!-- Editorial Swiper Gallery -->
+  <section class="editorial-section" id="results">
+    <div class="section-head" data-aos="fade-up">
+      <span class="editorial-label">Curated Portfolio</span>
+      <h2>Recent client commissions across Greater Manchester.</h2>
+    </div>
+
+    <div class="swiper gallery-slider" data-aos="fade-up">
+      <div class="swiper-wrapper">
+        <div class="swiper-slide">
+          <div class="gallery-card">
+            <img src="https://lh3.googleusercontent.com/grass-cs/AL4_8WiITAWqPEhIRceaDt3jlZSEk9Gd9k5ESGbknuXDQtD5PIgb_wqcztj_DpGFS0AYDgNIEGnu5_7rlV5IiceUGs6qREywdqPD6aTLCoE4HIIutee-cNvS8nJFrjELb_yLmzG32Rqq" 
+                 alt="Supercar Valet Manchester" onerror="this.style.display='none'">
+            <div class="gallery-caption">
+              <h4>Exotic Paint Correction</h4>
+              <span>Didsbury Client Commission</span>
+            </div>
+          </div>
+        </div>
+        <div class="swiper-slide">
+          <div class="gallery-card">
+            <img src="https://mcrpristineclean.co.uk/lovable-uploads/62cd6c6b-0551-468a-8b08-ac50448e7523.png" 
+                 alt="Full Body Ceramic Sealant" onerror="this.style.display='none'">
+            <div class="gallery-caption">
+              <h4>Graphene Ceramic Coating</h4>
+              <span>Salford Quays</span>
+            </div>
+          </div>
+        </div>
+        <div class="swiper-slide">
+          <div class="gallery-card">
+            <img src="https://mcrpristineclean.co.uk/lovable-uploads/7c6409fc-5334-4580-affa-b6310528c656.png" 
+                 alt="Executive SUV Valet" onerror="this.style.display='none'">
+            <div class="gallery-caption">
+              <h4>Full Decontamination Detail</h4>
+              <span>Stockport Private Residence</span>
+            </div>
+          </div>
+        </div>
+        <div class="swiper-slide">
+          <div class="gallery-card">
+            <img src="https://mcrpristineclean.co.uk/lovable-uploads/259b18ae-4561-49d9-9039-1cf8dc9f077b.png" 
+                 alt="Interior Restoration" onerror="this.style.display='none'">
+            <div class="gallery-caption">
+              <h4>Leather Reconditioning</h4>
+              <span>Wilmslow Vehicle Care</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Client Pain Points Solved: Three Core Pillars -->
+  <section class="editorial-section">
+    <div class="section-head" data-aos="fade-up">
+      <span class="editorial-label">Zero Disruption Guarantee</span>
+      <h2>Engineered for executive convenience.</h2>
+      <p>How MCR Pristine Clean removes all friction from traditional vehicle maintenance.</p>
+    </div>
+
+    <div class="service-pillars">
+      <div class="pillar-box" data-aos="fade-up" data-aos-delay="100">
+        <i data-lucide="droplet-off" class="pillar-icon"></i>
+        <h3>Own Water &amp; Power Supply</h3>
+        <p>Equipped with a custom on-board reverse osmosis water tank and whisper-quiet power inverter. We need zero access to outdoor garden taps or electrical sockets.</p>
+      </div>
+      <div class="pillar-box" data-aos="fade-up" data-aos-delay="200">
+        <i data-lucide="map-pin" class="pillar-icon"></i>
+        <h3>Home or Corporate Office</h3>
+        <p>Whether parked outside your corporate HQ in central Manchester or on your private driveway in Cheshire, return to a spotless car without interrupting your day.</p>
+      </div>
+      <div class="pillar-box" data-aos="fade-up" data-aos-delay="300">
+        <i data-lucide="shield-alert" class="pillar-icon"></i>
+        <h3>Strict Swirl-Free Methodology</h3>
+        <p>Cheap roadside washes degrade vehicle clear-coats with gritty brushes. We use pH-balanced formulas, microfiber grit guards, and multi-towel protocols.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Instant Appointment Calculator & Booking Widget -->
+  <section class="editorial-section" id="booking">
+    <div class="booking-engine" data-aos="fade-up">
+      <div class="section-head" style="margin-bottom: 2.5rem;">
+        <span class="editorial-label">Direct Concierge Booking</span>
+        <h2 style="font-size: 2.4rem;">Book Your Bespoke Detailing Session</h2>
+        <p>Select your vehicle category and preferred date. Transmitted directly to our master detailer via encrypted WhatsApp link.</p>
+      </div>
+
+      <form id="bookingForm" onsubmit="handleBookingSubmit(event)">
+        <div class="booking-grid">
+          <div>
+            <div class="form-group">
+              <label for="clientName">Full Name</label>
+              <input type="text" id="clientName" class="form-control" placeholder="e.g. Alexander Sterling" required>
+            </div>
+            <div class="form-group">
+              <label for="vehicleDetails">Vehicle Make &amp; Model</label>
+              <input type="text" id="vehicleDetails" class="form-control" placeholder="e.g. Porsche Taycan / BMW X5" required>
+            </div>
+            <div class="form-group">
+              <label for="clientLocation">Service Location (Postcode)</label>
+              <input type="text" id="clientLocation" class="form-control" placeholder="e.g. M19 1BA / Didsbury" required>
+            </div>
+          </div>
+
+          <div>
+            <div class="form-group">
+              <label for="packageSelect">Selected Package</label>
+              <select id="packageSelect" class="form-control">
+                <option value="Signature Mobile Valet">Signature Mobile Valet</option>
+                <option value="Paint Correction & Ceramic Shield">Paint Correction &amp; Ceramic Shield</option>
+                <option value="Executive Interior Restoration">Executive Interior Restoration</option>
+                <option value="Commercial Fleet & Office Detailing">Commercial Fleet &amp; Office Detailing</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="preferredDate">Preferred Date</label>
+              <input type="date" id="preferredDate" class="form-control" required>
+            </div>
+            <div class="form-group" style="margin-top: 2rem;">
+              <button type="submit" class="btn-luxury btn-primary" style="width: 100%; justify-content: center;">
+                <span>Transmit Booking Request</span>
+                <i data-lucide="send" style="width: 14px; height: 14px;"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Location, Embedded Map & Printable QR Code -->
+  <section class="editorial-section">
+    <div class="location-wrapper" data-aos="fade-up">
+      <div class="location-details">
+        <span class="editorial-label">Service Headquarters</span>
+        <h3>Based on Mauldeth Road. Servicing Greater Manchester.</h3>
+        <p>189 Mauldeth Rd, Manchester M19 1BA, United Kingdom.<br>Mobile units deploy across south Manchester, Salford, Trafford, and Cheshire daily.</p>
+        
+        <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 2rem;">
+          <a href="tel:+447466957203" class="btn-luxury btn-outline" style="padding: 0.75rem 1.4rem;">
+            <i data-lucide="phone" style="width: 14px; height: 14px;"></i>
+            <span>+44 7466 957203</span>
+          </a>
+          <a href="https://www.google.com/maps/search/?api=1&query=MCR+Pristine+clean+189+Mauldeth+Rd%2C+Manchester+M19+1BA%2C+United+Kingdom" 
+             target="_blank" rel="noopener noreferrer" class="btn-luxury btn-primary" style="padding: 0.75rem 1.4rem;">
+            <i data-lucide="compass" style="width: 14px; height: 14px;"></i>
+            <span>Get Directions</span>
+          </a>
+        </div>
+
+        <div class="qr-badge-block">
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=https%3A//abdelrahmanghareebbusiness-creator.github.io/demos/mcr-pristine-clean/" alt="QR Code">
+          <div class="qr-badge-text">
+            <p>Scan to Save Mobile Concierge</p>
+            <span>Direct portal for quick bookings and fleet management.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="map-frame">
+        <iframe 
+          title="MCR Pristine Clean Location Map"
+          src="https://maps.google.com/maps?q=MCR+Pristine+clean+189+Mauldeth+Rd%2C+Manchester+M19+1BA%2C+United+Kingdom&t=&z=15&ie=UTF8&iwloc=&output=embed"
+          loading="lazy">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- Editorial Footer -->
+  <footer class="editorial-footer">
+    <div class="footer-inner">
+      <div class="footer-col">
+        <h4>MCR PRISTINE CLEAN</h4>
+        <p style="color: var(--color-sand); font-size: 0.9rem; max-width: 440px;">
+          Premier mobile vehicle care engineered for uncompromising standards. Fully self-contained mobile valeting unit with on-board filtered water and power supply.
+        </p>
+        <div class="social-row">
+          <a href="https://www.facebook.com/p/MCR-Pristine-Clean-100063759420330/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Facebook Profile">
+            <i data-lucide="facebook" style="width: 18px; height: 18px;"></i>
+          </a>
+          <a href="https://www.instagram.com/mcrpristineclean/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Instagram Profile">
+            <i data-lucide="instagram" style="width: 18px; height: 18px;"></i>
+          </a>
+          <a href="https://wa.me/447466957203?text=Hello%20MCR%20Pristine%20clean%2C%20I%27d%20like%20to%20book/inquire." target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="WhatsApp Contact">
+            <i data-lucide="message-circle" style="width: 18px; height: 18px;"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Coverage Areas</h4>
+        <ul style="list-style: none; font-size: 0.88rem; color: var(--color-sand); line-height: 2;">
+          <li>Didsbury &amp; West Didsbury</li>
+          <li>Manchester City Centre &amp; Quays</li>
+          <li>Fallowfield &amp; Withington</li>
+          <li>Stockport &amp; Cheadle</li>
+          <li>Wilmslow &amp; Alderley Edge</li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Direct Contact</h4>
+        <p style="font-size: 0.88rem; color: var(--color-sand); line-height: 1.8;">
+          Phone: <a href="tel:+447466957203" style="color: var(--color-cream); text-decoration: none;">+44 7466 957203</a><br>
+          Email: <a href="mailto:petredonca30@gmail.com" style="color: var(--color-cream); text-decoration: none;">petredonca30@gmail.com</a><br>
+          Address: 189 Mauldeth Rd, M19 1BA
+        </p>
+      </div>
+    </div>
+    <div style="text-align: center; border-top: 1px solid rgba(114,109,95,0.15); padding-top: 1.5rem; font-size: 0.78rem; color: var(--color-sand);">
+      &copy; <span id="yearSpan"></span> MCR Pristine Clean Ltd. Bespoke digital architecture produced by GHAREEB Digital Studio.
+    </div>
+  </footer>
+
+  <!-- Sticky Bottom Activation Bar -->
+  <aside class="sticky-bar" aria-label="Website Activation Timer">
+    <div class="sticky-info">
+      <div style="display: flex; align-items: center; gap: 0.6rem;">
+        <span style="width: 8px; height: 8px; background: #22c55e; border-radius: 50%; display: inline-block;"></span>
+        <span style="font-size: 0.82rem; letter-spacing: 0.05em; font-weight: 600;">LIVE BESPOKE PREVIEW FOR MCR PRISTINE CLEAN</span>
+      </div>
+      <div class="timer-wrap">
+        <span>Demo window closes in:</span>
+        <span class="timer-digits" id="activationCountdown">06d 23h 59m 59s</span>
+      </div>
+    </div>
+
+    <div>
+      <button onclick="openPricingModal()" class="btn-luxury btn-primary" style="padding: 0.65rem 1.4rem; font-size: 0.75rem;">
+        <span>Claim Digital Ownership</span>
+        <i data-lucide="lock" style="width: 12px; height: 12px;"></i>
+      </button>
+    </div>
+  </aside>
+
+  <!-- 3-Tier Activation Modal -->
+  <div class="modal-overlay" id="pricingModal" onclick="handleModalOverlayClick(event)">
+    <div class="pricing-modal">
+      <button class="modal-close" onclick="closePricingModal()" aria-label="Close modal">
+        <i data-lucide="x"></i>
+      </button>
+      <div style="text-align: center; max-width: 620px; margin: 0 auto;">
+        <span class="editorial-label">Permanent Deployment</span>
+        <h2 style="font-size: 2.2rem;">Activate MCR Pristine Clean's Online Platform</h2>
+        <p style="color: var(--color-sand); font-size: 0.95rem;">
+          Transition this bespoke layout onto your custom domain (.co.uk), connect real-time WhatsApp booking automation, and dominate Manchester car valeting search results.
+        </p>
+      </div>
+
+      <div class="pricing-grid">
+        <!-- Tier 1 -->
+        <div class="pricing-card">
+          <div>
+            <span class="editorial-label" style="color: var(--color-sand);">Essentials</span>
+            <h3>Tier 01: Core Launch</h3>
+            <div class="pricing-price">$450</div>
+            <ul class="pricing-features">
+              <li><i data-lucide="check" style="width: 14px; height: 14px;"></i> Complete single-file code ownership</li>
+              <li><i data-lucide="check" style="width: 14px; height: 14px;"></i> Fast cloud CDN hosting setup</li>
+              <li><i data-lucide="check" style="width: 14px; height: 14px;"></i> WhatsApp direct-link booking engine</li>
+              <li><i data-lucide="check" style="width: 14px; height: 14px;"></i> Full mobile responsive adaptation</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/+201022670393?text=Hello%20GHAREEB%2C%20I%20want%20to%20activate%20Tier%201%20for%20MCR%20Pristine%20clean" 
+             target="_blank" rel="noopener noreferrer" class="btn-luxury btn-outline" style="width: 100%; justify-content: center;">
+            Select Tier 1
+          </a>
+        </div>
+
+        <!-- Tier 2 -->
+        <div class="pricing-card featured">
+          <div>
+            <span class="editorial-label" style="color: var(--color-sand);">Full Authority</span>
+            <h3>Tier 02: Growth Pro</h3>
+            <div class="pricing-price">$750</div>
+            <ul class="pricing-features">
+              <li><i data-lucide="check" style="width: 14px; height: 14px;"></i> Everything in Tier 01</li>
+              <li><i data-lucide="check" style="width: 14px; height: 14px;"></i> Google Maps Local SEO integration</li>
+              <li><i data-lucide="check" style="width: 14px; height: 14px;"></i> High-resolution printable QR van decals</li>
+              <li><i data-lucide="check" style="width: 14px; height: 14px;"></i> Interactive Before/After slider module</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/+201022670393?text=Hello%20GHAREEB%2C%20I%20want%20to%20activate%20Tier%202%20for%20MCR%20Pristine%20clean" 
+             target="_blank" rel="noopener noreferrer" class="btn-luxury btn-primary" style="width: 100%; justify-content: center;">
+            Select Tier 2 (+Maps &amp; QR)
+          </a>
+        </div>
+
+        <!-- Tier 3 -->
+        <div class="pricing-card">
+          <div>
+            <span class="editorial-label" style="color: var(--color-sand);">Enterprise VIP</span>
+            <h3>Tier 03: Automation</h3>
+            <div class="pricing-price">$1,150</div>
+            <ul class="pricing-features">
+              <li><i data-lucide="check" style="width: 14px; height: 14px;"></i> Everything in Tier 02</li>
+              <li><i data-lucide="check" style="width: 14px; height: 14px;"></i> Automated Google Sheets booking sync</li>
+              <li><i data-lucide="check" style="width: 14px; height: 14px;"></i> Client SMS confirmation webhook setup</li>
+              <li><i data-lucide="check" style="width: 14px; height: 14px;"></i> 1 Year priority SLA maintenance</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/+201022670393?text=Hello%20GHAREEB%2C%20I%20want%20to%20activate%20Tier%203%20for%20MCR%20Pristine%20clean" 
+             target="_blank" rel="noopener noreferrer" class="btn-luxury btn-outline" style="width: 100%; justify-content: center;">
+            Select VIP Automation
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- External Scripts -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+  <script>
+    // Initialize Lucide Icons & AOS
+    document.addEventListener('DOMContentLoaded', function() {
+      lucide.createIcons();
+      AOS.init({ duration: 900, once: true, offset: 60 });
+      document.getElementById('yearSpan').textContent = new Date().getFullYear();
+
+      // Initialize Swiper Gallery
+      new Swiper('.gallery-slider', {
+        slidesPerView: 'auto',
+        spaceBetween: 24,
+        centeredSlides: false,
+        loop: true,
+        autoplay: { delay: 3500, disableOnInteraction: false }
+      });
+
+      // Setup Before/After Range Listener
+      const rangeInput = document.getElementById('sliderInput');
+      const afterLayer = document.getElementById('comparisonAfterLayer');
+      const handle = document.getElementById('comparisonHandle');
+      
+      rangeInput.addEventListener('input', function(e) {
+        const val = e.target.value;
+        afterLayer.style.width = val + '%';
+        handle.style.left = val + '%';
+      });
+
+      // 7-Day Expiry Countdown
+      const countdownEl = document.getElementById('activationCountdown');
+      const storageKey = 'mcr_pristine_expire_v1';
+      let expireTime = localStorage.getItem(storageKey);
+      
+      if (!expireTime) {
+        expireTime = Date.now() + (7 * 24 * 60 * 60 * 1000);
+        localStorage.setItem(storageKey, expireTime);
+      } else {
+        expireTime = parseInt(expireTime, 10);
+      }
+
+      function updateTimer() {
+        const distance = expireTime - Date.now();
+        if (distance <= 0) {
+          countdownEl.textContent = '00d 00h 00m 00s (Expired)';
+          return;
+        }
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        countdownEl.textContent = 
+          String(days).padStart(2, '0') + 'd ' +
+          String(hours).padStart(2, '0') + 'h ' +
+          String(minutes).padStart(2, '0') + 'm ' +
+          String(seconds).padStart(2, '0') + 's';
+      }
+      updateTimer();
+      setInterval(updateTimer, 1000);
+    });
+
+    // Tab Switcher with Safe Text/Class Manipulations
+    function switchServiceTab(e, targetId) {
+      const allBtns = document.querySelectorAll('.tab-btn');
+      const allPanels = document.querySelectorAll('.tab-content-panel');
+      
+      allBtns.forEach(btn => btn.classList.remove('active'));
+      allPanels.forEach(panel => panel.classList.remove('active'));
+      
+      e.currentTarget.classList.add('active');
+      const activePanel = document.getElementById(targetId);
+      if (activePanel) activePanel.classList.add('active');
+    }
+
+    // Secure WhatsApp Booking Form Handler
+    function handleBookingSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('clientName').value.trim();
+      const vehicle = document.getElementById('vehicleDetails').value.trim();
+      const location = document.getElementById('clientLocation').value.trim();
+      const packageSelected = document.getElementById('packageSelect').value;
+      const date = document.getElementById('preferredDate').value;
+
+      const message = `Hello MCR Pristine clean, I would like to reserve a mobile appointment:\n\n` +
+        `• Client Name: ${name}\n` +
+        `• Vehicle: ${vehicle}\n` +
+        `• Postcode/Location: ${location}\n` +
+        `• Package: ${packageSelected}\n` +
+        `• Requested Date: ${date}`;
+
+      const waUrl = `https://wa.me/447466957203?text=${encodeURIComponent(message)}`;
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    // Pricing Modal Controls
+    function openPricingModal() {
+      document.getElementById('pricingModal').classList.add('active');
+    }
+
+    function closePricingModal() {
+      document.getElementById('pricingModal').classList.remove('active');
+    }
+
+    function handleModalOverlayClick(e) {
+      if (e.target.id === 'pricingModal') {
+        closePricingModal();
+      }
+    }
+  </script>
+</body>
+</html>
