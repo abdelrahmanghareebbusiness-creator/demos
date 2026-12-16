@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ar" data-lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Harakat Auto Care – Secure, High‑Converting Website Preview</title>
+<meta property="og:title" content="Harakat Auto Care">
+<meta property="og:description" content="Secure, modern auto care website for Harakat Auto Care in Abu Dhabi.">
+<meta property="og:image" content="https://lookaside.fbsbx.com/lookaside/crawler/media/?media_id=429366289381261">
+<meta property="og:url" content="https://abdelrahmanghareebbusiness-creator.github.io/demos/harakat-auto-care/">
+<meta name="twitter:card" content="summary_large_image">
+<meta http-equiv="X-Frame-Options" content="DENY">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://unpkg.com; style-src 'self' https://unpkg.com https://cdn.jsdelivr.net; img-src 'self' data: https://lookaside.fbsbx.com;">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Catamaran:wght@500;800&family=Roboto+Slab:wght@100;100italic;200;200italic;300;300italic;400;400italic;500;500italic;600;600italic;700;700italic;800;800italic;900;900italic&family=Cairo:wght@100;200;300;400;500;600;700;800;900&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+:root {
+    --primary:#2B2B2D;
+    --secondary:#CDCEC7;
+    --bg-gradient:linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+}
+body {
+    margin:0;
+    font-family:'Catamaran',sans-serif;
+    background:var(--bg-gradient);
+    color:#fff;
+    line-height:1.6;
+}
+header {
+    padding:2rem;
+    text-align:center;
+}
+header .logo {
+    font-size:2rem;
+    font-weight:800;
+    color:var(--primary);
+}
+.lang-toggle {
+    position:absolute;
+    top:1rem;
+    right:1rem;
+    background:none;
+    border:none;
+    color:#fff;
+    font-size:1.5rem;
+}
+.hero {
+    position:relative;
+    height:80vh;
+    min-height:500px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+    border-radius:1rem;
+    box-shadow:0 4px 12px rgba(0,0,0,0.2);
+}
+.hero::before {
+    content:"";
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,0.4);
+}
+.hero .content {
+    position:relative;
+    text-align:center;
+    max-width:800px;
+}
+.hero h1 {
+    font-size:3rem;
+    margin:0 0 .5rem;
+    font-weight:800;
+}
+.hero p {
+    font-size:1.2rem;
+    margin-bottom:1.5rem;
+}
+.hero .btn {
+    background:var(--primary);
+    color:#fff;
+    padding:.8rem 1.5rem;
+    border:none;
+    border-radius:.5rem;
+    font-size:1rem;
+    cursor:pointer;
+    transition:background .3s;
+}
+.hero .btn:hover {
+    background:#1a1a1a;
+}
+.gallery {
+    padding:2rem;
+    text-align:center;
+}
+.gallery h2 {
+    margin-bottom:1rem;
+    font-size:2rem;
+}
+.swiper {
+    width:90%;
+    max-width:1200px;
+    margin:auto;
+}
+.swiper-slide img {
+    width:100%;
+    border-radius:.5rem;
+    box-shadow:0 2px 8px rgba(0,0,0,0.2);
+}
+.reviews-marquee {
+    background:var(--primary);
+    color:#fff;
+    padding:.5rem 0;
+    overflow:hidden;
+    white-space:nowrap;
+}
+.rating-badge {
+    display:flex;
+    align-items:center;
+    gap:.5rem;
+    font-size:1.5rem;
+    margin:1rem 0;
+}
+.bottom-bar {
+    position:fixed;
+    bottom:0;
+    left:0;
+    width:100%;
+    background:var(--primary);
+    color:#fff;
+    text-align:center;
+    padding:.5rem 0;
+    font-size:.9rem;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:1rem;
+}
+.bottom-bar .countdown {
+    font-weight:600;
+}
+.modal {
+    display:none;
+    position:fixed;
+    top:0; left:0;
+    width:100%; height:100%;
+    background:rgba(0,0,0,.5);
+    align-items:center;
+    justify-content:center;
+    z-index:1000;
+}
+.modal .content {
+    background:var(--primary);
+    color:#fff;
+    padding:2rem;
+    border-radius:.5rem;
+    max-width:400px;
+    width:90%;
+    text-align:center;
+}
+.modal .close {
+    background:none;
+    border:none;
+    color:#fff;
+    font-size:1.5rem;
+    position:absolute;
+    top:.5rem; right:.5rem;
+    cursor:pointer;
+}
+.whatsapp-btn {
+    background:var(--secondary);
+    color:var(--primary);
+    border:none;
+    padding:.8rem 1.5rem;
+    border-radius:.5rem;
+    font-size:1rem;
+    cursor:pointer;
+    margin-top:1rem;
+}
+.whatsapp-btn:hover {
+    background:#a5a5a5;
+}
+.map-container {
+    margin:2rem 0;
+    text-align:center;
+}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  AOS.init();
+  const toggle = document.getElementById('lang-toggle');
+  toggle.addEventListener('click', () => {
+    const html = document.documentElement;
+    const current = html.getAttribute('data-lang') === 'en' ? 'ar' : 'en';
+    html.setAttribute('data-lang', current);
+    html.dir = current === 'en' ? 'ltr' : 'rtl';
+    document.querySelectorAll('.en, .ar').forEach(el => {
+      el.style.display = current === 'en' ? 'block' : 'none';
+    });
+  });
+  const bar = document.getElementById('activation-bar');
+  const countdownEl = bar.querySelector('.countdown');
+  const openingDate = new Date();
+  openingDate.setDate(openingDate.getDate() + 7);
+  function updateCountdown() {
+    const now = new Date();
+    const diff = openingDate - now;
+    const days = Math.floor(diff / (1000*60*60*24));
+    countdownEl.textContent = `Opening in ${days}d`;
+  }
+  setInterval(updateCountdown, 1000);
+  updateCountdown();
+  document.getElementById('hero-promo').addEventListener('click', () => {
+    document.getElementById('pricing-modal').style.display = 'flex';
+  });
+  document.querySelector('.modal .close').addEventListener('click', () => {
+    document.getElementById('pricing-modal').style.display = 'none';
+  });
+  document.getElementById('activate-btn').addEventListener('click', () => {
+    document.getElementById('pricing-modal').style.display = 'flex';
+  });
+  document.getElementById('whatsapp-btn').addEventListener('click', () => {
+    window.open('https://wa.me/971561110520?text=Hello%20Harakat%20Auto%20Care%20%D8%AD%D8%B1%D9%83%D8%A7%D8%AA%20%D9%84%D9%84%D8%B9%D9%86%D8%A7%D9%8A%D8%A9%20%D8%A8%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA%2C%20I%27d%20like%20to%20book/inquire', '_blank');
+  });
+  new Swiper('.gallery .swiper-container', {
+    slidesPerView:1,
+    spaceBetween:10,
+    autoplay:{delay:3000},
+    pagination:{el:'.swiper-pagination',clickable:true},
+    navigation:{nextEl:'.swiper-button-next',prevEl:'.swiper-button-prev'},
+    breakpoints:{640:{ slidesPerView:2 }}
+  });
+  new Swiper('.before-after .swiper-container', {
+    slidesPerView:1,
+    spaceBetween:10,
+    autoplay:{delay:3000},
+    pagination:{el:'.swiper-pagination',clickable:true},
+    navigation:{nextEl:'.swiper-button-next',prevEl:'.swiper-button-prev'},
+    breakpoints:{640:{ slidesPerView:2 }}
+  });
+});
+</script>
+</head>
+<body>
+<header>
+<button id="lang-toggle" class="lang-toggle" aria-label="Toggle language"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l-9.14-9.14L2 7l15 15L13.41 13.41L7 19.59l8 8z"/></svg></button>
+<div class="en">
+<h1 class="logo">Harakat Auto Care حركات للعناية بالسيارات</h1>
+<p>Welcome to Harakat Auto Care – your trusted partner for premium car care in Abu Dhabi.</p>
+<a href="tel:+971561110520" class="btn">Call Us</a>
+</div>
+<div class="ar" style="display:none;">
+<h1 class="logo">Harakat Auto Care حركات للعناية بالسيارات</h1>
+<p>مرحبا بكم في حركات للعناية بالسيارات – شريككم الم trusted للسيارات في أبو ظبي.</p>
+<a href="tel:+971561110520" class="btn">اتصل بنا</a>
+</div>
+</header>
+
+<section class="hero" data-aos="fade-up">
+<div class="content">
+<h1>We Take Care About Your Car</h1>
+<p>Our experienced technicians use the latest tools and techniques to ensure your vehicle receives the care it deserves.</p>
+<button class="btn" id="hero-promo">Get Pricing</button>
+</div>
+</section>
+
+<section class="gallery" data-aos="fade-up">
+<h2 class="en">Our Services</h2>
+<h2 class="ar" style="display:none;">خدماتنا</h2>
+<div class="swiper-container">
+  <div class="swiper-wrapper">
+    <div class="swiper-slide"><img src="https://lh3.googleusercontent.com/grass-cs/AL4_8WjnVNhk2F3pFyJeT228yVnx6IblXEMNFp2mYjbruufOYwdD6DDi7qXaysBb_n0iwDyaIuoDCOoug01pE4fwexa1LzrEcv3_6P5NEj-U8WrGHPqPAG3A5xv42yw0SdBQIRlMEF8" alt="PPF Installation"></div>
+    <div class="swiper-slide"><img src="https://lookaside.fbsbx.com/lookaside/crawler/media/?media_id=429366289381261" alt="Window Tinting"></div>
+    <div class="swiper-slide"><img src="https://lookaside.instagram.com/seo/google_widget/crawler/?media_id=3151854122578684186" alt="Ceramic Coating"></div>
+    <div class="swiper-slide"><img src="https://lookaside.fbsbx.com/lookaside/crawler/instagram/harakatautocare/profile_pic.jpg" alt="Vehicle Wrapping"></div>
+    <div class="swiper-slide"><img src="https://lookaside.fbsbx.com/lookaside/crawler/media/?media_id=100069236806136" alt="Solar Control Film"></div>
+    <div class="swiper-slide"><img src="https://lookaside.fbsbx.com/lookaside/crawler/media/?media_id=3997467247626002465" alt="Detailing"></div>
+  </div>
+  <div class="swiper-pagination"></div>
+  <div class="swiper-button-prev"></div>
+  <div class="swiper-button-next"></div>
+</div>
+</section>
+
+<section class="reviews-marquee" data-aos="fade-up">
+<span class="en">⭐ 4.8 ★ 215 reviews – Amazing service, welcoming staff, top‑tier PPF and ceramic coating.</span>
+<span class="ar" style="display:none;">⭐ 4.8 ★ 215 مراجعة – خدمة رائعة، فريق ودود، أفلام PPF Ceramic ممتازة.</span>
+</section>
+
+<section class="rating-badge" data-aos="fade-up">
+<span class="lucide-icon">Star</span> 4.8 ★ 215 reviews
+</section>
+
+<section class="map-container" data-aos="fade-up">
+<iframe src="https://maps.google.com/maps?q=Harakat+Auto+Care+%D8%AD%D8%B1%D9%83%D8%A7%D8%AA+%D9%84%D9%84%D8%B9%D9%86%D8%A7%D9%8A%D8%A9+%D8%A8%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA+Al+Salam+St+-+Al+Danah+-+E18+03+-+Abu+Dhabi+-+United+Arab+Emirates&t=&z=15&ie=UTF8&iwloc=&output=embed" width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+</section>
+
+<section class="bottom-bar" id="activation-bar">
+<div class="countdown"></div>
+<button id="activate-btn" class="whatsapp-btn">Activate Offer</button>
+</section>
+
+<div id="pricing-modal" class="modal">
+<div class="content">
+<button class="close" aria-label="Close">✕</button>
+<h2>7‑Day Opening Countdown Pricing</h2>
+<p>Tier 1: $450 – Basic detailing & polishing</p>
+<p>Tier 2 (+Google Maps & QR): $750 – Includes everything in Tier 1 + Google Maps embed & QR code</p>
+<p>Tier 3 (VIP + Sheets): $1,150 – All of Tier 2 + VIP service & Google Sheets reporting</p>
+<button class="whatsapp-btn" id="tier1">Activate Tier 1</button>
+<button class="whatsapp-btn" id="tier2">Activate Tier 2</button>
+<button class="whatsapp-btn" id="tier3">Activate Tier 3</button>
+</div>
+</div>
+
+<section class="before-after" data-aos="fade-up">
+<h2 class="en">Before & After Comparison</h2>
+<h2 class="ar" style="display:none;">مقارنة قبل وبعد</h2>
+<div class="swiper-container">
+  <div class="swiper-wrapper">
+    <div class="swiper-slide"><img src="https://lh3.googleusercontent.com/grass-cs/AL4_8WjnVNhk2F3pFyJeT228yVnx6IblXEMNFp2mYjbruufOYwdD6DDi7qXaysBb_n0iwDyaIuoDCOoug01pE4fwexa1LzrEcv3_6P5NEj-U8WrGHPqPAG3A5xv42yw0SdBQIRlMEF8" alt="Before"></div>
+    <div class="swiper-slide"><img src="https://lookaside.fbsbx.com/lookaside/crawler/media/?media_id=429366289381261" alt="After"></div>
+  </div>
+  <div class="swiper-pagination"></div>
+  <div class="swiper-button-prev"></div>
+  <div class="swiper-button-next"></div>
+</section>
+
+<section class="whatsapp-widget" data-aos="fade-up">
+<h2 class="en">Instant Appointment Booking</h2>
+<h2 class="ar" style="display:none;">حجز موعد فوري</h2>
+<button class="whatsapp-btn" id="whatsapp-btn">Book via WhatsApp</button>
+</section>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "Harakat Auto Care حركات للعناية بالسيارات",
+  "image": "https://lookaside.fbsbx.com/lookaside/crawler/media/?media_id=429366289381261",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Al Salam St - Al Danah - E18 03",
+    "addressLocality": "Abu Dhabi",
+    "addressRegion": "Abu Dhabi",
+    "postalCode": "03",
+    "addressCountry": "AE"
+  },
+  "telephone": "+971561110520",
+  "priceRange": "$$",
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"],
+      "opens": "08:00",
+      "closes": "18:00"
+    }
+  ],
+  "url": "https://abdelrahmanghareebbusiness-creator.github.io/demos/harakat-auto-care/",
+  "sameAs": [
+    "https://www.instagram.com/harakatautocare/",
+    "https://www.google.com/maps/place/Harakat+Auto+Care"
+  ]
+}
+</script>
+</body>
+</html>
