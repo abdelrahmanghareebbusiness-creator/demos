@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://unpkg.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https: data: blob:; frame-src https://maps.google.com https://www.google.com;">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Basilico Pizzeria Trattoria — Authentic Italian & Mediterranean flavors in Kafr Abdo, Alexandria, Egypt.">
+<meta property="og:title" content="Basilico | Pizzeria Trattoria Alexandria">
+<meta property="og:description" content="Authentic Italian plates in Kafr Abdo, Alexandria. Reserve your table via WhatsApp.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://abdelrahmanghareebbusiness-creator.github.io/demos/basilico/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+:root{
+  --c-primary:#726C61;
+  --c-dark:#433930;
+  --c-light:#f5f5f2;
+  --c-white:#ffffff;
+  --c-text:#2b2a29;
+  --c-muted:#6e6b68;
+  --glass: rgba(255,255,255,0.62);
+  --glass-border: rgba(114,108,97,0.14);
+  --shadow: 0 20px 40px -10px rgba(67,57,48,0.18);
+  --font-en:'Plus Jakarta Sans',sans-serif;
+  --font-ar:'Cairo',sans-serif;
+  --radius:24px;
+}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;}
+body{margin:0;font-family:var(--font-en);color:var(--c-text);background:var(--c-light);line-height:1.6;}
+html[lang="ar"] body{font-family:var(--font-ar);}
+a{color:inherit;text-decoration:none;}
+.skip-link{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;}
+.navbar{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(255,255,255,0.7);backdrop-filter:blur(12px);border-bottom:1px solid var(--glass-border);padding:1rem 2rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;}
+.navbar .brand{font-weight:800;font-size:1.25rem;letter-spacing:-0.5px;color:var(--c-dark);}
+.navbar .nav-links{display:flex;gap:1.5rem;align-items:center;}
+.navbar .nav-links a{font-size:0.9rem;font-weight:500;color:var(--c-muted);transition:color .2s;}
+.navbar .nav-links a:hover{color:var(--c-primary);}
+.lang-toggle{background:var(--c-dark);color:var(--c-white);border:none;padding:0.5rem 1rem;border-radius:50px;font-size:0.85rem;cursor:pointer;font-weight:600;}
+.scroll-progress{position:fixed;top:0;left:0;height:4px;background:var(--c-primary);width:0%;z-index:9999;transition:width 0.1s linear;}
+.hero{position:relative;min-height:90vh;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:0 2rem;}
+.hero-mesh{position:absolute;inset:0;z-index:0;
+  background:
+    radial-gradient(circle at 10% 20%, rgba(114,108,97,0.25) 0%, transparent 45%),
+    radial-gradient(circle at 90% 80%, rgba(67,57,48,0.20) 0%, transparent 45%),
+    radial-gradient(circle at 50% 0%, rgba(114,108,97,0.12) 0%, transparent 40%);
+}
+.hero-content{position:relative;z-index:2;max-width:800px;text-align:center;}
+.hero-content .kicker{display:inline-block;font-size:0.85rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--c-primary);margin-bottom:1rem;}
+.hero-content h1{font-size:clamp(3rem,8vw,6rem);font-weight:800;line-height:1.05;margin:0 0 1.5rem;letter-spacing:-2px;color:var(--c-dark);}
+.hero-content p{font-size:1.15rem;color:var(--c-muted);max-width:560px;margin:0 auto 2rem;}
+.hero-actions{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
+.btn{display:inline-flex;align-items:center;gap:0.5rem;padding:0.9rem 1.6rem;border-radius:50px;font-weight:600;font-size:0.95rem;transition:transform .2s,box-shadow .2s;cursor:pointer;border:none;}
+.btn:active{transform:scale(0.97);}
+.btn-primary{background:var(--c-dark);color:var(--c-white);box-shadow:var(--shadow);}
+.btn-primary:hover{background:#332b24;}
+.btn-ghost{background:transparent;color:var(--c-dark);border:2px solid var(--c-dark);}
+.btn-ghost:hover{background:var(--c-dark);color:var(--c-white);}
+.btn svg{width:20px;height:20px;}
+.hero-stats{position:relative;z-index:2;margin-top:2.5rem;display:flex;align-items:center;justify-content:center;gap:1rem;font-size:1rem;font-weight:700;color:var(--c-dark);}
+.hero-stats .badge{padding:0.35rem 0.9rem;background:var(--c-primary);color:#fff;border-radius:50px;font-size:0.9rem;}
+.hero-gallery{position:relative;z-index:2;display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;max-width:500px;margin:2rem auto 0;}
+.hero-gallery img{width:100%;aspect-ratio:1;border-radius:var(--radius);object-fit:cover;box-shadow:var(--shadow);opacity:0.9;transition:opacity .3s;}
+.bento{position:relative;padding:5rem 2rem;max-width:1200px;margin:0 auto;}
+.bento-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:260px;gap:1.5rem;}
+.bento-card{background:var(--glass);border:1px solid var(--glass-border);border-radius:var(--radius);overflow:hidden;position:relative;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-end;padding:1.5rem;transition:transform .4s cubic-bezier(.2,1,.3,1),box-shadow .4s;}
+.bento-card:hover{transform:translateY(-8px) scale(1.02);box-shadow:var(--shadow);border-color:rgba(114,108,97,0.3);}
+.bento-card:nth-child(1){grid-column:span 2;grid-row:span 2;}
+.bento-card:nth-child(4){grid-column:span 2;}
+.bento-card h3{margin:0 0 0.25rem;font-size:1.3rem;color:var(--c-dark);}
+.bento-card p{margin:0;font-size:0.85rem;color:var(--c-muted);}
+.bento-card .spotlight{position:absolute;inset:0;background:radial-gradient(600px circle at var(--mx,50%) var(--my,50%), rgba(114,108,97,0.15), transparent 60%);opacity:0;transition:opacity .4s;}
+.bento-card:hover .spotlight{opacity:1;}
+.menu-section{padding:5rem 2rem;max-width:1200px;margin:0 auto;}
+.menu-section .section-head{text-align:center;margin-bottom:3rem;}
+.menu-section .section-head h2{font-size:clamp(2rem,5vw,3.5rem);font-weight:800;margin:0 0 1rem;letter-spacing:-1px;color:var(--c-dark);}
+.menu-section .section-head p{color:var(--c-muted);max-width:600px;margin:0 auto;}
+.swiper{margin-bottom:2rem;}
+.swiper-slide{display:flex;flex-direction:column;align-items:center;}
+.menu-card{background:var(--glass);border:1px solid var(--glass-border);border-radius:var(--radius);padding:1.5rem;width:260px;text-align:center;}
+.menu-card img{width:100%;height:160px;object-fit:cover;border-radius:16px;margin-bottom:1rem;}
+.menu-card h4{margin:0 0 0.5rem;font-size:1.1rem;color:var(--c-dark);}
+.menu-card .price{font-weight:700;color:var(--c-primary);font-size:1.1rem;}
+.menu-card button{margin-top:1rem;background:var(--c-dark);color:#fff;border:none;padding:0.6rem 1.2rem;border-radius:50px;cursor:pointer;font-weight:600;}
+.menu-card button:hover{background:#332b24;}
+.cart-sidebar{position:fixed;right:-420px;top:0;bottom:0;width:420px;background:var(--c-white);box-shadow:-10px 0 40px rgba(0,0,0,0.12);border-left:1px solid var(--glass-border);z-index:2000;transition:right .35s cubic-bezier(.2,1,.3,1);display:flex;flex-direction:column;}
+html[dir="rtl"] .cart-sidebar{right:auto;left:-420px;box-shadow:10px 0 40px rgba(0,0,0,0.12);border-right:1px solid var(--glass-border);border-left:none;}
+.cart-sidebar.open{right:0;}
+html[dir="rtl"] .cart-sidebar.open{left:0;}
+.cart-header{padding:1.5rem;border-bottom:1px solid #eee;display:flex;justify-content:space-between;align-items:center;}
+.cart-header h3{margin:0;font-size:1.2rem;}
+.close-cart{background:none;border:none;font-size:1.5rem;cursor:pointer;color:var(--c-muted);}
+.cart-items{flex:1;overflow-y:auto;padding:1.5rem;display:flex;flex-direction:column;gap:1rem;}
+.cart-item{display:flex;gap:1rem;align-items:center;border-bottom:1px solid #f2f2f2;padding-bottom:0.75rem;}
+.cart-item-info{flex:1;}
+.cart-item-name{font-weight:600;font-size:0.95rem;display:block;}
+.cart-item-meta{font-size:0.8rem;color:var(--c-muted);}
+.cart-item-qty{display:flex;align-items:center;gap:0.5rem;}
+.cart-item-qty button{background:#eee;border:none;width:26px;height:26px;border-radius:50%;cursor:pointer;font-weight:800;}
+.cart-footer{padding:1.5rem;border-top:1px solid #eee;}
+.cart-total{font-size:1.25rem;font-weight:800;color:var(--c-dark);margin-bottom:1rem;}
+.btn-order-whatsapp{width:100%;background:var(--c-primary);color:#fff;border:none;padding:1rem;border-radius:50px;font-weight:700;cursor:pointer;}
+.btn-order-whatsapp:hover{background:#5a564d;}
+.reviews{padding:3rem 2rem;background:var(--c-dark);color:#fff;}
+.marquee-wrap{overflow:hidden;mask:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent);-webkit-mask:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent);padding:1rem 0;}
+.marquee-track{display:flex;gap:2.5rem;animation:marquee 25s linear infinite;}
+@keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+.review-item{font-size:0.9rem;opacity:0.9;white-space:nowrap;display:flex;align-items:center;gap:0.5rem;}
+.rating-badge{display:inline-flex;align-items:center;gap:0.4rem;font-weight:800;font-size:1.1rem;margin-bottom:0.5rem;}
+.contact{padding:4rem 2rem;max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.15fr 1fr;gap:3rem;align-items:start;}
+.map-wrap{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--glass-border);aspect-ratio:16/9;width:100%;}
+.contact-card{background:var(--glass);border:1px solid var(--glass-border);border-radius:var(--radius);padding:2rem;}
+.contact-card h3{margin-top:0;font-size:1.5rem;color:var(--c-dark);}
+.contact-item{display:flex;gap:1rem;align-items:flex-start;margin:1.25rem 0;}
+.contact-item svg{width:22px;height:22px;color:var(--c-primary);flex-shrink:0;}
+.contact-item div{font-size:0.95rem;color:var(--c-muted);}
+.contact-item a{color:var(--c-dark);font-weight:600;}
+.qr-social{display:flex;gap:1rem;margin-top:1.5rem;align-items:center;}
+.qr-social img{width:120px;height:120px;border-radius:16px;}
+.socials{display:flex;gap:0.75rem;}
+.socials a{width:40px;height:40px;display:grid;place-items:center;border-radius:50%;background:var(--c-white);color:var(--c-dark);font-size:1.1rem;box-shadow:0 4px 12px rgba(0,0,0,0.08);transition:transform .2s;}
+.socials a:hover{transform:translateY(-3px);background:var(--c-primary);color:#fff;}
+footer{padding:3rem 2rem;text-align:center;color:var(--c-muted);font-size:0.85rem;border-top:1px solid var(--glass-border);}
+.sticky-bar{position:fixed;bottom:0;left:0;right:0;background:var(--c-dark);color:#fff;padding:1rem 2rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;z-index:1000;box-shadow:0 -10px 30px rgba(0,0,0,0.2);}
+.countdown{font-weight:700;font-size:1rem;}
+.btn-activate{background:var(--c-primary);color:#fff;border:none;padding:0.75rem 1.4rem;border-radius:50px;font-weight:700;cursor:pointer;}
+.btn-activate:hover{background:#5a564d;}
+.modal{display:none;position:fixed;inset:0;z-index:3000;background:rgba(67,57,48,0.7);backdrop-filter:blur(8px);align-items:center;justify-content:center;padding:2rem;}
+.modal.open{display:flex;}
+.modal-content{background:var(--c-white);border-radius:var(--radius);padding:2.5rem;max-width:520px;width:100%;position:relative;animation:modalUp .4s ease;}
+@keyframes modalUp{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
+.close-modal{position:absolute;top:1rem;right:1rem;background:none;border:none;font-size:1.8rem;cursor:pointer;color:var(--c-muted);}
+.modal h3{margin-top:0;font-size:1.6rem;color:var(--c-dark);}
+.tier{border:2px solid #f2f2f2;border-radius:20px;padding:1.25rem;margin:1.25rem 0;display:flex;flex-direction:column;gap:0.75rem;}
+.tier h4{margin:0;font-size:1.1rem;color:var(--c-dark);}
+.tier .price{font-size:1.5rem;font-weight:800;color:var(--c-primary);}
+.tier small{font-size:0.8rem;color:var(--c-muted);}
+.btn-tier{margin-top:auto;width:100%;background:var(--c-dark);color:#fff;border:none;padding:0.9rem;border-radius:50px;font-weight:700;cursor:pointer;}
+.btn-tier:hover{background:#332b24;}
+@media (max-width:900px){
+  .bento-grid{grid-template-columns:1fr;}
+  .bento-card:nth-child(1){grid-column:span 1;grid-row:span 1;}
+  .bento-card:nth-child(4){grid-column:span 1;}
+  .contact{grid-template-columns:1fr;}
+  .navbar{padding:1rem;}
+  .hero-gallery{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body lang="en" dir="ltr">
+<a href="#main" class="skip-link">Skip to main content</a>
+<div class="scroll-progress" id="progress"></div>
+
+<nav class="navbar" aria-label="Main navigation">
+  <div class="brand" data-lang-en="BASILICO" data-lang-ar="باسليكو">BASILICO</div>
+  <div class="nav-links">
+    <a href="#home" data-lang-en="Home" data-lang-ar="الرئيسية">Home</a>
+    <a href="#menu" data-lang-en="Menu" data-lang-ar="القائمة">Menu</a>
+    <a href="#contact" data-lang-en="Contact" data-lang-ar="اتصل بنا">Contact</a>
+    <a href="https://www.instagram.com/basilicoeg/" target="_blank" rel="noopener noreferrer" data-lang-en="Instagram" data-lang-ar="إنستغرام">Instagram</a>
+    <a href="https://www.facebook.com/basilicoeg/" target="_blank" rel="noopener noreferrer" data-lang-en="Facebook" data-lang-ar="فيسبوك">Facebook</a>
+  </div>
+  <button class="lang-toggle" id="langToggle" data-lang-en="العربية" data-lang-ar="English">العربية</button>
+</nav>
+
+<section id="home" class="hero" aria-label="Hero">
+  <div class="hero-mesh"></div>
+  <div class="hero-content">
+    <span class="kicker" data-lang-en="Pizzeria • Trattoria • Alexandria" data-lang-ar="بيتزا • تريatorias • الإسكندرية">Pizzeria • Trattoria • Alexandria</span>
+    <h1 data-lang-en="Basilico" data-lang-ar="باسليكو">Basilico</h1>
+    <p data-lang-en="A little taste of Italy, brought to the heart of Kafr Abdo. Authentic Italian and Mediterranean plates, wood-fired pizzas, and warm hospitality." data-lang-ar="نكهة إيطالية أصيلة في قلب كفر عبدو. أطباق إيطالية وبحرية متوسطية، بيتزا على الحطب، وضيافة دافئة.">A little taste of Italy, brought to the heart of Kafr Abdo. Authentic Italian and Mediterranean plates, wood-fired pizzas, and warm hospitality.</p>
+    <div class="hero-actions">
+      <a href="https://wa.me/201200003264?text=Hello%20Basilico%2C%20I%27d%20like%20to%20book/inquire." class="btn btn-primary" target="_blank" rel="noopener noreferrer"><svg data-lucide="phone"></svg><span data-lang-en="Book via WhatsApp" data-lang-ar="احجز عبر واتساب">Book via WhatsApp</span></a>
+      <a href="#menu" class="btn btn-ghost"><span data-lang-en="View Menu" data-lang-ar="عرض القائمة">View Menu</span></a>
+    </div>
+    <div class="hero-stats">
+      <span class="badge" data-lang-en="★ 4.4" data-lang-ar="★ 4.4">★ 4.4</span>
+      <span data-lang-en="1,805 reviews" data-lang-ar="١٨٠٥ تقييم">1,805 reviews</span>
+    </div>
+  </div>
+  <div class="hero-gallery" aria-label="Gallery">
+    <img src="https://lh3.googleusercontent.com/grass-cs/AL4_8Wjmi5vNqlNmT7SU11MYgwgkvJJ7EhJwNYV_EfYIg4KMRGiy-Sq-OMmYhrgnancV8xXqtMoT3wPG9V0GY3l1jUMzUVJImX1IC71zT0-R2795kyYDt7aIBOK26hVS6Wcm-FXwyLP0OA" alt="Basilico interior" onerror="this.style.display='none'">
+    <img src="https://lookaside.instagram.com/seo/google_widget/crawler/?media_id=3139396694372840607" alt="Basilico dish" onerror="this.style.display='none'">
+    <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1a/b6/59/76/basilico.jpg?w=500&h=-1&s=1" alt="Basilico pizza" onerror="this.style.display='none'">
+    <img src="https://lookaside.instagram.com/seo/google_widget/crawler/?media_id=3487306339178268851" alt="Basilico plate" onerror="this.style.display='none'">
+    <img src="https://basilicoeg.com/wp-content/uploads/2023/10/dsfdsfsdf.jpg" alt="Basilico food" onerror="this.style.display='none'">
+    <img src="https://lookaside.fbsbx.com/lookaside/crawler/media/?media_id=3167116150055486" alt="Basilico venue" onerror="this.style.display='none'">
+  </div>
+</section>
+
+<section class="bento" aria-label="Highlights">
+  <div class="bento-grid">
+    <article class="bento-card" data-aos="fade-up" data-aos-delay="100">
+      <div class="spotlight"></div>
+      <h3 data-lang-en="Wood-Fired Pizza" data-lang-ar="بيتزا على الحطب">Wood-Fired Pizza</h3>
+      <p data-lang-en="Authentic Neapolitan style with imported Italian flour." data-lang-ar="أسلوب نابولياني أصيل مع دقيق إيطالي مستورد.">Authentic Neapolitan style with imported Italian flour.</p>
+    </article>
+    <article class="bento-card" data-aos="fade-up" data-aos-delay="200">
+      <div class="spotlight"></div>
+      <h3 data-lang-en="Mediterranean Pasta" data-lang-ar="معكرونة متوسطية">Mediterranean Pasta</h3>
+      <p data-lang-en="Handmade pasta tossed in seasonal Mediterranean sauces." data-lang-ar="معكرونة مصنوعة يدويًا مع صلصات موسمية متوسطية.">Handmade pasta tossed in seasonal Mediterranean sauces.</p>
+    </article>
+    <article class="bento-card" data-aos="fade-up" data-aos-delay="300">
+      <div class="spotlight"></div>
+      <h3 data-lang-en="Cozy Corner" data-lang-ar="ركن مريح">Cozy Corner</h3>
+      <p data-lang-en="A quiet table, good coffee, and time to pause." data-lang-ar="طاولة هادئة، قهوة جيدة، ووقت للاستراحة.">A quiet table, good coffee, and time to pause.</p>
+    </article>
+    <article class="bento-card" data-aos="fade-up" data-aos-delay="400">
+      <div class="spotlight"></div>
+      <h3 data-lang-en="Kafr Abdo Location" data-lang-ar="موقع كفر عبدو">Kafr Abdo Location</h3>
+      <p data-lang-en="Villa 9, Kafr Abdo, Alexandria, Egypt." data-lang-ar="فيلا 9، كفر عبدو، الإسكندرية، مصر.">Villa 9, Kafr Abdo, Alexandria, Egypt.</p>
+    </article>
+    <article class="bento-card" data-aos="fade-up" data-aos-delay="500">
+      <div class="spotlight"></div>
+      <h3 data-lang-en="Opening Hours" data-lang-ar="ساعات العمل">Opening Hours</h3>
+      <p data-lang-en="Daily 8:00 AM – 12:00 AM." data-lang-ar="يوميًا ٨:٠٠ ص – ١٢:٠٠ م.">Daily 8:00 AM – 12:00 AM.</p>
+    </article>
+  </div>
+</section>
+
+<section id="menu" class="menu-section" aria-label="Menu">
+  <div class="section-head">
+    <h2 data-lang-en="Interactive Menu" data-lang-ar="القائمة التفاعلية">Interactive Menu</h2>
+    <p data-lang-en="Pick your dishes, watch the total, and order directly to our kitchen via WhatsApp." data-lang-ar="اختر أطباقك، شاهد المجموع، واطلب مباشرة إلى مطبخنا عبر واتساب.">Pick your dishes, watch the total, and order directly to our kitchen via WhatsApp.</p>
+  </div>
+  <div class="swiper" id="menuSwiper">
+    <div class="swiper-wrapper">
+      <div class="swiper-slide">
+        <div class="menu-card">
+          <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1a/b6/59/76/basilico.jpg?w=500&h=-1&s=1" alt="Margherita" onerror="this.style.display='none'">
+          <h4 data-lang-en="Margherita" data-lang-ar="مارgherita">Margherita</h4>
+          <p class="price" data-price="180" data-lang-en="180 EGP" data-lang-ar="١٨٠ ج.م">180 EGP</p>
+          <button type="button" class="add-to-cart" data-name="Margherita" data-price="180"><span data-lang-en="Add" data-lang-ar="أضف">Add</span></button>
+        </div>
+      </div>
+      <div class="swiper-slide">
+        <div class="menu-card">
+          <img src="https://lookaside.instagram.com/seo/google_widget/crawler/?media_id=3139396694372840607" alt="Pasta" onerror="this.style.display='none'">
+          <h4 data-lang-en="Penne Arrabbiata" data-lang-ar="بينه أرابياتا">Penne Arrabbiata</h4>
+          <p class="price" data-price="160" data-lang-en="160 EGP" data-lang-ar="١٦٠ ج.م">160 EGP</p>
+          <button type="button" class="add-to-cart" data-name="Penne Arrabbiata" data-price="160"><span data-lang-en="Add" data-lang-ar="أضف">Add</span></button>
+        </div>
+      </div>
+      <div class="swiper-slide">
+        <div class="menu-card">
+          <img src="https://lookaside.instagram.com/seo/google_widget/crawler/?media_id=3487306339178268851" alt="Tiramisu" onerror="this.style.display='none'">
+          <h4 data-lang-en="Tiramisu" data-lang-ar="تيراميسو">Tiramisu</h4>
+          <p class="price" data-price="95" data-lang-en="95 EGP" data-lang-ar="٩٥ ج.م">95 EGP</p>
+          <button type="button" class="add-to-cart" data-name="Tiramisu" data-price="95"><span data-lang-en="Add" data-lang-ar="أضف">Add</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="reviews" aria-label="Reviews">
+  <div class="rating-badge" data-lang-en="★ 4.4 · 1,805 Reviews" data-lang-ar="★ ٤.٤ · ١٨٠٥ تقييم">★ 4.4 · 1,805 Reviews</div>
+  <div class="marquee-wrap">
+    <div class="marquee-track" id="reviewTrack"></div>
+  </div>
+</section>
+
+<section id="contact" class="contact" aria-label="Contact">
+  <div class="map-wrap">
+    <iframe src="https://maps.google.com/maps?q=Basilico+9+Mahmoud+Abou+El-Ola+Mosque+St%2C+Abu+an+Nawatir%2C+Sidi+Gaber%2C+Alexandria+Governorate+5433123%2C+Egypt&t=&z=15&ie=UTF8&iwloc=&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" style="border:0;" allowfullscreen="" aria-hidden="true"></iframe>
+  </div>
+  <div class="contact-card">
+    <h3 data-lang-en="Visit Us" data-lang-ar="زرنا">Visit Us</h3>
+    <div class="contact-item">
+      <svg data-lucide="map-pin"></svg>
+      <div data-lang-en="Villa 9, Kafr Abdo, Alexandria, Egypt" data-lang-ar="فيلا 9، كفر عبدو، الإسكندرية، مصر">Villa 9, Kafr Abdo, Alexandria, Egypt</div>
+    </div>
+    <div class="contact-item">
+      <svg data-lucide="phone"></svg>
+      <div><a href="tel:+201200003264" data-lang-en="+20 120 000 3264" data-lang-ar="+٢٠ ١٢٠ ٠٠٠ ٣٢٦٤">+20 120 000 3264</a></div>
+    </div>
+    <div class="contact-item">
+      <svg data-lucide="mail"></svg>
+      <div><a href="mailto:info@basilicoeg.com" data-lang-en="info@basilicoeg.com">info@basilicoeg.com</a></div>
+    </div>
+    <div class="qr-social">
+      <img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=https%3A//abdelrahmanghareebbusiness-creator.github.io/demos/basilico/" alt="QR Code Basilico">
+      <div class="socials">
+        <a href="https://www.instagram.com/basilicoeg/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg data-lucide="instagram"></svg></a>
+        <a href="https://www.facebook.com/basilicoeg/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg data-lucide="facebook"></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p data-lang-en="© 2026 Basilico · Pizzeria Trattoria · Designed by GHAREEB Digital Studio" data-lang-ar="© ٢٠٢٦ باسليكو · بيتزا تريatorias · تصميم غريب ديجيتال ستوديو">© 2026 Basilico · Pizzeria Trattoria · Designed by GHAREEB Digital Studio</p>
+</footer>
+
+<div class="sticky-bar" id="stickyBar">
+  <span class="countdown" id="countdown">7 days left to activate</span>
+  <button class="btn-activate" id="openModal" data-lang-en="Activate Now" data-lang-ar="فعل الآن">Activate Now</button>
+</div>
+
+<div class="modal" id="pricingModal">
+  <div class="modal-content">
+    <button class="close-modal" id="closeModal">&times;</button>
+    <h3 data-lang-en="Activation Packages for Basilico" data-lang-ar="باقات تفعيل لباسليكو">Activation Packages for Basilico</h3>
+    <div class="tier">
+      <h4 data-lang-en="Tier 1 — Digital Presence" data-lang-ar="المستوى 1 — الحضور الرقمي">Tier 1 — Digital Presence</h4>
+      <div class="price">3,500 EGP</div>
+      <small data-lang-en="Custom website + SEO + WhatsApp integration." data-lang-ar="موقع مخصص + تحسين محركات البحث + تكامل واتساب.">Custom website + SEO + WhatsApp integration.</small>
+      <button class="btn-tier" data-lang-en="Activate Tier 1 via WhatsApp" data-lang-ar="تفعيل المستوى 1 عبر واتساب">Activate Tier 1 via WhatsApp</button>
+    </div>
+    <div class="tier">
+      <h4 data-lang-en="Tier 2 — Maps & NFC" data-lang-ar="المستوى 2 — خرائط و NFC">Tier 2 — Maps & NFC</h4>
+      <div class="price">6,000 EGP</div>
+      <small data-lang-en="Everything in Tier 1 + Google Maps optimization + NFC stand." data-lang-ar="كل شيء في المستوى 1 + تحسين خرائط جوجل + حامل NFC.">Everything in Tier 1 + Google Maps optimization + NFC stand.</small>
+      <button class="btn-tier" data-lang-en="Activate Tier 2 via WhatsApp" data-lang-ar="تفعيل المستوى 2 عبر واتساب">Activate Tier 2 via WhatsApp</button>
+    </div>
+    <div class="tier">
+      <h4 data-lang-en="Tier 3 — VIP + Sheets" data-lang-ar="المستوى 3 — فيبي + جداول">Tier 3 — VIP + Sheets</h4>
+      <div class="price">9,500 EGP</div>
+      <small data-lang-en="Everything in Tier 2 + VIP support + order tracking sheets." data-lang-ar="كل شيء في المستوى 2 + دعم فيبي + جداول تتبع الطلبات.">Everything in Tier 2 + VIP support + order tracking sheets.</small>
+      <button class="btn-tier" data-lang-en="Activate Tier 3 via WhatsApp" data-lang-ar="تفعيل المستوى 3 عبر واتساب">Activate Tier 3 via WhatsApp</button>
+    </div>
+  </div>
+</div>
+
+<div class="cart-sidebar" id="cart">
+  <div class="cart-header">
+    <h3 data-lang-en="Your Order" data-lang-ar="طلبك">Your Order</h3>
+    <button class="close-cart" id="closeCart">&times;</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-footer">
+    <div class="cart-total"><span data-lang-en="Total" data-lang-ar="المجموع">Total</span>: <span id="cartTotal">0 EGP</span></div>
+    <button class="btn-order-whatsapp" id="checkoutWhatsApp"><span data-lang-en="Order via WhatsApp" data-lang-ar="اطلب عبر واتساب">Order via WhatsApp</span></button>
+  </div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "Basilico",
+  "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1a/b6/59/76/basilico.jpg?w=500&h=-1&s=1",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "9 Mahmoud Abou El-Ola Mosque St",
+    "addressLocality": "Abu an Nawatir, Sidi Gaber",
+    "addressRegion": "Alexandria Governorate",
+    "postalCode": "5433123",
+    "addressCountry": "EG"
+  },
+  "telephone": "+201200003264",
+  "email": "info@basilicoeg.com",
+  "priceRange": "$$",
+  "servesCuisine": "Italian, Mediterranean",
+  "openingHoursSpecification": {
+    "@type": "OpeningHoursSpecification",
+    "opens": "08:00",
+    "closes": "00:00"
+  },
+  "sameAs": [
+    "https://www.facebook.com/basilicoeg/",
+    "https://www.instagram.com/basilicoeg/"
+  ]
+}
+</script>
+
+<script>
+window.addEventListener('DOMContentLoaded', () => {
+  lucide.createIcons();
+  AOS.init({ once: true, duration: 800, easing: 'ease-out' });
+
+  const htmlEl = document.documentElement;
+  const langBtn = document.getElementById('langToggle');
+  let currentLang = 'en';
+
+  function setLang(lang) {
+    currentLang = lang;
+    htmlEl.lang = lang;
+    htmlEl.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    langBtn.textContent = lang === 'ar' ? 'English' : 'العربية';
+    document.querySelectorAll('[data-lang-en], [data-lang-ar]').forEach(el => {
+      el.textContent = lang === 'ar' ? (el.getAttribute('data-lang-ar') || el.getAttribute('data-lang-en')) : (el.getAttribute('data-lang-en') || el.getAttribute('data-lang-ar'));
+    });
+  }
+
+  langBtn.addEventListener('click', () => setLang(currentLang === 'en' ? 'ar' : 'en'));
+
+  window.addEventListener('scroll', () => {
+    const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+    const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    document.getElementById('progress').style.width = (winScroll / height * 100) + '%';
+  });
+
+  document.querySelectorAll('.bento-card').forEach(card => {
+    card.addEventListener('mousemove', e => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      card.style.setProperty('--mx', (x / rect.width * 100) + '%');
+      card.style.setProperty('--my', (y / rect.height * 100) + '%');
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.setProperty('--mx', '50%');
+      card.style.setProperty('--my', '50%');
+    });
+  });
+
+  const reviews = [
+    { text: 'Best pizza in Alexandria!', author: 'Ahmed M.' },
+    { text: 'Amazing pasta and cozy vibe.', author: 'Layla S.' },
+    { text: 'Authentic taste of Italy.', author: 'Omar K.' },
+    { text: 'Great coffee and service.', author: 'Nour H.' },
+    { text: 'Highly recommend the Margherita.', author: 'Samir Y.' }
+  ];
+  const track = document.getElementById('reviewTrack');
+  const items = reviews.map(r => {
+    const div = document.createElement('div');
+    div.className = 'review-item';
+    const icon = document.createElement('span');
+    icon.textContent = '★';
+    const content = document.createElement('span');
+    content.textContent = '"' + r.text + '" — ' + r.author;
+    div.appendChild(icon);
+    div.appendChild(content);
+    return div;
+  });
+  [...items, ...items].forEach(item => track.appendChild(item));
+
+  const cart = {};
+  const cartItemsEl = document.getElementById('cartItems');
+  const cartTotalEl = document.getElementById('cartTotal');
+  const cartSidebar = document.getElementById('cart');
+
+  function renderCart() {
+    cartItemsEl.textContent = '';
+    let total = 0;
+    Object.values(cart).forEach(item => {
+      total += item.price * item.qty;
+      const wrap = document.createElement('div');
+      wrap.className = 'cart-item';
+      const img = document.createElement('div');
+      img.style.width = '48px'; img.style.height = '48px'; img.style.borderRadius = '10px'; img.style.background = '#eee'; img.style.flexShrink = '0';
+      const info = document.createElement('div'); info.className = 'cart-item-info';
+      const name = document.createElement('span'); name.className = 'cart-item-name'; name.textContent = item.name;
+      const meta = document.createElement('span'); meta.className = 'cart-item-meta'; meta.textContent = item.price.toLocaleString() + ' EGP';
+      const qty = document.createElement('div'); qty.className = 'cart-item-qty';
+      const dec = document.createElement('button'); dec.textContent = '−';
+      dec.addEventListener('click', () => { if (item.qty > 1) item.qty--; else delete cart[item.name]; renderCart(); });
+      const qNum = document.createElement('span'); qNum.textContent = item.qty;
+      const inc = document.createElement('button'); inc.textContent = '+';
+      inc.addEventListener('click', () => { item.qty++; renderCart(); });
+      qty.appendChild(dec); qty.appendChild(qNum); qty.appendChild(inc);
+      info.appendChild(name); info.appendChild(meta);
+      wrap.appendChild(img); wrap.appendChild(info); wrap.appendChild(qty);
+      cartItemsEl.appendChild(wrap);
+    });
+    cartTotalEl.textContent = total.toLocaleString() + ' EGP';
+  }
+
+  document.querySelectorAll('.add-to-cart').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const name = btn.getAttribute('data-name');
+      const price = parseFloat(btn.getAttribute('data-price'));
+      if (!cart[name]) cart[name] = { name, price, qty: 0 };
+      cart[name].qty++;
+      renderCart();
+      cartSidebar.classList.add('open');
+    });
+  });
+
+  document.getElementById('closeCart').addEventListener('click', () => cartSidebar.classList.remove('open'));
+  document.getElementById('checkoutWhatsApp').addEventListener('click', () => {
+    let msg = 'Hello Basilico, I want to order:%0A';
+    Object.values(cart).forEach(item => {
+      msg += '- ' + item.name + ' x' + item.qty + ' (%0A';
+    });
+    msg += '%0A*Total:* ' + cartTotalEl.textContent;
+    window.open('https://wa.me/201200003264?text=' + encodeURIComponent(msg), '_blank');
+  });
+
+  const start = new Date();
+  const end = new Date(start.getTime() + 7 * 24 * 60 * 60 * 1000);
+  const countdownEl = document.getElementById('countdown');
+  function updateCountdown() {
+    const now = new Date();
+    const diff = end - now;
+    if (diff <= 0) { countdownEl.textContent = 'Offer expired'; return; }
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    countdownEl.textContent = days + ' days left to activate';
+  }
+  setInterval(updateCountdown, 60000);
+  updateCountdown();
+
+  const modal = document.getElementById('pricingModal');
+  const openModal = document.getElementById('openModal');
+  const closeModal = document.getElementById('closeModal');
+  openModal.addEventListener('click', () => modal.classList.add('open'));
+  closeModal.addEventListener('click', () => modal.classList.remove('open'));
+  window.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
+
+  document.querySelectorAll('.btn-tier').forEach(btn => {
+    btn.addEventListener('click', function() {
+      const tier = this.textContent.includes('Tier 1') ? 'Tier 1' : this.textContent.includes('Tier 2') ? 'Tier 2' : 'Tier 3';
+      const text = 'Hello GHAREEB, I want to activate ' + tier + ' for Basilico';
+      window.open('https://wa.me/+201022670393?text=' + encodeURIComponent(text), '_blank');
+    });
+  });
+
+  new Swiper('#menuSwiper', {
+    slidesPerView: 1,
+    spaceBetween: 16,
+    breakpoints: { 640: { slidesPerView: 2 }, 1024: { slidesPerView: 3 } },
+    loop: true,
+    autoplay: { delay: 3000, disableOnInteraction: false }
+  });
+});
+</script>
+</body>
+</html>
