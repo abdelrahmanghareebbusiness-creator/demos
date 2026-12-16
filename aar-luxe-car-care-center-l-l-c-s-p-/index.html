@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://unpkg.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https: data: blob:; frame-src https://maps.google.com https://www.google.com;">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AAR LUXE CAR CARE CENTER - L.L.C - S.P.C</title>
+  <!-- Open Graph -->
+  <meta property="og:title" content="AAR LUXE CAR CARE CENTER - L.L.C - S.P.C">
+  <meta property="og:description" content="Luxury car maintenance and detailing in Abu Dhabi, UAE. 4.8 rating, 413 reviews.">
+  <meta property="og:image" content="https://lh3.googleusercontent.com/grass-cs/AL4_8Why1R82SkFNafdMZ5A7E4qUfNxMngek2OdZ5mZX2_-vSJwzAH81A1qMVtJPxPT54C1yopJlHVwcTIECxsp4sImr77s5A0r5aokvSu1wJEKV8yiFKTf3FvI3TqzBvIRVdjXo-rAb">
+  <meta property="og:url" content="https://abdelrahmanghareebbusiness-creator.github.io/demos/aar-luxe-car-care-center-l-l-c-s-p-">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://abdelrahmanghareebbusiness-creator.github.io/demos/aar-luxe-car-care-center-l-l-c-s-p-">
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Plus+Jakarta+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <!-- CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/lucide@latest/icon.css">
+  <style>
+    :root {
+      --color-dark: #222831;
+      --color-brown: #605B54;
+    }
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--color-dark);
+      color: #fff;
+    }
+    h1, h2, h3 {
+      font-family: 'Cairo', serif;
+      color: var(--color-brown);
+    }
+    .language-toggle {
+      position: fixed;
+      top: 10px;
+      right: 10px;
+      z-index: 1000;
+    }
+    .language-toggle button {
+      background: var(--color-brown);
+      color: #fff;
+      border: none;
+      padding: 6px 10px;
+      margin-left: 5px;
+      cursor: pointer;
+    }
+    .rtl {
+      direction: rtl;
+      text-align: right;
+    }
+    #hero {
+      position: relative;
+      height: 100vh;
+      background: linear-gradient(135deg, var(--color-dark) 0%, var(--color-brown) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    #hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: url('https://lh3.googleusercontent.com/grass-cs/AL4_8Why1R82SkFNafdMZ5A7E4qUfNxMngek2OdZ5mZX2_-vSJwzAH81A1qMVtJPxPT54C1yopJlHVwcTIECxsp4sImr77s5A0r5aokvSu1wJEKV8yiFKTf3FvI3TqzBvIRVdjXo-rAb') no-repeat center/cover;
+      opacity: 0.2;
+      z-index: -1;
+    }
+    #hero-content {
+      position: relative;
+      text-align: center;
+      max-width: 800px;
+      padding: 20px;
+    }
+    #hero-content h1 {
+      font-size: 3rem;
+      margin: 0;
+    }
+    #hero-content p {
+      font-size: 1.2rem;
+      margin-top: 10px;
+    }
+    #hero-content .countdown {
+      margin-top: 20px;
+      font-size: 1.5rem;
+    }
+    #services {
+      padding: 40px 20px;
+    }
+    #services h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .services-list {
+      list-style: none;
+      padding: 0;
+      max-width: 800px;
+      margin: auto;
+    }
+    .services-list li {
+      background: var(--color-brown);
+      margin: 10px 0;
+      padding: 15px;
+      border-radius: 8px;
+    }
+    #reviews-marquee {
+      overflow-x: auto;
+      white-space: nowrap;
+      padding: 10px;
+      background: var(--color-brown);
+      color: #fff;
+    }
+    #reviews-marquee::before {
+      content: "★ 4.8 (413) ★";
+      font-size: 1.5rem;
+      margin-right: 10px;
+    }
+    #map {
+      width: 100%;
+      height: 300px;
+      margin: 30px 0;
+    }
+    #qr {
+      display: block;
+      margin: 20px auto;
+    }
+    .sticky-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--color-brown);
+      color: #fff;
+      text-align: center;
+      padding: 10px 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .sticky-bar .countdown {
+      font-size: 1.2rem;
+    }
+    .sticky-bar .activate-btn {
+      background: #fff;
+      color: var(--color-dark);
+      border: none;
+      padding: 8px 16px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    #modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.5);
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+    }
+    #modal .content {
+      background: var(--color-dark);
+      color: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      max-width: 400px;
+      width: 90%;
+    }
+    #modal .close {
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 1.5rem;
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      cursor: pointer;
+    }
+    #before-after {
+      position: relative;
+      width: 100%;
+      max-width: 800px;
+      margin: 40px auto;
+      overflow: hidden;
+    }
+    #before-after img {
+      width: 100%;
+      display: block;
+    }
+    #booking-btn {
+      display: inline-block;
+      margin: 30px;
+      padding: 12px 24px;
+      background: var(--color-brown);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 4px;
+      rel="noopener noreferrer";
+    }
+    #booking-btn:hover {
+      background: var(--color-dark);
+    }
+  </style>
+</head>
+<body class="ltr">
+  <!-- Language toggle -->
+  <div class="language-toggle">
+    <button id="lang-en">EN</button>
+    <button id="lang-ar">AR</button>
+  </div>
+
+  <!-- Hero -->
+  <div id="hero">
+    <div id="hero-content">
+      <h1>AAR LUXE CAR CARE CENTER</h1>
+      <p>Luxury Car Maintenance & Detailing in Abu Dhabi</p>
+      <div class="countdown" id="countdown">Opening in: 7 days</div>
+      <a href="https://wa.me/971545933331?text=Hello%20AAR%20LUXE%20CAR%20CARE%20CENTER%20-%20L.L.C%20-%20S.P.C%2C%20I%27d%20like%20to%20book/inquire" class="booking-btn" id="booking-btn" rel="noopener noreferrer">Book Now</a>
+    </div>
+  </div>
+
+  <!-- Services -->
+  <section id="services">
+    <h2>Our Services</h2>
+    <ul class="services-list">
+      <li>Dižert Diamond – Car Wrapping & Detailing</li>
+      <li>Car Suspension Repair</li>
+      <li>Oil Change</li>
+      <li>Brake Pad Replacement</li>
+      <li>Air Conditioning Service</li>
+      <li>Spark Plug Replacement</li>
+      <li>Water Pump Replacement</li>
+      <li>Reviews</li>
+      <li>Company Info</li>
+    </ul>
+  </section>
+
+  <!-- Reviews Marquee -->
+  <marquee id="reviews-marquee" scrollamount="4" behavior="scroll" direction="left">
+  </marquee>
+
+  <!-- Map -->
+  <div id="map" aria-label="Google Map"></div>
+
+  <!-- QR Code -->
+  <img id="qr" src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=https%3A//abdelrahmanghareebbusiness-creator.github.io/demos/aar-luxe-car-care-center-l-l-c-s-p-/" alt="QR Code">
+
+  <!-- Before/After Slider -->
+  <div id="before-after">
+    <img id="before" src="https://lookaside.instagram.com/seo/google_widget/crawler/?media_id=3831773921348363630" alt="Before">
+    <img id="after" src="https://lookaside.instagram.com/seo/google_widget/crawler/?media_id=3836830960948795831" style="display:none;" alt="After">
+    <div style="position:absolute; top:0; left:0; right:0; bottom:0; opacity:0;" id="slider"></div>
+  </div>
+
+  <!-- Sticky Bottom Activation Bar -->
+  <div class="sticky-bar" id="sticky-bar">
+    <div class="countdown" id="countdown-bar">Opening in: 7 days</div>
+    <button class="activate-btn" id="activate-btn" rel="noopener noreferrer">Activate Offer</button>
+  </div>
+
+  <!-- Modal -->
+  <div id="modal" role="dialog" aria-modal="true">
+    <div class="content">
+      <button class="close" id="close-modal" aria-label="Close modal">&times;</button>
+      <h3>Pricing Tiers</h3>
+      <p><span><strong>Tier 1:</strong></span> $450</p>
+      <p><span><strong>Tier 2 (+Google Maps & QR):</strong></span> $750</p>
+      <p><span><strong>Tier 3 (VIP + Sheets):</strong></span> $1,150</p>
+      <a href="https://wa.me/+201022670393?text=Hello%20GHAREEB,%20I%20want%20to%20activate%20Tier%201%20for%20AAR%20LUXE%20CAR%20CARE%20CENTER%20-%20L.L.C%20-%20S.P.C" class="activate-btn" id="tier1" rel="noopener noreferrer">Tier 1</a>
+      <a href="https://wa.me/+201022670393?text=Hello%20GHAREEB,%20I%20want%20to%20activate%20Tier%202%20for%20AAR%20LUXE%20CAR%20CARE%20CENTER%20-%20L.L.C%20-%20S.P.C" class="activate-btn" id="tier2" rel="noopener noreferrer">Tier 2</a>
+      <a href="https://wa.me/+201022670393?text=Hello%20GHAREEB,%20I%20want%20to%20activate%20Tier%203%20for%20AAR%20LUXE%20CAR%20CARE%20CENTER%20-%20L.L.C%20-%20S.P.C" class="activate-btn" id="tier3" rel="noopener noreferrer">Tier 3</a>
+    </div>
+  </div>
+
+  <!-- LocalBusiness JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "AAR LUXE CAR CARE CENTER - L.L.C - S.P.C",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8Why1R82SkFNafdMZ5A7E4qUfNxMngek2OdZ5mZX2_-vSJwzAH81A1qMVtJPxPT54C1yopJlHVwcTIECxsp4sImr77s5A0r5aokvSu1wJEKV8yiFKTf3FvI3TqzBvIRVdjXo-rAb",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "24°21'10.8"N 54°29'33.5"E, Musaffah - M37",
+      "addressLocality": "Abu Dhabi",
+      "addressRegion": "Abu Dhabi",
+      "postalCode": "None",
+      "addressCountry": "AE"
+    },
+    "telephone": "+971545933331",
+    "priceRange": "$$",
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+        "opens": "08:00",
+        "closes": "20:00"
+      }
+    ],
+    "url": "https://abdelrahmanghareebbusiness-creator.github.io/demos/aar-luxe-car-care-center-l-l-c-s-p-/",
+    "sameAs": [
+      "https://www.facebook.com",
+      "https://www.instagram.com"
+    ]
+  }
+  </script>
+
+  <!-- AOS, Swiper, Lucide -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+
+  <script>
+    /* Language toggle */
+    document.getElementById('lang-en').addEventListener('click', () => {
+      document.body.classList.remove('rtl');
+      document.body.classList.add('ltr');
+    });
+    document.getElementById('lang-ar').addEventListener('click', () => {
+      document.body.classList.remove('ltr');
+      document.body.classList.add('rtl');
+    });
+
+    /* Countdown */
+    function updateCountdown() {
+      const now = new Date();
+      const target = new Date('2026-01-01T00:00:00'); // placeholder 7 days from now
+      const diff = target - now;
+      const days = Math.ceil(diff / (1000 * 60 * 60 * 24));
+      document.getElementById('countdown').textContent = `Opening in: ${days} days`;
+      document.getElementById('countdown-bar').textContent = `Opening in: ${days} days`;
+    }
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    /* Activate modal */
+    document.getElementById('activate-btn').addEventListener('click', () => {
+      document.getElementById('modal').style.display = 'flex';
+    });
+    document.getElementById('close-modal').addEventListener('click', () => {
+      document.getElementById('modal').style.display = 'none';
+    });
+
+    /* Before/After slider */
+    const beforeImg = document.getElementById('before');
+    const afterImg = document.getElementById('after');
+    const slider = document.getElementById('slider');
+    let dragging = false;
+    slider.addEventListener('mousedown', (e) => {
+      dragging = true;
+      e.preventDefault();
+    });
+    document.addEventListener('mousemove', (e) => {
+      if (!dragging) return;
+      const percent = Math.min(Math.max(e.clientX / window.innerWidth, 0), 1);
+      slider.style.width = `${percent * 100}%`;
+      beforeImg.style.display = percent > 0.5 ? 'block' : 'none';
+      afterImg.style.display = percent <= 0.5 ? 'block' : 'none';
+    });
+    document.addEventListener('mouseup', () => dragging = false);
+
+    /* AOS init */
+    AOS.init({
+      duration: 800,
+      easing: 'ease-out-cubic',
+      once: true
+    });
+
+    /* Build reviews marquee */
+    const marquee = document.getElementById('reviews-marquee');
+    const wrapper = document.createElement('div');
+    const reviews = [
+      '⭐️⭐️⭐️⭐️⭐️ Excellent service, highly recommend!',
+      '⭐️⭐️⭐️⭐️ Great attention to detail, fast turnaround.',
+      '⭐️⭐️⭐️⭐️⭐️ Professional and friendly staff.'
+    ];
+    reviews.forEach(text => {
+      const span = document.createElement('span');
+      span.textContent = text;
+      span.style.display = 'inline-block';
+      span.style.whiteSpace = 'nowrap';
+      wrapper.appendChild(span);
+    });
+    marquee.appendChild(wrapper);
+    marquee.scrollamount = 4;
+    marquee.behavior = 'scroll';
+    marquee.direction = 'left';
+
+    /* Sticky bar countdown update (same as above) */
+  </script>
+</body>
+</html>
