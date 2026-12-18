@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://unpkg.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https: data: blob:; frame-src https://maps.google.com https://www.google.com;">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+
+  <style>html,body{max-width:100vw;overflow-x:hidden;scroll-behavior:smooth;}</style>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TSN Dermatology Skin Specialist Clinic - Dermatologist in Singapore</title>
+    <meta name="description" content="Founded in 1996 at Gleneagles Medical Centre. Over 60 years of combined dermatology experience specializing in medical, surgical, and cosmetic skin care.">
+    <meta property="og:title" content="TSN Dermatology Skin Specialist Clinic - Dermatologist in Singapore">
+    <meta property="og:description" content="Expert dermatologic care at Gleneagles Medical Centre since 1996. Book a consultation today.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=1400&q=85">
+    <meta property="og:type" content="website">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b',
+                            950: '#022c22'
+                        },
+                        sand: {
+                            50: '#fafaf9',
+                            100: '#f5f5f4',
+                            200: '#e7e5e4',
+                            800: '#292524'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        h1, h2, h3, .font-serif { font-family: 'Playfair Display', serif; }
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+        .bento-card {
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .bento-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px -15px rgba(5, 150, 105, 0.15);
+        }
+    </style>
+
+    <!-- LocalBusiness Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "MedicalClinic",
+      "name": "TSN Dermatology Skin Specialist Clinic - Dermatologist in Singapore",
+      "image": "https://skinhealthsg.com.sg/wp-content/uploads/2026/12/img-welcome.webp",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "6 Napier Rd, #07-08 Gleneagles Medical Centre",
+        "addressLocality": "Singapore",
+        "postalCode": "258499",
+        "addressCountry": "SG"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 1.3065,
+        "longitude": 103.8222
+      },
+      "url": "https://skinhealthsg.com.sg/",
+      "telephone": "+6564766821",
+      "priceRange": "Consultation",
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          "opens": "09:00",
+          "closes": "17:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Saturday"],
+          "opens": "09:00",
+          "closes": "13:00"
+        }
+      ]
+    }
+    </script>
+</head>
+<body class="bg-sand-50 text-sand-800 antialiased selection:bg-brand-100 selection:text-brand-900">
+
+    <!-- Top Announcement Bar -->
+    <div class="bg-brand-900 text-white text-xs py-2 px-4 text-center font-medium">
+        <span class="inline-flex items-center gap-1.5">
+            <i data-lucide="map-pin" class="w-3.5 h-3.5 text-brand-300"></i> 6 Napier Rd, #07-08 Gleneagles Medical Centre, Singapore 258499
+            <span class="mx-2 text-brand-600">|</span>
+            <i data-lucide="phone" class="w-3.5 h-3.5 text-brand-300"></i> +65 6476 6821
+        </span>
+    </div>
+
+    <!-- Sticky Header & Navigation -->
+    <header class="sticky top-0 z-50 glass-nav border-b border-sand-200/60 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="#home" data-nav-page="home" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-brand-900 text-white flex items-center justify-center font-serif text-xl font-bold shadow-md group-hover:bg-brand-800 transition-colors">
+                        T
+                    </div>
+                    <div>
+                        <span class="font-serif text-lg font-bold tracking-tight text-brand-950 block leading-tight">TSN Dermatology</span>
+                        <span class="text-[11px] font-medium tracking-widest uppercase text-brand-700 block">Skin Specialist Clinic</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Nav -->
+                <nav class="hidden md:flex items-center gap-8">
+                    <button data-nav-page="home" class="nav-link font-medium text-sm text-brand-950 hover:text-brand-700 transition-colors py-2 border-b-2 border-brand-700">Home</button>
+                    <button data-nav-page="services" class="nav-link font-medium text-sm text-sand-800 hover:text-brand-700 transition-colors py-2 border-b-2 border-transparent">Treatments</button>
+                    <button data-nav-page="about" class="nav-link font-medium text-sm text-sand-800 hover:text-brand-700 transition-colors py-2 border-b-2 border-transparent">Our Specialists</button>
+                    <button data-nav-page="contact" class="nav-link font-medium text-sm text-sand-800 hover:text-brand-700 transition-colors py-2 border-b-2 border-transparent">Contact & Map</button>
+                </nav>
+
+                <!-- Desktop CTA -->
+                <div class="hidden md:flex items-center gap-3">
+                    <a href="tel:+6564766821" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-sand-300 text-xs font-semibold text-sand-900 hover:bg-sand-100 transition-colors">
+                        <i data-lucide="phone-call" class="w-3.5 h-3.5 text-brand-700"></i> Call Clinic
+                    </a>
+                    <button data-nav-page="contact" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-900 text-white text-xs font-semibold shadow-lg shadow-brand-900/20 hover:bg-brand-800 transition-all">
+                        <i data-lucide="calendar" class="w-3.5 h-3.5"></i> Book Consultation
+                    </button>
+                </div>
+
+                <!-- Mobile Hamburger Button -->
+                <button id="mobile-menu-btn" class="md:hidden p-2 rounded-xl text-sand-800 hover:bg-sand-200 transition-colors" aria-label="Toggle Mobile Menu">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer -->
+        <div id="mobile-drawer" class="hidden md:hidden absolute top-full left-0 w-full bg-white/95 backdrop-blur-2xl border-b border-sand-200 shadow-2xl px-6 py-6 space-y-4">
+            <button data-nav-page="home" class="mobile-nav-link block w-full text-left font-semibold text-brand-950 py-2 border-b border-sand-100">Home</button>
+            <button data-nav-page="services" class="mobile-nav-link block w-full text-left font-semibold text-sand-800 py-2 border-b border-sand-100">Treatments</button>
+            <button data-nav-page="about" class="mobile-nav-link block w-full text-left font-semibold text-sand-800 py-2 border-b border-sand-100">Our Specialists</button>
+            <button data-nav-page="contact" class="mobile-nav-link block w-full text-left font-semibold text-sand-800 py-2 border-b border-sand-100">Contact & Map</button>
+            <div class="pt-4 flex flex-col gap-3">
+                <a href="tel:+6564766821" class="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl border border-sand-300 font-semibold text-xs text-sand-900">
+                    <i data-lucide="phone-call" class="w-4 h-4 text-brand-700"></i> +65 6476 6821
+                </a>
+                <button data-nav-page="contact" class="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-brand-900 text-white font-semibold text-xs shadow-lg">
+                    <i data-lucide="calendar" class="w-4 h-4"></i> Book Consultation
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area housing 4 Multi-Page Views -->
+    <main>
+
+        <!-- ================= PAGE 1: HOME ================= -->
+        <section id="page-home" data-page="home" class="space-y-24 py-12">
+            <!-- Hero Showcase -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid lg:grid-cols-12 gap-12 items-center">
+                    <div class="lg:col-span-7 space-y-8" data-aos="fade-up">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-100 text-brand-900 text-xs font-semibold tracking-wide uppercase">
+                            <i data-lucide="award" class="w-4 h-4 text-brand-700"></i> Established 1996 in Singapore
+                        </div>
+                        <h1 class="text-4xl sm:text-6xl font-serif font-bold text-brand-950 tracking-tight leading-[1.15]">
+                            Advanced Dermatology & Skin Health at <span class="text-brand-700 italic">Gleneagles</span>
+                        </h1>
+                        <p class="text-lg text-sand-800 leading-relaxed max-w-2xl">
+                            With more than 60 years of combined clinical expertise, our specialists assess and manage medical, surgical, and cosmetic skin conditions with transparent guidance and proven outcomes.
+                        </p>
+
+                        <!-- Trust Proof Badges -->
+                        <div class="grid grid-cols-3 gap-4 pt-4 border-t border-sand-200">
+                            <div>
+                                <div class="text-2xl font-serif font-bold text-brand-950">30+ Years</div>
+                                <div class="text-xs text-sand-800 font-medium">Clinical Heritage</div>
+                            </div>
+                            <div>
+                                <div class="text-2xl font-serif font-bold text-brand-950">4.8 / 5.0</div>
+                                <div class="text-xs text-sand-800 font-medium flex items-center gap-1">
+                                    <span class="text-amber-700 font-bold">163+</span> Reviews
+                                </div>
+                            </div>
+                            <div>
+                                <div class="text-2xl font-serif font-bold text-brand-950">Gleneagles</div>
+                                <div class="text-xs text-sand-800 font-medium">Medical Centre #07-08</div>
+                            </div>
+                        </div>
+
+                        <!-- CTA actions -->
+                        <div class="flex flex-wrap items-center gap-4 pt-2">
+                            <button data-nav-page="contact" class="px-8 py-4 rounded-xl bg-brand-900 text-white font-semibold text-sm shadow-xl shadow-brand-900/20 hover:bg-brand-800 transition-all flex items-center gap-2.5">
+                                Book Appointment Now <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </button>
+                            <button data-nav-page="services" class="px-6 py-4 rounded-xl border border-sand-300 font-semibold text-sm text-sand-900 hover:bg-sand-100 transition-all">
+                                Explore Treatments
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Hero Visual Bento Grid -->
+                    <div class="lg:col-span-5" data-aos="fade-left" data-aos-delay="150">
+                        <div class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-white">
+                            <img src="https://skinhealthsg.com.sg/wp-content/uploads/2026/12/img-welcome.webp" alt="TSN Dermatology Clinic" class="w-full h-[460px] object-cover" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1400&q=85';">
+                            <div class="absolute inset-0 bg-gradient-to-t from-brand-950/80 via-transparent to-transparent flex flex-col justify-end p-8 text-white">
+                                <span class="text-xs uppercase tracking-widest text-brand-300 font-bold">Specialist Care</span>
+                                <span class="text-xl font-serif font-bold mt-1">Medical, Surgical & Cosmetic Dermatology</span>
+                                <p class="text-xs text-sand-200 mt-2">Led by experienced dermatologists trained in Singapore, the UK, and the USA.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Signature Interactive Feature: Skin & Aesthetic Quiz -->
+            <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="bg-white rounded-3xl p-8 sm:p-12 shadow-xl border border-sand-200/80 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-96 h-96 bg-brand-50 rounded-full blur-3xl -z-10 -mr-20 -mt-20"></div>
+                    <div class="max-w-2xl mx-auto text-center space-y-3 mb-8">
+                        <span class="text-xs font-bold uppercase tracking-widest text-brand-700">Interactive Roadmap</span>
+                        <h2 class="text-3xl font-serif font-bold text-brand-950">Interactive Skin Consultation Guide</h2>
+                        <p class="text-sm text-sand-800">Select your primary area of focus below to instantly discover our recommended specialist approach and book your prioritized slot.</p>
+                    </div>
+
+                    <!-- Quiz Tabs -->
+                    <div class="grid sm:grid-cols-3 gap-4 mb-8">
+                        <button onclick="selectQuizOption(0)" id="quiz-btn-0" class="quiz-tab p-5 rounded-2xl border-2 border-brand-700 bg-brand-50 text-left transition-all">
+                            <span class="text-xs font-bold text-brand-800 block uppercase">Focus Area 01</span>
+                            <span class="text-base font-serif font-bold text-brand-950 block mt-1">Acne & Scarring</span>
+                            <span class="text-xs text-sand-800 mt-1 block">Target breakouts and restore skin texture.</span>
+                        </button>
+                        <button onclick="selectQuizOption(1)" id="quiz-btn-1" class="quiz-tab p-5 rounded-2xl border-2 border-sand-200 bg-white text-left transition-all hover:border-sand-300">
+                            <span class="text-xs font-bold text-sand-800 block uppercase">Focus Area 02</span>
+                            <span class="text-base font-serif font-bold text-brand-950 block mt-1">Eczema & Dermatitis</span>
+                            <span class="text-xs text-sand-800 mt-1 block">Relieve irritation and long-term flare-ups.</span>
+                        </button>
+                        <button onclick="selectQuizOption(2)" id="quiz-btn-2" class="quiz-tab p-5 rounded-2xl border-2 border-sand-200 bg-white text-left transition-all hover:border-sand-300">
+                            <span class="text-xs font-bold text-sand-800 block uppercase">Focus Area 03</span>
+                            <span class="text-base font-serif font-bold text-brand-950 block mt-1">Skin Cancer & Surgery</span>
+                            <span class="text-xs text-sand-800 mt-1 block">Mohs micrographic surgery & expert screening.</span>
+                        </button>
+                    </div>
+
+                    <!-- Quiz Result Box -->
+                    <div id="quiz-result-box" class="bg-sand-50 rounded-2xl p-6 sm:p-8 border border-sand-200 flex flex-col md:flex-row items-center justify-between gap-6">
+                        <div class="space-y-2">
+                            <div class="inline-flex items-center gap-1.5 text-xs font-bold text-brand-900 bg-brand-100 px-3 py-1 rounded-full">
+                                <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> Recommended Specialist Pathway
+                            </div>
+                            <h3 id="quiz-result-title" class="text-xl font-serif font-bold text-brand-950">Comprehensive Acne Assessment & Custom Regimen</h3>
+                            <p id="quiz-result-desc" class="text-xs sm:text-sm text-sand-800 leading-relaxed max-w-xl">
+                                Tailored medical dermatology combining topical regimens, advanced laser resurfacing, and lifestyle evaluation for lasting clearance.
+                            </p>
+                        </div>
+                        <button data-nav-page="contact" class="whitespace-nowrap px-6 py-3.5 rounded-xl bg-brand-900 text-white font-semibold text-xs shadow-md hover:bg-brand-800 transition-all">
+                            Reserve VIP Slot
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Core Highlights Bento Grid -->
+            <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
+                    <span class="text-xs font-bold uppercase tracking-widest text-brand-700">Excellence in Dermatologic Care</span>
+                    <h2 class="text-3xl font-serif font-bold text-brand-950">Why Patients Trust TSN Dermatology</h2>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="bento-card bg-white p-8 rounded-3xl border border-sand-200 space-y-4">
+                        <div class="w-12 h-12 rounded-2xl bg-brand-100 text-brand-900 flex items-center justify-center font-bold">
+                            <i data-lucide="shield-check" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-serif font-bold text-brand-950">30+ Years Experience</h3>
+                        <p class="text-sm text-sand-800 leading-relaxed">
+                            Founded in 1996, providing trusted diagnosis and management for all complex skin, hair, and nail conditions at Gleneagles Medical Centre.
+                        </p>
+                    </div>
+
+                    <div class="bento-card bg-white p-8 rounded-3xl border border-sand-200 space-y-4">
+                        <div class="w-12 h-12 rounded-2xl bg-brand-100 text-brand-900 flex items-center justify-center font-bold">
+                            <i data-lucide="stethoscope" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-serif font-bold text-brand-950">Global Specialist Training</h3>
+                        <p class="text-sm text-sand-800 leading-relaxed">
+                            Our dermatologists hold specialist qualifications and advanced clinical fellowships from Singapore, the United Kingdom, and the United States.
+                        </p>
+                    </div>
+
+                    <div class="bento-card bg-white p-8 rounded-3xl border border-sand-200 space-y-4">
+                        <div class="w-12 h-12 rounded-2xl bg-brand-100 text-brand-900 flex items-center justify-center font-bold">
+                            <i data-lucide="sliders" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-serif font-bold text-brand-950">Advanced Technology</h3>
+                        <p class="text-sm text-sand-800 leading-relaxed">
+                            State-of-the-art diagnostic equipment, phototherapy units, and specialized surgical suites ensuring precise dermatological treatments.
+                        </p>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- ================= PAGE 2: SERVICES ================= -->
+        <section id="page-services" data-page="services" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-16">
+            <div class="text-center max-w-3xl mx-auto space-y-4">
+                <span class="text-xs font-bold uppercase tracking-widest text-brand-700">Comprehensive Treatments</span>
+                <h1 class="text-4xl sm:text-5xl font-serif font-bold text-brand-950">Medical, Surgical & Cosmetic Dermatology</h1>
+                <p class="text-base text-sand-800">
+                    Every treatment plan is customized following thorough clinical diagnosis by our experienced skin specialists at Gleneagles Medical Centre.
+                </p>
+            </div>
+
+            <!-- Treatments Grid -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="bento-card bg-white rounded-3xl p-8 border border-sand-200 flex flex-col justify-between space-y-6">
+                    <div class="space-y-4">
+                        <div class="w-12 h-12 rounded-2xl bg-brand-100 text-brand-900 flex items-center justify-center">
+                            <i data-lucide="activity" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-serif font-bold text-brand-950">Medical Dermatology & Eczema</h3>
+                        <p class="text-sm text-sand-800 leading-relaxed">
+                            Expert assessment and personalized long-term management for chronic eczema, severe dermatitis, psoriasis, and stubborn skin allergies.
+                        </p>
+                    </div>
+                    <button data-nav-page="contact" class="w-full py-3 rounded-xl bg-brand-900 text-white font-semibold text-xs hover:bg-brand-800 transition-all">
+                        Inquire About Treatment
+                    </button>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="bento-card bg-white rounded-3xl p-8 border border-sand-200 flex flex-col justify-between space-y-6">
+                    <div class="space-y-4">
+                        <div class="w-12 h-12 rounded-2xl bg-brand-100 text-brand-900 flex items-center justify-center">
+                            <i data-lucide="scissors" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-serif font-bold text-brand-950">Skin Cancer & Mohs Surgery</h3>
+                        <p class="text-sm text-sand-800 leading-relaxed">
+                            Comprehensive skin cancer screening, mole mapping, biopsy procedures, and precise Mohs micrographic surgery for optimal aesthetic outcomes.
+                        </p>
+                    </div>
+                    <button data-nav-page="contact" class="w-full py-3 rounded-xl bg-brand-900 text-white font-semibold text-xs hover:bg-brand-800 transition-all">
+                        Inquire About Treatment
+                    </button>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="bento-card bg-white rounded-3xl p-8 border border-sand-200 flex flex-col justify-between space-y-6">
+                    <div class="space-y-4">
+                        <div class="w-12 h-12 rounded-2xl bg-brand-100 text-brand-900 flex items-center justify-center">
+                            <i data-lucide="sun" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-serif font-bold text-brand-950">Phototherapy & Laser Care</h3>
+                        <p class="text-sm text-sand-800 leading-relaxed">
+                            Targeted narrowband UV phototherapy and advanced laser systems designed for pigmentation correction, vascular lesions, and scar remodeling.
+                        </p>
+                    </div>
+                    <button data-nav-page="contact" class="w-full py-3 rounded-xl bg-brand-900 text-white font-semibold text-xs hover:bg-brand-800 transition-all">
+                        Inquire About Treatment
+                    </button>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="bento-card bg-white rounded-3xl p-8 border border-sand-200 flex flex-col justify-between space-y-6">
+                    <div class="space-y-4">
+                        <div class="w-12 h-12 rounded-2xl bg-brand-100 text-brand-900 flex items-center justify-center">
+                            <i data-lucide="sparkles" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-serif font-bold text-brand-950">Acne & Epidermal Cysts</h3>
+                        <p class="text-sm text-sand-800 leading-relaxed">
+                            Comprehensive acne management regimens, extractions, chemical peels, and minor surgical removal for epidermal cysts and benign skin growths.
+                        </p>
+                    </div>
+                    <button data-nav-page="contact" class="w-full py-3 rounded-xl bg-brand-900 text-white font-semibold text-xs hover:bg-brand-800 transition-all">
+                        Inquire About Treatment
+                    </button>
+                </div>
+
+                <!-- Service 5 -->
+                <div class="bento-card bg-white rounded-3xl p-8 border border-sand-200 flex flex-col justify-between space-y-6">
+                    <div class="space-y-4">
+                        <div class="w-12 h-12 rounded-2xl bg-brand-100 text-brand-900 flex items-center justify-center">
+                            <i data-lucide="feather" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-serif font-bold text-brand-950">Hair & Nail Disorders</h3>
+                        <p class="text-sm text-sand-800 leading-relaxed">
+                            Specialized diagnostic workups and customized treatment solutions for hair loss (alopecia), scalp conditions, and fungal or dystrophic nail issues.
+                        </p>
+                    </div>
+                    <button data-nav-page="contact" class="w-full py-3 rounded-xl bg-brand-900 text-white font-semibold text-xs hover:bg-brand-800 transition-all">
+                        Inquire About Treatment
+                    </button>
+                </div>
+
+                <!-- Service 6 -->
+                <div class="bento-card bg-white rounded-3xl p-8 border border-sand-200 flex flex-col justify-between space-y-6">
+                    <div class="space-y-4">
+                        <div class="w-12 h-12 rounded-2xl bg-brand-100 text-brand-900 flex items-center justify-center">
+                            <i data-lucide="heart" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-serif font-bold text-brand-950">Cosmetic Dermatology</h3>
+                        <p class="text-sm text-sand-800 leading-relaxed">
+                            Evidence-based aesthetic rejuvenation prioritizing skin health, natural beauty, and scientifically backed anti-aging treatments.
+                        </p>
+                    </div>
+                    <button data-nav-page="contact" class="w-full py-3 rounded-xl bg-brand-900 text-white font-semibold text-xs hover:bg-brand-800 transition-all">
+                        Inquire About Treatment
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PAGE 3: ABOUT ================= -->
+        <section id="page-about" data-page="about" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-16">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-6 space-y-6">
+                    <span class="text-xs font-bold uppercase tracking-widest text-brand-700">Our Heritage & Story</span>
+                    <h1 class="text-4xl font-serif font-bold text-brand-950">Three Decades of Specialist Skin Care in Singapore</h1>
+                    <p class="text-base text-sand-800 leading-relaxed">
+                        Founded in 1996 and formerly known as Tham Siew Nee Skin Clinic, TSN Dermatology has been a cornerstone of dermatologic excellence at Gleneagles Medical Centre. Founded by Dr Tham Siew Nee, former Deputy Medical Director of the National Skin Centre, our clinic delivers uncompromising medical standards.
+                    </p>
+                    <p class="text-base text-sand-800 leading-relaxed">
+                        With more than 60 years of combined clinical experience, our specialist dermatologists provide precise diagnoses, rigorous surgical care, and customized cosmetic treatment plans tailored to every individual patient.
+                    </p>
+                    <div class="flex items-center gap-6 pt-4">
+                        <div>
+                            <div class="text-3xl font-serif font-bold text-brand-950">1996</div>
+                            <div class="text-xs text-sand-800">Established Year</div>
+                        </div>
+                        <div class="w-px h-12 bg-sand-300"></div>
+                        <div>
+                            <div class="text-3xl font-serif font-bold text-brand-950">60+ Yrs</div>
+                            <div class="text-xs text-sand-800">Combined Experience</div>
+                        </div>
+                        <div class="w-px h-12 bg-sand-300"></div>
+                        <div>
+                            <div class="text-3xl font-serif font-bold text-brand-950">4.8 / 5</div>
+                            <div class="text-xs text-sand-800">Patient Rating (163 Reviews)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-6 grid grid-cols-2 gap-4">
+                    <div class="space-y-4">
+                        <img src="https://skinhealthsg.com.sg/wp-content/uploads/2026/12/img-welcome-m.webp" alt="Clinic Interior" class="w-full h-64 object-cover rounded-3xl shadow-lg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=1400&q=85';">
+                        <div class="bg-brand-900 text-white p-6 rounded-3xl shadow-lg">
+                            <span class="text-brand-300 text-xs font-bold uppercase block">Location</span>
+                            <span class="text-lg font-serif font-bold block mt-1">Gleneagles Medical Centre</span>
+                            <p class="text-xs text-sand-200 mt-1">#07-08, 6 Napier Rd, Singapore 258499</p>
+                        </div>
+                    </div>
+                    <div class="space-y-4 pt-8">
+                        <div class="bg-white p-6 rounded-3xl shadow-lg border border-sand-200">
+                            <span class="text-brand-700 text-xs font-bold uppercase block">Specialist Training</span>
+                            <span class="text-lg font-serif font-bold text-brand-950 block mt-1">UK, USA & Singapore</span>
+                            <p class="text-xs text-sand-800 mt-1">Internationally recognized dermatologic fellowships.</p>
+                        </div>
+                        <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1400&q=85" alt="Dermatology consultation" class="w-full h-64 object-cover rounded-3xl shadow-lg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1400&q=85';">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PAGE 4: CONTACT & MAP ================= -->
+        <section id="page-contact" data-page="contact" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-16">
+            <div class="text-center max-w-3xl mx-auto space-y-4">
+                <span class="text-xs font-bold uppercase tracking-widest text-brand-700">Get In Touch</span>
+                <h1 class="text-4xl sm:text-5xl font-serif font-bold text-brand-950">Book Your Consultation</h1>
+                <p class="text-base text-sand-800">
+                    Contact our clinic team at Gleneagles Medical Centre or send an inquiry below to schedule your appointment.
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-12 items-start">
+                <!-- Contact Form -->
+                <div class="lg:col-span-7 bg-white rounded-3xl p-8 sm:p-12 shadow-xl border border-sand-200">
+                    <h2 class="text-2xl font-serif font-bold text-brand-950 mb-6">Send Consultation Inquiry</h2>
+                    <form id="consultation-form" class="space-y-6">
+                        <div class="grid sm:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-sand-900 mb-2">Full Name</label>
+                                <input type="text" id="c-name" required class="w-full px-4 py-3.5 rounded-xl border border-sand-300 focus:border-brand-700 focus:ring-1 focus:ring-brand-700 text-sm outline-none bg-sand-50 text-sand-900">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-sand-900 mb-2">Phone Number</label>
+                                <input type="tel" id="c-phone" required class="w-full px-4 py-3.5 rounded-xl border border-sand-300 focus:border-brand-700 focus:ring-1 focus:ring-brand-700 text-sm outline-none bg-sand-50 text-sand-900">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-sand-900 mb-2">Email Address</label>
+                            <input type="email" id="c-email" required class="w-full px-4 py-3.5 rounded-xl border border-sand-300 focus:border-brand-700 focus:ring-1 focus:ring-brand-700 text-sm outline-none bg-sand-50 text-sand-900">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-sand-900 mb-2">Primary Skin Concern / Treatment</label>
+                            <select id="c-service" class="w-full px-4 py-3.5 rounded-xl border border-sand-300 focus:border-brand-700 focus:ring-1 focus:ring-brand-700 text-sm outline-none bg-sand-50 text-sand-900">
+                                <option>Medical Dermatology & Eczema</option>
+                                <option>Skin Cancer Screening & Mohs Surgery</option>
+                                <option>Acne & Epidermal Cyst Management</option>
+                                <option>Phototherapy & Laser Care</option>
+                                <option>Hair & Nail Disorders</option>
+                                <option>Cosmetic Dermatology Consultation</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-sand-900 mb-2">Preferred Date & Notes</label>
+                            <textarea id="c-notes" rows="4" class="w-full px-4 py-3.5 rounded-xl border border-sand-300 focus:border-brand-700 focus:ring-1 focus:ring-brand-700 text-sm outline-none bg-sand-50 text-sand-900" placeholder="Please specify preferred days or any specific symptoms..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full py-4 rounded-xl bg-brand-900 text-white font-semibold text-sm shadow-xl shadow-brand-900/20 hover:bg-brand-800 transition-all">
+                            Submit Appointment Request
+                        </button>
+                        <div id="form-success-msg" class="hidden p-4 rounded-xl bg-brand-50 text-brand-900 text-xs font-semibold text-center">
+                            Thank you! Your inquiry has been prepared. Opening your email client to send to skinhealthspore@gmail.com...
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Clinic Info & Map -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="bg-white rounded-3xl p-8 shadow-xl border border-sand-200 space-y-6">
+                        <h3 class="text-xl font-serif font-bold text-brand-950">Clinic Location & Hours</h3>
+                        <div class="space-y-4 text-sm text-sand-800">
+                            <div class="flex items-start gap-3">
+                                <i data-lucide="map-pin" class="w-5 h-5 text-brand-700 shrink-0 mt-0.5"></i>
+                                <div>
+                                    <strong class="text-brand-950 block">TSN Dermatology Skin Specialist Clinic</strong>
+                                    6 Napier Rd, #07-08 Gleneagles Medical Centre<br>Singapore 258499
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <i data-lucide="phone" class="w-5 h-5 text-brand-700 shrink-0"></i>
+                                <div>
+                                    <strong class="text-brand-950 block">Phone</strong>
+                                    <a href="tel:+6564766821" class="hover:text-brand-700 font-semibold">+65 6476 6821</a>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <i data-lucide="mail" class="w-5 h-5 text-brand-700 shrink-0"></i>
+                                <div>
+                                    <strong class="text-brand-950 block">Email</strong>
+                                    <a href="mailto:skinhealthspore@gmail.com" class="hover:text-brand-700 font-semibold">skinhealthspore@gmail.com</a>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <i data-lucide="clock" class="w-5 h-5 text-brand-700 shrink-0 mt-0.5"></i>
+                                <div>
+                                    <strong class="text-brand-950 block">Operating Hours</strong>
+                                    Mon - Fri: 9:00 AM - 5:00 PM<br>Sat: 9:00 AM - 1:00 PM<br>Sun & Public Holidays: Closed
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pt-4 border-t border-sand-200 flex flex-col gap-3">
+                            <a href="https://www.google.com/maps/search/?api=1&query=TSN+Dermatology+Skin+Specialist+Clinic+-+Dermatologist+in+Singapore+6+Napier+Rd%2C+%2307-08+Gleneagles+Medical+Centre%2C+Singapore+258499" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-brand-100 text-brand-900 font-semibold text-xs hover:bg-brand-200 transition-colors">
+                                <i data-lucide="navigation" class="w-4 h-4"></i> Get Directions on Google Maps
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Google Map Embed -->
+                    <div class="rounded-3xl overflow-hidden shadow-xl border border-sand-200 h-64">
+                        <iframe width="100%" height="100%" frameborder="0" scrolling="no" marginheight="0" marginwidth="0" src="https://maps.google.com/maps?q=TSN+Dermatology+Skin+Specialist+Clinic+-+Dermatologist+in+Singapore+6+Napier+Rd%2C+%2307-08+Gleneagles+Medical+Centre%2C+Singapore+258499&t=&z=15&ie=UTF8&iwloc=&output=embed"></iframe>
+                    </div>
+
+                    <!-- QR Code & Owner Launch Preview Box -->
+                    <div class="bg-brand-900 text-white rounded-3xl p-6 shadow-xl flex items-center gap-6">
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=https%3A//abdelrahmanghareebbusiness-creator.github.io/demos/tsn-dermatology-skin-specialist-cli/" alt="QR Code Preview" class="w-24 h-24 rounded-2xl bg-white p-1">
+                        <div class="space-y-2">
+                            <span class="text-xs font-bold text-brand-300 uppercase tracking-widest block">Live Preview Access</span>
+                            <p class="text-xs text-sand-200 leading-relaxed">
+                                Scan or share this custom multi-page preview link with your team.
+                            </p>
+                            <div class="flex items-center gap-3 pt-1">
+                                <a href="mailto:abdelrahmanghareebbusiness@gmail.com?subject=Launch%20Custom%20Site%20Preview%20%E2%80%94%20TSN%20Dermatology%20Skin%20Specialist%20Clinic%20-%20Dermatologist%20in%20Singapore&body=Hi%20GHAREEB%2C%20we%20reviewed%20the%20live%20preview%20for%20TSN%20Dermatology%20Skin%20Specialist%20Clinic%20-%20Dermatologist%20in%20Singapore%20%28https%3A//abdelrahmanghareebbusiness-creator.github.io/demos/tsn-dermatology-skin-specialist-cli/%29%20and%20would%20like%20to%20discuss%20taking%20it%20live." class="text-xs font-bold text-brand-300 hover:underline">
+                                    Contact Creator &rarr;
+                                </a>
+                                <span class="text-sand-600">|</span>
+                                <a href="https://wa.me/201022670393?text=Hi%20GHAREEB%2C%20following%20up%20on%20the%20custom%20preview%20for%20TSN%20Dermatology%20Skin%20Specialist%20Clinic%20-%20Dermatologist%20in%20Singapore%3A%20https%3A//abdelrahmanghareebbusiness-creator.github.io/demos/tsn-dermatology-skin-specialist-cli/" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-brand-300 hover:underline">
+                                    WhatsApp Chat
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-brand-950 text-white pt-16 pb-24 md:pb-16 border-t border-brand-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-12 pb-12 border-b border-brand-900">
+                <div class="space-y-4 md:col-span-1">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-brand-800 text-white flex items-center justify-center font-serif text-xl font-bold">
+                            T
+                        </div>
+                        <div>
+                            <span class="font-serif text-base font-bold block leading-tight">TSN Dermatology</span>
+                            <span class="text-[10px] tracking-widest uppercase text-brand-300 block">Skin Specialist</span>
+                        </div>
+                    </div>
+                    <p class="text-xs text-sand-300 leading-relaxed">
+                        Providing expert medical, surgical, and cosmetic dermatology care at Gleneagles Medical Centre since 1996.
+                    </p>
+                </div>
+
+                <div class="space-y-3">
+                    <h4 class="text-xs font-bold uppercase tracking-widest text-brand-300">Quick Navigation</h4>
+                    <ul class="space-y-2 text-xs">
+                        <li><button data-nav-page="home" class="hover:text-brand-300 transition-colors">Home View</button></li>
+                        <li><button data-nav-page="services" class="hover:text-brand-300 transition-colors">Treatments Catalog</button></li>
+                        <li><button data-nav-page="about" class="hover:text-brand-300 transition-colors">Our Specialists & Story</button></li>
+                        <li><button data-nav-page="contact" class="hover:text-brand-300 transition-colors">Book Consultation</button></li>
+                    </ul>
+                </div>
+
+                <div class="space-y-3">
+                    <h4 class="text-xs font-bold uppercase tracking-widest text-brand-300">Treatments</h4>
+                    <ul class="space-y-2 text-xs text-sand-300">
+                        <li>Medical Dermatology & Eczema</li>
+                        <li>Skin Cancer & Mohs Surgery</li>
+                        <li>Acne & Epidermal Cysts</li>
+                        <li>Phototherapy & Laser Care</li>
+                    </ul>
+                </div>
+
+                <div class="space-y-3">
+                    <h4 class="text-xs font-bold uppercase tracking-widest text-brand-300">Gleneagles Clinic</h4>
+                    <p class="text-xs text-sand-300 leading-relaxed">
+                        6 Napier Rd, #07-08 Gleneagles Medical Centre, Singapore 258499<br>
+                        Phone: +65 6476 6821<br>
+                        Email: skinhealthspore@gmail.com
+                    </p>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-sand-400 gap-4">
+                <p>&copy; 1996 - 2026 TSN Dermatology Skin Specialist Clinic. All rights reserved.</p>
+                <div class="flex items-center gap-6">
+                    <a href="#home" data-nav-page="home" class="hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="#home" data-nav-page="home" class="hover:text-white transition-colors">Terms of Use</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Native Bottom Dock -->
+    <div class="md:hidden fixed bottom-3 inset-x-3 z-40 bg-white/90 backdrop-blur-xl border border-sand-200/80 p-2.5 rounded-2xl shadow-2xl flex items-center justify-between gap-2">
+        <a href="tel:+6564766821" class="flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-sand-100 text-brand-950 font-semibold text-xs">
+            <i data-lucide="phone" class="w-4 h-4 text-brand-700"></i> Call Now
+        </a>
+        <a href="https://www.google.com/maps/search/?api=1&query=TSN+Dermatology+Skin+Specialist+Clinic+-+Dermatologist+in+Singapore+6+Napier+Rd%2C+%2307-08+Gleneagles+Medical+Centre%2C+Singapore+258499" target="_blank" rel="noopener noreferrer" class="flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-sand-100 text-brand-950 font-semibold text-xs">
+            <i data-lucide="map" class="w-4 h-4 text-brand-700"></i> Map
+        </a>
+        <button data-nav-page="contact" class="flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-brand-900 text-white font-semibold text-xs shadow-md">
+            <i data-lucide="calendar" class="w-4 h-4"></i> Book
+        </button>
+    </div>
+
+    <!-- JavaScript Router & Interactions -->
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 40
+        });
+
+        // Multi-Page Router Implementation
+        const pages = ['home', 'services', 'about', 'contact'];
+        
+        function showPage(pageId) {
+            if (!pages.includes(pageId)) pageId = 'home';
+            
+            // Hide all pages
+            pages.forEach(p => {
+                const el = document.getElementById('page-' + p);
+                if (el) el.classList.add('hidden');
+            });
+            
+            // Show requested page
+            const target = document.getElementById('page-' + pageId);
+            if (target) {
+                target.classList.remove('hidden');
+            }
+            
+            // Update active state on nav links
+            document.querySelectorAll('[data-nav-page]').forEach(btn => {
+                if (btn.getAttribute('data-nav-page') === pageId) {
+                    btn.classList.add('text-brand-950', 'border-brand-700');
+                    btn.classList.remove('text-sand-800', 'border-transparent');
+                } else {
+                    btn.classList.remove('text-brand-950', 'border-brand-700');
+                    btn.classList.add('text-sand-800', 'border-transparent');
+                }
+            });
+            
+            // Close mobile drawer if open
+            const drawer = document.getElementById('mobile-drawer');
+            if (drawer) drawer.classList.add('hidden');
+            
+            // Scroll to top smoothly
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            // Update URL hash without jumping
+            history.replaceState(null, null, '#' + pageId);
+            
+            // Refresh AOS animations
+            if (window.AOS) AOS.refresh();
+        }
+
+        // Event listeners for all nav triggers
+        document.addEventListener('click', (e) => {
+            const trigger = e.target.closest('[data-nav-page]');
+            if (trigger) {
+                e.preventDefault();
+                const page = trigger.getAttribute('data-nav-page');
+                showPage(page);
+            }
+        });
+
+        // Mobile Menu Drawer Toggle
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileDrawer = document.getElementById('mobile-drawer');
+        if (menuBtn && mobileDrawer) {
+            menuBtn.addEventListener('click', () => {
+                mobileDrawer.classList.toggle('hidden');
+            });
+        }
+
+        // Initial hash load check
+        window.addEventListener('DOMContentLoaded', () => {
+            const hash = window.location.hash.replace('#', '');
+            if (pages.includes(hash)) {
+                showPage(hash);
+            } else {
+                showPage('home');
+            }
+        });
+
+        // Interactive Skin Quiz Logic
+        const quizData = [
+            {
+                title: "Comprehensive Acne Assessment & Custom Regimen",
+                desc: "Tailored medical dermatology combining topical regimens, advanced laser resurfacing, and lifestyle evaluation for lasting skin clearance."
+            },
+            {
+                title: "Advanced Eczema & Dermatitis Management",
+                desc: "Specialized dermatological care utilizing narrowband phototherapy, allergy patch testing, and barrier repair therapies."
+            },
+            {
+                title: "Skin Cancer Screening & Mohs Micrographic Surgery",
+                desc: "Expert mole mapping, diagnostic biopsies, and precision Mohs surgery performed at Gleneagles Medical Centre."
+            }
+        ];
+
+        function selectQuizOption(index) {
+            // Update tab styles
+            for (let i = 0; i < 3; i++) {
+                const btn = document.getElementById('quiz-btn-' + i);
+                if (btn) {
+                    if (i === index) {
+                        btn.className = "quiz-tab p-5 rounded-2xl border-2 border-brand-700 bg-brand-50 text-left transition-all";
+                    } else {
+                        btn.className = "quiz-tab p-5 rounded-2xl border-2 border-sand-200 bg-white text-left transition-all hover:border-sand-300";
+                    }
+                }
+            }
+            // Update result content
+            const titleEl = document.getElementById('quiz-result-title');
+            const descEl = document.getElementById('quiz-result-desc');
+            if (titleEl && descEl && quizData[index]) {
+                titleEl.textContent = quizData[index].title;
+                descEl.textContent = quizData[index].desc;
+            }
+        }
+
+        // Consultation Form Submission Handler
+        const consultationForm = document.getElementById('consultation-form');
+        if (consultationForm) {
+            consultationForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('c-name').value;
+                const phone = document.getElementById('c-phone').value;
+                const email = document.getElementById('c-email').value;
+                const service = document.getElementById('c-service').value;
+                const notes = document.getElementById('c-notes').value;
+
+                const subject = encodeURIComponent(`Consultation Inquiry — ${service} — ${name}`);
+                const body = encodeURIComponent(`Hi TSN Dermatology Team,\n\nI would like to book a consultation.\n\nName: ${name}\nPhone: ${phone}\nEmail: ${email}\nService: ${service}\nNotes: ${notes}\n\nSent via Gleneagles Clinic website preview.`);
+
+                const successMsg = document.getElementById('form-success-msg');
+                if (successMsg) successMsg.classList.remove('hidden');
+
+                setTimeout(() => {
+                    window.location.href = `mailto:skinhealthspore@gmail.com?subject=${subject}&body=${body}`;
+                }, 1200);
+            });
+        }
+    </script>
+
+<script>
+(function(){var fbs=["https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1400&q=85", "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=1400&q=85", "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1400&q=85"];document.querySelectorAll('img').forEach(function(img,i){img.addEventListener('error',function(){if(!img.dataset.healed){img.dataset.healed='1';img.src=fbs[i%fbs.length];}});});})();
+</script>
+</body>
+</html>
