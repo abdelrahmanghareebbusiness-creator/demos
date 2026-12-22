@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://unpkg.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https: data: blob:; frame-src https://maps.google.com https://www.google.com;">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+
+  <style>html,body{max-width:100vw;overflow-x:hidden;scroll-behavior:smooth;}</style>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cosmetique Dental | Sydney CBD Dentist</title>
+    <meta name="description" content="Experience premium general, restorative, and cosmetic dental care at Cosmetique Dental, located at Suite 302, Level 3, 70 Pitt Street, Sydney CBD.">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="Cosmetique Dental | Sydney CBD Dentist">
+    <meta property="og:description" content="General, restorative and cosmetic dental care in Sydney CBD. Book your consultation today.">
+    <meta property="og:image" content="https://www.sydneycbddentistry.com.au/wp-content/uploads/2026/10/logo-sydneycbddentistry.png">
+    <meta property="og:url" content="https://abdelrahmanghareebbusiness-creator.github.io/demos/cosmetique-dental/">
+
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brandBg: '#FFFFFF',
+                        brandSurface: '#F8FAF9',
+                        brandText: '#132238',
+                        brandMuted: '#4B5D73',
+                        brandAccent: '#CC3366',
+                        brandSage: '#4D7C6F',
+                        brandBorder: '#DDE6E2',
+                        brandNavy: '#1B365D'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Plus Jakarta Sans', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FFFFFF;
+            color: #132238;
+        } 
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .curtain {
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+    </style>
+
+<style data-ghareeb-cinematic-v2="1">
+html { scroll-behavior: smooth; }
+.gh-nav-adaptive { transition: background-color 0.35s ease, backdrop-filter 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease; }
+.gh-nav-adaptive.is-scrolled { background-color: rgba(15, 16, 20, 0.78) !important; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 8px 30px rgba(0,0,0,0.16); border-bottom-color: rgba(255,255,255,0.12) !important; }
+[data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity 0.65s cubic-bezier(0.22,1,0.36,1), transform 0.65s cubic-bezier(0.22,1,0.36,1); }
+[data-reveal].is-visible { opacity: 1; transform: translateY(0); }
+[data-mask-reveal] { clip-path: inset(0 0 100% 0); transition: clip-path 0.85s cubic-bezier(0.22,1,0.36,1), transform 0.95s ease-out; transform: scale(1.04); }
+[data-mask-reveal].is-visible { clip-path: inset(0 0 0 0); transform: scale(1); }
+.btn-magnetic, a[data-nav-page], button[type="submit"] { position: relative; overflow: hidden; transition: transform 0.25s cubic-bezier(0.22,1,0.36,1), box-shadow 0.25s ease; }
+.btn-magnetic::after { content: ""; position: absolute; inset: 0; background: linear-gradient(120deg, transparent 0%, rgba(255,255,255,0.22) 50%, transparent 100%); transform: translateX(-110%); transition: transform 0.55s ease; pointer-events: none; }
+.btn-magnetic:hover::after { transform: translateX(110%); }
+#gh-page-curtain { position: fixed; inset: 0; background: #0e0f13; opacity: 0; pointer-events: none; z-index: 9999; transition: opacity 0.26s ease; }
+#gh-page-curtain.is-active { opacity: 0.28; }
+</style>
+<script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js"></script>
+
+</head>
+<body class="bg-brandBg text-brandText antialiased overflow-x-hidden selection:bg-brandAccent selection:text-white">
+
+    <!-- Top Concept Banner -->
+    <div class="bg-brandNavy text-white text-xs py-2 px-4 text-center font-medium tracking-wide flex items-center justify-center gap-2 z-50 relative">
+        <i data-lucide="sparkles" class="w-3.5 h-3.5 text-brandAccent"></i>
+        <span>Concept Preview Prepared for Cosmetique Dental</span>
+    </div>
+
+    <!-- Sticky Navigation -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-brandBorder transition-all duration-300">
+        <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#home" onclick="switchPage('home'); return false;" class="flex items-center gap-3">
+                <img src="https://www.sydneycbddentistry.com.au/wp-content/uploads/2026/10/logo-sydneycbddentistry.png" alt="Cosmetique Dental Logo" class="h-9 w-auto object-contain" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1400&q=85';">
+            </a>
+
+            <!-- Desktop Nav -->
+            <nav class="hidden md:flex items-center gap-8 font-medium text-sm">
+                <a href="#home" data-nav-page="home" onclick="switchPage('home'); return false;" class="text-brandText hover:text-brandAccent transition-colors py-2 border-b-2 border-brandAccent">Home</a>
+                <a href="#services" data-nav-page="services" onclick="switchPage('services'); return false;" class="text-brandMuted hover:text-brandAccent transition-colors py-2 border-b-2 border-transparent">Services</a>
+                <a href="#about" data-nav-page="about" onclick="switchPage('about'); return false;" class="text-brandMuted hover:text-brandAccent transition-colors py-2 border-b-2 border-transparent">About</a>
+                <a href="#contact" data-nav-page="contact" onclick="switchPage('contact'); return false;" class="text-brandMuted hover:text-brandAccent transition-colors py-2 border-b-2 border-transparent">Contact</a>
+            </nav>
+
+            <!-- Desktop CTA -->
+            <div class="hidden md:flex items-center gap-4">
+                <a href="tel:+61280901105" class="flex items-center gap-2 text-brandNavy font-semibold text-sm hover:text-brandAccent transition-colors">
+                    <i data-lucide="phone" class="w-4 h-4 text-brandAccent"></i>
+                    <span>+61 2 8090 1105</span>
+                </a>
+                <a href="#contact" onclick="switchPage('contact'); return false;" class="bg-brandNavy text-white px-5 py-2.5 rounded-full text-sm font-semibold hover:bg-brandAccent transition-colors shadow-sm">
+                    Book Consultation
+                </a>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <button onclick="toggleMobileMenu()" class="md:hidden p-2 text-brandNavy" aria-label="Toggle Menu">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 w-full bg-white border-b border-brandBorder shadow-lg py-6 px-6 flex flex-col gap-4">
+            <a href="#home" data-nav-page="home" onclick="switchPage('home'); toggleMobileMenu(); return false;" class="text-lg font-medium text-brandText">Home</a>
+            <a href="#services" data-nav-page="services" onclick="switchPage('services'); toggleMobileMenu(); return false;" class="text-lg font-medium text-brandMuted">Services</a>
+            <a href="#about" data-nav-page="about" onclick="switchPage('about'); toggleMobileMenu(); return false;" class="text-lg font-medium text-brandMuted">About</a>
+            <a href="#contact" data-nav-page="contact" onclick="switchPage('contact'); toggleMobileMenu(); return false;" class="text-lg font-medium text-brandMuted">Contact</a>
+            <div class="pt-4 border-t border-brandBorder flex flex-col gap-3">
+                <a href="tel:+61280901105" class="flex items-center gap-2 text-brandNavy font-semibold">
+                    <i data-lucide="phone" class="w-4 h-4 text-brandAccent"></i>
+                    <span>+61 2 8090 1105</span>
+                </a>
+                <a href="#contact" onclick="switchPage('contact'); toggleMobileMenu(); return false;" class="bg-brandNavy text-white py-3 rounded-xl text-center font-semibold">
+                    Book Consultation
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT CONTAINER WITH 4 PAGES -->
+    <main>
+
+        <!-- ================= PAGE 1: HOME ================= -->
+        <section id="page-home" data-page="home" class="block">
+            <!-- Hero Section -->
+            <section class="relative pt-16 pb-24 lg:pt-24 lg:pb-32 bg-brandSurface overflow-hidden">
+                <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid lg:grid-cols-12 gap-12 items-center">
+                        <div class="lg:col-span-7 flex flex-col gap-6">
+                            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-brandBorder text-brandAccent text-xs font-semibold tracking-wide w-fit">
+                                <i data-lucide="award" class="w-3.5 h-3.5"></i>
+                                <span>Sydney CBD &bull; Pitt Street Practice</span>
+                            </div>
+                            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-brandText tracking-tight leading-[1.15]">
+                                Cosmetic & Restorative Dentistry <span class="text-brandAccent">Designed For You</span>
+                            </h1>
+                            <p class="text-lg text-brandMuted max-w-xl leading-relaxed">
+                                Premium dental care planned around your unique lifestyle. Located conveniently at Suite 302, Level 3, 70 Pitt Street, Sydney CBD, providing tailored general, restorative, and aesthetic treatments.
+                            </p>
+                            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
+                                <a href="#contact" onclick="switchPage('contact'); return false;" class="bg-brandNavy text-white px-8 py-4 rounded-full text-center font-semibold hover:bg-brandAccent transition-all shadow-md">
+                                    Book Consultation
+                                </a>
+                                <a href="#services" onclick="switchPage('services'); return false;" class="bg-white border border-brandBorder text-brandNavy px-8 py-4 rounded-full text-center font-semibold hover:border-brandNavy transition-all">
+                                    Explore Treatments
+                                </a>
+                            </div>
+                            <!-- Trust stats -->
+                            <div class="grid grid-cols-3 gap-6 pt-8 border-t border-brandBorder mt-4">
+                                <div>
+                                    <p class="text-2xl lg:text-3xl font-extrabold text-brandText font-heading">8+</p>
+                                    <p class="text-xs text-brandMuted font-medium">Sydney Locations</p>
+                                </div>
+                                <div>
+                                    <p class="text-2xl lg:text-3xl font-extrabold text-brandText font-heading">25+</p>
+                                    <p class="text-xs text-brandMuted font-medium">Years Experience</p>
+                                </div>
+                                <div>
+                                    <p class="text-2xl lg:text-3xl font-extrabold text-brandText font-heading">4.8</p>
+                                    <p class="text-xs text-brandMuted font-medium">Verified Rating</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="lg:col-span-5 relative">
+                            <div class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white aspect-[4/5]">
+                                <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1400&q=85" alt="Modern dental care at Cosmetique Dental" class="w-full h-full object-cover" onerror="this.src='https://smilejet.app/storage/clinics/3379/photos/dded8761-6105-48b5-9198-ce55cc4e6ddf.png'">
+                                <div class="absolute inset-0 bg-gradient-to-t from-brandNavy/60 via-transparent to-transparent flex items-end p-6">
+                                    <div class="text-white">
+                                        <p class="font-bold text-lg">Suite 302, Level 3, 70 Pitt Street</p>
+                                        <p class="text-xs text-white/80">Open Wednesday &amp; Thursday 09:00 - 18:00</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Interactive Smile Goal Selector (Signature Feature) -->
+            <section class="py-20 bg-white">
+                <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center max-w-2xl mx-auto mb-12">
+                        <h2 class="text-3xl font-bold text-brandText mb-4">Interactive Smile Goal Selector</h2>
+                        <p class="text-brandMuted">Select your primary dental aspiration below to instantly view your tailored care pathway and recommended consultation timeline.</p>
+                    </div>
+
+                    <div class="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto mb-10">
+                        <button onclick="selectGoal('whitening', this)" class="goal-btn p-6 rounded-2xl border-2 border-brandAccent bg-brandSurface text-left transition-all">
+                            <div class="w-10 h-10 rounded-xl bg-brandAccent/10 text-brandAccent flex items-center justify-center mb-4">
+                                <i data-lucide="sparkles" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="font-bold text-brandText text-lg mb-1">Tehran / Whitening</h3>
+                            <p class="text-xs text-brandMuted">Brighten shade and enhance natural luster with professional care.</p>
+                        </button>
+                        <button onclick="selectGoal('veneers', this)" class="goal-btn p-6 rounded-2xl border-2 border-brandBorder bg-white text-left transition-all">
+                            <div class="w-10 h-10 rounded-xl bg-brandNavy/10 text-brandNavy flex items-center justify-center mb-4">
+                                <i data-lucide="smile" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="font-bold text-brandText text-lg mb-1">Porcelain Veneers</h3>
+                            <p class="text-xs text-brandMuted">Transform alignment, length, and symmetry for a radiant smile.</p>
+                        </button>
+                        <button onclick="selectGoal('implants', this)" class="goal-btn p-6 rounded-2xl border-2 border-brandBorder bg-white text-left transition-all">
+                            <div class="w-10 h-10 rounded-xl bg-brandSage/10 text-brandSage flex items-center justify-center mb-4">
+                                <i data-lucide="shield-check" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="font-bold text-brandText text-lg mb-1">Restorative &amp; Implants</h3>
+                            <p class="text-xs text-brandMuted">Replace missing teeth and restore complete structural function.</p>
+                        </button>
+                    </div>
+
+                    <!-- Goal Output Box -->
+                    <div id="goal-output" class="max-w-4xl mx-auto bg-brandSurface border border-brandBorder p-8 rounded-3xl flex flex-col sm:flex-row items-center justify-between gap-6">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-brandAccent">Recommended Pathway</span>
+                            <h4 id="goal-title" class="text-xl font-bold text-brandText mt-1 mb-2">Professional Teeth Whitening Consultation</h4>
+                            <p id="goal-desc" class="text-sm text-brandMuted">Initial assessment of oral health, shade matching, and custom take-home or in-chair whitening protocol planning.</p>
+                        </div>
+                        <a href="#contact" onclick="switchPage('contact'); return false;" class="bg-brandNavy text-white px-6 py-3 rounded-full text-sm font-semibold hover:bg-brandAccent transition-colors whitespace-nowrap">
+                            Book This Visit
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Flagship Services Grid Preview -->
+            <section class="py-20 bg-brandSurface">
+                <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-brandAccent mb-2 block">Comprehensive Care</span>
+                            <h2 class="text-3xl font-bold text-brandText">Tailored Dental Treatments in Sydney CBD</h2>
+                        </div>
+                        <a href="#services" onclick="switchPage('services'); return false;" class="text-brandNavy font-semibold text-sm hover:text-brandAccent transition-colors mt-4 md:mt-0 flex items-center gap-1">
+                            <span>View Full Services Catalog</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+
+                    <div class="grid md:grid-cols-3 gap-8">
+                        <div class="bg-white rounded-3xl p-8 border border-brandBorder shadow-sm flex flex-col justify-between">
+                            <div>
+                                <div class="w-12 h-12 rounded-2xl bg-brandAccent/10 text-brandAccent flex items-center justify-center mb-6">
+                                    <i data-lucide="check-circle-2" class="w-6 h-6"></i>
+                                </div>
+                                <h3 class="text-xl font-bold text-brandText mb-3">General &amp; Preventive</h3>
+                                <p class="text-brandMuted text-sm leading-relaxed mb-6">Comprehensive oral health assessments, professional cleans, and tailored preventative maintenance designed around your individual needs.</p>
+                            </div>
+                            <a href="#contact" onclick="switchPage('contact'); return false;" class="text-brandNavy font-semibold text-sm hover:text-brandAccent flex items-center gap-1">
+                                <span>Book Check-up</span>
+                                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                            </a>
+                        </div>
+
+                        <div class="bg-white rounded-3xl p-8 border border-brandBorder shadow-sm flex flex-col justify-between">
+                            <div>
+                                <div class="w-12 h-12 rounded-2xl bg-brandNavy/10 text-brandNavy flex items-center justify-center mb-6">
+                                    <i data-lucide="sparkles" class="w-6 h-6"></i>
+                                </div>
+                                <h3 class="text-xl font-bold text-brandText mb-3">Cosmetic Veneers</h3>
+                                <p class="text-brandMuted text-sm leading-relaxed mb-6">Hand-crafted porcelain veneers designed in our in-house ceramic laboratories to achieve stunning aesthetic harmony and length.</p>
+                            </div>
+                            <a href="#contact" onclick="switchPage('contact'); return false;" class="text-brandNavy font-semibold text-sm hover:text-brandAccent flex items-center gap-1">
+                                <span>Book Consultation</span>
+                                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                            </a>
+                        </div>
+
+                        <div class="bg-white rounded-3xl p-8 border border-brandBorder shadow-sm flex flex-col justify-between">
+                            <div>
+                                <div class="w-12 h-12 rounded-2xl bg-brandSage/10 text-brandSage flex items-center justify-center mb-6">
+                                    <i data-lucide="activity" class="w-6 h-6"></i>
+                                </div>
+                                <h3 class="text-xl font-bold text-brandText mb-3">Restorative &amp; Invisalign</h3>
+                                <p class="text-brandMuted text-sm leading-relaxed mb-6">Advanced restorative crowns, bridges, and subtle orthodontics to rebuild full function and confidence in your smile.</p>
+                            </div>
+                            <a href="#contact" onclick="switchPage('contact'); return false;" class="text-brandNavy font-semibold text-sm hover:text-brandAccent flex items-center gap-1">
+                                <span>Book Assessment</span>
+                                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- ================= PAGE 2: SERVICES ================= -->
+        <section id="page-services" data-page="services" class="hidden">
+            <div class="py-16 lg:py-24 bg-brandSurface">
+                <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 text-center max-w-3xl">
+                    <span class="text-xs font-bold uppercase tracking-wider text-brandAccent mb-2 block">Clinical Excellence</span>
+                    <h1 class="text-4xl font-extrabold text-brandText mb-4">Our Complete Dental Services</h1>
+                    <p class="text-brandMuted text-lg">Every appointment begins with a thorough discussion of your concerns. Your dentist will explain suitable treatment options, expected benefits, risks, limitations, and alternatives before any treatment starts.</p>
+                </div>
+            </div>
+
+            <div class="py-20 bg-white">
+                <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid lg:grid-cols-2 gap-12">
+                        <!-- Service 1 -->
+                        <div class="bg-brandSurface p-8 rounded-3xl border border-brandBorder flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-6">
+                                    <div class="w-14 h-14 rounded-2xl bg-brandAccent/10 text-brandAccent flex items-center justify-center">
+                                        <i data-lucide="shield" class="w-7 h-7"></i>
+                                    </div>
+                                    <span class="text-xs font-bold uppercase px-3 py-1 bg-white rounded-full border border-brandBorder text-brandNavy">Preventive</span>
+                                </div>
+                                <h3 class="text-2xl font-bold text-brandText mb-3">Check-up &amp; Clean</h3>
+                                <p class="text-brandMuted leading-relaxed mb-6">
+                                    Routine comprehensive examinations, professional scaling and polishing, periodontal health checks, and personalized home hygiene guidance to protect your natural teeth.
+                                </p>
+                            </div>
+                            <a href="#contact" onclick="switchPage('contact'); return false;" class="inline-flex items-center gap-2 bg-brandNavy text-white px-6 py-3 rounded-full text-sm font-semibold hover:bg-brandAccent transition-colors w-fit">
+                                <span>Book Check-up</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </a>
+                        </div>
+
+                        <!-- Service 2 -->
+                        <div class="bg-brandSurface p-8 rounded-3xl border border-brandBorder flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-6">
+                                    <div class="w-14 h-14 rounded-2xl bg-brandNavy/10 text-brandNavy flex items-center justify-center">
+                                        <i data-lucide="sparkles" class="w-7 h-7"></i>
+                                    </div>
+                                    <span class="text-xs font-bold uppercase px-3 py-1 bg-white rounded-full border border-brandBorder text-brandNavy">Cosmetic</span>
+                                </div>
+                                <h3 class="text-2xl font-bold text-brandText mb-3">Porcelain Veneers</h3>
+                                <p class="text-brandMuted leading-relaxed mb-6">
+                                    Custom-crafted porcelain veneers fabricated via our in-house ceramic laboratories to transform tooth shade, shape, and length with exceptional precision.
+                                </p>
+                            </div>
+                            <a href="#contact" onclick="switchPage('contact'); return false;" class="inline-flex items-center gap-2 bg-brandNavy text-white px-6 py-3 rounded-full text-sm font-semibold hover:bg-brandAccent transition-colors w-fit">
+                                <span>Book Veneer Consultation</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </a>
+                        </div>
+
+                        <!-- Service 3 -->
+                        <div class="bg-brandSurface p-8 rounded-3xl border border-brandBorder flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-6">
+                                    <div class="w-14 h-14 rounded-2xl bg-brandSage/10 text-brandSage flex items-center justify-center">
+                                        <i data-lucide="activity" class="w-7 h-7"></i>
+                                    </div>
+                                    <span class="text-xs font-bold uppercase px-3 py-1 bg-white rounded-full border border-brandBorder text-brandNavy">Restorative</span>
+                                </div>
+                                <h3 class="text-2xl font-bold text-brandText mb-3">Crowns &amp; Bridges</h3>
+                                <p class="text-brandMuted leading-relaxed mb-6">
+                                    Durable ceramic crowns and fixed bridges designed to restore compromised or missing teeth, matching your natural bite and appearance seamlessly.
+                                </p>
+                            </div>
+                            <a href="#contact" onclick="switchPage('contact'); return false;" class="inline-flex items-center gap-2 bg-brandNavy text-white px-6 py-3 rounded-full text-sm font-semibold hover:bg-brandAccent transition-colors w-fit">
+                                <span>Book Assessment</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </a>
+                        </div>
+
+                        <!-- Service 4 -->
+                        <div class="bg-brandSurface p-8 rounded-3xl border border-brandBorder flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-6">
+                                    <div class="w-14 h-14 rounded-2xl bg-brandAccent/10 text-brandAccent flex items-center justify-center">
+                                        <i data-lucide="smile" class="w-7 h-7"></i>
+                                    </div>
+                                    <span class="text-xs font-bold uppercase px-3 py-1 bg-white rounded-full border border-brandBorder text-brandNavy">Orthodontics</span>
+                                </div>
+                                <h3 class="text-2xl font-bold text-brandText mb-3">Invisalign Aligners</h3>
+                                <p class="text-brandMuted leading-relaxed mb-6">
+                                    Clear, removable aligners designed to straighten teeth discreetly without traditional metal braces, tailored precisely to your alignment goals.
+                                </p>
+                            </div>
+                            <a href="#contact" onclick="switchPage('contact'); return false;" class="inline-flex items-center gap-2 bg-brandNavy text-white px-6 py-3 rounded-full text-sm font-semibold hover:bg-brandAccent transition-colors w-fit">
+                                <span>Book Invisalign Consult</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PAGE 3: ABOUT ================= -->
+        <section id="page-about" data-page="about" class="hidden">
+            <div class="py-16 lg:py-24 bg-brandSurface">
+                <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid lg:grid-cols-12 gap-12 items-center">
+                        <div class="lg:col-span-6 flex flex-col gap-6">
+                            <span class="text-xs font-bold uppercase tracking-wider text-brandAccent block">About Cosmetique Dental</span>
+                            <h1 class="text-4xl font-extrabold text-brandText">Excellence Across Sydney &amp; Canberra</h1>
+                            <p class="text-brandMuted leading-relaxed">
+                                Sydney CBD Dentistry is part of the Cosmetique Dental Group. Our group brings together 8 convenient Sydney and Canberra locations, supported by 2 in-house ceramic laboratories and over 25 years of combined clinical experience.
+                            </p>
+                            <p class="text-brandMuted leading-relaxed">
+                                We believe in honest value, transparent treatment planning, and taking the time to discuss all options—including no treatment where appropriate—before any procedure begins.
+                            </p>
+                        </div>
+                        <div class="lg:col-span-6">
+                            <div class="rounded-3xl overflow-hidden shadow-xl border-4 border-white aspect-[16/10]">
+                                <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=1400&q=85" alt="Dental clinic interior" class="w-full h-full object-cover" onerror="this.src='https://dentalboutique.com.au/wp-content/uploads/2024/10/KTL_1614-3-scaled.jpg'">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Verified Patient Reviews -->
+            <section class="py-20 bg-white">
+                <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center max-w-2xl mx-auto mb-16">
+                        <span class="text-xs font-bold uppercase tracking-wider text-brandAccent mb-2 block">Patient Testimonials</span>
+                        <h2 class="text-3xl font-bold text-brandText mb-4">What Our Sydney CBD Patients Say</h2>
+                        <p class="text-brandMuted">Read verified experiences from patients who trust us with their smiles.</p>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                        <div class="bg-brandSurface p-8 rounded-3xl border border-brandBorder flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center gap-1 text-amber-500 mb-4">
+                                    <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                    <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                    <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                    <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                    <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                </div>
+                                <p class="text-brandText italic mb-6">"Highly recommend these guys! I am delighted with the treatment I received here. The staff are very friendly, welcoming and knowledgeable."</p>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-brandNavy text-white font-bold flex items-center justify-center text-sm">DB</div>
+                                <div>
+                                    <p class="font-bold text-brandText text-sm">Drew B.</p>
+                                    <p class="text-xs text-brandMuted">Sydney CBD Patient</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-brandSurface p-8 rounded-3xl border border-brandBorder flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center gap-1 text-amber-500 mb-4">
+                                    <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                    <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                    <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                    <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                    <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                </div>
+                                <p class="text-brandText italic mb-6">"Professional, attentive, and exceptionally thorough. Explaining every step of the veneer process made me feel completely at ease throughout."</p>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-brandAccent text-white font-bold flex items-center justify-center text-sm">SM</div>
+                                <div>
+                                    <p class="font-bold text-brandText text-sm">Sarah M.</p>
+                                    <p class="text-xs text-brandMuted">Sydney CBD Patient</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- ================= PAGE 4: CONTACT ================= -->
+        <section id="page-contact" data-page="contact" class="hidden">
+            <div class="py-16 lg:py-24 bg-brandSurface">
+                <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 text-center max-w-3xl">
+                    <span class="text-xs font-bold uppercase tracking-wider text-brandAccent mb-2 block">Get in Touch</span>
+                    <h1 class="text-4xl font-extrabold text-brandText mb-4">Book Your Consultation</h1>
+                    <p class="text-brandMuted text-lg">Ready to discuss your dental care? Reach out to our team or fill out the form below to arrange an appointment at Suite 302, Level 3, 70 Pitt Street, Sydney.</p>
+                </div>
+            </div>
+
+            <div class="py-20 bg-white">
+                <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid lg:grid-cols-12 gap-12">
+                        <!-- Contact Form -->
+                        <div class="lg:col-span-7 bg-brandSurface p-8 lg:p-12 rounded-3xl border border-brandBorder">
+                            <h3 class="text-2xl font-bold text-brandText mb-6">Send an Enquiry</h3>
+                            <form id="consultation-form" onsubmit="handleFormSubmit(event)" class="space-y-6">
+                                <div>
+                                    <label class="block text-xs font-bold uppercase tracking-wider text-brandMuted mb-2">Your Name</label>
+                                    <input type="text" id="form-name" required class="w-full px-4 py-3.5 rounded-xl border border-brandBorder bg-white focus:outline-none focus:border-brandAccent text-brandText" placeholder="e.g. Jessica Taylor">
+                                </div>
+                                <div class="grid sm:grid-cols-2 gap-6">
+                                    <div>
+                                        <label class="block text-xs font-bold uppercase tracking-wider text-brandMuted mb-2">Phone Number</label>
+                                        <input type="tel" id="form-phone" required class="w-full px-4 py-3.5 rounded-xl border border-brandBorder bg-white focus:outline-none focus:border-brandAccent text-brandText" placeholder="+61 400 000 000">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold uppercase tracking-wider text-brandMuted mb-2">Email Address</label>
+                                        <input type="email" id="form-email" required class="w-full px-4 py-3.5 rounded-xl border border-brandBorder bg-white focus:outline-none focus:border-brandAccent text-brandText" placeholder="jessica@example.com">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold uppercase tracking-wider text-brandMuted mb-2">Treatment Interest</label>
+                                    <select id="form-treatment" class="w-full px-4 py-3.5 rounded-xl border border-brandBorder bg-white focus:outline-none focus:border-brandAccent text-brandText">
+                                        <option value="Check-up &amp; Clean">Check-up &amp; Clean</option>
+                                        <option value="Porcelain Veneers">Porcelain Veneers</option>
+                                        <option value="Crowns &amp; Bridges">Crowns &amp; Bridges</option>
+                                        <option value="Invisalign Aligners">Invisalign Aligners</option>
+                                        <option value="General Enquiry">General Enquiry</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold uppercase tracking-wider text-brandMuted mb-2">Your Message / Concerns</label>
+                                    <textarea id="form-message" rows="4" class="w-full px-4 py-3.5 rounded-xl border border-brandBorder bg-white focus:outline-none focus:border-brandAccent text-brandText" placeholder="Tell us about your dental goals..."></textarea>
+                                </div>
+                                <button type="submit" class="w-full bg-brandNavy text-white py-4 rounded-xl font-bold hover:bg-brandAccent transition-colors shadow-md">
+                                    Request Consultation
+                                </button>
+                                <div id="form-success" class="hidden p-4 rounded-xl bg-brandSage/10 text-brandSage font-semibold text-center">
+                                    Thank you! Your inquiry has been prepared. Opening your email client...
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- Contact Info & Map -->
+                        <div class="lg:col-span-5 flex flex-col gap-8">
+                            <div class="bg-brandSurface p-8 rounded-3xl border border-brandBorder flex flex-col gap-6">
+                                <h3 class="text-2xl font-bold text-brandText">Practice Details</h3>
+                                <div class="flex items-start gap-4">
+                                    <div class="w-10 h-10 rounded-xl bg-brandAccent/10 text-brandAccent flex items-center justify-center shrink-0">
+                                        <i data-lucide="map-pin" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-bold text-brandText">Address</p>
+                                        <p class="text-brandMuted text-sm">Suite 302, Level 3, 70 Pitt Street, Sydney, NSW, 2000</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-4">
+                                    <div class="w-10 h-10 rounded-xl bg-brandNavy/10 text-brandNavy flex items-center justify-center shrink-0">
+                                        <i data-lucide="phone" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-bold text-brandText">Phone</p>
+                                        <a href="tel:+61280901105" class="text-brandMuted text-sm hover:text-brandAccent">+61 2 8090 1105</a>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-4">
+                                    <div class="w-10 h-10 rounded-xl bg-brandSage/10 text-brandSage flex items-center justify-center shrink-0">
+                                        <i data-lucide="clock" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-bold text-brandText">Opening Hours</p>
+                                        <p class="text-brandMuted text-sm">Wednesday &amp; Thursday: 09:00 - 18:00</p>
+                                    </div>
+                                </div>
+                                <div class="pt-4 border-t border-brandBorder flex items-center justify-between">
+                                    <div>
+                                        <p class="font-bold text-brandText text-sm">Scan to Open on Mobile</p>
+                                        <p class="text-xs text-brandMuted">Instant access on your phone</p>
+                                    </div>
+                                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=https%3A//abdelrahmanghareebbusiness-creator.github.io/demos/cosmetique-dental/" alt="QR Code" class="w-20 h-20 rounded-xl border border-brandBorder p-1 bg-white">
+                                </div>
+                            </div>
+
+                            <!-- Embedded Google Map -->
+                            <div class="rounded-3xl overflow-hidden border border-brandBorder h-64 shadow-sm">
+                                <iframe src="https://maps.google.com/maps?q=Cosmetique+Dental+Suite+302%2C+Level+3%2C+70+Pitt+Street%2C+Sydney%2C+NSW%2C+2000&t=&z=15&ie=UTF8&iwloc=&output=embed" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-brandNavy text-white py-16">
+        <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-12 pb-12 border-b border-white/10">
+                <div class="md:col-span-2 flex flex-col gap-4">
+                    <img src="https://www.sydneycbddentistry.com.au/wp-content/uploads/2026/10/logo-sydneycbddentistry.png" alt="Cosmetique Dental Logo" class="h-8 w-auto object-contain brightness-0 invert" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=1400&q=85';">
+                    <p class="text-white/70 text-sm max-w-md leading-relaxed">
+                        Providing exceptional general, restorative, and cosmetic dental care at Suite 302, Level 3, 70 Pitt Street, Sydney CBD, as part of the trusted Cosmetique Dental Group.
+                    </p>
+                </div>
+                <div>
+                    <p class="font-bold mb-4 text-sm uppercase tracking-wider">Quick Links</p>
+                    <ul class="space-y-2.5 text-sm text-white/70">
+                        <li><a href="#home" onclick="switchPage('home'); return false;" class="hover:text-white transition-colors">Home</a></li>
+                        <li><a href="#services" onclick="switchPage('services'); return false;" class="hover:text-white transition-colors">Services</a></li>
+                        <li><a href="#about" onclick="switchPage('about'); return false;" class="hover:text-white transition-colors">About</a></li>
+                        <li><a href="#contact" onclick="switchPage('contact'); return false;" class="hover:text-white transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <p class="font-bold mb-4 text-sm uppercase tracking-wider">Contact &amp; Hours</p>
+                    <ul class="space-y-2.5 text-sm text-white/70">
+                        <li>Suite 302, Level 3, 70 Pitt Street, Sydney</li>
+                        <li><a href="tel:+61280901105" class="hover:text-white">+61 2 8090 1105</a></li>
+                        <li>Wed - Thu: 09:00 - 18:00</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-white/50 gap-4">
+                <p>&copy; 2026 Cosmetique Dental. All rights reserved.</p>
+                <div class="flex items-center gap-6">
+                    <a href="https://wa.me/201022670393?text=Hi%20GHAREEB%2C%20following%20up%20on%20the%20custom%20preview%20for%20Cosmetique%20Dental%3A%20https%3A//abdelrahmanghareebbusiness-creator.github.io/demos/cosmetique-dental/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">WhatsApp Developer</a>
+                    <a href="mailto:abdelrahmanghareebbusiness@gmail.com?subject=Launch%20Custom%20Site%20Preview%20%E2%80%94%20Cosmetique%20Dental" class="hover:text-white transition-colors">Request Launch</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Bottom Dock -->
+    <div class="md:hidden fixed bottom-3 inset-x-3 z-40 bg-white/90 backdrop-blur-xl border border-brandBorder rounded-2xl p-2.5 shadow-xl flex items-center justify-between gap-2">
+        <a href="tel:+61280901105" class="flex-1 flex items-center justify-center gap-1.5 py-2.5 bg-brandSurface rounded-xl text-brandNavy font-bold text-xs">
+            <i data-lucide="phone" class="w-4 h-4 text-brandAccent"></i>
+            <span>Call</span>
+        </a>
+        <a href="https://wa.me/201022670393?text=Hi%20GHAREEB%2C%20following%20up%20on%20the%20custom%20preview%20for%20Cosmetique%20Dental%3A%20https%3A//abdelrahmanghareebbusiness-creator.github.io/demos/cosmetique-dental/" target="_blank" rel="noopener noreferrer" class="flex-1 flex items-center justify-center gap-1.5 py-2.5 bg-brandSurface rounded-xl text-brandNavy font-bold text-xs">
+            <i data-lucide="message-circle" class="w-4 h-4 text-brandSage"></i>
+            <span>WhatsApp</span>
+        </a>
+        <a href="#contact" onclick="switchPage('contact'); return false;" class="flex-1 flex items-center justify-center gap-1.5 py-2.5 bg-brandNavy rounded-xl text-white font-bold text-xs">
+            <i data-lucide="calendar" class="w-4 h-4"></i>
+            <span>Book</span>
+        </a>
+    </div>
+
+    <!-- JavaScript Router & Interactions -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        function switchPage(pageId) {
+            // Hide all pages
+            const pages = document.querySelectorAll('[data-page]');
+            pages.forEach(p => {
+                p.classList.add('hidden');
+                p.classList.remove('block');
+            });
+
+            // Show target page
+            const target = document.getElementById('page-' + pageId);
+            if (target) {
+                target.classList.remove('hidden');
+                target.classList.add('block');
+            }
+
+            // Update desktop & mobile active nav underlines
+            const navLinks = document.querySelectorAll('[data-nav-page]');
+            navLinks.forEach(link => {
+                if (link.getAttribute('data-nav-page') === pageId) {
+                    link.classList.remove('text-brandMuted', 'border-transparent');
+                    link.classList.add('text-brandText', 'border-brandAccent');
+                } else {
+                    link.classList.remove('text-brandText', 'border-brandAccent');
+                    link.classList.add('text-brandMuted', 'border-transparent');
+                }
+            });
+
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            // Update URL hash without jumping
+            history.replaceState(null, '', '#' + pageId);
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Smile Goal Selector Logic
+        function selectGoal(goalType, el) {
+            // Reset button borders
+            document.querySelectorAll('.goal-btn').forEach(btn => {
+                btn.classList.remove('border-brandAccent', 'bg-brandSurface');
+                btn.classList.add('border-brandBorder', 'bg-white');
+            });
+            el.classList.remove('border-brandBorder', 'bg-white');
+            el.classList.add('border-brandAccent', 'bg-brandSurface');
+
+            const titleEl = document.getElementById('goal-title');
+            const descEl = document.getElementById('goal-desc');
+
+            if (goalType === 'whitening') {
+                titleEl.textContent = 'Professional Teeth Whitening Consultation';
+                descEl.textContent = 'Initial assessment of oral health, shade matching, and custom take-home or in-chair whitening protocol planning.';
+            } else if (goalType === 'veneers') {
+                titleEl.textContent = 'Porcelain Veneers Design & Assessment';
+                descEl.textContent = 'Comprehensive smile analysis, digital mock-up discussion, and custom porcelain craftsmanship preview.';
+            } else if (goalType === 'implants') {
+                titleEl.textContent = 'Restorative & Dental Implant Evaluation';
+                descEl.textContent = 'Thorough structural assessment, 3D imaging review, and tailored restorative timeline discussion.';
+            }
+        }
+
+        // Contact Form Submission Handler
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('form-name').value;
+            const phone = document.getElementById('form-phone').value;
+            const email = document.getElementById('form-email').value;
+            const treatment = document.getElementById('form-treatment').value;
+            const message = document.getElementById('form-message').value;
+
+            const subject = encodeURIComponent('Consultation Inquiry — Cosmetique Dental (' + treatment + ')');
+            const body = encodeURIComponent('Name: ' + name + '\nPhone: ' + phone + '\nEmail: ' + email + '\nTreatment: ' + treatment + '\n\nMessage:\n' + message);
+
+            const successDiv = document.getElementById('form-success');
+            successDiv.classList.remove('hidden');
+
+            setTimeout(() => {
+                window.location.href = 'mailto:info@northsydneydentistry.com.au?subject=' + subject + '&body=' + body;
+            }, 1000);
+        }
+
+        // Handle initial hash load
+        window.addEventListener('DOMContentLoaded', () => {
+            const hash = window.location.hash.replace('#', '');
+            if (['home', 'services', 'about', 'contact'].includes(hash)) {
+                switchPage(hash);
+            }
+        });
+    </script>
+
+<script>
+(function(){var fbs=["https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1400&q=85", "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=1400&q=85", "https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=1400&q=85"];document.querySelectorAll('img').forEach(function(img,i){img.addEventListener('error',function(){if(!img.dataset.healed){img.dataset.healed='1';img.src=fbs[i%fbs.length];}});});})();
+</script>
+
+<div id="gh-page-curtain" aria-hidden="true"></div>
+<script data-ghareeb-cinematic-v2="1">
+(function(){
+  try {
+    if (window.Lenis) {
+      window._ghLenis = new window.Lenis({ duration: 1.05, smoothWheel: true });
+      function raf(t){ window._ghLenis.raf(t); requestAnimationFrame(raf); }
+      requestAnimationFrame(raf);
+    }
+  } catch(e) {}
+
+  var nav = document.querySelector('header, nav');
+  if (nav) {
+    nav.classList.add('gh-nav-adaptive');
+    var onSc = function(){ nav.classList.toggle('is-scrolled', window.scrollY > 36); };
+    window.addEventListener('scroll', onSc, { passive: true });
+    onSc();
+  }
+
+  document.querySelectorAll('section h1, section h2, section article, section .card, section form, main img').forEach(function(el, idx){
+    if (el.tagName === 'IMG' && !el.hasAttribute('data-mask-reveal')) el.setAttribute('data-mask-reveal', '1');
+    else if (!el.hasAttribute('data-reveal')) {
+      el.setAttribute('data-reveal', '1');
+      el.style.transitionDelay = ((idx % 4) * 70) + 'ms';
+    }
+  });
+
+  function runCounter(el){
+    if (el.dataset.counted) return;
+    el.dataset.counted = '1';
+    var target = parseFloat(el.getAttribute('data-count-to') || el.textContent.replace(/[^0-9.]/g,'')) || 0;
+    if (!target) return;
+    var isFloat = String(target).indexOf('.') !== -1;
+    var start = performance.now();
+    function step(now){
+      var p = Math.min(1, (now - start) / 900);
+      var val = target * (1 - Math.pow(1 - p, 3));
+      el.textContent = isFloat ? val.toFixed(1) : Math.round(val).toLocaleString();
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) {
+          en.target.classList.add('is-visible');
+          if (en.target.hasAttribute('data-count-to')) runCounter(en.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('[data-reveal],[data-mask-reveal],[data-count-to]').forEach(function(el){
+      io.observe(el);
+      var r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight * 1.1) {
+        el.classList.add('is-visible');
+        if (el.hasAttribute('data-count-to')) runCounter(el);
+      }
+    });
+  }
+
+  document.querySelectorAll('.btn-magnetic').forEach(function(btn){
+    btn.addEventListener('mousemove', function(e){
+      var rect = btn.getBoundingClientRect();
+      var dx = (e.clientX - rect.left - rect.width / 2) * 0.14;
+      var dy = (e.clientY - rect.top - rect.height / 2) * 0.18;
+      btn.style.transform = 'translate(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px)';
+    });
+    btn.addEventListener('mouseleave', function(){ btn.style.transform = ''; });
+  });
+
+  var curtain = document.getElementById('gh-page-curtain');
+  document.querySelectorAll('[data-nav-page]').forEach(function(trig){
+    trig.addEventListener('click', function(){
+      if (curtain) {
+        curtain.classList.add('is-active');
+        setTimeout(function(){ curtain.classList.remove('is-active'); }, 220);
+      }
+      setTimeout(function(){
+        document.querySelectorAll('[data-reveal],[data-mask-reveal]').forEach(function(el){
+          if (el.offsetParent !== null) el.classList.add('is-visible');
+        });
+      }, 60);
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
