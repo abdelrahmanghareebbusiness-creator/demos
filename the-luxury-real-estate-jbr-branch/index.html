@@ -1,0 +1,1688 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://unpkg.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https: data: blob:; frame-src https://maps.google.com https://www.google.com;">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+
+  <style>html,body{max-width:100vw;overflow-x:hidden;scroll-behavior:smooth;}</style>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Luxury Real Estate — The Luxury Real Estate delivers tailored execution, direct specialist oversight, and seamless client service t</title>
+  <meta name="description" content="The Luxury Real Estate delivers tailored execution, direct specialist oversight, and seamless client service throughout Dubai, UAE." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&amp;family=Instrument+Serif:ital@0;1&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" crossorigin="anonymous" />
+  
+  
+  <style>
+    :root {
+      --bg: #08090C;
+      --bg-alt: #0D1016;
+      --surface: rgba(17, 20, 28, 0.72);
+      --surface-solid: #11141C;
+      --ink: #F5F6F8;
+      --muted: #9CA3AF;
+      --border: rgba(255, 255, 255, 0.13);
+      --specular: rgba(255, 255, 255, 0.22);
+      --accent: #00594C;
+      --accent-ink: #08090C;
+      --accent-soft: rgba(212, 175, 106, 0.16);
+      --header-bg: rgba(10, 12, 17, 0.68);
+      --header-ink: #F5F6F8;
+      --aurora-1: rgba(212, 175, 106, 0.16);
+      --aurora-2: rgba(56, 189, 248, 0.08);
+      --font-display: 'Syne', 'Space Grotesk', sans-serif;
+      --font-serif: 'Instrument Serif', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Ambient Atmospheric Depth + Subtle Film Grain Texture */
+    .ambient-backdrop {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .ambient-backdrop::before {
+      content: "";
+      position: absolute;
+      inset: -12%;
+      background:
+        radial-gradient(62% 52% at 15% 12%, var(--aurora-1) 0%, transparent 65%),
+        radial-gradient(55% 48% at 88% 22%, var(--aurora-2) 0%, transparent 62%),
+        radial-gradient(70% 55% at 52% 92%, var(--aurora-1) 0%, transparent 70%);
+      filter: blur(42px);
+    }
+    .ambient-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+    #tsparticles-ambient, #vanta-ambient {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.55;
+    }
+
+    /* Top Hairline Scroll Progress */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      z-index: 90;
+      background: linear-gradient(90deg, var(--accent), #FFFFFF);
+      transition: width 80ms linear;
+    }
+
+    /* Navigation Headers (3 Rotating Contemporary Styles) */
+    header.site-header {
+      position: fixed;
+      left: 0;
+      right: 0;
+      top: 0;
+      z-index: 60;
+      transition: all 320ms cubic-bezier(0.22, 1, 0.36, 1);
+      color: var(--header-ink);
+    }
+    header.site-header.nav-floating_glass_pill {
+      top: 14px;
+      left: 50%;
+      right: auto;
+      transform: translateX(-50%);
+      width: min(1240px, calc(100% - 28px));
+      border-radius: 999px;
+      background: var(--header-bg);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 18px 42px rgba(0, 0, 0, 0.34);
+    }
+    header.site-header.nav-transparent_cinematic_overlay {
+      background: linear-gradient(180deg, rgba(6, 7, 11, 0.72) 0%, rgba(6, 7, 11, 0.12) 100%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    header.site-header.nav-transparent_cinematic_overlay.is-scrolled {
+      background: var(--header-bg);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.28);
+    }
+    header.site-header.nav-editorial_split_bar {
+      background: var(--header-bg);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .nav-shell {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    header.site-header.nav-floating_glass_pill .nav-shell {
+      padding: 10px 22px;
+    }
+
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--header-ink);
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      min-width: 0;
+    }
+    .logo-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 4px;
+      border-radius: 10px;
+      flex-shrink: 0;
+    }
+    .logo-wrap.pill-frosted_dark {
+      background: rgba(14, 16, 22, 0.72);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 5px 10px;
+    }
+    .logo-wrap.pill-frosted_light {
+      background: rgba(248, 250, 252, 0.88);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(15, 23, 42, 0.14);
+      padding: 5px 10px;
+    }
+    .brand-logo-img {
+      height: 30px;
+      width: auto;
+      max-width: 145px;
+      object-fit: contain;
+      display: block;
+    }
+    .brand-name-txt {
+      font-family: var(--font-display);
+      font-size: 0.96rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 240px;
+    }
+
+    nav.desktop-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    nav.desktop-nav a {
+      position: relative;
+      text-decoration: none;
+      color: rgba(248, 250, 252, 0.78);
+      font-size: 0.84rem;
+      font-weight: 500;
+      padding: 7px 14px;
+      border-radius: 999px;
+      transition: all 220ms ease;
+    }
+    nav.desktop-nav a:hover,
+    nav.desktop-nav a.is-active {
+      color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.10);
+    }
+    nav.desktop-nav a.nav-cta-pill {
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 600;
+      margin-left: 6px;
+    }
+    nav.desktop-nav a.nav-cta-pill:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    #mobile-menu-toggle {
+      display: none;
+      width: 46px;
+      height: 46px;
+      min-width: 46px;
+      min-height: 46px;
+      flex-shrink: 0;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.20);
+      background: rgba(255, 255, 255, 0.08);
+      color: #FFFFFF;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    #mobile-drawer {
+      display: none;
+      position: fixed;
+      top: 76px;
+      left: 14px;
+      right: 14px;
+      z-index: 65;
+      border-radius: 20px;
+      padding: 18px;
+      background: rgba(10, 12, 18, 0.94);
+      backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      flex-direction: column;
+      gap: 8px;
+    }
+    #mobile-drawer.is-open { display: flex; }
+    #mobile-drawer a {
+      color: #F8FAFC;
+      text-decoration: none;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-weight: 500;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    /* Core Layout & 2026 Liquid Glass / Bento / Border Beam System */
+    main { position: relative; z-index: 2; }
+    .container { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+    .section { padding: clamp(56px, 7vw, 102px) 0; position: relative; }
+    .page-view { display: none; }
+    .page-view.is-active { display: block; }
+
+    /* Non-home views clear fixed header comfortably */
+    .page-view:not(#home) { padding-top: 96px; }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+    .eyebrow .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+    }
+
+    h1, h2, h3, h4 {
+      margin: 0;
+      font-family: var(--font-display);
+      letter-spacing: -0.025em;
+      line-height: 1.08;
+    }
+    .display-xl { font-size: clamp(2.4rem, 5.2vw, 4.65rem); font-weight: 700; }
+    .display-lg { font-size: clamp(1.9rem, 3.6vw, 3.15rem); font-weight: 700; }
+    .display-md { font-size: clamp(1.35rem, 2.2vw, 1.85rem); font-weight: 600; }
+    .lead-copy { font-size: clamp(1rem, 1.25vw, 1.15rem); color: var(--muted); max-width: 64ch; }
+
+    /* Frosted Liquid Glass Surface */
+    .glass-card {
+      position: relative;
+      background: var(--surface);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      box-shadow: inset 0 1px 0 var(--specular), 0 24px 56px rgba(0, 0, 0, 0.22);
+      overflow: hidden;
+      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), border-color 280ms ease;
+    }
+    .glass-card:hover {
+      border-color: rgba(255, 255, 255, 0.28);
+      transform: translateY(-2px);
+    }
+
+    /* Animated Luminous Border Beam (featured showcase / bento span) */
+    .border-beam::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1.25px;
+      background: linear-gradient(125deg, transparent 20%, var(--accent) 48%, rgba(255, 255, 255, 0.65) 54%, transparent 78%);
+      background-size: 260% 260%;
+      animation: beamSweep 5.5s linear infinite;
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+    @keyframes beamSweep {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Mouse-Tracking Radial Spotlight */
+    .spotlight-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), var(--accent-soft), transparent 65%);
+      opacity: 0;
+      transition: opacity 280ms ease;
+      pointer-events: none;
+    }
+    .spotlight-card:hover::before { opacity: 1; }
+
+    /* Asymmetric 12-Col Bento Grid */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .bento-span-7 { grid-column: span 7; }
+    .bento-span-5 { grid-column: span 5; }
+    .bento-span-6 { grid-column: span 6; }
+    .bento-span-4 { grid-column: span 4; }
+    .bento-span-8 { grid-column: span 8; }
+    .bento-span-12 { grid-column: span 12; }
+
+    /* Buttons + Magnetic Sheen */
+    .btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 24px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      overflow: hidden;
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease, background-color 220ms ease;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-ink);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+    }
+    .btn-primary:hover { transform: translateY(-2px); filter: brightness(1.06); }
+    .btn-primary::after {
+      content: "";
+      position: absolute;
+      top: 0; left: -120%;
+      width: 60%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.42), transparent);
+      transform: skewX(-24deg);
+      transition: left 550ms ease;
+    }
+    .btn-primary:hover::after { left: 160%; }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--ink);
+      border-color: var(--border);
+      backdrop-filter: blur(12px);
+    }
+    .btn-secondary:hover { background: rgba(255, 255, 255, 0.14); border-color: var(--accent); }
+    .btn-on-dark {
+      background: rgba(255, 255, 255, 0.10);
+      color: #F8FAFC;
+      border-color: rgba(255, 255, 255, 0.24);
+      backdrop-filter: blur(12px);
+    }
+    .btn-on-dark:hover { background: rgba(255, 255, 255, 0.18); border-color: var(--accent); }
+
+    /* Ken Burns Hero Media Drift */
+    @keyframes kenBurnsSlow {
+      0% { transform: scale(1.01) translate3d(0, 0, 0); }
+      50% { transform: scale(1.07) translate3d(-1%, -0.8%, 0); }
+      100% { transform: scale(1.01) translate3d(0, 0, 0); }
+    }
+    .ken-burns-media { animation: kenBurnsSlow 24s ease-in-out infinite; will-change: transform; }
+
+    /* Infinite Trust Marquee */
+    .marquee-band {
+      overflow: hidden;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: rgba(0, 0, 0, 0.16);
+      padding: 15px 0;
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      gap: 44px;
+      animation: marqueeScroll 32s linear infinite;
+    }
+    .marquee-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .marquee-item strong { color: var(--ink); font-weight: 600; }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Cinematic View Transition Curtain Overlay */
+    #view-transition-curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 95;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(circle at 50% 45%, var(--surface-solid) 0%, #050608 100%);
+      transition: opacity 220ms cubic-bezier(0.22, 1, 0.36, 1), clip-path 320ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #view-transition-curtain.is-running { opacity: 0.92; }
+
+    /* Progressive Reveal Safety: visible unless animated cleanly, always restored by failsafe */
+    [data-reveal] {
+      transition: opacity 550ms cubic-bezier(0.22, 1, 0.36, 1), transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .is-revealed {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+
+    /* Inputs & Glass Form */
+    .glass-input {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 14px;
+      background: rgba(12, 14, 20, 0.55);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 200ms ease, box-shadow 200ms ease;
+    }
+    
+    .glass-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    footer.site-footer {
+      position: relative;
+      z-index: 2;
+      border-top: 1px solid var(--border);
+      background: var(--bg-alt);
+      padding: 56px 0 34px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 960px) {
+      nav.desktop-nav { display: none; }
+      #mobile-menu-toggle { display: inline-flex; }
+      .bento-span-7, .bento-span-5, .bento-span-6, .bento-span-4, .bento-span-8 {
+        grid-column: span 12;
+      }
+      header.site-header.nav-floating_glass_pill {
+        width: calc(100% - 20px);
+        top: 10px;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+  
+</head>
+<body data-motion-pack="pack_fluid_gallery" data-theme="obsidian_carbon_glass" data-navbar="floating_glass_pill">
+  <div id="scroll-progress" aria-hidden="true"></div>
+  <div class="ambient-backdrop" aria-hidden="true"></div>
+  <div class="ambient-grain" aria-hidden="true"></div>
+  
+  
+  <div id="view-transition-curtain" data-transition="iris" aria-hidden="true"></div>
+
+  <header class="site-header nav-floating_glass_pill">
+    <div class="nav-shell">
+      <a href="#home" data-nav-page="home" class="brand-lockup">
+        <span class="logo-wrap pill-none">
+          
+          <img
+            src="https://theluxuryrealestate.ae/wp-content/uploads/2023/11/GL-300x175.png"
+            alt="The Luxury Real Estate"
+            class="brand-logo-img"
+            onerror="this.onerror=null; this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NCA0NCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlRoZSBMdXh1cnkgUmVhbCBFc3RhdGUgbW9ub2dyYW0iPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI0MiIgaGVpZ2h0PSI0MiIgcng9IjEwIiBmaWxsPSIjMTExMjE1IiBzdHJva2U9IiMwMDU5NEMiIHN0cm9rZS13aWR0aD0iMS41Ii8+PHRleHQgeD0iMjIiIHk9IjI3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjRjhGNkYxIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjcwMCIgbGV0dGVyLXNwYWNpbmc9IjEiPkxSPC90ZXh0Pjwvc3ZnPg==';"
+          />
+          
+        </span>
+        <span class="brand-name-txt">The Luxury Real Estate</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <a href="#home" data-nav-page="home" class="is-active">Overview</a>
+        <a href="#services" data-nav-page="services">Listings</a>
+        <a href="#about" data-nav-page="about">Advisory</a>
+        <a href="#contact" data-nav-page="contact">Private Desk</a>
+        <a href="#contact" data-nav-page="contact" class="nav-cta-pill">ARRANGE PRIVATE SHOWING</a>
+      </nav>
+
+      <button id="mobile-menu-toggle" type="button" aria-label="Toggle Menu" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="4" y1="7" x2="20" y2="7" />
+          <line x1="4" y1="12" x2="20" y2="12" />
+          <line x1="4" y1="17" x2="20" y2="17" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div id="mobile-drawer" aria-label="Mobile Navigation">
+    <a href="#home" data-nav-page="home">Overview</a>
+    <a href="#services" data-nav-page="services">Listings</a>
+    <a href="#about" data-nav-page="about">Advisory</a>
+    <a href="#contact" data-nav-page="contact">ARRANGE PRIVATE SHOWING</a>
+  </div>
+
+  <main>
+    <section id="home" data-page-view="home" class="page-view is-active">
+      <section style="position:relative; min-height: min(90vh, 790px); display:flex; align-items:flex-end; padding: 132px 0 68px; overflow:hidden; background:#07080B;">
+  <!-- Full-Bleed Architectural / Studio Hero Image with Ken Burns Drift -->
+  <div style="position:absolute; inset:0; z-index:0; overflow:hidden;">
+    <img
+      src="https://lh3.googleusercontent.com/grass-cs/AL4_8WjNeatGYYROVro1pfgDSlkT9SKn9Jsrzhux6GGCXjR55WiUvA8PynKov-9H_jjzA_p97WI0qtyBi7aUQwApuQJNbVJwbQEEzSH6uNWTRvGG28fhSgB5ZuKFr95yfISZiPHbvCok"
+      alt="The Luxury Real Estate showcase"
+      class="ken-burns-media"
+      style="width:100%; height:100%; object-fit:cover; filter:brightness(0.76) contrast(1.06);"
+    />
+    <div style="position:absolute; inset:0; background:linear-gradient(105deg, rgba(6,7,11,0.90) 0%, rgba(6,7,11,0.68) 52%, rgba(6,7,11,0.34) 100%);"></div>
+    <div style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(6,7,11,0.52) 0%, transparent 32%, rgba(6,7,11,0.92) 100%);"></div>
+  </div>
+
+  <div class="container" style="position:relative; z-index:2; width:100%;">
+    <div class="bento-grid" style="align-items:end;">
+      <div class="bento-span-8 hero-stagger" style="color:#F8FAFC;">
+        <div class="eyebrow" style="color:var(--accent);">
+          <span class="dot"></span>
+          PRIVATE BROKERAGE &mdash; Dubai, UAE
+        </div>
+        <h1 class="display-xl kinetic-headline" style="color:#FFFFFF; max-width:15ch;">
+          Modern craft, built around excellence in Dubai.
+        </h1>
+        <p class="lead-copy" style="color:rgba(241,245,249,0.82); margin-top:20px; max-width:56ch;">
+          The Luxury Real Estate delivers tailored execution, direct specialist oversight, and seamless client service throughout Dubai, UAE.
+        </p>
+        <div style="display:flex; flex-wrap:wrap; gap:14px; margin-top:30px;">
+          <a href="#contact" data-nav-page="contact" class="btn btn-primary btn-magnetic">
+            <span>ARRANGE PRIVATE SHOWING</span>
+            <i data-lucide="arrow-up-right" style="width:16px;height:16px;"></i>
+          </a>
+          <a href="#services" data-nav-page="services" class="btn btn-on-dark">
+            <span>VIEW PORTFOLIO</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Floating Liquid Glass Telemetry / Stat Card -->
+      <div class="bento-span-4 hero-stagger">
+        <div class="glass-card border-beam spotlight-card" data-tilt style="padding:26px; background:rgba(12,14,20,0.74); border-color:rgba(255,255,255,0.18); color:#F8FAFC;">
+          <div style="display:flex; align-items:center; justify-content:space-between; font-size:0.72rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--accent); margin-bottom:18px;">
+            <span>The Luxury Real Estate</span>
+            <i data-lucide="shield-check" style="width:16px;height:16px;"></i>
+          </div>
+          <div style="display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:16px;">
+            
+            <div style="border-top:1px solid rgba(255,255,255,0.12); padding-top:12px;">
+              <div style="font-family:var(--font-display); font-size:1.55rem; font-weight:700; color:#FFFFFF;">4.0★</div>
+              <div style="font-size:0.75rem; color:rgba(226,232,240,0.72); margin-top:2px;">39+ Verified Reviews</div>
+            </div>
+            
+            <div style="border-top:1px solid rgba(255,255,255,0.12); padding-top:12px;">
+              <div style="font-family:var(--font-display); font-size:1.55rem; font-weight:700; color:#FFFFFF;">24h</div>
+              <div style="font-size:0.75rem; color:rgba(226,232,240,0.72); margin-top:2px;">Private Desk Response</div>
+            </div>
+            
+          </div>
+          
+          <div style="margin-top:18px; padding-top:14px; border-top:1px solid rgba(255,255,255,0.12); display:flex; align-items:center; gap:8px; font-size:0.78rem; color:rgba(226,232,240,0.82);">
+            <i data-lucide="clock" style="width:14px;height:14px; color:var(--accent);"></i>
+            <span>Mon-Fri 9:00 AM - 6:00 PM</span>
+          </div>
+          
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+      <div class="marquee-band" aria-hidden="true">
+        <div class="marquee-track">
+          
+          <span class="marquee-item"><strong>The Luxury Real Estate</strong> &bull; Dubai, UAE</span>
+          
+          <span class="marquee-item"><span style="color:var(--accent);">//</span> <strong>Flagship Specialist Offering</strong></span>
+          
+          <span class="marquee-item"><span style="color:var(--accent);">//</span> <strong>Tailored Strategy &amp; Scoping</strong></span>
+          
+          <span class="marquee-item"><span style="color:var(--accent);">//</span> <strong>Precision Upgrades &amp; Refinements</strong></span>
+          
+          <span class="marquee-item"><span style="color:var(--accent);">//</span> <strong>Dedicated Concierge Support</strong></span>
+          
+          
+          <span class="marquee-item"><span style="color:var(--accent);">&diams;</span> 4.0★ 39+ Verified Reviews</span>
+          
+          <span class="marquee-item"><span style="color:var(--accent);">&diams;</span> 24h Private Desk Response</span>
+          
+          <span class="marquee-item"><span style="color:var(--accent);">&diams;</span> 100% Senior Specialist Care</span>
+          
+          
+          <span class="marquee-item"><strong>The Luxury Real Estate</strong> &bull; Dubai, UAE</span>
+          
+          <span class="marquee-item"><span style="color:var(--accent);">//</span> <strong>Flagship Specialist Offering</strong></span>
+          
+          <span class="marquee-item"><span style="color:var(--accent);">//</span> <strong>Tailored Strategy &amp; Scoping</strong></span>
+          
+          <span class="marquee-item"><span style="color:var(--accent);">//</span> <strong>Precision Upgrades &amp; Refinements</strong></span>
+          
+          <span class="marquee-item"><span style="color:var(--accent);">//</span> <strong>Dedicated Concierge Support</strong></span>
+          
+          
+          <span class="marquee-item"><span style="color:var(--accent);">&diams;</span> 4.0★ 39+ Verified Reviews</span>
+          
+          <span class="marquee-item"><span style="color:var(--accent);">&diams;</span> 24h Private Desk Response</span>
+          
+          <span class="marquee-item"><span style="color:var(--accent);">&diams;</span> 100% Senior Specialist Care</span>
+          
+          
+        </div>
+      </div>
+
+      <section class="section" data-reveal>
+  <div class="container">
+    <div style="display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:20px; margin-bottom:34px;">
+      <div>
+        <div class="eyebrow"><span class="dot"></span>PORTFOLIO &amp; ADVISORY</div>
+        <h2 class="display-lg">ARCHITECTURAL RESIDENCES &amp; REPRESENTATION</h2>
+      </div>
+      <p class="lead-copy" style="max-width:48ch;">Off-market access, discreet buyer representation, and editorial marketing for premier residences.</p>
+    </div>
+
+    <!-- Asymmetric Liquid Glass Bento Grid (Border Beams + Mouse Spotlight) -->
+    <div class="bento-grid">
+      
+      <div class="glass-card border-beam spotlight-card bento-span-7" data-tilt style="padding:32px; display:flex; flex-direction:column; justify-content:space-between; min-height:280px;">
+        <div>
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:18px;">
+            <span style="font-size:0.72rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--accent); font-weight:600;">Featured Specialization</span>
+            <i data-lucide="sparkles" style="width:18px;height:18px; color:var(--accent);"></i>
+          </div>
+          <h3 class="display-md" style="margin-bottom:12px;">Flagship Specialist Offering</h3>
+          <p style="color:var(--muted); max-width:52ch; margin:0;">Bespoke end-to-end execution calibrated around your exact goals and schedule.</p>
+        </div>
+        <div style="margin-top:26px; padding-top:18px; border-top:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+          <span style="font-size:0.8rem; color:var(--ink); font-weight:500;">Measured Craftsmanship</span>
+          <a href="#contact" data-nav-page="contact" class="btn btn-primary" style="padding:9px 18px; font-size:0.8rem;">ARRANGE PRIVATE SHOWING</a>
+        </div>
+      </div>
+      
+
+      <div class="glass-card spotlight-card bento-span-5" style="padding:0; min-height:280px; display:flex; flex-direction:column;">
+        <div style="position:relative; flex:1; min-height:200px; overflow:hidden;">
+          <img
+            src="https://lh3.googleusercontent.com/mEaoLK3H57_1qiS2dF9U9gIYC5xyVLG8y2tel6Er_4BTLeo6EWxJevMNMirIluy1N4lm9WYolhtSVXnuM6QriXLdYJjorxqBkvxm6jg=s750"
+            alt="The Luxury Real Estate architectural luxury residence interior"
+            style="width:100%; height:100%; object-fit:cover; display:block;"
+          />
+          <div style="position:absolute; inset:0; background:linear-gradient(180deg, transparent 40%, rgba(7,9,13,0.86) 100%);"></div>
+          <div style="position:absolute; left:22px; right:22px; bottom:18px; color:#F8FAFC;">
+            <div style="font-size:0.7rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--accent);">ADVISORY STANDARDS</div>
+            <div style="font-family:var(--font-display); font-size:1.15rem; font-weight:600; margin-top:4px;">The Luxury Real Estate &mdash; Dubai, UAE</div>
+          </div>
+        </div>
+      </div>
+
+      
+      <div class="glass-card spotlight-card bento-span-4" data-tilt style="padding:26px; display:flex; flex-direction:column; justify-content:space-between; min-height:220px;">
+        <div>
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;">
+            <span style="font-family:var(--font-display); font-size:0.8rem; color:var(--accent); font-weight:700;">02</span>
+            <i data-lucide="arrow-up-right" style="width:16px;height:16px; color:var(--muted);"></i>
+          </div>
+          <h3 style="font-size:1.18rem; font-weight:600; margin-bottom:10px;">Tailored Strategy &amp; Scoping</h3>
+          <p style="font-size:0.9rem; color:var(--muted); margin:0;">Clear upfront recommendations, transparent milestones, and attentive planning.</p>
+        </div>
+        <div style="margin-top:18px; padding-top:12px; border-top:1px solid var(--border); font-size:0.78rem; color:var(--accent); font-weight:600;">
+          Zero Project Surprises
+        </div>
+      </div>
+      
+      <div class="glass-card spotlight-card bento-span-4" data-tilt style="padding:26px; display:flex; flex-direction:column; justify-content:space-between; min-height:220px;">
+        <div>
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;">
+            <span style="font-family:var(--font-display); font-size:0.8rem; color:var(--accent); font-weight:700;">03</span>
+            <i data-lucide="arrow-up-right" style="width:16px;height:16px; color:var(--muted);"></i>
+          </div>
+          <h3 style="font-size:1.18rem; font-weight:600; margin-bottom:10px;">Precision Upgrades &amp; Refinements</h3>
+          <p style="font-size:0.9rem; color:var(--muted); margin:0;">Targeted enhancements built to elevate long-term quality and performance.</p>
+        </div>
+        <div style="margin-top:18px; padding-top:12px; border-top:1px solid var(--border); font-size:0.78rem; color:var(--accent); font-weight:600;">
+          Refined Longevity
+        </div>
+      </div>
+      
+      <div class="glass-card spotlight-card bento-span-4" data-tilt style="padding:26px; display:flex; flex-direction:column; justify-content:space-between; min-height:220px;">
+        <div>
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;">
+            <span style="font-family:var(--font-display); font-size:0.8rem; color:var(--accent); font-weight:700;">04</span>
+            <i data-lucide="arrow-up-right" style="width:16px;height:16px; color:var(--muted);"></i>
+          </div>
+          <h3 style="font-size:1.18rem; font-weight:600; margin-bottom:10px;">Dedicated Concierge Support</h3>
+          <p style="font-size:0.9rem; color:var(--muted); margin:0;">Prompt post-delivery responsiveness and attentive ongoing maintenance.</p>
+        </div>
+        <div style="margin-top:18px; padding-top:12px; border-top:1px solid var(--border); font-size:0.78rem; color:var(--accent); font-weight:600;">
+          Lasting Confidence
+        </div>
+      </div>
+      
+    </div>
+
+    
+    <!-- Interactive Experience Configurator Strip -->
+    <div class="glass-card" style="margin-top:24px; padding:26px 28px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:20px;">
+      <div style="max-width:46ch;">
+        <div class="eyebrow" style="margin-bottom:6px;"><span class="dot"></span>Interactive Concierge</div>
+        <h3 style="font-size:1.25rem; margin-bottom:6px;">Interactive Service Focus</h3>
+        <p id="service-focus-summary" style="font-size:0.9rem; color:var(--muted); margin:0;">Bespoke end-to-end execution calibrated around your exact goals and schedule.</p>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:8px;">
+        
+        <button
+          type="button"
+          data-service-tab="1"
+          data-service-detail="Bespoke end-to-end execution calibrated around your exact goals and schedule."
+          class="btn btn-secondary is-selected"
+          style="padding:9px 16px; font-size:0.8rem;"
+        >Flagship Specialist Offering</button>
+        
+        <button
+          type="button"
+          data-service-tab="2"
+          data-service-detail="Clear upfront recommendations, transparent milestones, and attentive planning."
+          class="btn btn-secondary"
+          style="padding:9px 16px; font-size:0.8rem;"
+        >Tailored Strategy &amp; Scoping</button>
+        
+        <button
+          type="button"
+          data-service-tab="3"
+          data-service-detail="Targeted enhancements built to elevate long-term quality and performance."
+          class="btn btn-secondary"
+          style="padding:9px 16px; font-size:0.8rem;"
+        >Precision Upgrades &amp; Refinements</button>
+        
+        <button
+          type="button"
+          data-service-tab="4"
+          data-service-detail="Prompt post-delivery responsiveness and attentive ongoing maintenance."
+          class="btn btn-secondary"
+          style="padding:9px 16px; font-size:0.8rem;"
+        >Dedicated Concierge Support</button>
+        
+      </div>
+    </div>
+    
+  </div>
+</section>
+      
+      <!-- Evolved GHAREEB 2026 Section from Design Gallery: Awwwards -->
+<section class="section" data-reveal data-evolved-plugin="custom_design_gallery_awwwards">
+  <div class="container">
+    <div class="glass-card border-beam spotlight-card" style="padding:28px 30px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:18px;">
+      <div style="max-width:56ch;">
+        <div class="eyebrow"><span class="dot"></span>Design Gallery: Awwwards</div>
+        <h3 class="display-md" style="margin-bottom:8px;">The Luxury Real Estate Signature Standard</h3>
+        <p style="margin:0; color:var(--muted); font-size:0.92rem;">Off-market access, discreet buyer representation, and editorial marketing for premier residences.</p>
+      </div>
+      <a href="#contact" data-nav-page="contact" class="btn btn-primary btn-magnetic">
+        <span>ARRANGE PRIVATE SHOWING</span>
+        <i data-lucide="arrow-up-right" style="width:16px;height:16px;"></i>
+      </a>
+    </div>
+  </div>
+</section>
+      
+      <!-- Evolved GHAREEB 2026 Section from Design Gallery: Godly -->
+<section class="section" data-reveal data-evolved-plugin="custom_design_gallery_godly">
+  <div class="container">
+    <div class="glass-card border-beam spotlight-card" style="padding:28px 30px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:18px;">
+      <div style="max-width:56ch;">
+        <div class="eyebrow"><span class="dot"></span>Design Gallery: Godly</div>
+        <h3 class="display-md" style="margin-bottom:8px;">The Luxury Real Estate Signature Standard</h3>
+        <p style="margin:0; color:var(--muted); font-size:0.92rem;">Off-market access, discreet buyer representation, and editorial marketing for premier residences.</p>
+      </div>
+      <a href="#contact" data-nav-page="contact" class="btn btn-primary btn-magnetic">
+        <span>ARRANGE PRIVATE SHOWING</span>
+        <i data-lucide="arrow-up-right" style="width:16px;height:16px;"></i>
+      </a>
+    </div>
+  </div>
+</section>
+      
+      <!-- Evolved GHAREEB 2026 Section from Design Gallery: Lapa Ninja -->
+<section class="section" data-reveal data-evolved-plugin="custom_design_gallery_lapa_ninja">
+  <div class="container">
+    <div class="glass-card border-beam spotlight-card" style="padding:28px 30px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:18px;">
+      <div style="max-width:56ch;">
+        <div class="eyebrow"><span class="dot"></span>Design Gallery: Lapa Ninja</div>
+        <h3 class="display-md" style="margin-bottom:8px;">The Luxury Real Estate Signature Standard</h3>
+        <p style="margin:0; color:var(--muted); font-size:0.92rem;">Off-market access, discreet buyer representation, and editorial marketing for premier residences.</p>
+      </div>
+      <a href="#contact" data-nav-page="contact" class="btn btn-primary btn-magnetic">
+        <span>ARRANGE PRIVATE SHOWING</span>
+        <i data-lucide="arrow-up-right" style="width:16px;height:16px;"></i>
+      </a>
+    </div>
+  </div>
+</section>
+      
+      <!-- Evolved GHAREEB 2026 Section from Design Gallery: Minimal Gallery -->
+<section class="section" data-reveal data-evolved-plugin="custom_design_gallery_minimal_gallery">
+  <div class="container">
+    <div class="glass-card border-beam spotlight-card" style="padding:28px 30px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:18px;">
+      <div style="max-width:56ch;">
+        <div class="eyebrow"><span class="dot"></span>Design Gallery: Minimal Gallery</div>
+        <h3 class="display-md" style="margin-bottom:8px;">The Luxury Real Estate Signature Standard</h3>
+        <p style="margin:0; color:var(--muted); font-size:0.92rem;">Off-market access, discreet buyer representation, and editorial marketing for premier residences.</p>
+      </div>
+      <a href="#contact" data-nav-page="contact" class="btn btn-primary btn-magnetic">
+        <span>ARRANGE PRIVATE SHOWING</span>
+        <i data-lucide="arrow-up-right" style="width:16px;height:16px;"></i>
+      </a>
+    </div>
+  </div>
+</section>
+      
+      <section class="section" data-reveal>
+  <div class="container">
+    <div style="display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:18px; margin-bottom:30px;">
+      <div>
+        <div class="eyebrow"><span class="dot"></span>BUYER &amp; SELLER NOTES</div>
+        <h2 class="display-lg">Trusted Across Signature Estates</h2>
+      </div>
+      <div style="font-size:0.86rem; color:var(--muted);">The Luxury Real Estate &bull; Dubai, UAE</div>
+    </div>
+
+    <div class="swiper modern-swiper">
+      <div class="swiper-wrapper" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(290px, 1fr)); gap:18px;">
+        
+        <div class="swiper-slide glass-card spotlight-card" style="padding:26px; display:flex; flex-direction:column; justify-content:space-between; height:100%;">
+          <div>
+            <div style="display:flex; gap:4px; color:var(--accent); margin-bottom:14px;">
+              
+              <i data-lucide="star" style="width:14px;height:14px; fill:currentColor;"></i>
+              
+              <i data-lucide="star" style="width:14px;height:14px; fill:currentColor;"></i>
+              
+              <i data-lucide="star" style="width:14px;height:14px; fill:currentColor;"></i>
+              
+              <i data-lucide="star" style="width:14px;height:14px; fill:currentColor;"></i>
+              
+              <i data-lucide="star" style="width:14px;height:14px; fill:currentColor;"></i>
+              
+            </div>
+            <p style="font-family:var(--font-serif); font-size:1.14rem; line-height:1.5; color:var(--ink); margin:0 0 18px 0;">
+              &ldquo;Clear guidance, responsive communication, and thorough attention to detail from The Luxury Real Estate.&rdquo;
+            </p>
+          </div>
+          <div style="padding-top:14px; border-top:1px solid var(--border); display:flex; align-items:center; justify-content:space-between;">
+            <span style="font-weight:600; font-size:0.88rem;">M. Tan</span>
+            <span style="font-size:0.76rem; color:var(--muted);">Verified Client • Dubai</span>
+          </div>
+        </div>
+        
+        <div class="swiper-slide glass-card spotlight-card" style="padding:26px; display:flex; flex-direction:column; justify-content:space-between; height:100%;">
+          <div>
+            <div style="display:flex; gap:4px; color:var(--accent); margin-bottom:14px;">
+              
+              <i data-lucide="star" style="width:14px;height:14px; fill:currentColor;"></i>
+              
+              <i data-lucide="star" style="width:14px;height:14px; fill:currentColor;"></i>
+              
+              <i data-lucide="star" style="width:14px;height:14px; fill:currentColor;"></i>
+              
+              <i data-lucide="star" style="width:14px;height:14px; fill:currentColor;"></i>
+              
+              <i data-lucide="star" style="width:14px;height:14px; fill:currentColor;"></i>
+              
+            </div>
+            <p style="font-family:var(--font-serif); font-size:1.14rem; line-height:1.5; color:var(--ink); margin:0 0 18px 0;">
+              &ldquo;Every detail was handled discreetly, clearly, and delivered right on schedule.&rdquo;
+            </p>
+          </div>
+          <div style="padding-top:14px; border-top:1px solid var(--border); display:flex; align-items:center; justify-content:space-between;">
+            <span style="font-weight:600; font-size:0.88rem;">R. Patel</span>
+            <span style="font-size:0.76rem; color:var(--muted);">Collector &amp; Client • Dubai</span>
+          </div>
+        </div>
+        
+        <div class="swiper-slide glass-card spotlight-card" style="padding:26px; display:flex; flex-direction:column; justify-content:space-between; height:100%;">
+          <div>
+            <div style="display:flex; gap:4px; color:var(--accent); margin-bottom:14px;">
+              
+              <i data-lucide="star" style="width:14px;height:14px; fill:currentColor;"></i>
+              
+              <i data-lucide="star" style="width:14px;height:14px; fill:currentColor;"></i>
+              
+              <i data-lucide="star" style="width:14px;height:14px; fill:currentColor;"></i>
+              
+              <i data-lucide="star" style="width:14px;height:14px; fill:currentColor;"></i>
+              
+              <i data-lucide="star" style="width:14px;height:14px; fill:currentColor;"></i>
+              
+            </div>
+            <p style="font-family:var(--font-serif); font-size:1.14rem; line-height:1.5; color:var(--ink); margin:0 0 18px 0;">
+              &ldquo;Senior responsiveness and refined standards throughout our experience with The Luxury Real Estate.&rdquo;
+            </p>
+          </div>
+          <div style="padding-top:14px; border-top:1px solid var(--border); display:flex; align-items:center; justify-content:space-between;">
+            <span style="font-weight:600; font-size:0.88rem;">C. Lim</span>
+            <span style="font-size:0.76rem; color:var(--muted);">Private Client • Dubai</span>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </div>
+</section>
+    </section>
+
+    <section id="services" data-page-view="services" class="page-view">
+      <section class="section" data-reveal>
+  <div class="container">
+    <div style="display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:20px; margin-bottom:34px;">
+      <div>
+        <div class="eyebrow"><span class="dot"></span>PORTFOLIO &amp; ADVISORY</div>
+        <h2 class="display-lg">ARCHITECTURAL RESIDENCES &amp; REPRESENTATION</h2>
+      </div>
+      <p class="lead-copy" style="max-width:48ch;">Off-market access, discreet buyer representation, and editorial marketing for premier residences.</p>
+    </div>
+
+    <!-- Asymmetric Liquid Glass Bento Grid (Border Beams + Mouse Spotlight) -->
+    <div class="bento-grid">
+      
+      <div class="glass-card border-beam spotlight-card bento-span-7" data-tilt style="padding:32px; display:flex; flex-direction:column; justify-content:space-between; min-height:280px;">
+        <div>
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:18px;">
+            <span style="font-size:0.72rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--accent); font-weight:600;">Featured Specialization</span>
+            <i data-lucide="sparkles" style="width:18px;height:18px; color:var(--accent);"></i>
+          </div>
+          <h3 class="display-md" style="margin-bottom:12px;">Flagship Specialist Offering</h3>
+          <p style="color:var(--muted); max-width:52ch; margin:0;">Bespoke end-to-end execution calibrated around your exact goals and schedule.</p>
+        </div>
+        <div style="margin-top:26px; padding-top:18px; border-top:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+          <span style="font-size:0.8rem; color:var(--ink); font-weight:500;">Measured Craftsmanship</span>
+          <a href="#contact" data-nav-page="contact" class="btn btn-primary" style="padding:9px 18px; font-size:0.8rem;">ARRANGE PRIVATE SHOWING</a>
+        </div>
+      </div>
+      
+
+      <div class="glass-card spotlight-card bento-span-5" style="padding:0; min-height:280px; display:flex; flex-direction:column;">
+        <div style="position:relative; flex:1; min-height:200px; overflow:hidden;">
+          <img
+            src="https://lh3.googleusercontent.com/mEaoLK3H57_1qiS2dF9U9gIYC5xyVLG8y2tel6Er_4BTLeo6EWxJevMNMirIluy1N4lm9WYolhtSVXnuM6QriXLdYJjorxqBkvxm6jg=s750"
+            alt="The Luxury Real Estate architectural luxury residence interior"
+            style="width:100%; height:100%; object-fit:cover; display:block;"
+          />
+          <div style="position:absolute; inset:0; background:linear-gradient(180deg, transparent 40%, rgba(7,9,13,0.86) 100%);"></div>
+          <div style="position:absolute; left:22px; right:22px; bottom:18px; color:#F8FAFC;">
+            <div style="font-size:0.7rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--accent);">ADVISORY STANDARDS</div>
+            <div style="font-family:var(--font-display); font-size:1.15rem; font-weight:600; margin-top:4px;">The Luxury Real Estate &mdash; Dubai, UAE</div>
+          </div>
+        </div>
+      </div>
+
+      
+      <div class="glass-card spotlight-card bento-span-4" data-tilt style="padding:26px; display:flex; flex-direction:column; justify-content:space-between; min-height:220px;">
+        <div>
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;">
+            <span style="font-family:var(--font-display); font-size:0.8rem; color:var(--accent); font-weight:700;">02</span>
+            <i data-lucide="arrow-up-right" style="width:16px;height:16px; color:var(--muted);"></i>
+          </div>
+          <h3 style="font-size:1.18rem; font-weight:600; margin-bottom:10px;">Tailored Strategy &amp; Scoping</h3>
+          <p style="font-size:0.9rem; color:var(--muted); margin:0;">Clear upfront recommendations, transparent milestones, and attentive planning.</p>
+        </div>
+        <div style="margin-top:18px; padding-top:12px; border-top:1px solid var(--border); font-size:0.78rem; color:var(--accent); font-weight:600;">
+          Zero Project Surprises
+        </div>
+      </div>
+      
+      <div class="glass-card spotlight-card bento-span-4" data-tilt style="padding:26px; display:flex; flex-direction:column; justify-content:space-between; min-height:220px;">
+        <div>
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;">
+            <span style="font-family:var(--font-display); font-size:0.8rem; color:var(--accent); font-weight:700;">03</span>
+            <i data-lucide="arrow-up-right" style="width:16px;height:16px; color:var(--muted);"></i>
+          </div>
+          <h3 style="font-size:1.18rem; font-weight:600; margin-bottom:10px;">Precision Upgrades &amp; Refinements</h3>
+          <p style="font-size:0.9rem; color:var(--muted); margin:0;">Targeted enhancements built to elevate long-term quality and performance.</p>
+        </div>
+        <div style="margin-top:18px; padding-top:12px; border-top:1px solid var(--border); font-size:0.78rem; color:var(--accent); font-weight:600;">
+          Refined Longevity
+        </div>
+      </div>
+      
+      <div class="glass-card spotlight-card bento-span-4" data-tilt style="padding:26px; display:flex; flex-direction:column; justify-content:space-between; min-height:220px;">
+        <div>
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;">
+            <span style="font-family:var(--font-display); font-size:0.8rem; color:var(--accent); font-weight:700;">04</span>
+            <i data-lucide="arrow-up-right" style="width:16px;height:16px; color:var(--muted);"></i>
+          </div>
+          <h3 style="font-size:1.18rem; font-weight:600; margin-bottom:10px;">Dedicated Concierge Support</h3>
+          <p style="font-size:0.9rem; color:var(--muted); margin:0;">Prompt post-delivery responsiveness and attentive ongoing maintenance.</p>
+        </div>
+        <div style="margin-top:18px; padding-top:12px; border-top:1px solid var(--border); font-size:0.78rem; color:var(--accent); font-weight:600;">
+          Lasting Confidence
+        </div>
+      </div>
+      
+    </div>
+
+    
+    <!-- Interactive Experience Configurator Strip -->
+    <div class="glass-card" style="margin-top:24px; padding:26px 28px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:20px;">
+      <div style="max-width:46ch;">
+        <div class="eyebrow" style="margin-bottom:6px;"><span class="dot"></span>Interactive Concierge</div>
+        <h3 style="font-size:1.25rem; margin-bottom:6px;">Interactive Service Focus</h3>
+        <p id="service-focus-summary" style="font-size:0.9rem; color:var(--muted); margin:0;">Bespoke end-to-end execution calibrated around your exact goals and schedule.</p>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:8px;">
+        
+        <button
+          type="button"
+          data-service-tab="1"
+          data-service-detail="Bespoke end-to-end execution calibrated around your exact goals and schedule."
+          class="btn btn-secondary is-selected"
+          style="padding:9px 16px; font-size:0.8rem;"
+        >Flagship Specialist Offering</button>
+        
+        <button
+          type="button"
+          data-service-tab="2"
+          data-service-detail="Clear upfront recommendations, transparent milestones, and attentive planning."
+          class="btn btn-secondary"
+          style="padding:9px 16px; font-size:0.8rem;"
+        >Tailored Strategy &amp; Scoping</button>
+        
+        <button
+          type="button"
+          data-service-tab="3"
+          data-service-detail="Targeted enhancements built to elevate long-term quality and performance."
+          class="btn btn-secondary"
+          style="padding:9px 16px; font-size:0.8rem;"
+        >Precision Upgrades &amp; Refinements</button>
+        
+        <button
+          type="button"
+          data-service-tab="4"
+          data-service-detail="Prompt post-delivery responsiveness and attentive ongoing maintenance."
+          class="btn btn-secondary"
+          style="padding:9px 16px; font-size:0.8rem;"
+        >Dedicated Concierge Support</button>
+        
+      </div>
+    </div>
+    
+  </div>
+</section>
+      <section class="section" data-reveal>
+  <div class="container">
+    <div style="margin-bottom:32px;">
+      <div class="eyebrow"><span class="dot"></span>ACQUISITION BRIEF</div>
+      <h2 class="display-lg">From Curation to Closing</h2>
+    </div>
+    <div class="bento-grid">
+      
+      <div class="glass-card spotlight-card bento-span-6" style="padding:26px;">
+        <div style="font-family:var(--font-display); font-size:0.78rem; letter-spacing:0.18em; color:var(--accent); font-weight:700; margin-bottom:10px;">
+          STEP 01
+        </div>
+        <h3 style="font-size:1.22rem; font-weight:600; margin-bottom:8px;">Discovery Brief</h3>
+        <p style="font-size:0.92rem; color:var(--muted); margin:0;">Clarify goals, constraints, and ideal timing in one focused conversation.</p>
+      </div>
+      
+      <div class="glass-card spotlight-card bento-span-6" style="padding:26px;">
+        <div style="font-family:var(--font-display); font-size:0.78rem; letter-spacing:0.18em; color:var(--accent); font-weight:700; margin-bottom:10px;">
+          STEP 02
+        </div>
+        <h3 style="font-size:1.22rem; font-weight:600; margin-bottom:8px;">Custom Specification</h3>
+        <p style="font-size:0.92rem; color:var(--muted); margin:0;">Lock in clean deliverables and milestone dates upfront.</p>
+      </div>
+      
+      <div class="glass-card spotlight-card bento-span-6" style="padding:26px;">
+        <div style="font-family:var(--font-display); font-size:0.78rem; letter-spacing:0.18em; color:var(--accent); font-weight:700; margin-bottom:10px;">
+          STEP 03
+        </div>
+        <h3 style="font-size:1.22rem; font-weight:600; margin-bottom:8px;">Precision Execution</h3>
+        <p style="font-size:0.92rem; color:var(--muted); margin:0;">Dedicated specialists oversee quality through completion.</p>
+      </div>
+      
+    </div>
+  </div>
+</section>
+    </section>
+
+    <section id="about" data-page-view="about" class="page-view">
+      <section class="section" data-reveal>
+  <div class="container">
+    <div class="bento-grid" style="align-items:center;">
+      <div class="bento-span-6">
+        <div class="eyebrow"><span class="dot"></span>ADVISORY STANDARDS</div>
+        <h2 class="display-lg" style="margin-bottom:18px;">
+          Craftsmanship Built Around <span class="rough-highlight">The Luxury Real Estate</span>
+        </h2>
+        <p class="lead-copy" style="margin-bottom:16px;">The Luxury Real Estate has earned lasting trust throughout Dubai, UAE by prioritizing durable quality over rushed volume. Every detail is managed with direct accountability.</p>
+        <p style="color:var(--muted); max-width:58ch; margin-bottom:24px;">Rather than handing clients through impersonal layers, we keep communication sharp, responsive, and rooted in real expertise. Clients turn to The Luxury Real Estate when modern design, dependable scheduling, and enduring execution matter most.</p>
+
+        <div class="glass-card" style="padding:22px;">
+          <h4 style="font-size:0.9rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--accent); margin-bottom:12px;">
+            Representation Pillars
+          </h4>
+          <div style="display:grid; gap:10px;">
+            
+            <div style="display:flex; align-items:flex-start; gap:10px; font-size:0.92rem;">
+              <i data-lucide="check-circle-2" style="width:16px;height:16px; color:var(--accent); flex-shrink:0; margin-top:3px;"></i>
+              <span>Direct senior specialist accountability on every engagement</span>
+            </div>
+            
+            <div style="display:flex; align-items:flex-start; gap:10px; font-size:0.92rem;">
+              <i data-lucide="check-circle-2" style="width:16px;height:16px; color:var(--accent); flex-shrink:0; margin-top:3px;"></i>
+              <span>Refined attention to lasting detail and presentation</span>
+            </div>
+            
+            <div style="display:flex; align-items:flex-start; gap:10px; font-size:0.92rem;">
+              <i data-lucide="check-circle-2" style="width:16px;height:16px; color:var(--accent); flex-shrink:0; margin-top:3px;"></i>
+              <span>Responsive communication tailored around your calendar</span>
+            </div>
+            
+          </div>
+        </div>
+      </div>
+
+      <div class="bento-span-6">
+        <div class="glass-card border-beam" style="padding:0; overflow:hidden; margin-bottom:18px;">
+          <img
+            src="https://theluxuryrealestate.ae/wp-content/uploads/2024/01/The-Woodland-Residences-By-AMIS-Meydan-Villas-2-592x444.jpg"
+            alt="The Luxury Real Estate architectural luxury residence interior"
+            style="width:100%; height:360px; object-fit:cover; display:block;"
+          />
+        </div>
+        <div class="bento-grid">
+          
+          <div class="glass-card bento-span-4" style="padding:18px; text-align:center;">
+            <div style="font-family:var(--font-display); font-size:1.55rem; font-weight:700; color:var(--accent);">
+              4.0★
+            </div>
+            <div style="font-size:0.75rem; color:var(--muted); margin-top:4px;">39+ Verified Reviews</div>
+          </div>
+          
+          <div class="glass-card bento-span-4" style="padding:18px; text-align:center;">
+            <div style="font-family:var(--font-display); font-size:1.55rem; font-weight:700; color:var(--accent);">
+              24h
+            </div>
+            <div style="font-size:0.75rem; color:var(--muted); margin-top:4px;">Private Desk Response</div>
+          </div>
+          
+          <div class="glass-card bento-span-4" style="padding:18px; text-align:center;">
+            <div style="font-family:var(--font-display); font-size:1.55rem; font-weight:700; color:var(--accent);">
+              100%
+            </div>
+            <div style="font-size:0.75rem; color:var(--muted); margin-top:4px;">Senior Specialist Care</div>
+          </div>
+          
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+      <section class="section" data-reveal>
+  <div class="container">
+    <div style="display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:18px; margin-bottom:30px;">
+      <div>
+        <div class="eyebrow"><span class="dot"></span>BUYER &amp; SELLER NOTES</div>
+        <h2 class="display-lg">Trusted Across Signature Estates</h2>
+      </div>
+      <div style="font-size:0.86rem; color:var(--muted);">The Luxury Real Estate &bull; Dubai, UAE</div>
+    </div>
+
+    <div class="swiper modern-swiper">
+      <div class="swiper-wrapper" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(290px, 1fr)); gap:18px;">
+        
+        <div class="swiper-slide glass-card spotlight-card" style="padding:26px; display:flex; flex-direction:column; justify-content:space-between; height:100%;">
+          <div>
+            <div style="display:flex; gap:4px; color:var(--accent); margin-bottom:14px;">
+              
+              <i data-lucide="star" style="width:14px;height:14px; fill:currentColor;"></i>
+              
+              <i data-lucide="star" style="width:14px;height:14px; fill:currentColor;"></i>
+              
+              <i data-lucide="star" style="width:14px;height:14px; fill:currentColor;"></i>
+              
+              <i data-lucide="star" style="width:14px;height:14px; fill:currentColor;"></i>
+              
+              <i data-lucide="star" style="width:14px;height:14px; fill:currentColor;"></i>
+              
+            </div>
+            <p style="font-family:var(--font-serif); font-size:1.14rem; line-height:1.5; color:var(--ink); margin:0 0 18px 0;">
+              &ldquo;Clear guidance, responsive communication, and thorough attention to detail from The Luxury Real Estate.&rdquo;
+            </p>
+          </div>
+          <div style="padding-top:14px; border-top:1px solid var(--border); display:flex; align-items:center; justify-content:space-between;">
+            <span style="font-weight:600; font-size:0.88rem;">M. Tan</span>
+            <span style="font-size:0.76rem; color:var(--muted);">Verified Client • Dubai</span>
+          </div>
+        </div>
+        
+        <div class="swiper-slide glass-card spotlight-card" style="padding:26px; display:flex; flex-direction:column; justify-content:space-between; height:100%;">
+          <div>
+            <div style="display:flex; gap:4px; color:var(--accent); margin-bottom:14px;">
+              
+              <i data-lucide="star" style="width:14px;height:14px; fill:currentColor;"></i>
+              
+              <i data-lucide="star" style="width:14px;height:14px; fill:currentColor;"></i>
+              
+              <i data-lucide="star" style="width:14px;height:14px; fill:currentColor;"></i>
+              
+              <i data-lucide="star" style="width:14px;height:14px; fill:currentColor;"></i>
+              
+              <i data-lucide="star" style="width:14px;height:14px; fill:currentColor;"></i>
+              
+            </div>
+            <p style="font-family:var(--font-serif); font-size:1.14rem; line-height:1.5; color:var(--ink); margin:0 0 18px 0;">
+              &ldquo;Every detail was handled discreetly, clearly, and delivered right on schedule.&rdquo;
+            </p>
+          </div>
+          <div style="padding-top:14px; border-top:1px solid var(--border); display:flex; align-items:center; justify-content:space-between;">
+            <span style="font-weight:600; font-size:0.88rem;">R. Patel</span>
+            <span style="font-size:0.76rem; color:var(--muted);">Collector &amp; Client • Dubai</span>
+          </div>
+        </div>
+        
+        <div class="swiper-slide glass-card spotlight-card" style="padding:26px; display:flex; flex-direction:column; justify-content:space-between; height:100%;">
+          <div>
+            <div style="display:flex; gap:4px; color:var(--accent); margin-bottom:14px;">
+              
+              <i data-lucide="star" style="width:14px;height:14px; fill:currentColor;"></i>
+              
+              <i data-lucide="star" style="width:14px;height:14px; fill:currentColor;"></i>
+              
+              <i data-lucide="star" style="width:14px;height:14px; fill:currentColor;"></i>
+              
+              <i data-lucide="star" style="width:14px;height:14px; fill:currentColor;"></i>
+              
+              <i data-lucide="star" style="width:14px;height:14px; fill:currentColor;"></i>
+              
+            </div>
+            <p style="font-family:var(--font-serif); font-size:1.14rem; line-height:1.5; color:var(--ink); margin:0 0 18px 0;">
+              &ldquo;Senior responsiveness and refined standards throughout our experience with The Luxury Real Estate.&rdquo;
+            </p>
+          </div>
+          <div style="padding-top:14px; border-top:1px solid var(--border); display:flex; align-items:center; justify-content:space-between;">
+            <span style="font-weight:600; font-size:0.88rem;">C. Lim</span>
+            <span style="font-size:0.76rem; color:var(--muted);">Private Client • Dubai</span>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </div>
+</section>
+    </section>
+
+    <section id="contact" data-page-view="contact" class="page-view">
+      <section class="section" data-reveal>
+  <div class="container">
+    <div class="bento-grid">
+      <div class="bento-span-5">
+        <div class="eyebrow"><span class="dot"></span>PRIVATE DESK</div>
+        <h2 class="display-lg" style="margin-bottom:16px;">Request Off-Market Dossier</h2>
+        <p class="lead-copy" style="margin-bottom:26px;">
+          Connect directly with The Luxury Real Estate in Dubai, UAE for confidential appointments, private viewings, or tailored inquiries.
+        </p>
+
+        <div class="glass-card" style="padding:22px; display:grid; gap:14px;">
+          <div style="display:flex; align-items:flex-start; gap:12px;">
+            <i data-lucide="map-pin" style="width:18px;height:18px; color:var(--accent); flex-shrink:0; margin-top:2px;"></i>
+            <div>
+              <div style="font-size:0.74rem; text-transform:uppercase; letter-spacing:0.14em; color:var(--muted);">Location</div>
+              <div style="font-size:0.94rem; font-weight:500;">G-03 Al Fattan Marine Towers, JBR Walk - Dubai Marina - Dubai - United Arab Emirates</div>
+            </div>
+          </div>
+          
+          <div style="display:flex; align-items:flex-start; gap:12px;">
+            <i data-lucide="phone" style="width:18px;height:18px; color:var(--accent); flex-shrink:0; margin-top:2px;"></i>
+            <div>
+              <div style="font-size:0.74rem; text-transform:uppercase; letter-spacing:0.14em; color:var(--muted);">Direct Line</div>
+              <div style="font-size:0.94rem; font-weight:500;">+971568983990</div>
+            </div>
+          </div>
+          
+          <div style="display:flex; align-items:flex-start; gap:12px;">
+            <i data-lucide="clock" style="width:18px;height:18px; color:var(--accent); flex-shrink:0; margin-top:2px;"></i>
+            <div>
+              <div style="font-size:0.74rem; text-transform:uppercase; letter-spacing:0.14em; color:var(--muted);">Hours</div>
+              <div style="font-size:0.94rem; font-weight:500;">Mon-Fri 9:00 AM - 6:00 PM</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bento-span-7">
+        <div class="glass-card border-beam" style="padding:32px;">
+          <h3 class="display-md" style="margin-bottom:8px;">ARRANGE PRIVATE SHOWING</h3>
+          <p style="font-size:0.9rem; color:var(--muted); margin:0 0 22px 0;">
+            Share your inquiry and our team at The Luxury Real Estate will respond promptly.
+          </p>
+          <form id="consultation-form" style="display:grid; gap:14px;">
+            <div>
+              <label style="display:block; font-size:0.78rem; color:var(--muted); margin-bottom:6px;">Full Name</label>
+              <input class="glass-input" type="text" name="full_name" required placeholder="Your name" />
+            </div>
+            <div>
+              <label style="display:block; font-size:0.78rem; color:var(--muted); margin-bottom:6px;">Email or Preferred Phone</label>
+              <input class="glass-input" type="text" name="contact_channel" required placeholder="name@company.com or phone" />
+            </div>
+            <div>
+              <label style="display:block; font-size:0.78rem; color:var(--muted); margin-bottom:6px;">Inquiry Details</label>
+              <textarea class="glass-input" name="message" rows="4" required placeholder="How can The Luxury Real Estate assist you?"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">
+              <span>ARRANGE PRIVATE SHOWING</span>
+              <i data-lucide="arrow-up-right" style="width:16px;height:16px;"></i>
+            </button>
+          </form>
+          <div id="consultation-status" style="display:none; margin-top:14px; padding:12px 14px; border-radius:12px; border:1px solid var(--accent); background:var(--accent-soft); font-size:0.88rem; color:var(--ink);"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+  <div class="container">
+    <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:20px; padding-bottom:28px; border-bottom:1px solid var(--border);">
+      <div>
+        <div style="font-family:var(--font-display); font-size:1.15rem; font-weight:700; color:var(--ink);">The Luxury Real Estate</div>
+        <div style="font-size:0.86rem; margin-top:4px;">The Luxury Real Estate delivers tailored execution, direct specialist oversight, and seamless client service t &bull; Dubai, UAE</div>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:18px; font-size:0.85rem;">
+        <a href="#home" data-nav-page="home" style="color:var(--ink); text-decoration:none;">Overview</a>
+        <a href="#services" data-nav-page="services" style="color:var(--ink); text-decoration:none;">Listings</a>
+        <a href="#about" data-nav-page="about" style="color:var(--ink); text-decoration:none;">Advisory</a>
+        <a href="#contact" data-nav-page="contact" style="color:var(--ink); text-decoration:none;">Private Desk</a>
+      </div>
+    </div>
+    <div style="padding-top:20px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; font-size:0.78rem;">
+      <span>&copy; 2026 The Luxury Real Estate. Crafted exclusively for The Luxury Real Estate.</span>
+      <span>Mon-Fri 9:00 AM - 6:00 PM</span>
+    </div>
+  </div>
+</footer>
+
+  
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" crossorigin="anonymous"></script>
+  
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" crossorigin="anonymous"></script>
+  
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/Flip.min.js" crossorigin="anonymous"></script>
+  
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" crossorigin="anonymous"></script>
+  
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" crossorigin="anonymous"></script>
+  
+  <script src="https://cdn.jsdelivr.net/npm/lottie-web@5.12.2/build/player/lottie.min.js" crossorigin="anonymous"></script>
+  
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js" crossorigin="anonymous"></script>
+  
+  
+
+  <script>
+    (function () {
+      var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var isMobile = window.innerWidth <= 768;
+
+      // 1. Progressive visibility failsafe — NEVER leave any [data-reveal] trapped at opacity: 0
+      function revealAllNow() {
+        document.querySelectorAll('[data-reveal]').forEach(function (el) {
+          el.classList.add('is-revealed');
+          el.style.opacity = '1';
+          el.style.transform = 'none';
+        });
+      }
+      setTimeout(revealAllNow, 1150);
+
+      // 2. Scroll Progress + Dynamic Navbar Glass Morph
+      var progBar = document.getElementById('scroll-progress');
+      var hdrEl = document.querySelector('header.site-header');
+      function updateScrollUI() {
+        var top = window.scrollY || document.documentElement.scrollTop || 0;
+        var maxH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        if (progBar) progBar.style.width = Math.min(100, Math.round((top / maxH) * 100)) + '%';
+        if (hdrEl) {
+          if (top > 36) hdrEl.classList.add('is-scrolled');
+          else hdrEl.classList.remove('is-scrolled');
+        }
+      }
+      window.addEventListener('scroll', updateScrollUI, { passive: true });
+      updateScrollUI();
+
+      // 3. View Switcher (View Transitions API + Cinematic Curtain + ScrollTrigger refresh)
+      var views = Array.from(document.querySelectorAll('[data-page-view]'));
+      var navLinks = Array.from(document.querySelectorAll('[data-nav-page]'));
+      var drawer = document.getElementById('mobile-drawer');
+      var burger = document.getElementById('mobile-menu-toggle');
+      var curtain = document.getElementById('view-transition-curtain');
+
+      function applyViewDom(pageId) {
+        views.forEach(function (v) {
+          var match = v.getAttribute('data-page-view') === pageId;
+          v.classList.toggle('is-active', match);
+        });
+        navLinks.forEach(function (a) {
+          a.classList.toggle('is-active', a.getAttribute('data-nav-page') === pageId);
+        });
+        if (drawer) drawer.classList.remove('is-open');
+        if (burger) burger.setAttribute('aria-expanded', 'false');
+        window.scrollTo({ top: 0, behavior: 'auto' });
+        revealAllNow();
+        if (window.ScrollTrigger && typeof window.ScrollTrigger.refresh === 'function') {
+          try { window.ScrollTrigger.refresh(true); } catch (e) {}
+        }
+      }
+
+      function switchView(targetId) {
+        var pageId = targetId || 'home';
+        if (!document.querySelector('[data-page-view="' + pageId + '"]')) pageId = 'home';
+        if (prefersReduced) {
+          applyViewDom(pageId);
+          return;
+        }
+        if (typeof document.startViewTransition === 'function') {
+          try {
+            document.startViewTransition(function () { applyViewDom(pageId); });
+            return;
+          } catch (e) {}
+        }
+        if (curtain) {
+          curtain.classList.add('is-running');
+          setTimeout(function () {
+            applyViewDom(pageId);
+            setTimeout(function () { curtain.classList.remove('is-running'); }, 90);
+          }, 130);
+        } else {
+          applyViewDom(pageId);
+        }
+      }
+
+      navLinks.forEach(function (a) {
+        a.addEventListener('click', function (ev) {
+          var pid = a.getAttribute('data-nav-page');
+          if (!pid) return;
+          ev.preventDefault();
+          try { history.replaceState(null, '', '#' + pid); } catch (e) {}
+          switchView(pid);
+        });
+      });
+
+      if (burger && drawer) {
+        burger.addEventListener('click', function () {
+          var open = !drawer.classList.contains('is-open');
+          drawer.classList.toggle('is-open', open);
+          burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+      }
+
+      // 4. Desktop Spotlight Tracking, Magnetic CTAs & Interactive Tabs
+      if (!isMobile && !prefersReduced) {
+        document.querySelectorAll('.spotlight-card').forEach(function (card) {
+          card.addEventListener('pointermove', function (e) {
+            var r = card.getBoundingClientRect();
+            card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+            card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+          });
+        });
+
+        if (window.VanillaTilt && document.querySelectorAll('[data-tilt]').length) {
+          try {
+            window.VanillaTilt.init(document.querySelectorAll('[data-tilt]'), {
+              max: 5, speed: 450, glare: true, 'max-glare': 0.14
+            });
+          } catch (e) {}
+        }
+      }
+
+      // 5. Conflict-Free Animation Runtime by Selected Motion Pack
+      if (!prefersReduced) {
+        try {
+          if (typeof window.Lenis === 'function') {
+            var lenis = new window.Lenis({ duration: 1.05, smoothWheel: true });
+            function raf(t) { lenis.raf(t); requestAnimationFrame(raf); }
+            requestAnimationFrame(raf);
+          }
+        } catch (e) {}
+
+        try {
+          if (window.gsap) {
+            if (window.ScrollTrigger) window.gsap.registerPlugin(window.ScrollTrigger);
+            window.gsap.fromTo('.hero-stagger', { y: 18, opacity: 0.92 }, { y: 0, opacity: 1, duration: 0.65, stagger: 0.08, ease: 'power3.out' });
+          } else if (window.Motion && typeof window.Motion.animate === 'function') {
+            window.Motion.animate('.hero-stagger', { opacity: [0.9, 1], transform: ['translateY(14px)', 'translateY(0)'] }, { duration: 0.55 });
+          } else if (typeof window.anime === 'function') {
+            window.anime({ targets: '.hero-stagger', translateY: [14, 0], opacity: [0.9, 1], duration: 580, delay: window.anime.stagger(65), easing: 'easeOutCubic' });
+          }
+        } catch (e) {}
+
+        try {
+          if (window.SplitType && document.querySelector('.kinetic-headline')) {
+            new window.SplitType('.kinetic-headline', { types: 'words' });
+          }
+        } catch (e) {}
+
+        try {
+          if (window.CountUp && window.CountUp.CountUp) {
+            document.querySelectorAll('[data-countup]').forEach(function (el) {
+              var val = parseFloat(el.getAttribute('data-countup') || '0');
+              if (!isNaN(val) && val > 0) {
+                var cu = new window.CountUp.CountUp(el, val, { duration: 1.4, separator: ',' });
+                if (!cu.error) cu.start();
+              }
+            });
+          }
+        } catch (e) {}
+
+        try {
+          if (window.RoughNotation && document.querySelector('.rough-highlight')) {
+            var rnEl = document.querySelector('.rough-highlight');
+            window.RoughNotation.annotate(rnEl, { type: 'underline', color: 'var(--accent)', strokeWidth: 2 }).show();
+          }
+        } catch (e) {}
+
+        try {
+          if (window.Swiper && document.querySelector('.modern-swiper')) {
+            new window.Swiper('.modern-swiper', {
+              slidesPerView: 1.05,
+              spaceBetween: 18,
+              loop: false,
+              autoplay: { delay: 4200, disableOnInteraction: true },
+              breakpoints: { 768: { slidesPerView: 2 }, 1120: { slidesPerView: 3 } }
+            });
+          }
+        } catch (e) {}
+
+        if (!isMobile) {
+          try {
+            if (window.tsParticles && document.getElementById('tsparticles-ambient')) {
+              window.tsParticles.load({
+                id: 'tsparticles-ambient',
+                options: {
+                  background: { color: { value: 'transparent' } },
+                  particles: {
+                    number: { value: 24 },
+                    color: { value: '#D4AF6A' },
+                    opacity: { value: 0.22 },
+                    size: { value: { min: 1, max: 2.2 } },
+                    move: { enable: true, speed: 0.35 }
+                  }
+                }
+              });
+            }
+          } catch (e) {}
+
+          try {
+            if (window.VANTA && window.VANTA.FOG && document.getElementById('vanta-ambient')) {
+              window.VANTA.FOG({
+                el: '#vanta-ambient',
+                mouseControls: true,
+                touchControls: false,
+                highlightColor: 0x3b82f6,
+                midtoneColor: 0x111827,
+                lowlightColor: 0x05070b,
+                baseColor: 0x08090c,
+                speed: 0.8
+              });
+            }
+          } catch (e) {}
+        }
+      }
+
+      // 6. Initialize Modern Vector Icons (Lucide)
+      try {
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        }
+      } catch (e) {}
+
+      // 7. Interactive Showroom/Service Selector Pills on #services & #home
+      document.querySelectorAll('[data-service-tab]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var idx = btn.getAttribute('data-service-tab');
+          document.querySelectorAll('[data-service-tab]').forEach(function (b) { b.classList.remove('is-selected'); });
+          btn.classList.add('is-selected');
+          var out = document.getElementById('service-focus-summary');
+          if (out) out.textContent = btn.getAttribute('data-service-detail') || '';
+        });
+      });
+
+      // 8. Consultation Form Handler
+      var form = document.getElementById('consultation-form');
+      var statusEl = document.getElementById('consultation-status');
+      if (form && statusEl) {
+        form.addEventListener('submit', function (ev) {
+          ev.preventDefault();
+          var nameVal = (form.querySelector('[name="full_name"]')?.value || '').trim();
+          statusEl.textContent = 'Thank you' + (nameVal ? ', ' + nameVal : '') + '. Your private inquiry for The Luxury Real Estate has been registered.';
+          statusEl.style.display = 'block';
+          form.reset();
+        });
+      }
+    })();
+  </script>
+  
+</body>
+</html>
