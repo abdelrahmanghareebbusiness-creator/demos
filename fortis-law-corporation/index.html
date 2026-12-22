@@ -101,7 +101,7 @@
     .nav-link.is-active, .nav-link:hover { background: var(--surface-alt); color: var(--accent); }
     .header-actions { display: flex; align-items: center; gap: 10px; }
     .hamburger-btn {
-      display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px;
+      display: inline-flex; align-items: center; justify-content: center; width: 46px; height: 46px; min-width: 46px; min-height: 46px; flex-shrink: 0;
       border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer;
     }
     @media (min-width: 900px) { .hamburger-btn { display: none; } }
@@ -409,45 +409,42 @@
     <div id="page-home" data-page="home" class="is-active">
       
 
-<section class="hero-band hero-split" data-reveal>
-  <div class="container hero-split-grid">
-    <div class="hero-copy">
-      <div class="eyebrow"><span class="dot"></span>Dedicated Counsel • Singapore</div>
-      <h1 class="display-title">Clear Legal Strategy for Complex Matters in Singapore.</h1>
-      <p class="hero-sub">Fortis Law Corporation advises corporate leaders, families, and entrepreneurs with measured judgment, senior partner access, and responsive case communication.</p>
+
+<section class="hero-band hero-fullbleed" data-reveal>
+  <div class="fullbleed-bg">
+    <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&amp;fit=crop&amp;w=1400&amp;q=85" alt="Fortis Law Corporation" loading="eager" data-fallback-img="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&amp;fit=crop&amp;w=1400&amp;q=85" />
+    <div class="fullbleed-scrim"></div>
+  </div>
+  <div class="container fullbleed-inner">
+    <div class="fullbleed-copy">
+      <div class="eyebrow eyebrow-light"><span class="dot"></span>Dedicated Counsel • Singapore</div>
+      <h1 class="display-title text-on-dark">Clear Legal Strategy for Complex Matters in Singapore.</h1>
+      <p class="hero-sub text-on-dark-muted">Fortis Law Corporation advises corporate leaders, families, and entrepreneurs with measured judgment, senior partner access, and responsive case communication.</p>
       <div class="cta-row">
-        <a href="#contact" data-nav-page="contact" class="btn btn-primary magnetic-btn">Request Confidential Consultation</a>
-        <a href="#services" data-nav-page="services" class="btn btn-secondary">Practice Areas</a>
-      </div>
-      <div class="hero-proof-strip">
-        
-        <div class="proof-pill">
-          <span class="proof-num" data-counter="4.8★">4.8★</span>
-          <span class="proof-lbl">Across 46+ verified reviews</span>
-        </div>
-        
-        <div class="proof-pill">
-          <span class="proof-num" data-counter="24h">24h</span>
-          <span class="proof-lbl">Average inquiry response</span>
-        </div>
-        
-        <div class="proof-pill">
-          <span class="proof-num" data-counter="100%">100%</span>
-          <span class="proof-lbl">Dedicated local specialists</span>
-        </div>
-        
+        <a href="#contact" data-nav-page="contact" class="btn btn-light magnetic-btn">Request Confidential Consultation</a>
+        <a href="#services" data-nav-page="services" class="btn btn-outline-light">Practice Areas</a>
       </div>
     </div>
-    <div class="hero-media-frame reveal-curtain">
-      <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&amp;fit=crop&amp;w=1400&amp;q=85" alt="Fortis Law Corporation primary visual" loading="eager" data-fallback-img="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&amp;fit=crop&amp;w=1400&amp;q=85" />
-      <div class="hero-float-card">
-        <div class="float-label">Singapore</div>
-        <div class="float-title">Fortis Law Corporation</div>
+    <div class="fullbleed-stat-dock">
+      
+      <div class="dock-stat">
+        <strong data-counter="4.8★">4.8★</strong>
+        <span>Across 46+ verified reviews</span>
       </div>
+      
+      <div class="dock-stat">
+        <strong data-counter="24h">24h</strong>
+        <span>Average inquiry response</span>
+      </div>
+      
+      <div class="dock-stat">
+        <strong data-counter="100%">100%</strong>
+        <span>Dedicated local specialists</span>
+      </div>
+      
     </div>
   </div>
 </section>
-
 
 
       <section class="section-band">
@@ -465,6 +462,7 @@
 
 
 <div class="svc-accordion-wrap" data-reveal>
+  
   <div class="svc-accordion-list">
     
     <details class="acc-item" open>
@@ -636,7 +634,7 @@
 <section class="section-band section-alt" data-reveal>
   <div class="container about-split-grid">
     <div class="about-media-frame reveal-curtain">
-      <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&amp;fit=crop&amp;w=1400&amp;q=85" alt="Fortis Law Corporation leadership team" loading="lazy" data-fallback-img="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&amp;fit=crop&amp;w=1400&amp;q=85" />
+      <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&amp;fit=crop&amp;w=1400&amp;q=85" alt="Fortis Law Corporation leadership team" loading="eager" data-fallback-img="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&amp;fit=crop&amp;w=1400&amp;q=85" />
     </div>
     <div class="about-copy">
       <div class="eyebrow"><span class="dot"></span>About Fortis Law Corporation</div>
@@ -703,6 +701,15 @@
 
 
 <div class="svc-accordion-wrap" data-reveal>
+  
+  <div class="svc-photo-banner reveal-curtain" style="margin-bottom:22px;">
+    <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&amp;fit=crop&amp;w=1400&amp;q=85" alt="Fortis Law Corporation practice showcase" loading="eager" data-fallback-img="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&amp;fit=crop&amp;w=1400&amp;q=85" />
+    <div class="svc-photo-caption">
+      <span>Tailored Scope</span>
+      <strong>Fortis Law Corporation — Singapore</strong>
+    </div>
+  </div>
+  
   <div class="svc-accordion-list">
     
     <details class="acc-item" open>
@@ -886,6 +893,9 @@
         <p>Regular progress milestones and direct communication until your matter reaches resolution.</p>
       </div>
       
+    </div>
+    <div class="about-wide-img reveal-curtain">
+      <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&amp;fit=crop&amp;w=1400&amp;q=85" alt="Fortis Law Corporation studio view" loading="eager" data-fallback-img="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&amp;fit=crop&amp;w=1400&amp;q=85" />
     </div>
   </div>
 </section>
