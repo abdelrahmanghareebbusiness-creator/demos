@@ -1,0 +1,1300 @@
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://unpkg.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https: data: blob:; frame-src https://maps.google.com https://www.google.com;">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+
+  <style>html,body{max-width:100vw;overflow-x:hidden;scroll-behavior:smooth;}</style>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cars &amp; Stars Pte Ltd — Singapore</title>
+  <meta name="description" content="Cars &amp; Stars Pte Ltd delivers bespoke standards, direct senior oversight, and smooth customer communication from first inquiry to completion." />
+  <meta property="og:title" content="Cars &amp; Stars Pte Ltd — Singapore" />
+  <meta property="og:description" content="Cars &amp; Stars Pte Ltd delivers bespoke standards, direct senior oversight, and smooth customer communication from first inquiry to completion." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Cars & Stars Pte Ltd", "description": "Cars & Stars Pte Ltd delivers bespoke standards, direct senior oversight, and smooth customer communication from first inquiry to completion.", "address": {"@type": "PostalAddress", "streetAddress": "50 Ubi Ave 3, #01-01/02 Frontier Building, Singapore 408866"}, "telephone": "+6591877751", "openingHours": "Mon-Fri 9:00 AM - 6:00 PM", "url": "https://abdelrahmanghareebbusiness-creator.github.io/demos/cars-stars-pte-ltd/"}</script>
+  <style>
+    :root {
+      --bg: #FFFFFF;
+      --bg-alt: #F4F6F8;
+      --surface: #FFFFFF;
+      --surface-alt: #EFF3F6;
+      --text: #121826;
+      --muted: #4B5565;
+      --accent: #CAA572;
+      --border: #DCE3EA;
+      --cta-bg: #121826;
+      --cta-text: #FFFFFF;
+      --font-display: &#39;Cormorant Garamond&#39;, Georgia, serif;
+      --font-body: &#39;Plus Jakarta Sans&#39;, system-ui, sans-serif;
+      --hdr-bg: rgba(255, 255, 255, 0.92);
+      --hdr-text: #121826;
+      --radius: 16px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
+    body {
+      margin: 0;
+      padding: 0 0 72px 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+    @media (min-width: 900px) { body { padding-bottom: 0; } }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; }
+
+    .container { width: 100%; max-width: 1220px; margin: 0 auto; padding: 0 22px; }
+    .preview-bar {
+      background: #0E0F12;
+      color: #F4F3EF;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      font-size: 12px;
+      padding: 8px 0;
+    }
+    .preview-bar-inner {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .preview-bar-tag { font-weight: 600; letter-spacing: 0.04em; }
+    .preview-bar-cta {
+      color: #F4F3EF; text-decoration: none; font-weight: 600; border-bottom: 1px solid currentColor;
+    }
+
+    .site-header {
+      position: sticky; top: 0; z-index: 60;
+      background: var(--hdr-bg);
+      color: var(--hdr-text);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      transition: box-shadow 0.25s ease;
+    }
+    .header-inner {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 74px;
+    }
+    .brand-lockup {
+      display: inline-flex; align-items: center; gap: 12px; text-decoration: none; min-width: 0;
+    }
+    .logo-wrap { display: inline-flex; align-items: center; justify-content: center; border-radius: 10px; line-height: 0; }
+    .logo-wrap img { height: 36px; width: auto; max-width: 155px; object-fit: contain; }
+    .logo-pill-dark { background: #111215; padding: 6px 12px; border: 1px solid rgba(255,255,255,0.16); }
+    .logo-pill-light { background: #FFFFFF; padding: 6px 12px; border: 1px solid rgba(17,18,21,0.12); }
+    .logo-pill-none { background: transparent; padding: 2px 0; }
+    .brand-name-txt {
+      font-family: var(--font-display); font-size: 18px; font-weight: 700;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 240px;
+    }
+    .desktop-nav { display: none; align-items: center; gap: 6px; }
+    @media (min-width: 900px) { .desktop-nav { display: flex; } }
+    .nav-link {
+      text-decoration: none; padding: 8px 14px; border-radius: 999px; font-size: 14px; font-weight: 500;
+      transition: background 0.2s ease, color 0.2s ease; min-height: 44px; display: inline-flex; align-items: center;
+    }
+    .nav-link.is-active, .nav-link:hover { background: var(--surface-alt); color: var(--accent); }
+    .header-actions { display: flex; align-items: center; gap: 10px; }
+    @media (max-width: 899px) { .header-actions .btn { display: none; } }
+    .hamburger-btn {
+      display: inline-flex; align-items: center; justify-content: center; width: 46px; height: 46px; min-width: 46px; min-height: 46px; flex-shrink: 0;
+      border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer;
+    }
+    @media (min-width: 900px) { .hamburger-btn { display: none; } }
+    .mobile-drawer {
+      display: none; flex-direction: column; gap: 6px; padding: 14px 22px 20px;
+      background: var(--surface); color: var(--text); border-bottom: 1px solid var(--border);
+    }
+    .mobile-drawer.is-open { display: flex; }
+    .mobile-drawer a {
+      padding: 12px 14px; border-radius: 10px; text-decoration: none; font-weight: 600; min-height: 44px;
+      display: flex; align-items: center; border: 1px solid var(--border);
+    }
+
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 11px; text-transform: uppercase; letter-spacing: 0.14em; font-weight: 700;
+      color: var(--accent); margin-bottom: 12px;
+    }
+    .eyebrow-light { color: #E7D4AF; }
+    .eyebrow .dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+    .display-title {
+      font-family: var(--font-display); font-size: clamp(2.1rem, 4.4vw, 3.8rem);
+      line-height: 1.08; margin: 0 0 18px; letter-spacing: -0.02em; font-weight: 700;
+    }
+    .display-xl { font-size: clamp(2.4rem, 5.2vw, 4.4rem); }
+    .section-title {
+      font-family: var(--font-display); font-size: clamp(1.75rem, 3.1vw, 2.75rem);
+      line-height: 1.15; margin: 0; font-weight: 700;
+    }
+    .hero-sub { font-size: clamp(1rem, 1.35vw, 1.15rem); color: var(--muted); max-width: 60ch; margin: 0 0 26px; }
+    .text-on-dark { color: #F9F7F2 !important; }
+    .text-on-dark-muted { color: #D8D4C9 !important; }
+
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .center-row { justify-content: center; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 24px; min-height: 46px; border-radius: 999px; font-size: 14px; font-weight: 600;
+      text-decoration: none; cursor: pointer; border: 1px solid transparent; transition: transform 0.22s ease, opacity 0.22s ease, box-shadow 0.22s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-sm { padding: 10px 18px; min-height: 44px; font-size: 13px; }
+    .btn-full { width: 100%; }
+    .btn-primary { background: var(--cta-bg); color: var(--cta-text); }
+    .btn-secondary { background: transparent; color: var(--text); border-color: var(--border); }
+    .btn-light { background: #F8F6F1; color: #111215; }
+    .btn-outline-light { background: rgba(255,255,255,0.08); color: #F8F6F1; border-color: rgba(248,246,241,0.35); }
+    .text-link { font-size: 13px; font-weight: 600; color: var(--accent); text-decoration: none; display: inline-flex; align-items: center; min-height: 36px; }
+
+    .hero-band { padding: clamp(56px, 7vw, 96px) 0; position: relative; }
+    .hero-fullbleed {
+      min-height: 580px; display: flex; align-items: center; overflow: hidden; background: #0E0F12;
+    }
+    .fullbleed-bg { position: absolute; inset: 0; }
+    .fullbleed-bg img { width: 100%; height: 100%; object-fit: cover; }
+    .fullbleed-scrim {
+      position: absolute; inset: 0;
+      background: linear-gradient(100deg, rgba(11,13,18,0.92) 0%, rgba(11,13,18,0.72) 55%, rgba(11,13,18,0.52) 100%);
+    }
+    .fullbleed-inner { position: relative; z-index: 2; display: grid; gap: 36px; }
+    .fullbleed-stat-dock {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px;
+      border-top: 1px solid rgba(255,255,255,0.18); padding-top: 22px; color: #F8F6F1;
+    }
+    .dock-stat strong { display: block; font-family: var(--font-display); font-size: 26px; color: #E7D4AF; }
+    .dock-stat span { font-size: 13px; color: #D5D2CA; }
+
+    .hero-split-grid { display: grid; gap: 36px; align-items: center; }
+    @media (min-width: 900px) { .hero-split-grid { grid-template-columns: 1.15fr 0.85fr; } }
+    .hero-media-frame {
+      position: relative; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); aspect-ratio: 4/3; background: var(--surface-alt);
+    }
+    .hero-media-frame img { width: 100%; height: 100%; object-fit: cover; }
+    .hero-float-card {
+      position: absolute; bottom: 16px; left: 16px; right: 16px; padding: 14px 16px;
+      border-radius: 12px; background: rgba(14,15,18,0.86); color: #F8F6F1; backdrop-filter: blur(8px);
+    }
+    .float-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: #E7D4AF; }
+    .float-title { font-family: var(--font-display); font-size: 17px; font-weight: 700; }
+    .hero-proof-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 12px; margin-top: 28px; }
+    .proof-pill { border: 1px solid var(--border); background: var(--surface); border-radius: 12px; padding: 12px 14px; }
+    .proof-num { display: block; font-family: var(--font-display); font-size: 22px; font-weight: 700; color: var(--accent); }
+    .proof-lbl { font-size: 12px; color: var(--muted); }
+
+    .monolith-head { border-bottom: 1px solid var(--border); padding-bottom: 24px; margin-bottom: 24px; }
+    .monolith-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px; margin-bottom: 30px; }
+    .monolith-media-wrap { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); position: relative; }
+    .monolith-media-wrap img { width: 100%; max-height: 440px; object-fit: cover; }
+    .monolith-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); background: var(--surface); border-top: 1px solid var(--border); }
+    .monolith-stat { padding: 18px 20px; border-right: 1px solid var(--border); }
+    .monolith-stat strong { display: block; font-family: var(--font-display); font-size: 24px; color: var(--accent); }
+    .monolith-stat span { font-size: 12px; color: var(--muted); }
+
+    .hero-bento-grid { display: grid; gap: 16px; }
+    @media (min-width: 900px) {
+      .hero-bento-grid { grid-template-columns: repeat(4, 1fr); }
+      .bento-main-card { grid-column: span 2; grid-row: span 2; }
+      .bento-photo-card { grid-column: span 2; }
+    }
+    .bento-main-card, .bento-kpi-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .bento-photo-card, .bento-photo-sm {
+      border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); min-height: 220px;
+    }
+    .bento-photo-card img, .bento-photo-sm img { width: 100%; height: 100%; object-fit: cover; }
+    .kpi-num { font-family: var(--font-display); font-size: 30px; font-weight: 700; color: var(--accent); }
+    .kpi-lbl { font-size: 13px; color: var(--muted); margin-top: 4px; }
+
+    .framed-center { text-align: center; max-width: 780px; margin: 0 auto 36px; }
+    .framed-sub { margin-left: auto; margin-right: auto; }
+    .framed-diptych { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+    .framed-pane { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); aspect-ratio: 16/10; }
+    .framed-pane img { width: 100%; height: 100%; object-fit: cover; }
+    .framed-kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-top: 18px; }
+
+    .section-band { padding: clamp(54px, 6vw, 84px) 0; }
+    .section-alt { background: var(--bg-alt); }
+    .section-head {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 18px; margin-bottom: 34px;
+    }
+    .section-lead { max-width: 52ch; color: var(--muted); margin: 0; font-size: 15px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 26px;
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+    .card:hover { border-color: var(--accent); transform: translateY(-2px); }
+
+    .svc-cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+    .cols-2 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .svc-index, .svc-num { font-family: var(--font-display); font-size: 15px; font-weight: 700; color: var(--accent); }
+    .svc-tag {
+      font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 700;
+      padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-alt);
+    }
+    .svc-card h3, .svc-main h3 { font-family: var(--font-display); font-size: 20px; margin: 0 0 10px; }
+    .svc-card p, .svc-main p { color: var(--muted); margin: 0 0 16px; font-size: 14.5px; }
+    .svc-card-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; border-top: 1px solid var(--border); padding-top: 12px; flex-wrap: wrap; }
+    .outcome-pill { font-size: 12px; font-weight: 600; color: var(--text); }
+
+    .svc-list { border-top: 1px solid var(--border); }
+    .svc-row {
+      display: grid; gap: 16px; padding: 26px 0; border-bottom: 1px solid var(--border); align-items: start;
+    }
+    @media (min-width: 840px) { .svc-row { grid-template-columns: 70px 1.4fr 0.9fr; } }
+    .outcome-kicker { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+    .svc-photo-banner { position: relative; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); margin-bottom: 20px; max-height: 300px; }
+    .svc-photo-banner img { width: 100%; height: 280px; object-fit: cover; }
+    .svc-photo-caption { position: absolute; bottom: 14px; left: 14px; background: rgba(14,15,18,0.85); color: #fff; padding: 10px 16px; border-radius: 10px; font-size: 13px; }
+    .svc-photo-caption span { display: block; font-size: 11px; color: #E7D4AF; }
+    .acc-item { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; margin-bottom: 12px; padding: 6px 20px; }
+    .acc-summary { display: flex; justify-content: space-between; align-items: center; gap: 12px; cursor: pointer; padding: 14px 0; list-style: none; font-weight: 600; }
+    .acc-left { display: flex; align-items: center; gap: 14px; }
+    .acc-title { font-family: var(--font-display); font-size: 19px; }
+    .acc-body { padding: 4px 0 18px; color: var(--muted); border-top: 1px solid var(--border); }
+    .acc-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-top: 12px; }
+
+    .niche-wow-card {
+      margin-top: 34px; border: 1px solid var(--accent); background: var(--surface); border-radius: var(--radius); padding: 28px;
+    }
+    .niche-wow-card h3 { font-family: var(--font-display); font-size: 23px; margin: 0 0 6px; }
+    .wow-sub { color: var(--muted); margin: 0 0 18px; font-size: 14px; }
+    .wow-pills { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+    .wow-pill {
+      padding: 10px 16px; min-height: 44px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface-alt); color: var(--text); font-weight: 600; font-size: 13px; cursor: pointer;
+    }
+    .wow-pill.is-active { background: var(--cta-bg); color: var(--cta-text); border-color: var(--cta-bg); }
+    .wow-output { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; padding-top: 16px; border-top: 1px solid var(--border); }
+    .wow-output p { margin: 0; font-size: 14px; max-width: 65ch; }
+
+    .about-split-grid { display: grid; gap: 34px; align-items: center; }
+    @media (min-width: 880px) { .about-split-grid { grid-template-columns: 0.92fr 1.08fr; } }
+    .about-media-frame { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); aspect-ratio: 4/3; }
+    .about-media-frame img, .about-wide-img img { width: 100%; height: 100%; object-fit: cover; }
+    .about-wide-img { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); max-height: 360px; margin-top: 22px; }
+    .about-para { color: var(--muted); margin: 0 0 14px; font-size: 15.5px; }
+    .editorial-quote { font-family: var(--font-display); font-size: 20px; border-left: 3px solid var(--accent); padding-left: 16px; margin: 16px 0; }
+    .mini-kpi-row, .about-metrics-band, .pillars-3grid, .process-3grid, .testi-grid-3, .testi-strip {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin: 22px 0;
+    }
+    .mini-kpi { padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); }
+    .mini-kpi strong { display: block; font-family: var(--font-display); font-size: 22px; color: var(--accent); }
+    .mini-kpi span { font-size: 12px; color: var(--muted); }
+    .clean-list { margin: 10px 0 0; padding-left: 18px; color: var(--muted); display: grid; gap: 8px; font-size: 14px; }
+
+    .testi-spotlight { display: grid; gap: 18px; }
+    @media (min-width: 860px) { .testi-spotlight { grid-template-columns: 1.1fr 0.9fr; } }
+    .stars-row { color: var(--accent); font-size: 14px; letter-spacing: 2px; margin-bottom: 10px; }
+    .lead-quote { font-family: var(--font-display); font-size: 22px; margin: 0 0 16px; line-height: 1.35; }
+    .testi-author strong { display: block; font-size: 14px; }
+    .testi-author span { font-size: 12px; color: var(--muted); }
+    .testi-side-stack { display: grid; gap: 16px; }
+    .testi-top-row { display: flex; justify-content: space-between; align-items: center; }
+
+    .transform-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+    .transform-after { border-color: var(--accent); }
+    .milestone-nav { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+    .milestone-btn {
+      padding: 10px 16px; min-height: 44px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text); font-weight: 600; cursor: pointer;
+    }
+    .milestone-btn.is-active { background: var(--cta-bg); color: var(--cta-text); border-color: var(--cta-bg); }
+    .milestone-panel { display: none; }
+    .milestone-panel.is-active { display: block; }
+    .process-num { font-family: var(--font-display); font-size: 26px; font-weight: 700; color: var(--accent); margin-bottom: 8px; }
+
+    .faq-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+    .contact-layout { display: grid; gap: 22px; }
+    @media (min-width: 880px) { .contact-layout { grid-template-columns: 0.95fr 1.05fr; } }
+    .contact-meta-list { display: grid; gap: 12px; margin: 16px 0; }
+    .meta-lbl { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); font-weight: 700; }
+    .contact-meta-row p { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
+    .phone-link { font-size: 16px; font-weight: 700; color: var(--text); text-decoration: none; border-bottom: 1px solid var(--accent); }
+    .map-frame { border-radius: 12px; overflow: hidden; border: 1px solid var(--border); height: 220px; margin-top: 12px; }
+    .map-frame iframe { width: 100%; height: 100%; border: 0; }
+    .map-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .form-hint { font-size: 13.5px; color: var(--muted); margin: 0 0 18px; }
+    .form-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .field span { font-size: 12px; font-weight: 600; }
+    .field input, .field select, .field textarea {
+      width: 100%; padding: 11px 13px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--text); font-family: inherit; font-size: 14px;
+    }
+    .form-status {
+      margin-top: 14px; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--accent);
+      background: var(--surface-alt); font-size: 13.5px; font-weight: 600;
+    }
+
+    .cta-banner {
+      border: 1px solid var(--border); border-radius: 20px; padding: clamp(28px, 4vw, 48px);
+      background: var(--surface); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;
+    }
+    .site-footer { border-top: 1px solid var(--border); padding: 52px 0 28px; background: var(--bg-alt); }
+    .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 28px; }
+    .footer-desc, .footer-meta { font-size: 13.5px; color: var(--muted); margin: 10px 0 0; }
+    .footer-col h4 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); margin: 0 0 12px; }
+    .footer-col ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; font-size: 13.5px; }
+    .footer-col a { text-decoration: none; color: var(--muted); }
+    .footer-col a:hover { color: var(--text); }
+    .footer-bottom {
+      margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 12px; color: var(--muted);
+    }
+
+    .mobile-dock {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 65;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 10px 14px;
+      background: var(--surface); border-top: 1px solid var(--border);
+    }
+    @media (min-width: 900px) { .mobile-dock { display: none; } }
+
+    [data-page] { display: none; opacity: 0; transition: opacity 0.25s ease; }
+    [data-page].is-active { display: block; opacity: 1; }
+    [data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22,1,0.36,1); }
+    [data-reveal].is-revealed { opacity: 1; transform: translateY(0); }
+    @media (prefers-reduced-motion: reduce) {
+      [data-reveal] { opacity: 1; transform: none; transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="preview-bar">
+    <div class="container preview-bar-inner">
+      <span class="preview-bar-tag">Concept Preview Prepared for Cars &amp; Stars Pte Ltd</span>
+      <a href="#contact" data-nav-page="contact" class="preview-bar-cta">Book Consultation →</a>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#home" data-nav-page="home" class="brand-lockup">
+        
+          <span class="logo-wrap logo-pill-none">
+            <img src="https://www.carsandstars.com.sg/wp-content/uploads/2020/10/cs-logo-about-us.png" alt="Cars &amp; Stars Pte Ltd logo" data-monogram="PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NCA0NCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkNhcnMgJiBTdGFycyBQdGUgTHRkIG1vbm9ncmFtIj48cmVjdCB4PSIxIiB5PSIxIiB3aWR0aD0iNDIiIGhlaWdodD0iNDIiIHJ4PSIxMCIgZmlsbD0iIzExMTIxNSIgc3Ryb2tlPSIjQ0FBNTcyIiBzdHJva2Utd2lkdGg9IjEuNSIvPjx0ZXh0IHg9IjIyIiB5PSIyNyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI0Y4RjZGMSIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI3MDAiIGxldHRlci1zcGFjaW5nPSIxIj5DUzwvdGV4dD48L3N2Zz4=" />
+          </span>
+        
+        <span class="brand-name-txt">Cars &amp; Stars Pte Ltd</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <a href="#home" data-nav-page="home" class="nav-link is-active">Home</a>
+        <a href="#services" data-nav-page="services" class="nav-link">Services</a>
+        <a href="#about" data-nav-page="about" class="nav-link">About</a>
+        <a href="#contact" data-nav-page="contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#contact" data-nav-page="contact" class="btn btn-primary btn-sm">Schedule Visit</a>
+        <button type="button" id="mobile-menu-toggle" class="hamburger-btn" aria-label="Toggle Menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+    <nav id="mobile-drawer" class="mobile-drawer" aria-label="Mobile Navigation">
+      <a href="#home" data-nav-page="home">Home</a>
+      <a href="#services" data-nav-page="services">Services</a>
+      <a href="#about" data-nav-page="about">About Us</a>
+      <a href="#contact" data-nav-page="contact">Contact &amp; Booking</a>
+    </nav>
+  </header>
+
+  <main>
+    <div id="page-home" data-page="home" class="is-active">
+      
+
+<section class="hero-band hero-bento" data-reveal>
+  <div class="container hero-bento-grid">
+    <div class="bento-main-card">
+      <div class="eyebrow"><span class="dot"></span>Trusted Local Excellence • Singapore</div>
+      <h1 class="display-title">Craftsmanship &amp; Dependable Service Across Singapore.</h1>
+      <p class="hero-sub">Cars &amp; Stars Pte Ltd delivers bespoke standards, direct senior oversight, and smooth customer communication from first inquiry to completion.</p>
+      <div class="cta-row">
+        <a href="#contact" data-nav-page="contact" class="btn btn-primary magnetic-btn">Request Private Consultation</a>
+        <a href="#services" data-nav-page="services" class="btn btn-secondary">View Capabilities</a>
+      </div>
+    </div>
+    <div class="bento-photo-card reveal-curtain">
+      <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&amp;fit=crop&amp;w=1400&amp;q=85" alt="Cars &amp; Stars Pte Ltd" loading="eager" data-fallback-img="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&amp;fit=crop&amp;w=1400&amp;q=85" />
+    </div>
+    
+    <div class="bento-kpi-card">
+      <span class="kpi-num" data-counter="4.8★">4.8★</span>
+      <span class="kpi-lbl">Across 116+ verified reviews</span>
+    </div>
+    
+    <div class="bento-kpi-card">
+      <span class="kpi-num" data-counter="24h">24h</span>
+      <span class="kpi-lbl">Average inquiry response</span>
+    </div>
+    
+    <div class="bento-photo-sm reveal-curtain">
+      <img src="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?auto=format&amp;fit=crop&amp;w=1400&amp;q=85" alt="Cars &amp; Stars Pte Ltd detail" loading="eager" data-fallback-img="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?auto=format&amp;fit=crop&amp;w=1400&amp;q=85" />
+    </div>
+  </div>
+</section>
+
+
+
+      <section class="section-band">
+        <div class="container">
+          
+<div class="section-head" data-reveal>
+  <div>
+    <div class="eyebrow"><span class="dot"></span>Practice &amp; Capabilities</div>
+    <h2 class="section-title">Signature Services &amp; Capabilities</h2>
+  </div>
+  <p class="section-lead">Engineered for reliability, presentation, and lasting client satisfaction.</p>
+</div>
+
+
+
+
+<div class="svc-visual-grid" data-reveal>
+  <div class="svc-photo-banner reveal-curtain">
+    <img src="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?auto=format&amp;fit=crop&amp;w=1400&amp;q=85" alt="Cars &amp; Stars Pte Ltd capabilities" loading="eager" data-fallback-img="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?auto=format&amp;fit=crop&amp;w=1400&amp;q=85" />
+    <div class="svc-photo-caption">
+      <span>Tailored Delivery</span>
+      <strong>Cars &amp; Stars Pte Ltd — Singapore</strong>
+    </div>
+  </div>
+  <div class="svc-cards-grid cols-2">
+    
+    <article class="card svc-card">
+      <div class="card-top">
+        <span class="svc-index">01</span>
+        <span class="svc-tag">Core</span>
+      </div>
+      <h3>Flagship Specialist Service</h3>
+      <p>End-to-end execution tailored to client specifications with quality checks at every stage.</p>
+      <div class="svc-card-foot">
+        <span class="outcome-pill">Measured craftsmanship</span>
+        <a href="#contact" data-nav-page="contact" data-prefill-service="Flagship Specialist Service" class="text-link">Inquire →</a>
+      </div>
+    </article>
+    
+    <article class="card svc-card">
+      <div class="card-top">
+        <span class="svc-index">02</span>
+        <span class="svc-tag">Advisory</span>
+      </div>
+      <h3>Custom Project Advisory</h3>
+      <p>Clear upfront planning, material selection, and practical scheduling around your calendar.</p>
+      <div class="svc-card-foot">
+        <span class="outcome-pill">Predictable timeline</span>
+        <a href="#contact" data-nav-page="contact" data-prefill-service="Custom Project Advisory" class="text-link">Inquire →</a>
+      </div>
+    </article>
+    
+    <article class="card svc-card">
+      <div class="card-top">
+        <span class="svc-index">03</span>
+        <span class="svc-tag">Detailing</span>
+      </div>
+      <h3>Precision Upgrades &amp; Refinements</h3>
+      <p>Focused enhancements elevating durability, presentation, and day-to-day performance.</p>
+      <div class="svc-card-foot">
+        <span class="outcome-pill">Refined finish</span>
+        <a href="#contact" data-nav-page="contact" data-prefill-service="Precision Upgrades &amp; Refinements" class="text-link">Inquire →</a>
+      </div>
+    </article>
+    
+    <article class="card svc-card">
+      <div class="card-top">
+        <span class="svc-index">04</span>
+        <span class="svc-tag">Care</span>
+      </div>
+      <h3>Priority Ongoing Support</h3>
+      <p>Responsive post-completion follow-through and dedicated maintenance scheduling.</p>
+      <div class="svc-card-foot">
+        <span class="outcome-pill">Long-term peace of mind</span>
+        <a href="#contact" data-nav-page="contact" data-prefill-service="Priority Ongoing Support" class="text-link">Inquire →</a>
+      </div>
+    </article>
+    
+  </div>
+</div>
+
+
+
+
+
+        </div>
+      </section>
+      
+<section class="section-band section-alt" data-reveal>
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow"><span class="dot"></span>Structured Client Journey</div>
+        <h2 class="section-title">Three Disciplined Stages From Brief to Delivery</h2>
+      </div>
+    </div>
+
+    
+    <div class="transform-grid">
+      <div class="card transform-col">
+        <span class="svc-tag">Before Working Together</span>
+        <h3>Common Friction Points</h3>
+        <ul class="clean-list">
+          <li>Unclear scope and slow manual follow-ups</li>
+          <li>Fragmented specialist advice with hidden gaps</li>
+          <li>Limited visibility on timeline and next actions</li>
+        </ul>
+      </div>
+      <div class="card transform-col transform-after">
+        <span class="svc-tag">The Cars &amp; Stars Pte Ltd Standard</span>
+        <h3>Clear Execution &amp; Communication</h3>
+        <ul class="clean-list">
+          
+          <li><strong>Discovery &amp; Site Brief:</strong> Understand practical goals, constraints, and preferred schedule in one concise conversation.</li>
+          
+          <li><strong>Tailored Execution Plan:</strong> Confirm specifications cleanly so there are zero surprises mid-project.</li>
+          
+          <li><strong>White-Glove Handoff:</strong> Final inspection walk-through and clear maintenance guidance.</li>
+          
+        </ul>
+      </div>
+    </div>
+
+    
+  </div>
+</section>
+
+      
+<section class="section-band" data-reveal>
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow"><span class="dot"></span>Client Confidence</div>
+        <h2 class="section-title">What Clients Experience With Cars &amp; Stars Pte Ltd</h2>
+      </div>
+    </div>
+
+    
+    
+    <div class="testi-grid-3">
+      
+      <article class="card testi-card">
+        <div class="stars-row">★★★★★</div>
+        <p>“Clear guidance, responsive communication, and thorough attention to every detail from the Cars &amp; Stars Pte Ltd team.”</p>
+        <div class="testi-author">
+          <strong>M. Tan</strong>
+          <span>Local Client • Singapore</span>
+        </div>
+      </article>
+      
+      <article class="card testi-card">
+        <div class="stars-row">★★★★★</div>
+        <p>“Everything was explained plainly upfront and delivered right on schedule without stress.”</p>
+        <div class="testi-author">
+          <strong>R. Patel</strong>
+          <span>Verified Client • Singapore</span>
+        </div>
+      </article>
+      
+      <article class="card testi-card">
+        <div class="stars-row">★★★★★</div>
+        <p>“Senior responsiveness and professionalism throughout our engagement with Cars &amp; Stars Pte Ltd.”</p>
+        <div class="testi-author">
+          <strong>C. Lim</strong>
+          <span>Business Owner • Singapore</span>
+        </div>
+      </article>
+      
+    </div>
+    
+  </div>
+</section>
+
+      
+
+<section class="section-band section-alt" data-reveal>
+  <div class="container about-split-grid">
+    <div class="about-media-frame reveal-curtain">
+      <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&amp;fit=crop&amp;w=1400&amp;q=85" alt="Cars &amp; Stars Pte Ltd leadership team" loading="eager" data-fallback-img="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&amp;fit=crop&amp;w=1400&amp;q=85" />
+    </div>
+    <div class="about-copy">
+      <div class="eyebrow"><span class="dot"></span>About Cars &amp; Stars Pte Ltd</div>
+      <h2 class="section-title">Built on Craftsmanship &amp; Reputation in Singapore</h2>
+      <p class="about-para">Cars &amp; Stars Pte Ltd has earned lasting trust throughout Singapore by focusing on consistent execution rather than shortcuts. Every engagement is overseen by experienced specialists who care about how details hold up years later.</p>
+      <div class="mini-kpi-row">
+        
+        <div class="mini-kpi">
+          <strong data-counter="4.8★">4.8★</strong>
+          <span>Across 116+ verified reviews</span>
+        </div>
+        
+        <div class="mini-kpi">
+          <strong data-counter="24h">24h</strong>
+          <span>Average inquiry response</span>
+        </div>
+        
+        <div class="mini-kpi">
+          <strong data-counter="100%">100%</strong>
+          <span>Dedicated local specialists</span>
+        </div>
+        
+      </div>
+      <div class="cta-row">
+        <a href="#about" data-nav-page="about" class="btn btn-secondary">Read Full Story</a>
+        <a href="#contact" data-nav-page="contact" class="btn btn-primary">Book Consultation</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+      <section class="section-band">
+        <div class="container">
+          <div class="cta-banner" data-reveal>
+            <div>
+              <div class="eyebrow"><span class="dot"></span>Next Step</div>
+              <h2 class="section-title">Schedule a Conversation With Cars &amp; Stars Pte Ltd</h2>
+              <p class="hero-sub" style="margin-bottom:0;margin-top:8px;">Reach our Singapore desk directly for tailored next steps.</p>
+            </div>
+            <div class="cta-row">
+              <a href="#contact" data-nav-page="contact" class="btn btn-primary magnetic-btn">Request Private Consultation</a>
+              <a href="#services" data-nav-page="services" class="btn btn-secondary">Explore Capabilities</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div id="page-services" data-page="services">
+      <section class="section-band">
+        <div class="container">
+          
+<div class="section-head" data-reveal>
+  <div>
+    <div class="eyebrow"><span class="dot"></span>Practice &amp; Capabilities</div>
+    <h2 class="section-title">Signature Services &amp; Capabilities</h2>
+  </div>
+  <p class="section-lead">Engineered for reliability, presentation, and lasting client satisfaction.</p>
+</div>
+
+
+
+
+<div class="svc-visual-grid" data-reveal>
+  <div class="svc-photo-banner reveal-curtain">
+    <img src="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?auto=format&amp;fit=crop&amp;w=1400&amp;q=85" alt="Cars &amp; Stars Pte Ltd capabilities" loading="eager" data-fallback-img="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?auto=format&amp;fit=crop&amp;w=1400&amp;q=85" />
+    <div class="svc-photo-caption">
+      <span>Tailored Delivery</span>
+      <strong>Cars &amp; Stars Pte Ltd — Singapore</strong>
+    </div>
+  </div>
+  <div class="svc-cards-grid cols-2">
+    
+    <article class="card svc-card">
+      <div class="card-top">
+        <span class="svc-index">01</span>
+        <span class="svc-tag">Core</span>
+      </div>
+      <h3>Flagship Specialist Service</h3>
+      <p>End-to-end execution tailored to client specifications with quality checks at every stage.</p>
+      <div class="svc-card-foot">
+        <span class="outcome-pill">Measured craftsmanship</span>
+        <a href="#contact" data-nav-page="contact" data-prefill-service="Flagship Specialist Service" class="text-link">Inquire →</a>
+      </div>
+    </article>
+    
+    <article class="card svc-card">
+      <div class="card-top">
+        <span class="svc-index">02</span>
+        <span class="svc-tag">Advisory</span>
+      </div>
+      <h3>Custom Project Advisory</h3>
+      <p>Clear upfront planning, material selection, and practical scheduling around your calendar.</p>
+      <div class="svc-card-foot">
+        <span class="outcome-pill">Predictable timeline</span>
+        <a href="#contact" data-nav-page="contact" data-prefill-service="Custom Project Advisory" class="text-link">Inquire →</a>
+      </div>
+    </article>
+    
+    <article class="card svc-card">
+      <div class="card-top">
+        <span class="svc-index">03</span>
+        <span class="svc-tag">Detailing</span>
+      </div>
+      <h3>Precision Upgrades &amp; Refinements</h3>
+      <p>Focused enhancements elevating durability, presentation, and day-to-day performance.</p>
+      <div class="svc-card-foot">
+        <span class="outcome-pill">Refined finish</span>
+        <a href="#contact" data-nav-page="contact" data-prefill-service="Precision Upgrades &amp; Refinements" class="text-link">Inquire →</a>
+      </div>
+    </article>
+    
+    <article class="card svc-card">
+      <div class="card-top">
+        <span class="svc-index">04</span>
+        <span class="svc-tag">Care</span>
+      </div>
+      <h3>Priority Ongoing Support</h3>
+      <p>Responsive post-completion follow-through and dedicated maintenance scheduling.</p>
+      <div class="svc-card-foot">
+        <span class="outcome-pill">Long-term peace of mind</span>
+        <a href="#contact" data-nav-page="contact" data-prefill-service="Priority Ongoing Support" class="text-link">Inquire →</a>
+      </div>
+    </article>
+    
+  </div>
+</div>
+
+
+
+
+<div class="niche-wow-card" data-reveal>
+  <div class="wow-head">
+    <div>
+      <div class="eyebrow"><span class="dot"></span>Interactive Brief Selector</div>
+      <h3>Interactive Scope Selector</h3>
+      <p class="wow-sub">Select your primary focus below so our team can prepare relevant examples before calling back.</p>
+    </div>
+  </div>
+  <div class="wow-pills" role="group" aria-label="Interactive Scope Selector">
+    
+    <button type="button" class="wow-pill is-active" data-wow-choice="New Project / Consultation" data-wow-note="Ideal when starting fresh — share rough goals and timeline for practical recommendations.">
+      New Project / Consultation
+    </button>
+    
+    <button type="button" class="wow-pill " data-wow-choice="Upgrade / Modernization" data-wow-note="Focused enhancement of an existing space, vehicle, or system without unnecessary disruption.">
+      Upgrade / Modernization
+    </button>
+    
+    <button type="button" class="wow-pill " data-wow-choice="Priority Service Request" data-wow-note="Flags your inquiry for prompt scheduling check with our coordinator desk.">
+      Priority Service Request
+    </button>
+    
+  </div>
+  <div class="wow-output">
+    <p id="wow-selected-note">Ideal when starting fresh — share rough goals and timeline for practical recommendations.</p>
+    <a href="#contact" data-nav-page="contact" id="wow-apply-cta" class="btn btn-primary btn-sm">Pre-Fill Consultation Request</a>
+  </div>
+</div>
+
+
+        </div>
+      </section>
+      <section class="section-band section-alt">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow"><span class="dot"></span>Common Questions</div>
+              <h2 class="section-title">Clarity Before Your Consultation</h2>
+            </div>
+          </div>
+          <div class="faq-grid">
+            
+            <article class="card">
+              <h3 style="margin-top:0;font-family:var(--font-display);font-size:18px;">How do I schedule an initial consultation with Cars &amp; Stars Pte Ltd?</h3>
+              <p style="margin:0;color:var(--muted);font-size:14px;">Use the inquiry form on the Contact page or call our desk directly to arrange a convenient time.</p>
+            </article>
+            
+            <article class="card">
+              <h3 style="margin-top:0;font-family:var(--font-display);font-size:18px;">What should I prepare before speaking with your specialist?</h3>
+              <p style="margin:0;color:var(--muted);font-size:14px;">Just bring a concise overview of your goals and preferred timing; we handle the structured next steps.</p>
+            </article>
+            
+            <article class="card">
+              <h3 style="margin-top:0;font-family:var(--font-display);font-size:18px;">Do you serve clients across all neighborhoods in Singapore?</h3>
+              <p style="margin:0;color:var(--muted);font-size:14px;">Yes, we support clients throughout Singapore with both in-person and remote coordination.</p>
+            </article>
+            
+            <article class="card">
+              <h3 style="margin-top:0;font-family:var(--font-display);font-size:18px;">How quickly do new inquiries receive a follow-up?</h3>
+              <p style="margin:0;color:var(--muted);font-size:14px;">Our coordinator reviews every submission during business hours and replies within one business day.</p>
+            </article>
+            
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div id="page-about" data-page="about">
+      
+
+<section class="section-band" data-reveal>
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow"><span class="dot"></span>Heritage &amp; Standards</div>
+        <h2 class="section-title">Built on Craftsmanship &amp; Reputation in Singapore</h2>
+      </div>
+    </div>
+    <div class="about-paragraphs-grid">
+      
+      <p class="about-para">Cars &amp; Stars Pte Ltd has earned lasting trust throughout Singapore by focusing on consistent execution rather than shortcuts. Every engagement is overseen by experienced specialists who care about how details hold up years later.</p>
+      
+      <p class="about-para">Instead of handing clients off across disconnected teams, we maintain clear point-of-contact accountability from initial consultation through final delivery.</p>
+      
+      <p class="about-para">Clients choose Cars &amp; Stars Pte Ltd when reliability, clean communication, and elevated presentation matter just as much as the finished result.</p>
+      
+    </div>
+    <div class="about-metrics-band">
+      
+      <div class="card kpi-card">
+        <span class="kpi-num" data-counter="4.8★">4.8★</span>
+        <span class="kpi-lbl">Across 116+ verified reviews</span>
+      </div>
+      
+      <div class="card kpi-card">
+        <span class="kpi-num" data-counter="24h">24h</span>
+        <span class="kpi-lbl">Average inquiry response</span>
+      </div>
+      
+      <div class="card kpi-card">
+        <span class="kpi-num" data-counter="100%">100%</span>
+        <span class="kpi-lbl">Dedicated local specialists</span>
+      </div>
+      
+    </div>
+    <div class="about-wide-img reveal-curtain">
+      <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&amp;fit=crop&amp;w=1400&amp;q=85" alt="Cars &amp; Stars Pte Ltd premises" loading="eager" data-fallback-img="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&amp;fit=crop&amp;w=1400&amp;q=85" />
+    </div>
+  </div>
+</section>
+
+
+
+      
+<section class="section-band section-alt" data-reveal>
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow"><span class="dot"></span>Structured Client Journey</div>
+        <h2 class="section-title">Three Disciplined Stages From Brief to Delivery</h2>
+      </div>
+    </div>
+
+    
+    <div class="transform-grid">
+      <div class="card transform-col">
+        <span class="svc-tag">Before Working Together</span>
+        <h3>Common Friction Points</h3>
+        <ul class="clean-list">
+          <li>Unclear scope and slow manual follow-ups</li>
+          <li>Fragmented specialist advice with hidden gaps</li>
+          <li>Limited visibility on timeline and next actions</li>
+        </ul>
+      </div>
+      <div class="card transform-col transform-after">
+        <span class="svc-tag">The Cars &amp; Stars Pte Ltd Standard</span>
+        <h3>Clear Execution &amp; Communication</h3>
+        <ul class="clean-list">
+          
+          <li><strong>Discovery &amp; Site Brief:</strong> Understand practical goals, constraints, and preferred schedule in one concise conversation.</li>
+          
+          <li><strong>Tailored Execution Plan:</strong> Confirm specifications cleanly so there are zero surprises mid-project.</li>
+          
+          <li><strong>White-Glove Handoff:</strong> Final inspection walk-through and clear maintenance guidance.</li>
+          
+        </ul>
+      </div>
+    </div>
+
+    
+  </div>
+</section>
+
+      
+<section class="section-band" data-reveal>
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow"><span class="dot"></span>Client Confidence</div>
+        <h2 class="section-title">What Clients Experience With Cars &amp; Stars Pte Ltd</h2>
+      </div>
+    </div>
+
+    
+    
+    <div class="testi-grid-3">
+      
+      <article class="card testi-card">
+        <div class="stars-row">★★★★★</div>
+        <p>“Clear guidance, responsive communication, and thorough attention to every detail from the Cars &amp; Stars Pte Ltd team.”</p>
+        <div class="testi-author">
+          <strong>M. Tan</strong>
+          <span>Local Client • Singapore</span>
+        </div>
+      </article>
+      
+      <article class="card testi-card">
+        <div class="stars-row">★★★★★</div>
+        <p>“Everything was explained plainly upfront and delivered right on schedule without stress.”</p>
+        <div class="testi-author">
+          <strong>R. Patel</strong>
+          <span>Verified Client • Singapore</span>
+        </div>
+      </article>
+      
+      <article class="card testi-card">
+        <div class="stars-row">★★★★★</div>
+        <p>“Senior responsiveness and professionalism throughout our engagement with Cars &amp; Stars Pte Ltd.”</p>
+        <div class="testi-author">
+          <strong>C. Lim</strong>
+          <span>Business Owner • Singapore</span>
+        </div>
+      </article>
+      
+    </div>
+    
+  </div>
+</section>
+
+    </div>
+
+    <div id="page-contact" data-page="contact">
+      
+<section class="section-band" data-reveal>
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow"><span class="dot"></span>Private Consultation</div>
+        <h2 class="section-title">Schedule a Conversation With Cars &amp; Stars Pte Ltd</h2>
+      </div>
+      <p class="section-lead">Reach our Singapore desk directly for tailored next steps.</p>
+    </div>
+
+    <div class="contact-layout contact-direct_concierge_card">
+      <div class="card contact-info-card">
+        <h3>Direct Desk — Cars &amp; Stars Pte Ltd</h3>
+        <div class="contact-meta-list">
+          <div class="contact-meta-row">
+            <span class="meta-lbl">Address</span>
+            <p>50 Ubi Ave 3, #01-01/02 Frontier Building, Singapore 408866</p>
+          </div>
+          
+          <div class="contact-meta-row">
+            <span class="meta-lbl">Telephone</span>
+            <a href="tel:+6591877751" class="phone-link">+6591877751</a>
+          </div>
+          
+          <div class="contact-meta-row">
+            <span class="meta-lbl">Hours</span>
+            <p>Mon-Fri 9:00 AM - 6:00 PM</p>
+          </div>
+        </div>
+        <div class="map-frame">
+          <iframe
+            title="Map location for Cars &amp; Stars Pte Ltd"
+            src="https://maps.google.com/maps?q=Cars+%26+Stars+Pte+Ltd+50+Ubi+Ave+3%2C+%2301-01%2F02+Frontier+Building%2C+Singapore+408866&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+        <div class="map-actions">
+          <a href="https://www.google.com/maps/search/?api=1&query=Cars+%26+Stars+Pte+Ltd+50+Ubi+Ave+3%2C+%2301-01%2F02+Frontier+Building%2C+Singapore+408866" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Open in Google Maps</a>
+          
+          <a href="tel:+6591877751" class="btn btn-secondary btn-sm">Call Office</a>
+          
+        </div>
+      </div>
+
+      <form id="consultation-form" class="card contact-form-card" novalidate>
+        <h3>Request a Callback or Consultation</h3>
+        <p class="form-hint">Select your inquiry area below and our desk in Singapore will respond promptly.</p>
+        <div class="form-grid-2">
+          <label class="field">
+            <span>Full Name</span>
+            <input type="text" name="full_name" required placeholder="Your full name" />
+          </label>
+          <label class="field">
+            <span>Phone or Email</span>
+            <input type="text" name="contact_channel" required placeholder="Direct email or mobile" />
+          </label>
+        </div>
+        <label class="field">
+          <span>Area of Interest</span>
+          <select name="service_interest" id="consultation-service-select">
+            
+            <option value="Flagship Specialist Service">Flagship Specialist Service</option>
+            
+            <option value="Custom Project Advisory">Custom Project Advisory</option>
+            
+            <option value="Precision Upgrades &amp; Refinements">Precision Upgrades &amp; Refinements</option>
+            
+            <option value="Priority Ongoing Support">Priority Ongoing Support</option>
+            
+          </select>
+        </label>
+        <label class="field">
+          <span>Brief Summary</span>
+          <textarea name="message" id="consultation-message" rows="4" required placeholder="Share preferred timing or key questions..."></textarea>
+        </label>
+        <button type="submit" class="btn btn-primary btn-full magnetic-btn">Send Consultation Request</button>
+        <div id="consultation-status" class="form-status" role="status" aria-live="polite" hidden></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+    </div>
+  </main>
+
+  
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand-col">
+      <div class="brand-lockup footer-lockup">
+        
+          <span class="logo-wrap logo-pill-none">
+            <img src="https://www.carsandstars.com.sg/wp-content/uploads/2020/10/cs-logo-about-us.png" alt="Cars &amp; Stars Pte Ltd logo" data-monogram="PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NCA0NCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkNhcnMgJiBTdGFycyBQdGUgTHRkIG1vbm9ncmFtIj48cmVjdCB4PSIxIiB5PSIxIiB3aWR0aD0iNDIiIGhlaWdodD0iNDIiIHJ4PSIxMCIgZmlsbD0iIzExMTIxNSIgc3Ryb2tlPSIjQ0FBNTcyIiBzdHJva2Utd2lkdGg9IjEuNSIvPjx0ZXh0IHg9IjIyIiB5PSIyNyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI0Y4RjZGMSIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI3MDAiIGxldHRlci1zcGFjaW5nPSIxIj5DUzwvdGV4dD48L3N2Zz4=" />
+          </span>
+        
+        <span class="brand-name-txt">Cars &amp; Stars Pte Ltd</span>
+      </div>
+      <p class="footer-desc">Cars &amp; Stars Pte Ltd delivers bespoke standards, direct senior oversight, and smooth customer communication from first inquiry to completion.</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="#home" data-nav-page="home">Home</a></li>
+        <li><a href="#services" data-nav-page="services">Services</a></li>
+        <li><a href="#about" data-nav-page="about">About Us</a></li>
+        <li><a href="#contact" data-nav-page="contact">Contact &amp; Booking</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Core Focus</h4>
+      <ul>
+        
+        <li><a href="#services" data-nav-page="services">Flagship Specialist Service</a></li>
+        
+        <li><a href="#services" data-nav-page="services">Custom Project Advisory</a></li>
+        
+        <li><a href="#services" data-nav-page="services">Precision Upgrades &amp; Refinements</a></li>
+        
+        <li><a href="#services" data-nav-page="services">Priority Ongoing Support</a></li>
+        
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Office Details</h4>
+      <p class="footer-meta">50 Ubi Ave 3, #01-01/02 Frontier Building, Singapore 408866</p>
+      
+      <p class="footer-meta"><a href="tel:+6591877751">+6591877751</a></p>
+      
+      <p class="footer-meta">Mon-Fri 9:00 AM - 6:00 PM</p>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>Cars &amp; Stars Pte Ltd — Singapore</span>
+    <span>Editorial Concept Preview</span>
+  </div>
+</footer>
+
+
+  <div class="mobile-dock" aria-label="Mobile Quick Actions">
+    
+    <a href="tel:+6591877751" class="btn btn-secondary btn-sm">Call Desk</a>
+    
+    <a href="#contact" data-nav-page="contact" class="btn btn-primary btn-sm">Consult Now</a>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
+  <script>
+    (function () {
+      var pages = ["home", "services", "about", "contact"];
+      var drawer = document.getElementById("mobile-drawer");
+      var burger = document.getElementById("mobile-menu-toggle");
+
+      // Logo fallback to embedded SVG monogram if external URL fails
+      document.querySelectorAll("img[data-monogram]").forEach(function (img) {
+        img.addEventListener("error", function () {
+          var b64 = img.getAttribute("data-monogram");
+          if (b64 && !img.dataset.switched) {
+            img.dataset.switched = "1";
+            img.src = "data:image/svg+xml;base64," + b64;
+          }
+        });
+      });
+
+      // Fallback niche photo handler
+      document.querySelectorAll("img[data-fallback-img]").forEach(function (img) {
+        img.addEventListener("error", function () {
+          var fb = img.getAttribute("data-fallback-img");
+          if (fb && img.src !== fb && !img.dataset.retried) {
+            img.dataset.retried = "1";
+            img.src = fb;
+          }
+        });
+      });
+
+      function revealActiveSectionElements(container) {
+        var nodes = (container || document).querySelectorAll("[data-reveal]");
+        nodes.forEach(function (el) { el.classList.add("is-revealed"); });
+      }
+
+      function showPage(pageId, pushHash) {
+        if (pages.indexOf(pageId) === -1) pageId = "home";
+        document.querySelectorAll("[data-page]").forEach(function (sec) {
+          var match = sec.getAttribute("data-page") === pageId;
+          sec.classList.toggle("is-active", match);
+          if (match) revealActiveSectionElements(sec);
+        });
+        document.querySelectorAll("[data-nav-page]").forEach(function (lnk) {
+          if (lnk.classList.contains("nav-link")) {
+            lnk.classList.toggle("is-active", lnk.getAttribute("data-nav-page") === pageId);
+          }
+        });
+        if (drawer && burger) {
+          drawer.classList.remove("is-open");
+          burger.setAttribute("aria-expanded", "false");
+        }
+        if (pushHash && window.location.hash !== "#" + pageId) {
+          try { history.pushState(null, "", "#" + pageId); } catch (e) { window.location.hash = pageId; }
+        }
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      window.showPage = showPage;
+
+      document.querySelectorAll("[data-nav-page]").forEach(function (el) {
+        el.addEventListener("click", function (ev) {
+          ev.preventDefault();
+          var target = el.getAttribute("data-nav-page");
+          var prefill = el.getAttribute("data-prefill-service");
+          if (prefill) {
+            var sel = document.getElementById("consultation-service-select");
+            if (sel) sel.value = prefill;
+          }
+          showPage(target, true);
+        });
+      });
+
+      window.addEventListener("hashchange", function () {
+        var h = (window.location.hash || "#home").replace("#", "").toLowerCase();
+        showPage(h, false);
+      });
+
+      if (burger && drawer) {
+        burger.addEventListener("click", function () {
+          var open = drawer.classList.toggle("is-open");
+          burger.setAttribute("aria-expanded", open ? "true" : "false");
+        });
+      }
+
+      // Interactive WOW selector pills -> updates note + pre-fills consultation form
+      var wowPills = document.querySelectorAll(".wow-pill");
+      var wowNoteEl = document.getElementById("wow-selected-note");
+      var wowApplyCta = document.getElementById("wow-apply-cta");
+      var activeChoice = "";
+      wowPills.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          wowPills.forEach(function (b) { b.classList.remove("is-active"); });
+          btn.classList.add("is-active");
+          activeChoice = btn.getAttribute("data-wow-choice") || "";
+          var note = btn.getAttribute("data-wow-note") || "";
+          if (wowNoteEl) wowNoteEl.textContent = note;
+        });
+      });
+      if (wowApplyCta) {
+        wowApplyCta.addEventListener("click", function () {
+          var msgArea = document.getElementById("consultation-message");
+          if (msgArea && activeChoice) {
+            msgArea.value = "Selected Focus: " + activeChoice + "\nLooking to discuss next steps with your desk.";
+          }
+        });
+      }
+
+      // Process Milestone Tabs
+      document.querySelectorAll("[data-milestone-idx]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var idx = btn.getAttribute("data-milestone-idx");
+          var wrap = btn.closest("[data-milestone-wrap]");
+          if (!wrap) return;
+          wrap.querySelectorAll(".milestone-btn").forEach(function (b) { b.classList.toggle("is-active", b.getAttribute("data-milestone-idx") === idx); });
+          wrap.querySelectorAll(".milestone-panel").forEach(function (p) { p.classList.toggle("is-active", p.getAttribute("data-milestone-panel") === idx); });
+        });
+      });
+
+      // Consultation Form Submission
+      var form = document.getElementById("consultation-form");
+      var statusBox = document.getElementById("consultation-status");
+      if (form && statusBox) {
+        form.addEventListener("submit", function (ev) {
+          ev.preventDefault();
+          var fd = new FormData(form);
+          var nm = String(fd.get("full_name") || "").trim();
+          var ch = String(fd.get("contact_channel") || "").trim();
+          if (!nm || !ch) {
+            statusBox.hidden = false;
+            statusBox.textContent = "Please enter your name and direct email or phone number.";
+            return;
+          }
+          statusBox.hidden = false;
+          statusBox.textContent = "Thank you, " + nm + ". Your private inquiry has been prepared for the Cars &amp; Stars Pte Ltd desk.";
+          form.reset();
+        });
+      }
+
+      // IntersectionObserver Staggered Reveal
+      if ("IntersectionObserver" in window) {
+        var obs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (ent) {
+            if (ent.isIntersecting) {
+              ent.target.classList.add("is-revealed");
+              obs.unobserve(ent.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        document.querySelectorAll("[data-reveal]").forEach(function (el) { obs.observe(el); });
+      } else {
+        revealActiveSectionElements(document);
+      }
+
+      // Animated Stat Counters
+      document.querySelectorAll("[data-counter]").forEach(function (el) {
+        var raw = el.getAttribute("data-counter") || "";
+        var match = raw.match(/^([^\d]*)(\d+(?:\.\d+)?)(.*)$/);
+        if (!match) return;
+        var prefix = match[1], endVal = parseFloat(match[2]), suffix = match[3];
+        if (!isFinite(endVal) || endVal <= 1) return;
+        var start = performance.now();
+        var dur = 900;
+        function tick(now) {
+          var p = Math.min(1, (now - start) / dur);
+          var eased = 1 - Math.pow(1 - p, 3);
+          var cur = (endVal % 1 === 0) ? Math.round(endVal * eased) : (endVal * eased).toFixed(1);
+          el.textContent = prefix + cur + suffix;
+          if (p < 1) requestAnimationFrame(tick); else el.textContent = raw;
+        }
+        requestAnimationFrame(tick);
+      });
+
+      // Lenis smooth scroll with safe fallback
+      window.addEventListener("load", function () {
+        try {
+          if (typeof window.Lenis === "function") {
+            var lenis = new window.Lenis({ duration: 1.05, smoothWheel: true });
+            function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
+            requestAnimationFrame(raf);
+          }
+        } catch (e) {}
+      });
+
+      var initHash = (window.location.hash || "#home").replace("#", "").toLowerCase();
+      showPage(initHash, false);
+    })();
+  </script>
+</body>
+</html>
